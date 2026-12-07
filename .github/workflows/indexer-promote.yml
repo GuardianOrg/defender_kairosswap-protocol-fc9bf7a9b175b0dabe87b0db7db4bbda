@@ -1,0 +1,432 @@
+name: Indexer — promote standby to live
+
+# Blue/green promotion. A push to main does NOT build or re-index anything: it verifies that the
+# standby stack is running an image built from a commit main contains with an identical
+# packages/indexer tree, that the standby is ready and caught up, then swaps the two ALB host
+# rules so idx.kairosswap.com routes to the standby (which becomes live) and idxdev.kairosswap.com
+# to the old live (which becomes standby). Seconds, zero downtime, and `rollback` swaps back.
+#
+# Guard rails: the `indexer-live` GitHub environment can carry required reviewers if a human
+# approval is wanted before the swap; the concurrency group serialises it with standby deploys.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/indexer/**"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "promote (verify + swap) or rollback (swap back, verification skipped)"
+        type: choice
+        options: [promote, rollback]
+        default: promote
+
+permissions:
+  contents: read
+  id-token: write
+
+# Promotions have their own group: a queued promotion is never cancelled by a dev push (GitHub keeps
+# one pending run per group and a newer pending run replaces an older one). A second push to main
+# while one is pending supersedes it, which is correct — the later one carries the later commit.
+concurrency:
+  group: indexer-promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: indexer-live
+    # `shell: bash` = `-eo pipefail`: a failing resolver in `| tee` fails the step.
+    defaults:
+      run:
+        shell: bash
+    env:
+      ACTION: ${{ inputs.action || 'promote' }}
+      # How far behind the live stack the standby may be at swap time (blocks).
+      MAX_LAG_MAINNET: "10"
+      MAX_LAG_BASE: "60"
+      MAX_LAG_SEPOLIA: "10"
+    steps:
+      - name: Checkout code (full history for the ancestry check)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Refuse any action other than promote or rollback
+        run: |
+          # The verification steps are conditional on ACTION; the swap is not. An ACTION of any
+          # other value would skip verification, so it is rejected here, before credentials.
+          case "$ACTION" in promote|rollback) echo "action: $ACTION" ;; *) echo "::error::unknown action '$ACTION'"; exit 1 ;; esac
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          # The promote role is trusted ONLY by this job's environment subject (indexer-live,
+          # restricted to main). The deploy role used by the standby workflow is explicitly denied
+          # every routing and live-pointer action, so nothing that runs on dev can promote.
+          # 4 h session: the wait for an in-flight standby backfill below can be long.
+          role-to-assume: arn:aws:iam::453229563488:role/github-actions-indexer-promote
+          aws-region: us-east-1
+          role-duration-seconds: 14400
+
+      - name: Wait for any standby deploy, then take the swap lock
+        run: |
+          # Two-lock handshake (see the standby workflow). We take the swap lock BEFORE verifying the
+          # standby and hold it until after the swap, and we re-check the deploy lock after taking
+          # it, so no standby update can slip in between verification and routing change.
+          DL="/kairos/indexer/deploy-lock"; SL="/kairos/indexer/swap-lock"; ME="run=${GITHUB_RUN_ID}"
+          # fresh LOCKVALUE MAXAGE: a lock is live only if its timestamp is numeric, not in the
+          # future and at most MAXAGE old. (The deploy role can write the deploy lock; a bogus or
+          # far-future timestamp must not be able to hold promotion/rollback hostage.)
+          fresh() { local v=$1 max=$2 at now; at=${v##*at=}; now=$(date -u +%s); [[ $at =~ ^[0-9]+$ ]] && [ "$now" -ge "$at" ] && [ $(( now - at )) -le "$max" ]; }
+          # read_lock NAME -> prints the value (empty when the parameter does not exist). ONLY
+          # ParameterNotFound means "unlocked"; any other error (throttling, auth, transport) is
+          # retried and then aborts the step, never silently treated as an absent lock.
+          read_lock() {
+            local n=$1 out err rc i
+            for i in 1 2 3 4 5; do
+              out=$(aws ssm get-parameter --name "$n" --query Parameter.Value --output text 2>/tmp/ssm_err); rc=$?
+              if [ $rc = 0 ]; then printf '%s' "$out"; return 0; fi
+              if grep -q ParameterNotFound /tmp/ssm_err; then printf ''; return 0; fi
+              echo "::warning::reading $n failed ($(head -c 120 /tmp/ssm_err)) — retry $i/5" >&2; sleep 3
+            done
+            echo "::error::could not read lock $n after 5 attempts; aborting rather than assuming it is free" >&2; return 1
+          }
+          # Tags must be immutable for idx-<sha> to mean anything: with mutable tags a dev workflow
+          # (the deploy role has ecr:PutImage) could overwrite an approved tag with other code.
+          mut=$(aws ecr describe-repositories --repository-names kairos-indexer --query 'repositories[0].imageTagMutability' --output text)
+          [ "$mut" = "IMMUTABLE" ] || { echo "::error::kairos-indexer image tags are $mut, not IMMUTABLE — run bluegreen-setup.sh --apply; refusing to promote by tag"; exit 1; }
+          for i in $(seq 1 660); do
+            NOW=$(date -u +%s)
+            dep=$(read_lock "$DL") || exit 1
+            if [ -n "$dep" ] && fresh "$dep" 14400; then [ $((i % 15)) = 0 ] && echo "standby deploy in flight ($dep) — waited $((i/3)) min"; sleep 20; continue; fi
+            if ! aws ssm put-parameter --name "$SL" --type String --value "$ME at=$NOW" --no-overwrite >/dev/null 2>&1; then
+              held=$(read_lock "$SL") || exit 1
+              if [ -n "$held" ] && fresh "$held" 900; then echo "::error::another promotion holds the swap lock ($held)"; exit 1; fi
+              [ -n "$held" ] && echo "::warning::stale swap lock ($held) — taking over"
+              aws ssm put-parameter --name "$SL" --type String --value "$ME at=$NOW" --overwrite >/dev/null
+            fi
+            # Re-check the deploy lock now that we hold the swap lock.
+            dep=$(read_lock "$DL") || { aws ssm delete-parameter --name "$SL" >/dev/null 2>&1 || true; exit 1; }
+            if [ -n "$dep" ] && fresh "$dep" 14400; then echo "a standby deploy started meanwhile ($dep) — releasing the swap lock and waiting"; aws ssm delete-parameter --name "$SL" >/dev/null 2>&1 || true; sleep 20; continue; fi
+            echo "swap lock acquired ($ME); no standby deploy in flight"; exit 0
+          done
+          echo "::error::a standby deploy has been in flight for over 3.5 h; re-run this promotion once it settles"; exit 1
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Login to ECR (read, for signature verification)
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Resolve live / standby colors
+        run: |
+          bash packages/indexer/deploy/resolve-colors.sh | tee -a "$GITHUB_ENV"
+          P=$(grep ^SSM_PREFIX= "$GITHUB_ENV" | cut -d= -f2); L=$(grep ^LIVE_COLOR= "$GITHUB_ENV" | cut -d= -f2); S=$(grep ^STANDBY_COLOR= "$GITHUB_ENV" | cut -d= -f2)
+          # Every value read from SSM is UNTRUSTED INPUT to this privileged job (the deploy role can
+          # write <colour>/sha), and GITHUB_ENV is line-oriented: a value containing a newline would
+          # define extra variables (ACTION, STANDBY_DIGEST, ...) for every later step. So nothing is
+          # written to GITHUB_ENV unless it matches the exact shape of what it claims to be; a value
+          # of any other shape fails the job. Empty (parameter absent) is allowed and means "unset".
+          get() { aws ssm get-parameter --name "$1" --query Parameter.Value --output text 2>/dev/null || echo ""; }
+          put() { # put NAME VALUE KIND
+            local n=$1 v=$2 kind=$3 re
+            case "$kind" in
+              sha)     re='^[0-9a-f]{40}$' ;;
+              color)   re='^(blue|green)$' ;;
+              digest)  re='^sha256:[0-9a-f]{64}$' ;;
+              taskdef) re='^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/kairos-indexer-(prod|dev):[0-9]+$' ;;
+            esac
+            # bash [[ =~ ]] anchors ^ and $ to the WHOLE string (no multi-line mode), so a value with
+            # an embedded newline can never match; grep would treat it as several lines.
+            if [ -n "$v" ] && [ "$v" != "None" ] && ! [[ $v =~ $re ]]; then
+              echo "::error::SSM value for $n is not a valid $kind (refusing to import it into the job environment)"; exit 1
+            fi
+            [ "$v" = "None" ] && v=""
+            printf '%s=%s\n' "$n" "$v" >> "$GITHUB_ENV"
+          }
+          put STANDBY_SHA "$(get "$P/$S/sha")" sha
+          put LIVE_SHA    "$(get "$P/$L/sha")" sha
+          # Release records, written ONLY by this workflow's role (the deploy role is denied both
+          # prefixes): release/* = what the last promotion verified and made live (colour, commit,
+          # image digest, exact task definition revision); previous-live/* = the same four facts for
+          # the stack it demoted. Task definition revisions are immutable in ECS, so a revision ARN
+          # pins image + entryPoint + command + env + secrets + roles + containers in one value.
+          for k in color sha digest taskdef; do
+            put "RELEASE_${k^^}"   "$(get "$P/release/$k")"       "$k"
+            put "PREV_LIVE_${k^^}" "$(get "$P/previous-live/$k")" "$k"
+          done
+
+      - name: Verify the standby is what main says it should be
+        if: env.ACTION == 'promote'
+        run: |
+          # Promotion is defined against main, never against whatever ref this run was dispatched
+          # from (a workflow_dispatch on dev would otherwise verify a dev commit against itself).
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::promote must run from main (got $GITHUB_REF); use action=rollback for a swap-back"; exit 1; }
+          git fetch --quiet origin main
+          MAIN_SHA=$(git rev-parse origin/main)
+          echo "main=$MAIN_SHA  standby($STANDBY_COLOR)=$STANDBY_SHA"
+          [ -n "$STANDBY_SHA" ] && [ "$STANDBY_SHA" != "None" ] || { echo "::error::no recorded commit for the standby — deploy dev first"; exit 1; }
+          # The standby must have been built from a commit that main now contains...
+          git merge-base --is-ancestor "$STANDBY_SHA" "$MAIN_SHA" || { echo "::error::standby commit $STANDBY_SHA is not an ancestor of main — merge dev first"; exit 1; }
+          # ...and nothing in the indexer may differ between that commit and main (else main
+          # would be promoting code it has never indexed).
+          if ! git diff --quiet "$STANDBY_SHA" "$MAIN_SHA" -- packages/indexer; then
+            echo "::error::packages/indexer differs between the standby's commit and main; push to dev and let the standby deploy first"; git diff --stat "$STANDBY_SHA" "$MAIN_SHA" -- packages/indexer; exit 1
+          fi
+          # Build provenance: the RUNNING standby task's image digest must carry a keyless signature
+          # whose certificate says "built by indexer-standby.yml on refs/heads/dev at commit
+          # $STANDBY_SHA". Tags are not consulted: a tag only names bytes, a signature proves who
+          # built them and from what. cosign fails unless every one of these claims matches.
+          settled=$(bash packages/indexer/deploy/settled-digest.sh "$CLUSTER" "$STANDBY_SERVICE" "$STANDBY_TG_ARN") || exit 1
+          read -r DIGEST TASKDEF <<<"$settled"
+          REG=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.us-east-1.amazonaws.com
+          cosign verify "$REG/kairos-indexer@$DIGEST" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "https://github.com/kairosswap/protocol/.github/workflows/indexer-standby.yml@refs/heads/dev" \
+            --certificate-github-workflow-sha "$STANDBY_SHA" >/dev/null \
+            || { echo "::error::running standby image $DIGEST is not signed by indexer-standby.yml@dev for commit $STANDBY_SHA"; exit 1; }
+          echo "provenance ok: $DIGEST built by indexer-standby.yml@dev at ${STANDBY_SHA:0:8}"
+          # The signed commit's WORKFLOW must also be what main has, else a modified standby
+          # workflow (an approved dev PR) could have built arbitrary bits at an otherwise-honest commit.
+          if ! git diff --quiet "$STANDBY_SHA" "$MAIN_SHA" -- .github/workflows/indexer-standby.yml packages/indexer/deploy; then
+            echo "::error::the standby build workflow or deploy tooling differs between the signed commit and main"; exit 1
+          fi
+          # Runtime configuration: a signed image proves the bytes, not how they are run. The deploy
+          # role can register any task definition for the standby (entryPoint/command overrides,
+          # extra containers, other roles or secrets, execution-affecting env such as NODE_OPTIONS),
+          # so the RUNNING revision must be byte-for-byte what main's template renders for this
+          # colour, this digest and this commit's schema. Nothing else is accepted.
+          bash packages/indexer/deploy/verify-taskdef.sh "$STANDBY_COLOR" "$DIGEST" "$STANDBY_SHA" "$TASKDEF" || exit 1
+          echo "STANDBY_DIGEST=$DIGEST" >> "$GITHUB_ENV"; echo "STANDBY_TASKDEF=$TASKDEF" >> "$GITHUB_ENV"
+          # What this promotion demotes becomes the rollback target, so record it from the trusted
+          # release record (written by a previous promotion, or by bluegreen-setup.sh with operator
+          # credentials), not from whatever the live service happens to run right now. If the live
+          # service is settled it must agree with the record (anything else is out-of-band drift:
+          # the deploy role cannot touch a live=true service); if it is crashed or mid-replacement
+          # the record still stands, so a broken release can always be demoted by a fix.
+          if [ -n "$RELEASE_TASKDEF" ] && [ "$RELEASE_COLOR" = "$LIVE_COLOR" ]; then
+            if out=$(bash packages/indexer/deploy/settled-digest.sh "$CLUSTER" "$LIVE_SERVICE" "$LIVE_TG_ARN" 2>/dev/null); then
+              read -r ld lt <<<"$out"
+              [ "$ld" = "$RELEASE_DIGEST" ] && [ "$lt" = "$RELEASE_TASKDEF" ] \
+                || { echo "::error::live $LIVE_COLOR runs $lt ($ld) but the release record says $RELEASE_TASKDEF ($RELEASE_DIGEST); something changed the live service outside this pipeline — rerun bluegreen-setup.sh --apply to re-record it, then retry"; exit 1; }
+              echo "demoting $LIVE_COLOR@${LIVE_SHA:0:8}: live service matches the release record"
+            else
+              echo "::warning::live $LIVE_COLOR is not settled (crashed or replacing tasks); demoting it from the release record ($RELEASE_TASKDEF)"
+            fi
+            LIVE_DIGEST=$RELEASE_DIGEST; LIVE_TASKDEF=$RELEASE_TASKDEF; LIVE_SHA=$RELEASE_SHA
+          else
+            # No release record for the live colour yet (first promotion after setup, or the record
+            # was never written): the only trusted source is the settled live service itself.
+            settled=$(bash packages/indexer/deploy/settled-digest.sh "$CLUSTER" "$LIVE_SERVICE" "$LIVE_TG_ARN") \
+              || { echo "::error::no release record for live $LIVE_COLOR and its service is not settled; run bluegreen-setup.sh --apply once it is stable"; exit 1; }
+            read -r LIVE_DIGEST LIVE_TASKDEF <<<"$settled"
+            echo "::warning::no release record for $LIVE_COLOR; recording its settled state ($LIVE_TASKDEF) as the rollback target"
+          fi
+          { echo "LIVE_DIGEST=$LIVE_DIGEST"; echo "LIVE_TASKDEF=$LIVE_TASKDEF"; echo "LIVE_SHA=$LIVE_SHA"; } >> "$GITHUB_ENV"
+
+      - name: Verify the rollback target is the previously live release
+        if: env.ACTION == 'rollback'
+        run: |
+          # A rollback swaps back to EXACTLY the build the last promotion demoted, nothing else: the
+          # standby's settled running task definition revision and image digest must equal the
+          # previous-live record (written by the promote role; the deploy role is denied the
+          # prefix). A revision ARN is immutable, so this also binds entryPoint, env, secrets and
+          # roles. If dev has been pushed since, the standby holds other bytes and a "rollback"
+          # would be a promotion in disguise — refuse. Tags play no part.
+          echo "standby=$STANDBY_COLOR@${STANDBY_SHA:0:8}  previous-live=$PREV_LIVE_COLOR@${PREV_LIVE_SHA:0:8} ($PREV_LIVE_TASKDEF)"
+          [ -n "$PREV_LIVE_TASKDEF" ] && [ -n "$PREV_LIVE_DIGEST" ] && [ -n "$PREV_LIVE_COLOR" ] || { echo "::error::no previous-live record — nothing to roll back to"; exit 1; }
+          [ "$STANDBY_COLOR" = "$PREV_LIVE_COLOR" ] || { echo "::error::standby is $STANDBY_COLOR but the previous live colour was $PREV_LIVE_COLOR"; exit 1; }
+          settled=$(bash packages/indexer/deploy/settled-digest.sh "$CLUSTER" "$STANDBY_SERVICE" "$STANDBY_TG_ARN") || exit 1
+          read -r DIGEST TASKDEF <<<"$settled"
+          [ "$TASKDEF" = "$PREV_LIVE_TASKDEF" ] || { echo "::error::standby runs $TASKDEF, not the previously live revision $PREV_LIVE_TASKDEF (it has been redeployed since the last promotion; this is no longer a rollback)"; exit 1; }
+          [ "$DIGEST" = "$PREV_LIVE_DIGEST" ] || { echo "::error::standby runs $DIGEST but the previously live build was $PREV_LIVE_DIGEST"; exit 1; }
+          echo "rollback target ok: $STANDBY_COLOR runs exactly the previously live revision ($TASKDEF, ${PREV_LIVE_SHA:0:8})"
+          # The stack a rollback demotes is the last verified promotion. Its facts come from the
+          # release record, so a crashed live service (the very reason to roll back) never blocks
+          # the rollback, and the record it leaves behind is exact — a second rollback (forward
+          # again) still verifies.
+          [ -n "$RELEASE_TASKDEF" ] && [ "$RELEASE_COLOR" = "$LIVE_COLOR" ] || { echo "::error::no release record for live $LIVE_COLOR; cannot demote it verifiably"; exit 1; }
+          { echo "STANDBY_DIGEST=$DIGEST"; echo "STANDBY_TASKDEF=$TASKDEF"; echo "STANDBY_SHA=$PREV_LIVE_SHA"
+            echo "LIVE_DIGEST=$RELEASE_DIGEST"; echo "LIVE_TASKDEF=$RELEASE_TASKDEF"; echo "LIVE_SHA=$RELEASE_SHA"; } >> "$GITHUB_ENV"
+
+      - name: Verify the standby is ready and caught up
+        run: |
+          # The stack about to become live must answer /ready 200. Transport failures count as
+          # not ready (never as a crash of this step).
+          code=$(curl -s -m 15 -o /dev/null -w '%{http_code}' "https://$STANDBY_HOST/ready" || echo 000)
+          [ "$code" = "200" ] || { echo "::error::$STANDBY_HOST/ready returned $code"; exit 1; }
+          standby=$(curl -s -m 15 "https://$STANDBY_HOST/status" || echo '{}')
+          echo "target ($STANDBY_COLOR) status: $standby"
+          if [ "$ACTION" = "promote" ]; then
+            # The running PROCESS must report the commit and image digest that were verified above
+            # (/info reads them from the task definition the pipeline rendered). Promote only: a
+            # rollback target may predate /info and rollback is the emergency path.
+            info=$(curl -sf -m 15 -H 'accept: application/json' "https://$STANDBY_HOST/info" || echo '{}')
+            echo "target ($STANDBY_COLOR) info: ${info:0:600}"
+            python3 - "$info" "$STANDBY_SHA" "$STANDBY_DIGEST" <<'PY'
+          import json, sys
+          raw, sha, digest = sys.argv[1], sys.argv[2], sys.argv[3]
+          try: info = json.loads(raw or '{}')
+          except ValueError: print(f"::error::standby /info returned non-JSON: {raw[:200]!r}"); sys.exit(1)
+          if info.get("commit") != sha: print(f"::error::standby /info reports commit {info.get('commit')} but {sha} was verified"); sys.exit(1)
+          if info.get("imageDigest") != digest: print(f"::error::standby /info reports image digest {info.get('imageDigest')} but {digest} was verified"); sys.exit(1)
+          # Runtime evidence, not an env echo: the reference the ECS agent actually pulled (when the
+          # task metadata endpoint answered) must carry the verified digest.
+          pulled = (info.get("task") or {}).get("image")
+          if pulled and not pulled.endswith("@" + digest): print(f"::error::the ECS agent pulled {pulled}, not the verified digest {digest}"); sys.exit(1)
+          print(f"/info ok: commit {sha[:8]}, image {digest[:19]}…, pulled={'confirmed' if pulled else 'n/a'}, healthy={info.get('healthy')}")
+          PY
+          fi
+          if [ "$ACTION" = "rollback" ]; then
+            # Rollback exists precisely for a broken live stack: do not require it to answer.
+            echo "rollback: skipping the lag check against the current live stack"; exit 0
+          fi
+          live=$(curl -s -m 15 "https://$LIVE_HOST/status" || echo '{}')
+          python3 - "$live" "$standby" "$MAX_LAG_MAINNET" "$MAX_LAG_BASE" "$MAX_LAG_SEPOLIA" <<'PY'
+          import json,sys
+          live,standby=json.loads(sys.argv[1] or '{}'),json.loads(sys.argv[2] or '{}'); lim={"mainnet":int(sys.argv[3]),"base":int(sys.argv[4]),"sepolia":int(sys.argv[5])}
+          if not live: print("::error::live /status unavailable; if live is broken use action=rollback, otherwise retry"); sys.exit(1)
+          bad=False
+          for chain,lv in live.items():
+              sb=standby.get(chain)
+              if not sb: print(f"::error::standby is not indexing {chain}"); bad=True; continue
+              lag=lv["block"]["number"]-sb["block"]["number"]
+              print(f"{chain}: live={lv['block']['number']} standby={sb['block']['number']} lag={lag} (max {lim.get(chain,10)})")
+              if lag>lim.get(chain,10): print(f"::error::standby lags live by {lag} blocks on {chain}"); bad=True
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Swap the ALB host rules (all-or-nothing)
+        run: |
+          # Preconditions the verification step for this ACTION must have established. Any other
+          # path into this step (a skipped verification, a malformed import) stops here.
+          case "$ACTION" in promote|rollback) ;; *) echo "::error::unknown action '$ACTION'"; exit 1 ;; esac
+          D='^sha256:[0-9a-f]{64}$'; T='^arn:aws:ecs:[a-z0-9-]+:[0-9]{12}:task-definition/kairos-indexer-(prod|dev):[0-9]+$'
+          [[ $STANDBY_DIGEST  =~ $D ]] || { echo "::error::no verified standby digest"; exit 1; }
+          [[ $STANDBY_TASKDEF =~ $T ]] || { echo "::error::no verified standby task definition"; exit 1; }
+          [[ $LIVE_DIGEST     =~ $D ]] || { echo "::error::no verified live digest"; exit 1; }
+          [[ $LIVE_TASKDEF    =~ $T ]] || { echo "::error::no verified live task definition"; exit 1; }
+          svc_arn() { aws ecs describe-services --cluster "$CLUSTER" --services "$1" --query 'services[0].serviceArn' --output text; }
+          # tag_live returns non-zero if the tag cannot be applied OR does not read back as expected.
+          tag_live() {
+            local arn; arn=$(svc_arn "$1") || return 1
+            aws ecs tag-resource --resource-arn "$arn" --tags key=live,value="$2" >/dev/null || { echo "::error::could not tag $1 live=$2"; return 1; }
+            [ "$(aws ecs list-tags-for-resource --resource-arn "$arn" --query "tags[?key=='live'].value | [0]" --output text 2>/dev/null)" = "$2" ] || { echo "::error::$1 does not read back live=$2"; return 1; }
+          }
+          # All-or-nothing, including on CANCELLATION: the mutation sequence (tag, two rules, pointer,
+          # tag) is guarded by a state file and an EXIT trap. Any exit — a failed command, a
+          # cancelled run (SIGINT/SIGTERM), a crash — before the swap is committed restores the
+          # previous routing/pointer/tags via restore-routing.sh. If the trap itself is killed, the
+          # always-run "Restore routing" step below reads the same state file and finishes the job.
+          STATE="$RUNNER_TEMP/swap.state"; echo none > "$STATE"
+          on_exit() {
+            local st; st=$(cat "$STATE" 2>/dev/null || echo none)
+            if [ "$st" = started ]; then
+              bash packages/indexer/deploy/restore-routing.sh && echo restored > "$STATE" || echo restore-failed > "$STATE"
+            fi
+          }
+          trap on_exit EXIT
+          trap 'exit 130' INT; trap 'exit 143' TERM
+          echo "Freezing $STANDBY_COLOR ($STANDBY_SERVICE) before routing to it"
+          echo started > "$STATE"
+          # ORDER MATTERS. The deploy role may start the standby runbook against any service NOT
+          # tagged live=true, and the swap lock is only honoured by our own standby workflow, so the
+          # standby stays writable by anything running on dev until it carries the tag. Therefore:
+          # (1) freeze the standby by tagging it live=true (the deploy role is also denied
+          # re-tagging), (2) re-assert that it still runs exactly the revision and digest verified
+          # above — an update accepted before the tag shows up as a second deployment or a different
+          # revision — and only then (3) route traffic to it. No writable window in between.
+          tag_live "$STANDBY_SERVICE" true || exit 1
+          now=$(bash packages/indexer/deploy/settled-digest.sh "$CLUSTER" "$STANDBY_SERVICE" "$STANDBY_TG_ARN") || { echo "::error::$STANDBY_SERVICE changed between verification and freeze"; exit 1; }
+          read -r now_digest now_td <<<"$now"
+          if [ "$now_digest" != "$STANDBY_DIGEST" ] || [ "$now_td" != "$STANDBY_TASKDEF" ]; then
+            echo "::error::$STANDBY_SERVICE now runs $now_td ($now_digest), not the verified $STANDBY_TASKDEF ($STANDBY_DIGEST)"; exit 1
+          fi
+          echo "Swapping: $LIVE_HOST -> $STANDBY_COLOR ($STANDBY_TG), $STANDBY_HOST -> $LIVE_COLOR ($LIVE_TG)"
+          aws elbv2 modify-rule --rule-arn "$LIVE_RULE_ARN"    --actions "Type=forward,TargetGroupArn=$STANDBY_TG_ARN" >/dev/null || exit 1
+          aws elbv2 modify-rule --rule-arn "$STANDBY_RULE_ARN" --actions "Type=forward,TargetGroupArn=$LIVE_TG_ARN"    >/dev/null || exit 1
+          aws ssm put-parameter --name "$SSM_LIVE" --type String --overwrite --value "$STANDBY_COLOR" >/dev/null || exit 1
+          # Rules apply within seconds. The live host must answer /ready from the promoted stack;
+          # transport errors count as not ready. If it never does, the trap restores and we fail.
+          ok=0
+          for i in $(seq 1 12); do
+            code=$(curl -s -m 15 -o /dev/null -w '%{http_code}' "https://$LIVE_HOST/ready" || echo 000)
+            [ "$code" = "200" ] && { ok=1; break; }
+            sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "::error::$LIVE_HOST/ready did not return 200 from $STANDBY_COLOR"; exit 1; }
+          # Release the demoted stack to dev pushes (live=false). Mandatory and verified: a
+          # promotion whose tags do not match its routing is not a promotion — restore everything.
+          tag_live "$LIVE_SERVICE" false || exit 1
+          # COMMITTED. From here nothing is undone: the trap and the cleanup step become no-ops.
+          echo committed > "$STATE"; trap - EXIT
+          echo "SWAPPED=true" >> "$GITHUB_ENV"
+          # Record the new release and what it demoted (all four facts each), so `rollback` can
+          # verify it swaps back to exactly that revision and nothing else, and the next promotion
+          # knows what it demotes even if this release later crashes. The swap is not undone if a
+          # write fails, but the run FAILS loudly (a partially written record set would wedge the
+          # next promotion/rollback with a confusing mismatch): each write is retried, and any
+          # failure ends the step red with the exact repair (bluegreen-setup.sh --apply).
+          rec_failed=0
+          rec() { local i; for i in 1 2 3 4 5; do aws ssm put-parameter --name "$SSM_PREFIX/$1" --type String --overwrite --value "$2" >/dev/null 2>&1 && return 0; sleep 3; done; echo "::error::could not record $SSM_PREFIX/$1=$2"; rec_failed=1; }
+          rec release/color "$STANDBY_COLOR"; rec release/sha "$STANDBY_SHA"; rec release/digest "$STANDBY_DIGEST"; rec release/taskdef "$STANDBY_TASKDEF"
+          rec previous-live/color "$LIVE_COLOR"; rec previous-live/sha "$LIVE_SHA"; rec previous-live/digest "$LIVE_DIGEST"; rec previous-live/taskdef "$LIVE_TASKDEF"
+          echo "$STANDBY_COLOR is now LIVE; $LIVE_COLOR is standby (rollback target: $LIVE_COLOR@${LIVE_SHA:0:8})"
+          [ "$rec_failed" = 0 ] || { echo "::error::the swap succeeded but the release records are incomplete — run 'bluegreen-setup.sh --apply' now to rebuild them before the next promotion or rollback"; exit 1; }
+
+      - name: Restore routing if the swap was interrupted (cancelled or killed mid-swap)
+        if: always()
+        run: |
+          # The swap step's EXIT trap normally restores; this covers the case where the runner killed
+          # the step (cancellation grace expired) before the trap finished. Reads the same state file.
+          STATE="$RUNNER_TEMP/swap.state"; st=$(cat "$STATE" 2>/dev/null || echo none)
+          case "$st" in
+            started)        echo "swap was interrupted mid-way — restoring"; bash packages/indexer/deploy/restore-routing.sh && echo restored > "$STATE" || { echo "::error::could not fully restore routing; see RELEASE.md"; exit 1; } ;;
+            restore-failed) echo "::error::the swap step's own restore failed — retrying once"; bash packages/indexer/deploy/restore-routing.sh && echo restored > "$STATE" || exit 1 ;;
+            *)              echo "nothing to restore (state: $st)" ;;
+          esac
+
+      - name: Pin the live and rollback images in ECR
+        if: env.SWAPPED == 'true'
+        run: |
+          # ECR lifecycle keeps only the last N idx-* images and does not know which one a running
+          # task uses. The repository's tags are immutable, so we ADD a unique tag to the promoted
+          # image (live-<colour>-<sha>) and to the demoted one (rollback-<colour>-<sha>); a
+          # higher-priority lifecycle rule keeps the last few live-*/rollback-* images regardless of
+          # how many standby builds follow. Best effort: a failure here does not undo the swap.
+          # Both digests were read from the running tasks and verified above; pin by digest, never by
+          # tag search. (dev-<sha> and prod-<sha> legacy tags were built independently and may be
+          # different bytes for the same commit; pinning the wrong one would leave the image that is
+          # actually running subject to lifecycle deletion.)
+          pin() { # pin <new-tag> <digest>
+            local newtag=$1 digest=$2 manifest
+            [ -n "$digest" ] || { echo "::warning::no digest for $newtag; nothing to pin"; return 0; }
+            if aws ecr describe-images --repository-name kairos-indexer --image-ids imageTag="$newtag" >/dev/null 2>&1; then echo "$newtag already present"; return 0; fi
+            manifest=$(aws ecr batch-get-image --repository-name kairos-indexer --image-ids imageDigest="$digest" --query 'images[0].imageManifest' --output text 2>/dev/null || true)
+            [ -n "$manifest" ] && [ "$manifest" != "None" ] || { echo "::warning::image $digest not found in ECR; cannot add tag $newtag"; return 0; }
+            aws ecr put-image --repository-name kairos-indexer --image-tag "$newtag" --image-manifest "$manifest" >/dev/null && echo "tagged $newtag -> $digest" || echo "::warning::could not tag $newtag"
+          }
+          pin "live-$STANDBY_COLOR-$STANDBY_SHA" "$STANDBY_DIGEST"
+          pin "rollback-$LIVE_COLOR-$LIVE_SHA" "$LIVE_DIGEST"
+          echo "live status: $(curl -s -m 15 "https://$LIVE_HOST/status" || echo unavailable)"
+
+      - name: Announce
+        if: always()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.INDEXER_SLACK_WEBHOOK_URL }}
+        run: |
+          [ -n "$SLACK_WEBHOOK_URL" ] || { echo "no INDEXER_SLACK_WEBHOOK_URL secret; skipping Slack"; exit 0; }
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ job.status }}" = "success" ]; then msg=":large_${STANDBY_COLOR}_circle: *indexer ${ACTION}*: \`${STANDBY_COLOR}\` is now LIVE on ${LIVE_HOST} (commit \`${STANDBY_SHA:0:8}\`); \`${LIVE_COLOR}\` is standby on ${STANDBY_HOST}.";
+          elif [ "${SWAPPED:-}" = "true" ]; then msg=":warning: *indexer ${ACTION}*: \`${STANDBY_COLOR}\` IS LIVE on ${LIVE_HOST}, but a post-swap step failed (release records or image pins). Run bluegreen-setup.sh --apply. ${RUN_URL}";
+          else msg=":rotating_light: *indexer ${ACTION} FAILED* — live is still \`${LIVE_COLOR}\`. ${RUN_URL}"; fi
+          curl -s -m 10 -X POST -H 'Content-type: application/json' --data "$(python3 -c 'import json,sys; print(json.dumps({"text": sys.argv[1]}))' "$msg")" "$SLACK_WEBHOOK_URL" >/dev/null || true
+
+      - name: Release the swap lock
+        if: always()
+        run: |
+          SL="/kairos/indexer/swap-lock"
+          held=$(aws ssm get-parameter --name "$SL" --query Parameter.Value --output text 2>/dev/null || echo "")
+          case "$held" in "run=${GITHUB_RUN_ID} "*) aws ssm delete-parameter --name "$SL" >/dev/null && echo "swap lock released" ;; "") echo "no swap lock to release" ;; *) echo "swap lock belongs to another run ($held); leaving it" ;; esac

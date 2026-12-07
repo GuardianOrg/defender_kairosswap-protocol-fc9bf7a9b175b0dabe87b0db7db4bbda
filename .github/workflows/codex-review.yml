@@ -1,0 +1,143 @@
+name: "Neo 🐇 Review"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  codex:
+    # Not ubuntu-latest: it is moving to Ubuntu 26.04, where codex-action v1.13's drop-sudo step fails
+    # ("Could not restrict access to /run/dbus/system_bus_socket", openai/codex-action#188).
+    # Back to ubuntu-latest once a codex-action release fixes it.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      final_message: ${{ steps.run_codex.outputs.final-message }}
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          # Full history so base/head SHAs and their merge-base resolve for
+          # the diff. Credentials are not persisted: the pre-fetch that would
+          # normally need them is handled by checkout itself, and the Codex
+          # agent must not see the repo token.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run Codex
+        id: run_codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # Pin the CLI: the action's default codex version has previously
+          # referenced npm platform packages that fail to install on ubuntu
+          # runners. 0.153.4 verified to install+run on linux-x64
+          # (2026-09-09). gpt-6-astra requires codex >= 0.153.0.
+          codex-version: "0.153.4"
+          model: gpt-6-astra
+          permission-profile: ":workspace"
+          prompt: |
+            This is PR #${{ github.event.pull_request.number }} for ${{ github.repository }}.
+
+            Review ONLY the changes introduced by this PR. Inspect them with:
+              git diff ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}
+
+            You may read surrounding files in the repository for context. If a
+            "Review Guidelines" section exists in CLAUDE.md at the repo root,
+            apply those guidelines.
+
+            Only report real issues (bugs, security problems, broken logic,
+            missing access control). Do not comment on style preferences or
+            nitpicks.
+
+            Respond with ONLY a JSON object — no markdown fences, no prose —
+            in this exact shape:
+              {"comments":[{"file":"path/relative/to/repo","line":123,"comment":"..."}]}
+
+            "line" must be a line number in the new version of the file that
+            appears in the diff. If there are no real issues, return
+            {"comments":[]}.
+
+  post_feedback:
+    runs-on: ubuntu-latest
+    needs: codex
+    if: needs.codex.outputs.final_message != ''
+    permissions:
+      issues: write
+      pull-requests: write
+
+    steps:
+      - name: Post review comments
+        uses: actions/github-script@v9
+        env:
+          CODEX_FINAL_MESSAGE: ${{ needs.codex.outputs.final_message }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const raw = process.env.CODEX_FINAL_MESSAGE || "";
+
+            // Codex is instructed to return bare JSON, but tolerate fences.
+            const stripped = raw
+              .replace(/^\s*```(?:json)?\s*/i, "")
+              .replace(/\s*```\s*$/, "");
+
+            let comments = null;
+            try {
+              const parsed = JSON.parse(stripped);
+              comments = Array.isArray(parsed) ? parsed : parsed.comments;
+            } catch (e) {
+              console.log("Final message is not valid JSON; posting as summary comment.");
+            }
+
+            const postSummary = async body => {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body: `**Neo 🐇**\n\n${body}`,
+              });
+            };
+
+            if (!Array.isArray(comments)) {
+              if (raw.trim()) await postSummary(raw);
+              return;
+            }
+
+            const validComments = comments.filter(c =>
+              c.file && typeof c.line === "number" && c.comment
+            );
+
+            if (validComments.length === 0) {
+              console.log("No AI issues found.");
+              return;
+            }
+
+            try {
+              await github.rest.pulls.createReview({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.payload.pull_request.number,
+                event: "COMMENT",
+                comments: validComments.map(c => ({
+                  path: c.file,
+                  line: c.line,
+                  side: "RIGHT",
+                  body: `**Neo 🐇**\n\n${c.comment}`,
+                })),
+              });
+              console.log(`Posted ${validComments.length} inline comments.`);
+            } catch (e) {
+              // Inline placement fails if a line isn't part of the diff;
+              // don't drop the findings.
+              console.log(`Inline review failed (${e.message}); posting summary instead.`);
+              await postSummary(
+                validComments
+                  .map(c => `- **${c.file}:${c.line}** — ${c.comment}`)
+                  .join("\n")
+              );
+            }

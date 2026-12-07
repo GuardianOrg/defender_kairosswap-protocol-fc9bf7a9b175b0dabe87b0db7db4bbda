@@ -1,0 +1,236 @@
+{
+  "address": "0x2775289dEb423980AD2D7344850089Fb7F23963F",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_morpho",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "_description",
+          "type": "string"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_marketId",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRate",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getTotalBorrow",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "marketId",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pool",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "newRate",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xf3e0b44ec42a43180c2616310383c53bcb2f8153a806950f9fb229ead9a8ab5f",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x2775289dEb423980AD2D7344850089Fb7F23963F",
+    "transactionIndex": 249,
+    "gasUsed": "534926",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xe9ddc8d1cf4cb13515ccceb422edc9bb6c79e0cb961270319b9eea65d19dd44b",
+    "transactionHash": "0xf3e0b44ec42a43180c2616310383c53bcb2f8153a806950f9fb229ead9a8ab5f",
+    "logs": [],
+    "blockNumber": 38171236,
+    "cumulativeGasUsed": "59796290",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+    "MORPHO USDC/cbBTC Borrow APR",
+    "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "f2fcc066edc9cfd43e14ed139003702d",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_morpho\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"_description\",\"type\":\"string\"},{\"internalType\":\"bytes32\",\"name\":\"_marketId\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRate\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getTotalBorrow\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"latestRoundData\",\"outputs\":[{\"internalType\":\"uint80\",\"name\":\"roundId\",\"type\":\"uint80\"},{\"internalType\":\"int256\",\"name\":\"answer\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"startedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"updatedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint80\",\"name\":\"answeredInRound\",\"type\":\"uint80\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"marketId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pool\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"newRate\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/ReferenceRate/ReferenceRateMorpho.sol\":\"ReferenceRateMorpho\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity >=0.8.0 <0.9.0;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IReferenceRateOracle {\\n    function referenceRateWad() external view returns (uint256);\\n}\\n\\n// No longer used\\n// interface IForwardCurveOracle {\\n//     function forwardCurveWad() external view returns (uint256);\\n// }\\n\\n// interface IDiscountCurveOracle {\\n//     function discountCurveWad() external view returns (uint256);\\n// }\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\ninterface IKairosRateOracle {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x0a91af20ba50cec389d37cd2819c174068693312bd1a20cda406115d0df46dba\",\"license\":\"LicenseRef-Proprietary\"},\"contracts/oracles/ReferenceRate/AbstractReferenceRate.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity ^0.8.0;\\n\\nimport { IKairosRateOracle } from \\\"../../interfaces/External.sol\\\";\\n\\nabstract contract AbstractReferenceRate is IKairosRateOracle {\\n    string public description;\\n    address public pool;\\n\\n    constructor(address _pool, string memory _description) {\\n        require(_pool != address(0), \\\"Pool is not set\\\");\\n        description = _description;\\n        pool = _pool;\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 18;\\n    }\\n\\n    function latestRoundData()\\n        public\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)\\n    {\\n        uint256 rate = _getRate(pool);\\n        return (0, int256(rate), block.timestamp, block.timestamp, 0);\\n    }\\n\\n    function _getRate(address pool) internal view virtual returns (uint256);\\n\\n    function getTotalBorrow() external view virtual returns (uint256);\\n\\n    function getRate() external view virtual returns (int256 rate, bool isValid) {\\n        (, int256 answer, , , ) = latestRoundData();\\n        return (answer, true);\\n    }\\n\\n    function setReferenceRate(int256 newRate) external virtual {\\n        // Default implementation does nothing - can be overridden by child contracts\\n        // This is required by the IKairosRateOracle interface\\n    }\\n}\\n\",\"keccak256\":\"0xd4658eb9a9e082ebf342350afa32428569bbeca3f59cbdf8a73d280ab9110c5f\",\"license\":\"LicenseRef-Proprietary\"},\"contracts/oracles/ReferenceRate/ReferenceRateMorpho.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity ^0.8.0;\\n\\nimport { AbstractReferenceRate } from \\\"./AbstractReferenceRate.sol\\\";\\n\\n// Morpho contract structures based on actual Morpho contracts\\nstruct MarketParams {\\n    address loanToken;\\n    address collateralToken;\\n    address oracle;\\n    address irm;\\n    uint256 lltv;\\n}\\n\\nstruct Market {\\n    uint128 totalSupplyAssets;\\n    uint128 totalSupplyShares;\\n    uint128 totalBorrowAssets;\\n    uint128 totalBorrowShares;\\n    uint128 lastUpdate;\\n    uint128 fee;\\n}\\n\\n// Interface for Morpho main contract\\ninterface IMorpho {\\n    function market(bytes32 id) external view returns (Market memory);\\n    function idToMarketParams(bytes32 id) external view returns (MarketParams memory);\\n    function expectedMarketBalances(\\n        MarketParams memory marketParams\\n    ) external view returns (uint256, uint256, uint256, uint256);\\n}\\n\\n// Interface for Interest Rate Model\\ninterface IIrm {\\n    function borrowRateView(MarketParams memory marketParams, Market memory market) external view returns (uint256);\\n}\\n\\ncontract ReferenceRateMorpho is AbstractReferenceRate {\\n    bytes32 public marketId;\\n\\n    constructor(\\n        address _morpho,\\n        string memory _description,\\n        bytes32 _marketId\\n    ) AbstractReferenceRate(_morpho, _description) {\\n        marketId = _marketId;\\n    }\\n\\n    function _getRate(address morphoAddress) internal view override returns (uint256) {\\n        require(morphoAddress != address(0), \\\"Morpho address is not set\\\");\\n\\n        // Get Morpho contract\\n        IMorpho morpho = IMorpho(morphoAddress);\\n\\n        // Get market parameters from Morpho (marketId is already bytes32)\\n        MarketParams memory marketParams = morpho.idToMarketParams(marketId);\\n\\n        // Get current market state\\n        Market memory market = morpho.market(marketId);\\n\\n        // Get the borrow rate from the Interest Rate Model\\n        if (marketParams.irm != address(0)) {\\n            IIrm irm = IIrm(marketParams.irm);\\n            uint256 borrowRate = irm.borrowRateView(marketParams, market);\\n\\n            // For APR (simple annual rate), multiply by seconds per year\\n            // Do NOT use wTaylorCompounded as that gives APY (compounded)\\n            uint256 annualRate = borrowRate * 365 days;\\n\\n            return annualRate;\\n        }\\n\\n        return 0;\\n    }\\n\\n    function getTotalBorrow() external view override returns (uint256) {\\n        require(pool != address(0), \\\"Morpho address is not set\\\");\\n\\n        // Get Morpho contract\\n        IMorpho morpho = IMorpho(pool);\\n\\n        // Get current market state\\n        Market memory market = morpho.market(marketId);\\n\\n        return market.totalBorrowAssets;\\n    }\\n}\\n\",\"keccak256\":\"0xbb27151f35f6d82bed5a39229f540dd4662afc84da0d0cec8fc21778c2cf7a90\",\"license\":\"LicenseRef-Proprietary\"}},\"version\":1}",
+  "bytecode": "0x608060405234610267576109da803803806100198161026c565b9283398101906060818303126102675780516001600160a01b0381169190829003610267576020818101519092906001600160401b039081811161026757830192601f9086828601121561026757845183811161020757601f19956100838285018816890161026c565b98828a528883830101116102675790879160005b828110610253575050604092916000918a010152015194831561021d57865192831161020757600054946001958681811c911680156101fd575b838210146101e7578381116101a1575b508192841160011461013d5750508192939495600092610132575b5050600019600383901b1c191690831b176000555b81546001600160a01b03191617905560025560405161074890816102928239f35b0151905038806100fc565b6000808052828120918516989193925b89821061018a5750508386979896959610610171575b505050811b01600055610111565b015160001960f88460031b161c19169055388080610163565b80888596829496860151815501950193019061014d565b60008052826000208480870160051c8201928588106101de575b0160051c019087905b8281106101d25750506100e1565b600081550187906101c4565b925081926101bb565b634e487b7160e01b600052602260045260246000fd5b90607f16906100d1565b634e487b7160e01b600052604160045260246000fd5b6064906040519062461bcd60e51b82526004820152600f60248201526e141bdbdb081a5cc81b9bdd081cd95d608a1b6044820152fd5b8181018401518b8201850152899301610097565b600080fd5b6040519190601f01601f191682016001600160401b038111838210176102075760405256fe60806040818152600436101561001457600080fd5b600091823560e01c90816316f0115b1461033457508063313ce56714610319578063679aefce146102e35780636ed71ede146102c55780637284e416146101835780637b9146ce1461016b578063e37f8a7e146100c55763feaf968c1461007a57600080fd5b346100c157816003193601126100c15760015460a092906100a3906001600160a01b0316610497565b91805192828452602084015242908301524260608301526080820152f35b5080fd5b50346100c157816003193601126100c1576001546001600160a01b03166100ed811515610391565b60c06002546024845180948193632e3071cd60e11b835260048301525afa90811561015f576001600160801b0391839160209591610131575b500151169051908152f35b610152915060c03d8111610158575b61014a8183610359565b81019061040a565b38610126565b503d610140565b505051903d90823e3d90fd5b82346101805760203660031901126101805780f35b80fd5b50346100c157816003193601126100c157805182805493600185811c908087169687156102bb575b60209788841081146102a757918391899593889586529081600014610286575060011461022b575b50506101e59250959392950382610359565b82519382859384528251928382860152825b84811061021557505050828201840152601f01601f19168101030190f35b81810183015188820188015287955082016101f7565b8580527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5639492508591905b81831061026e5750889450508201016101e5386101d3565b85548884018501529485019487945091830191610256565b9150506101e594925060ff191682840152151560051b8201018692386101d3565b634e487b7160e01b86526022600452602486fd5b91607f16916101ab565b50346100c157816003193601126100c1576020906002549051908152f35b5090346101805780600319360112610180575060015461030b906001600160a01b0316610497565b815190815260016020820152f35b50346100c157816003193601126100c1576020905160128152f35b8390346100c157816003193601126100c1576001546001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761037b57604052565b634e487b7160e01b600052604160045260246000fd5b1561039857565b60405162461bcd60e51b815260206004820152601960248201527f4d6f7270686f2061646472657373206973206e6f7420736574000000000000006044820152606490fd5b51906001600160a01b03821682036103f157565b600080fd5b51906001600160801b03821682036103f157565b908160c09103126103f1576040519060c0820182811067ffffffffffffffff82111761037b5761048f9160a091604052610443816103f6565b8452610451602082016103f6565b6020850152610462604082016103f6565b6040850152610473606082016103f6565b6060850152610484608082016103f6565b6080850152016103f6565b60a082015290565b6001600160a01b039081166104ad811515610391565b60025491604091825193632c3c915760e01b855280600486015260a0948581602481865afa90811561070757600091610662575b509060c0906024865180958193632e3071cd60e11b835260048301525afa91821561065757600092610637575b50606081019183835116918261052a5750505050505050600090565b6080926101649287519889958694638c00bf6b60e01b86528981511660048701526020998a99818b840151166024890152818d84015116604489015251166064870152015160848501526001600160801b03918281511660a486015282888201511660c4860152828a8201511660e486015282606082015116610104860152826080820151166101248601520151166101448301525afa91821561062d5750600091610601575b506301e13380808202925081159183041417156105eb5790565b634e487b7160e01b600052601160045260246000fd5b82813d8311610626575b6106158183610359565b8101031261018057505180386105d1565b503d61060b565b513d6000823e3d90fd5b61065091925060c03d81116101585761014a8183610359565b903861050e565b84513d6000823e3d90fd5b8681813d8311610700575b6106778183610359565b810103126100c1578551918783019083821067ffffffffffffffff8311176106ec575060c0929160809188526106ac816103dd565b83526106ba602082016103dd565b60208401526106ca8882016103dd565b888401526106da606082016103dd565b606084015201516080820152906104e1565b634e487b7160e01b81526041600452602490fd5b503d61066d565b85513d6000823e3d90fdfea26469706673582212200f03f4838a57942ca10950169bee3a41ff3bb8ecd2554db13c5dda43ee927de264736f6c63430008140033",
+  "deployedBytecode": "0x60806040818152600436101561001457600080fd5b600091823560e01c90816316f0115b1461033457508063313ce56714610319578063679aefce146102e35780636ed71ede146102c55780637284e416146101835780637b9146ce1461016b578063e37f8a7e146100c55763feaf968c1461007a57600080fd5b346100c157816003193601126100c15760015460a092906100a3906001600160a01b0316610497565b91805192828452602084015242908301524260608301526080820152f35b5080fd5b50346100c157816003193601126100c1576001546001600160a01b03166100ed811515610391565b60c06002546024845180948193632e3071cd60e11b835260048301525afa90811561015f576001600160801b0391839160209591610131575b500151169051908152f35b610152915060c03d8111610158575b61014a8183610359565b81019061040a565b38610126565b503d610140565b505051903d90823e3d90fd5b82346101805760203660031901126101805780f35b80fd5b50346100c157816003193601126100c157805182805493600185811c908087169687156102bb575b60209788841081146102a757918391899593889586529081600014610286575060011461022b575b50506101e59250959392950382610359565b82519382859384528251928382860152825b84811061021557505050828201840152601f01601f19168101030190f35b81810183015188820188015287955082016101f7565b8580527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5639492508591905b81831061026e5750889450508201016101e5386101d3565b85548884018501529485019487945091830191610256565b9150506101e594925060ff191682840152151560051b8201018692386101d3565b634e487b7160e01b86526022600452602486fd5b91607f16916101ab565b50346100c157816003193601126100c1576020906002549051908152f35b5090346101805780600319360112610180575060015461030b906001600160a01b0316610497565b815190815260016020820152f35b50346100c157816003193601126100c1576020905160128152f35b8390346100c157816003193601126100c1576001546001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761037b57604052565b634e487b7160e01b600052604160045260246000fd5b1561039857565b60405162461bcd60e51b815260206004820152601960248201527f4d6f7270686f2061646472657373206973206e6f7420736574000000000000006044820152606490fd5b51906001600160a01b03821682036103f157565b600080fd5b51906001600160801b03821682036103f157565b908160c09103126103f1576040519060c0820182811067ffffffffffffffff82111761037b5761048f9160a091604052610443816103f6565b8452610451602082016103f6565b6020850152610462604082016103f6565b6040850152610473606082016103f6565b6060850152610484608082016103f6565b6080850152016103f6565b60a082015290565b6001600160a01b039081166104ad811515610391565b60025491604091825193632c3c915760e01b855280600486015260a0948581602481865afa90811561070757600091610662575b509060c0906024865180958193632e3071cd60e11b835260048301525afa91821561065757600092610637575b50606081019183835116918261052a5750505050505050600090565b6080926101649287519889958694638c00bf6b60e01b86528981511660048701526020998a99818b840151166024890152818d84015116604489015251166064870152015160848501526001600160801b03918281511660a486015282888201511660c4860152828a8201511660e486015282606082015116610104860152826080820151166101248601520151166101448301525afa91821561062d5750600091610601575b506301e13380808202925081159183041417156105eb5790565b634e487b7160e01b600052601160045260246000fd5b82813d8311610626575b6106158183610359565b8101031261018057505180386105d1565b503d61060b565b513d6000823e3d90fd5b61065091925060c03d81116101585761014a8183610359565b903861050e565b84513d6000823e3d90fd5b8681813d8311610700575b6106778183610359565b810103126100c1578551918783019083821067ffffffffffffffff8311176106ec575060c0929160809188526106ac816103dd565b83526106ba602082016103dd565b60208401526106ca8882016103dd565b888401526106da606082016103dd565b606084015201516080820152906104e1565b634e487b7160e01b81526041600452602490fd5b503d61066d565b85513d6000823e3d90fdfea26469706673582212200f03f4838a57942ca10950169bee3a41ff3bb8ecd2554db13c5dda43ee927de264736f6c63430008140033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 16170,
+        "contract": "contracts/oracles/ReferenceRate/ReferenceRateMorpho.sol:ReferenceRateMorpho",
+        "label": "description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      },
+      {
+        "astId": 16172,
+        "contract": "contracts/oracles/ReferenceRate/ReferenceRateMorpho.sol:ReferenceRateMorpho",
+        "label": "pool",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 16609,
+        "contract": "contracts/oracles/ReferenceRate/ReferenceRateMorpho.sol:ReferenceRateMorpho",
+        "label": "marketId",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_bytes32"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

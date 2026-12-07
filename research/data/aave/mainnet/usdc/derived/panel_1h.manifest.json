@@ -1,0 +1,16 @@
+{
+  "dataset": "panel_1h",
+  "market": "aave_mainnet_usdc",
+  "layer": "derived",
+  "generated_at": "2026-08-12T19:27:48+00:00",
+  "code_version": "2334697b",
+  "rows": 30813,
+  "block_range": [
+    16497000,
+    25740600
+  ],
+  "head_block": null,
+  "sha256": "946d7fd031ede16a10d2f4995f384a7dbfdb4c181374b241ca18c7bd3e8d4d39",
+  "invariants_passed": true,
+  "derivation_version": "aave-panel-v2"
+}

@@ -1,0 +1,36 @@
+{
+  "family": "kairos-orderbook-maker-${ENV}",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "cpu": "512",
+  "memory": "1024",
+  "taskRoleArn": "arn:aws:iam::${ACCOUNT}:role/kairos-orderbook-maker-${ENV}-task",
+  "executionRoleArn": "arn:aws:iam::${ACCOUNT}:role/kairos-orderbook-maker-${ENV}-execution",
+  "containerDefinitions": [
+    {
+      "name": "maker",
+      "image": "${IMAGE}",
+      "essential": true,
+      "environment": [
+        { "name": "ORDERBOOK_MAKER_KMS_KEY_ID", "value": "alias/kairos-orderbook-maker-${ENV}" },
+        { "name": "ORDERBOOK_MAKER_BOOKS", "value": "aave,compound,aave7d,compound7d,funding,ethfunding" },
+        { "name": "AWS_REGION", "value": "${REGION}" },
+        { "name": "ORDERBOOK_MAKER_DEPLOY_SHA", "value": "${SHA}" }
+      ],
+      "secrets": [
+        { "name": "ETH_NODE_URL_BASE", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/orderbook-maker/${ENV}:ETH_NODE_URL_BASE::" },
+        { "name": "ORDERBOOK_MAKER_SHEET_URL", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/orderbook-maker/${ENV}:ORDERBOOK_MAKER_SHEET_URL::" },
+        { "name": "ORDERBOOK_MAKER_SLACK_WEBHOOK_URL", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/orderbook-maker/${ENV}:ORDERBOOK_MAKER_SLACK_WEBHOOK_URL::" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/kairos-orderbook-maker",
+          "awslogs-region": "${REGION}",
+          "awslogs-stream-prefix": "${ENV}"
+        }
+      }
+    }
+  ]
+}

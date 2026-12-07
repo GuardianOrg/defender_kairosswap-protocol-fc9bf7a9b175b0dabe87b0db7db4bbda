@@ -1,0 +1,228 @@
+name: Indexer — deploy to standby
+
+# Blue/green: a push to dev builds the indexer and deploys it to whichever color is NOT live
+# (see packages/indexer/deploy/colors.json). It never touches the live stack. Any backfill for a
+# new source happens here, on the standby's own database and sync cache, so it cannot slow or
+# starve the product. Promotion to live is `indexer-promote.yml` (push to main): an ALB rule swap,
+# no build, no re-index.
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "packages/indexer/**"
+      # Promotion requires this workflow to be identical between the standby's commit and main,
+      # so a change to it must produce a fresh standby too.
+      - ".github/workflows/indexer-standby.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# Standby deploys queue behind each other (a newer pending one supersedes an older pending one,
+# which is what we want). Promotions live in their own group so a dev push can never cancel a
+# queued promotion. Exclusion between the two kinds is a two-lock handshake in SSM (see the
+# deploy-lock step), not GitHub-side waiting, so it is atomic and cannot deadlock.
+concurrency:
+  group: indexer-standby
+  cancel-in-progress: false
+
+jobs:
+  deploy-standby:
+    # dev only: an image signed by this workflow on any other ref (e.g. a dispatch on main) is
+    # rejected by promotion and would leave the standby unpromotable until the next dev push.
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    # `shell: bash` = `bash --noprofile --norc -eo pipefail`, so a failing resolver in a `| tee`
+    # pipeline fails the step instead of deploying with half-written variables.
+    defaults:
+      run:
+        shell: bash
+    env:
+      VIEWS_SCHEMA: views   # must match render-taskdef.sh (the entrypoint re-validates both)
+      # A fresh-schema backfill on a rate-limited endpoint can take hours; the ALB /ready check
+      # must not kill it halfway (that restarts the backfill and re-fetches part of the range).
+      HEALTH_CHECK_GRACE_SECONDS: "10800"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::453229563488:role/github-actions-indexer-deploy
+          aws-region: us-east-1
+          # The default 1 h session would expire mid-wait: a standby backfill may run for hours.
+          # The role's MaxSessionDuration is 4 h (deploy/bluegreen-setup.sh).
+          role-duration-seconds: 14400
+
+      - name: Acquire the deploy lock (held for the whole run)
+        run: |
+          # Two-lock handshake with the promote workflow. Standby holds /kairos/indexer/deploy-lock
+          # from here until the final step; promotion holds /kairos/indexer/swap-lock from before its
+          # verification until after its swap. Each side re-checks the OTHER lock after taking its own,
+          # so a standby update can never overlap a verification+swap. Deploy locks older than 4 h and
+          # swap locks older than 15 min are treated as abandoned.
+          DL="/kairos/indexer/deploy-lock"; SL="/kairos/indexer/swap-lock"; ME="run=${GITHUB_RUN_ID}"
+          # fresh LOCKVALUE MAXAGE: live only if the timestamp is numeric, not in the future and at
+          # most MAXAGE old (same rule as the promote workflow).
+          fresh() { local v=$1 max=$2 at now; at=${v##*at=}; now=$(date -u +%s); [[ $at =~ ^[0-9]+$ ]] && [ "$now" -ge "$at" ] && [ $(( now - at )) -le "$max" ]; }
+          # read_lock NAME -> prints the value (empty when the parameter does not exist). ONLY
+          # ParameterNotFound means "unlocked"; any other error (throttling, auth, transport) is
+          # retried and then aborts the step, never silently treated as an absent lock.
+          read_lock() {
+            local n=$1 out err rc i
+            for i in 1 2 3 4 5; do
+              out=$(aws ssm get-parameter --name "$n" --query Parameter.Value --output text 2>/tmp/ssm_err); rc=$?
+              if [ $rc = 0 ]; then printf '%s' "$out"; return 0; fi
+              if grep -q ParameterNotFound /tmp/ssm_err; then printf ''; return 0; fi
+              echo "::warning::reading $n failed ($(head -c 120 /tmp/ssm_err)) — retry $i/5" >&2; sleep 3
+            done
+            echo "::error::could not read lock $n after 5 attempts; aborting rather than assuming it is free" >&2; return 1
+          }
+          for i in $(seq 1 180); do
+            NOW=$(date -u +%s)
+            if ! aws ssm put-parameter --name "$DL" --type String --value "$ME at=$NOW" --no-overwrite >/dev/null 2>&1; then
+              held=$(read_lock "$DL") || exit 1
+              if [ -n "$held" ] && fresh "$held" 14400; then echo "another standby deploy holds the lock ($held) — waiting"; sleep 20; continue; fi
+              [ -n "$held" ] && echo "::warning::stale deploy lock ($held) — taking over"
+              aws ssm put-parameter --name "$DL" --type String --value "$ME at=$NOW" --overwrite >/dev/null
+            fi
+            # Re-check: is a swap in progress? If so, give the lock back and wait for it to finish.
+            swap=$(read_lock "$SL") || { aws ssm delete-parameter --name "$DL" >/dev/null 2>&1 || true; exit 1; }
+            if [ -n "$swap" ] && fresh "$swap" 900; then
+              echo "swap in progress ($swap) — releasing the deploy lock and waiting"; aws ssm delete-parameter --name "$DL" >/dev/null 2>&1 || true; sleep 10; continue
+            fi
+            echo "deploy lock acquired ($ME)"; exit 0
+          done
+          echo "::error::could not acquire the deploy lock within 60 min"; exit 1
+
+      - name: Resolve live / standby colors
+        run: |
+          bash packages/indexer/deploy/resolve-colors.sh | tee -a "$GITHUB_ENV"
+          echo "Live=$(grep ^LIVE_COLOR= "$GITHUB_ENV" | cut -d= -f2)  Standby=$(grep ^STANDBY_COLOR= "$GITHUB_ENV" | cut -d= -f2)"
+
+      - name: Compute and validate deploy schema
+        id: schema
+        run: |
+          SCHEMA="deploy_${GITHUB_SHA:0:8}"
+          # Strict regex match: deploy_ + exactly 8 lowercase hex chars.
+          # The container entrypoint enforces the same rule — defense in depth.
+          if ! printf '%s' "$SCHEMA" | grep -Eq '^deploy_[0-9a-f]{8}$'; then
+            echo "::error::Computed schema '$SCHEMA' failed validation"; exit 1
+          fi
+          [ "$SCHEMA" != "$VIEWS_SCHEMA" ] || { echo "::error::Schema and views schema must differ"; exit 1; }
+          echo "schema=$SCHEMA" >> "$GITHUB_OUTPUT"
+          echo "Deploying $SCHEMA to $STANDBY_COLOR ($STANDBY_SERVICE)"
+
+      - name: Login to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Build, push and sign the image (or reuse an already-signed one on retry)
+        id: image
+        working-directory: packages/indexer
+        env:
+          COSIGN_YES: "true"
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/kairos-indexer"; TAG="idx-${{ github.sha }}"
+          IDENTITY="https://github.com/kairosswap/protocol/.github/workflows/indexer-standby.yml@refs/heads/dev"
+          # Tags are immutable (a rerun after a failed deploy must not try to re-push). If the tag
+          # already exists it is reused ONLY if it carries a valid keyless signature from this
+          # workflow for this exact commit; otherwise fail rather than promote unverified bits.
+          # Only ImageNotFound means "not built yet"; any other error (AccessDenied, throttling) aborts.
+          DIGEST=$(aws ecr describe-images --repository-name kairos-indexer --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text 2>/tmp/ecr_err) \
+            || { grep -q ImageNotFoundException /tmp/ecr_err && DIGEST="" || { echo "::error::describe-images failed: $(head -c 200 /tmp/ecr_err)"; exit 1; }; }
+          if [ -n "$DIGEST" ] && [ "$DIGEST" != "None" ]; then
+            echo "tag $TAG already exists ($DIGEST) — verifying its provenance before reusing it"
+            cosign verify "$IMAGE@$DIGEST" --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-identity "$IDENTITY" --certificate-github-workflow-sha "${{ github.sha }}" >/dev/null \
+              || { echo "::error::existing $TAG is not signed by this workflow for ${{ github.sha }}; delete the tag and rerun"; exit 1; }
+          else
+            docker build -t "$IMAGE:$TAG" .
+            docker push "$IMAGE:$TAG"
+            DIGEST=$(aws ecr describe-images --repository-name kairos-indexer --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text)
+            # Keyless (Sigstore) signature with this job's GitHub OIDC identity. The certificate
+            # records the workflow file, ref and source commit; the promote job verifies exactly
+            # those, so an image not built by THIS workflow at THIS commit can never be promoted.
+            # Note: keyless signing records the digest and this repo/workflow path in the public
+            # Rekor transparency log (no source code).
+            cosign sign "$IMAGE@$DIGEST"
+            cosign verify "$IMAGE@$DIGEST" --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-identity "$IDENTITY" --certificate-github-workflow-sha "${{ github.sha }}" >/dev/null
+          fi
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"; echo "image=$IMAGE@$DIGEST" >> "$GITHUB_OUTPUT"
+          echo "image: $IMAGE@$DIGEST"
+
+      - name: Update the standby ECS service
+        env:
+          SCHEMA: ${{ steps.schema.outputs.schema }}
+        run: |
+          # The task definition is RENDERED from the repo (deploy/taskdef.template.json + colors.json),
+          # never copied from the currently registered revision: image pinned by digest, schema from
+          # this commit, colour, roles, secrets, env, health check — all release-controlled. The
+          # promote workflow renders the same template from main and refuses unless the running
+          # revision is identical, so nothing outside the tree (a hand-edited revision, an entryPoint
+          # override, an extra container) can reach the live stack. Changes to env vars or secret
+          # references therefore go through the template, not the console.
+          NEW_TASK_DEF=$(bash packages/indexer/deploy/render-taskdef.sh "$STANDBY_COLOR" "${{ steps.image.outputs.image }}" "${{ github.sha }}")
+          NEW_ARN=$(aws ecs register-task-definition --cli-input-json "$NEW_TASK_DEF" \
+            --query 'taskDefinition.taskDefinitionArn' --output text)
+          # This role is DENIED ecs:UpdateService. The service is updated through the SSM Automation
+          # runbook kairos-indexer-standby-update (deploy/standby-update.automation.yaml), which
+          # forwards only the task definition: it cannot change the service's load balancer
+          # attachment (so a standby can never be pointed at the live target group), network config
+          # or roles, and always sets ECS Exec off, desired 1 and min-healthy 0 (in-place task
+          # replacement; a rerun on the same schema no longer deadlocks on Ponder's heartbeat lock).
+          EXEC=$(aws ssm start-automation-execution --document-name kairos-indexer-standby-update \
+            --parameters "Service=$STANDBY_SERVICE,TaskDefinition=$NEW_ARN,HealthCheckGracePeriodSeconds=$HEALTH_CHECK_GRACE_SECONDS" \
+            --query AutomationExecutionId --output text)
+          for i in $(seq 1 60); do
+            st=$(aws ssm get-automation-execution --automation-execution-id "$EXEC" --query 'AutomationExecution.AutomationExecutionStatus' --output text)
+            case "$st" in
+              Success) break ;;
+              Failed|Cancelled|Cancelling|TimedOut) echo "::error::standby update runbook $EXEC ended $st: $(aws ssm get-automation-execution --automation-execution-id "$EXEC" --query 'AutomationExecution.FailureMessage' --output text)"; exit 1 ;;
+            esac
+            [ "$i" -lt 60 ] || { echo "::error::standby update runbook $EXEC still $st after 5 min"; exit 1; }
+            sleep 5
+          done
+          # Confirm the service's PRIMARY deployment now targets the revision we registered.
+          got=$(aws ecs describe-services --cluster "$CLUSTER" --services "$STANDBY_SERVICE" --query "services[0].deployments[?status=='PRIMARY'] | [0].taskDefinition" --output text)
+          [ "$got" = "$NEW_ARN" ] || { echo "::error::$STANDBY_SERVICE PRIMARY deployment is $got, expected $NEW_ARN"; exit 1; }
+          echo "Deployed $NEW_ARN to $STANDBY_COLOR — waiting for stability..."
+
+      - name: Wait for the standby to be stable and ready
+        run: |
+          # Stable (one deployment, running == desired) is not the same as ready: within the health
+          # check grace period ECS counts a still-backfilling task as healthy, so the rollout can
+          # complete while /ready is still 503. Poll BOTH until the grace budget (~3 h) is spent.
+          deadline=$(( $(date -u +%s) + HEALTH_CHECK_GRACE_SECONDS ))
+          while :; do
+            if aws ecs wait services-stable --cluster "$CLUSTER" --services "$STANDBY_SERVICE" 2>/dev/null; then
+              code=$(curl -s -m 15 -o /dev/null -w '%{http_code}' "https://$STANDBY_HOST/ready" || echo 000)
+              [ "$code" = "200" ] && { echo "Service stable and /ready 200."; break; }
+              echo "stable but $STANDBY_HOST/ready returned $code — backfill in progress"
+            else
+              echo "not stable yet — waiting"
+            fi
+            [ "$(date -u +%s)" -lt "$deadline" ] || { echo "::error::standby not stable+ready within the $HEALTH_CHECK_GRACE_SECONDS s grace budget"; exit 1; }
+            sleep 30
+          done
+          curl -s -m 15 "https://$STANDBY_HOST/status"; echo
+
+      - name: Record the standby's commit
+        run: |
+          aws ssm put-parameter --name "$SSM_PREFIX/$STANDBY_COLOR/sha" --type String --overwrite --value "${{ github.sha }}" >/dev/null
+          aws ssm put-parameter --name "$SSM_PREFIX/$STANDBY_COLOR/digest" --type String --overwrite --value "${{ steps.image.outputs.digest }}" >/dev/null
+          echo "$STANDBY_COLOR now runs ${{ github.sha }} = ${{ steps.image.outputs.digest }} (schema deploy_${GITHUB_SHA:0:8})"
+
+      - name: Release the deploy lock
+        if: always()
+        run: |
+          DL="/kairos/indexer/deploy-lock"
+          held=$(aws ssm get-parameter --name "$DL" --query Parameter.Value --output text 2>/dev/null || echo "")  # best effort on exit
+          case "$held" in "run=${GITHUB_RUN_ID} "*) aws ssm delete-parameter --name "$DL" >/dev/null && echo "deploy lock released" ;; "") echo "no deploy lock to release" ;; *) echo "deploy lock belongs to another run ($held); leaving it" ;; esac

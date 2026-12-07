@@ -1,0 +1,141 @@
+name: Lint & Test
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node: [lts/*]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile contracts
+        run: pnpm compile
+
+      - name: Check CRE workflow receivers match their contract source
+        run: pnpm hardhat:check-cre-deployments
+
+      # The indexer watches the listed and planned markets' oracles and the books' index sources; fails when
+      # market_whitelist.ts, prodMarkets.config.ts, a book list or a deployment record changed without
+      # `pnpm indexer:watchlist`.
+      - name: Check the indexer watchlist is current
+        run: pnpm indexer:watchlist:check
+
+      - name: Run hardhat node, deploy contracts (& generate contracts typescript output)
+        run: |
+          pnpm chain &
+          sleep 5
+          pnpm hardhat:deploy
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run hardhat lint
+        run: pnpm hardhat:lint --max-warnings=0
+
+      - name: Run nextjs lint
+        run: pnpm next:lint --max-warnings=0
+
+      # The API only builds in its deploy workflows (post-merge); catch type errors on the PR.
+      - name: Build api
+        run: pnpm api:build
+
+      - name: Run api unit tests
+        run: pnpm api:test
+
+      - name: Run nextjs unit tests
+        run: pnpm next:test
+
+      # packages/lambdas is not a pnpm workspace member; the keeper's tests (node:test via tsx)
+      # only need ethers and tsx, which the root install hoists.
+      - name: Run keeper lambda unit tests
+        run: pnpm exec tsx --test packages/lambdas/keeper/*.test.ts
+
+      - name: Check typings on mcp
+        run: pnpm mcp:check-types
+
+      - name: Run MCP server unit tests
+        run: pnpm mcp:test
+
+      - name: Build MCP stdio bin
+        run: pnpm mcp:build
+
+      - name: Check typings on orderbook-maker
+        run: pnpm maker:check-types
+
+      - name: Run orderbook-maker unit tests
+        run: pnpm maker:test
+
+      - name: Build orderbook-maker
+        run: pnpm maker:build
+
+      - name: Check typings on sdk
+        run: pnpm sdk:check-types
+
+      - name: Run SDK unit tests
+        run: pnpm sdk:test
+
+      - name: Build SDK and check the package exports
+        run: pnpm sdk:build && pnpm sdk:lint-package
+
+      - name: Check typings on nextjs
+        run: pnpm next:check-types
+
+  # Production Next.js build. Amplify deploys with `next build` (webpack +
+  # cssnano minification), which catches failures that lint/typecheck never
+  # see (e.g. malformed generated CSS). This job mirrors that step so a
+  # broken frontend build fails the PR instead of the Amplify deploy.
+  nextjs-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Next.js production bundle
+        run: pnpm next:build

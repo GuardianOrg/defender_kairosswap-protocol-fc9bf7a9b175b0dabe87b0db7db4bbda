@@ -1,0 +1,5 @@
+# Require approval from @vinniejames for all workflow and CI changes
+.github/ @vinniejames
+
+# Require approval for infrastructure scripts
+infra/ @vinniejames

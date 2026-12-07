@@ -1,0 +1,23 @@
+setting,value,notes
+halt,FALSE,TRUE cancels every book's quotes and pauses the bot; FALSE resumes
+staleMinutes,10,halt every book if the sheet can't be read for this long
+collateralBudget,50,USDC of margin per series (position + quotes)
+depositBuffer,0.25,extra collateral kept deposited (fraction of budget; min 0.05)
+maxPosition,5000000,largest position (USDC notional)
+lean,1,how far (sigma) the ladder slides toward flat at maxPosition
+maxDailyLoss,15,USDC lost in a series before quoting only the reducing side
+requoteTicks,2,re-quote when the centre moves this many ticks
+requoteMinutes,15,re-quote at least this often
+quoteLifetimeMinutes,30,quotes lapse this long after placing (min 16; must exceed requoteMinutes)
+forecast.twar1h,0.5,forecast weights (must sum to 1): spot twar1h twar6h twar24h twar7d
+forecast.twar24h,0.5,
+sigma.6,11.9,Aave sigma (bp/yr) by hours left in the series
+sigma.12,18.4,
+sigma.18,18.4,
+sigma.24,16.3,
+ladder.0,1,ladder: edge in sigma -> weight (up to 12 levels a side)
+ladder.0.1,2,
+ladder.0.2,3,
+ladder.0.3,4,
+ladder.0.4,5,
+ladder.0.5,6,

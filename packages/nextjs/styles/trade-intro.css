@@ -1,0 +1,266 @@
+/* ================================================================
+   /get-started: the intro screen, and the flow's own layout hooks
+   ----------------------------------------------------------------
+   Owned by WP-E (tasks/plan-get-started.md §3.1), the intro since by §10.4's WP-B. Imported by
+   app/get-started/layout.tsx after styles/trade.css, which holds the tokens. Every selector is scoped under
+   `.trade-scene` and uses only the --ts-* tokens: raw colours live only in styles/trade.css.
+   ================================================================ */
+
+/* Same order as Tailwind's own statement (globals.css), repeated so this file can never be first to name a layer. */
+@layer theme, base, components, utilities;
+
+/* ---------- The flow's layout (TradeFlow.tsx) ---------- */
+/* The rail has as many columns as the flow has steps (§10.2: five, in the intro's rail too). trade.css still lays
+   both rails out for six; these equal auto columns follow the step count, whatever it is. */
+.trade-scene .ts-rail,
+.trade-scene .ts-mrail__segs {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+/* Review and success render their own eyebrow and h1 inside the step, so the grid's head area is left out: the step
+   takes the head's place, and its heading sits where every other step's does. */
+.trade-scene .ts-layout[data-headless] .ts-layout__body {
+  margin-top: 16px;
+}
+@media (min-width: 761px) {
+  .trade-scene .ts-layout[data-headless] .ts-layout__body {
+    margin-top: 42px;
+  }
+}
+
+/* ---------- The intro (GetStartedIntro.tsx, §10.4) ---------- */
+/* The accent phrase takes its own line: "Make your first / rate trade." */
+.trade-scene .ti-intro .ts-question .ts-accent-cell {
+  display: block;
+  width: fit-content;
+}
+
+/* One column, in reading order: the live line, the lead, what you need, Start and "Connect now", the notes, then
+   "How it works". Below 1024px the Start bar sticks above the tab bar while the column is on screen. */
+.trade-scene .ti-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The live network and Aave's rate now. */
+.trade-scene .ti-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 4px;
+}
+.trade-scene .ti-live__rate {
+  font-size: 14.5px;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ti-live__num {
+  margin-left: 4px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ts-float);
+}
+.trade-scene .ti-lead {
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+/* What you need: titles only, each with a bullet that turns into a tick. */
+.trade-scene .ti-need {
+  margin-top: 26px;
+}
+.trade-scene .ti-h {
+  margin: 0 0 14px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ti-learn,
+.trade-scene .ti-need__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .ti-learn li,
+.trade-scene .ti-need__list li {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ti-need__list li {
+  align-items: center;
+}
+.trade-scene .ti-learn b,
+.trade-scene .ti-need__list b {
+  display: block;
+  font-weight: 600;
+  color: var(--ts-ink);
+}
+/* A neutral bullet until the need is met (never an empty checkbox), then a teal tick. */
+.trade-scene .ti-tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.trade-scene .ti-tick:empty::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ts-ink-4);
+}
+.trade-scene .ti-need__list li[data-met] .ti-tick {
+  background: var(--ts-fixed);
+}
+.trade-scene .ti-tick svg path {
+  stroke: var(--color-base-100);
+}
+
+/* "Connect now (optional)" beside Start (under it below 1024px), and the edge notes. */
+.trade-scene .ti-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  font-size: 14px;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ti-note {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ti-note--blocked {
+  margin-top: 8px;
+  color: var(--ts-ink-2);
+}
+
+/* "How it works" (ui/Details, the .tr-fine look): what you'll learn, then the old sub-lines, the free-signature note
+   and Swaps 101. The numbers wear their line's colour on the desktop glass, so the list keys its callouts. */
+.trade-scene .ti-more {
+  margin-top: 18px;
+}
+.trade-scene .ti-more .ti-learn {
+  margin-top: 4px;
+}
+.trade-scene .ti-more .ti-learn li {
+  font-size: 13.5px;
+}
+.trade-scene .ti-more p {
+  margin-top: 10px;
+}
+.trade-scene .ti-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ts-fixed) 50%, transparent);
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ts-fixed);
+}
+.trade-scene .ti-n--float {
+  border-color: color-mix(in srgb, var(--ts-float) 70%, transparent);
+  color: var(--ts-float);
+}
+.trade-scene .ti-n--avg {
+  border-color: color-mix(in srgb, var(--ts-avg) 75%, transparent);
+  color: var(--ts-avg);
+}
+.trade-scene .ti-n--ink {
+  border-color: var(--ts-ink-4);
+  color: var(--ts-ink);
+}
+
+@media (min-width: 1024px) {
+  .trade-scene .ti-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 32px;
+  }
+  .trade-scene .ti-start .ti-bar {
+    margin: 0;
+  }
+  .trade-scene .ti-more {
+    margin-top: 22px;
+  }
+}
+
+/* Phones and tablets: the bar and the link join the column (so the bar's sticky box is the whole column), the link
+   under the bar. */
+@media (max-width: 1023px) {
+  .trade-scene .ti-start {
+    display: contents;
+  }
+  .trade-scene .ti-links {
+    margin-top: 12px;
+  }
+}
+
+/* Phones: what you need is its own small card. */
+@media (max-width: 760px) {
+  .trade-scene .ti-live {
+    margin-top: 2px;
+  }
+  .trade-scene .ti-live__rate {
+    font-size: 13.5px;
+  }
+  .trade-scene .ti-lead {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .trade-scene .ti-need {
+    margin-top: 16px;
+    padding: 14px 14px 4px;
+    border-radius: 14px;
+    border: 1px solid var(--ts-hair);
+    background: var(--ts-card-solid);
+  }
+  .trade-scene .ti-h {
+    margin-bottom: 12px;
+    font-size: 10.5px;
+  }
+  .trade-scene .ti-need__list li {
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+  .trade-scene .ti-more .ti-learn li {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .trade-scene .ti-more .ti-n {
+    width: 20px;
+    height: 20px;
+  }
+  .trade-scene .ti-links {
+    gap: 8px 16px;
+    font-size: 13.5px;
+  }
+  .trade-scene .ti-note {
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+  .trade-scene .ti-more {
+    margin-top: 8px;
+  }
+}

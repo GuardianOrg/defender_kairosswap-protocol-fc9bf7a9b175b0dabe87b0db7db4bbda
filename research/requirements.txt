@@ -1,0 +1,17 @@
+# python >= 3.11 required (datakit uses stdlib tomllib)
+
+# data science
+numpy>=1.24,<2.0
+pandas>=2.0,<4.0
+statsmodels>=0.14,<1.0
+pyarrow>=14,<21          # datakit parquet storage
+
+# chain + IO
+web3>=6.0,<7.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0  # .env.local loading
+
+# notebooks
+matplotlib>=3.7,<4.0
+seaborn>=0.13,<1.0
+jupyter>=1.0,<2.0

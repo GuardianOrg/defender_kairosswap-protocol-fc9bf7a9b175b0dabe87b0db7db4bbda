@@ -1,0 +1,581 @@
+{
+  "address": "0xd8304Cf20D9b3292b86245D84a3dad31170f8Fd3",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "addToCreatorWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "canLP",
+          "type": "bool"
+        }
+      ],
+      "name": "addToWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address[]",
+          "name": "accounts",
+          "type": "address[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "canLP",
+          "type": "bool"
+        }
+      ],
+      "name": "batchAddToWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "buyerWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "buyerWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "buyerWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "creatorWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "creatorWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "creatorWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getBuyerWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCreatorWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getLPWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "enum Types.MarketRole",
+          "name": "role",
+          "type": "uint8"
+        }
+      ],
+      "name": "isWhitelisted",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "lpWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "lpWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lpWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "removeFromWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setBuyerWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setCreatorWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setLpWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xc2805063d75b20e884cecdb884aea92f07877cafe52fa6a2426bc298f7600d02",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xd8304Cf20D9b3292b86245D84a3dad31170f8Fd3",
+    "transactionIndex": 140,
+    "gasUsed": "1078572",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000100120000000000000000000000100000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x515f7c376d1908479a8248451d40876c1d087ad98385b8972fbec82a4e20fcdf",
+    "transactionHash": "0xc2805063d75b20e884cecdb884aea92f07877cafe52fa6a2426bc298f7600d02",
+    "logs": [
+      {
+        "transactionIndex": 140,
+        "blockNumber": 11558764,
+        "transactionHash": "0xc2805063d75b20e884cecdb884aea92f07877cafe52fa6a2426bc298f7600d02",
+        "address": "0xd8304Cf20D9b3292b86245D84a3dad31170f8Fd3",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 688,
+        "blockHash": "0x515f7c376d1908479a8248451d40876c1d087ad98385b8972fbec82a4e20fcdf"
+      }
+    ],
+    "blockNumber": 11558764,
+    "cumulativeGasUsed": "21710876",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 14,
+  "solcInputHash": "b17a3ee219758e75770fcb93f0dce7be",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"addToCreatorWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"canLP\",\"type\":\"bool\"}],\"name\":\"addToWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[]\",\"name\":\"accounts\",\"type\":\"address[]\"},{\"internalType\":\"bool\",\"name\":\"canLP\",\"type\":\"bool\"}],\"name\":\"batchAddToWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"buyerWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"buyerWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"buyerWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"creatorWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"creatorWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"creatorWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getBuyerWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCreatorWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getLPWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"enum Types.MarketRole\",\"name\":\"role\",\"type\":\"uint8\"}],\"name\":\"isWhitelisted\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"lpWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"lpWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lpWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"removeFromWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setBuyerWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setCreatorWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setLpWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"title\":\"Whitelist\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Whitelist for buyers and LPs\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/dev/lib/Whitelist.sol\":\"Whitelist\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/dev/lib/Whitelist.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport { Types } from \\\"../../interfaces/Types.sol\\\";\\n\\n/**\\n * @title Whitelist\\n * @notice Whitelist for buyers and LPs\\n */\\ncontract Whitelist is Ownable {\\n    mapping(address => bool) public buyerWhitelist;\\n    mapping(address => bool) public lpWhitelist;\\n    mapping(address => bool) public creatorWhitelist;\\n\\n    // Arrays to track all whitelisted addresses\\n    address[] public buyerWhitelistAddresses;\\n    address[] public lpWhitelistAddresses;\\n    address[] public creatorWhitelistAddresses;\\n\\n    bool public buyerWhitelistEnabled;\\n    bool public lpWhitelistEnabled;\\n    bool public creatorWhitelistEnabled;\\n\\n    constructor() Ownable(msg.sender) {\\n        buyerWhitelist[msg.sender] = true;\\n        lpWhitelist[msg.sender] = true;\\n        creatorWhitelist[msg.sender] = true;\\n\\n        // Add owner to all address arrays\\n        buyerWhitelistAddresses.push(msg.sender);\\n        lpWhitelistAddresses.push(msg.sender);\\n        creatorWhitelistAddresses.push(msg.sender);\\n\\n        buyerWhitelistEnabled = false;\\n        lpWhitelistEnabled = false;\\n        creatorWhitelistEnabled = true;\\n    }\\n\\n    function getLPWhitelist() external view returns (address[] memory) {\\n        return lpWhitelistAddresses;\\n    }\\n\\n    function getBuyerWhitelist() external view returns (address[] memory) {\\n        return buyerWhitelistAddresses;\\n    }\\n\\n    function getCreatorWhitelist() external view returns (address[] memory) {\\n        return creatorWhitelistAddresses;\\n    }\\n\\n    function setCreatorWhitelistEnabled(bool enabled) external onlyOwner {\\n        creatorWhitelistEnabled = enabled;\\n    }\\n\\n    function setBuyerWhitelistEnabled(bool enabled) external onlyOwner {\\n        buyerWhitelistEnabled = enabled;\\n    }\\n\\n    function setLpWhitelistEnabled(bool enabled) external onlyOwner {\\n        lpWhitelistEnabled = enabled;\\n    }\\n\\n    function addToWhitelist(address account, bool canLP) external onlyOwner {\\n        if (!buyerWhitelist[account]) {\\n            buyerWhitelist[account] = true;\\n            buyerWhitelistAddresses.push(account);\\n        }\\n        if (canLP && !lpWhitelist[account]) {\\n            lpWhitelist[account] = true;\\n            lpWhitelistAddresses.push(account);\\n        }\\n    }\\n\\n    function addToCreatorWhitelist(address account) external onlyOwner {\\n        if (!creatorWhitelist[account]) {\\n            creatorWhitelist[account] = true;\\n            creatorWhitelistAddresses.push(account);\\n        }\\n    }\\n\\n    function batchAddToWhitelist(address[] calldata accounts, bool canLP) external onlyOwner {\\n        for (uint256 i = 0; i < accounts.length; i++) {\\n            if (!buyerWhitelist[accounts[i]]) {\\n                buyerWhitelist[accounts[i]] = true;\\n                buyerWhitelistAddresses.push(accounts[i]);\\n            }\\n            if (canLP && !lpWhitelist[accounts[i]]) {\\n                lpWhitelist[accounts[i]] = true;\\n                lpWhitelistAddresses.push(accounts[i]);\\n            }\\n        }\\n    }\\n\\n    function removeFromWhitelist(address account) external onlyOwner {\\n        buyerWhitelist[account] = false;\\n        lpWhitelist[account] = false;\\n\\n        // Remove from buyer whitelist array\\n        _removeFromArray(buyerWhitelistAddresses, account);\\n        // Remove from LP whitelist array\\n        _removeFromArray(lpWhitelistAddresses, account);\\n    }\\n\\n    function _removeFromArray(address[] storage array, address account) internal {\\n        for (uint256 i = 0; i < array.length; i++) {\\n            if (array[i] == account) {\\n                // Move the last element to the current position\\n                array[i] = array[array.length - 1];\\n                // Remove the last element\\n                array.pop();\\n                break;\\n            }\\n        }\\n    }\\n\\n    function isWhitelisted(address account, Types.MarketRole role) external view returns (bool) {\\n        if (role == Types.MarketRole.LP) {\\n            if (lpWhitelistEnabled) {\\n                return lpWhitelist[account];\\n            }\\n            return true;\\n        }\\n        if (role == Types.MarketRole.Buyer) {\\n            if (buyerWhitelistEnabled) {\\n                return buyerWhitelist[account];\\n            }\\n            return true;\\n        }\\n        if (role == Types.MarketRole.Creator) {\\n            if (creatorWhitelistEnabled) {\\n                return creatorWhitelist[account];\\n            }\\n            return true;\\n        }\\n        return false;\\n    }\\n}\\n\",\"keccak256\":\"0xdab11d75b130897ff2e762549c5f4b62ef557aaf6b3c1554900ed1c79258aa52\",\"license\":\"BUSL-1.1\"},\"contracts/interfaces/Types.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\n/**\\n * @title Types\\n * @notice Common types and structs used across the protocol\\n */\\nlibrary Types {\\n    // Market role enumeration (used by Whitelist.sol)\\n    enum MarketRole {\\n        LP,\\n        Buyer,\\n        Creator\\n    }\\n\\n    // Rate type enumeration\\n    enum RateType {\\n        // Direction is stated from the BUYER's side, \\\"buy\\\" meaning PAY:\\n        BUY_FIXED, // buyer pays fixed (swap.swapRate), receives floating\\n        BUY_FLOATING // buyer pays floating, receives fixed (the fixed leg is swap.baseRate;\\n                     // swap.swapRate is left 0 and unused \\u2014 rateType is the discriminator)\\n    }\\n\\n    /// @notice How the reference rate oracle provides its rate index\\n    /// @dev Cumulative = 0 (default) so uninitialized storage defaults to current behavior\\n    enum RateConvention {\\n        Cumulative,        // Oracle provides getCumulativeIndex() directly. RateIndexLib.update\\n                           // clamps this convention to a monotonic-non-decreasing floor: a\\n                           // reading below the last recorded index is raised back up to it\\n                           // (emits IndexClamped), so a decreasing source reads as flat.\\n        SpotRate,          // Oracle provides getRate(); library accumulates via true simple interest.\\n                           // Subject to non-directional sampling error: discrete rate reads approximate\\n                           // a continuous rate function, introducing noise that averages out over time.\\n                           // LIMITATION: the index is simple-interest, floored at MIN_INDEX. If negative\\n                           // rate\\u00b7time drives the index to that floor, settlement/liquidation/MTM read\\n                           // only the floored index and understate the floating leg's negative magnitude\\n                           // (accrual below the floor is dropped). Adapters backing a SpotRate market\\n                           // MUST bound negative getRate() readings \\u2014 see the IRateOracle.getRate note.\\n        SpotCompoundRate   // Oracle provides getRate(); library accumulates via continuous compounding.\\n                           // Uses additive CRT (same as SpotRate) but derives index via exp(crt/YEAR)\\n                           // instead of linear (1 + crt/YEAR). Better models DeFi borrow rates where\\n                           // debt compounds continuously. Update-frequency-independent (no exploitation).\\n                           // LIMITATION (floor): the index is floored at MIN_INDEX, so \\u2014 exactly as for\\n                           // SpotRate \\u2014 accrual below the floor is dropped and settlement/liquidation/MTM\\n                           // understate the negative floating leg. Settlement itself stays live:\\n                           // deriveRateFromIndex takes ln(closing) \\u2212 ln(entry) on the raw indices instead of\\n                           // lnWad() of a WAD-rounded ratio, so a floored index no longer truncates to 0 and\\n                           // reverts. Adapters backing a SpotCompoundRate market MUST still bound negative\\n                           // getRate() readings to keep the floor out of reach \\u2014 see the IRateOracle.getRate\\n                           // note.\\n                           // LIMITATION (interpolation): the index is encoded exponentially, but\\n                           // RateIndexLib.getIndexAt resolves between snapshots with arithmetic\\n                           // interpolation (exact only for SpotRate). When expiry falls strictly between\\n                           // snapshots, settlement reads a linear point on a convex curve, which overstates\\n                           // the geometric truth \\u2014 a small one-sided bias on the floating leg that grows\\n                           // with bracket width and rate\\u00b7time. Negligible in practice (sub-$1 on a\\n                           // $100k / 7d / 5% APR window) and self-correcting: either party can call\\n                           // updateMarketRateIndex near expiry to tighten the bracket toward zero error.\\n    }\\n\\n    /// @notice LP share-price valuation mode for the virtual-settlement price read.\\n    /// @dev Fair marks buckets at accrued + projected P&L. AccruedOnly drops each active bucket's\\n    ///      projected leg. Conservative returns min(Fair, AccruedOnly): projected losses count,\\n    ///      projected gains don't, so the value never exceeds what a live pool-side liquidation\\n    ///      would leave in the pool (used by KairosMarketAdapter NAV).\\n    enum PriceMode {\\n        Fair,\\n        AccruedOnly,\\n        Conservative\\n    }\\n\\n    // Market struct with all tracking fields\\n    // NOTE: All static fields must come first, and all dynamic arrays must be last, for the getter to return all static fields.\\n    struct Market {\\n        // Original market parameters\\n        address baseSwapRateOracle; // 0\\n        address referenceRateOracle; // 1\\n        address swapToken; // 2\\n        uint64 leverageMultiplier; // 3\\n        uint32 swapTerm; // 4 Duration of swaps in seconds\\n        RateType rateType; // 5,  0 = BUY_FIXED (buyer pays fixed, receives floating), 1 = BUY_FLOATING (buyer pays floating, receives fixed)\\n        // Note: cumulativeFloatingIndex and lastUpdate moved to global oracle-level storage\\n        // (oracleIndices and oracleLastUpdate mappings in SwapCore)\\n        uint32 numBuckets; // 6 number of buckets for swap aggregation (bucket IDs cycle via modulo)\\n        // Market existence tracking\\n        bool exists; // 7\\n        bytes32 correspondingMarketId; // 8\\n        Pool pool; // 9\\n        uint256 utilFeeSlopeWad; // 10 - Fee per unit utilization in linear portion (e.g., 0.01e18 = 1%)\\n        uint256 kinkUtilization; // 11 - Utilization level where quadratic fee kicks in (e.g., 0.7e18 = 70%)\\n        uint256 maxKinkFeeWad; // 12 - Max additional fee from quadratic portion (e.g., 0.05e18 = 5%)\\n        bool earlyExitAllowed; // 13\\n        uint256 earlyExitFee; // 14\\n        uint256 liquidationIncentive; // 15 - Percentage of collateral paid to liquidator (in WAD, e.g., 0.05e18 = 5%)\\n        // admin controls\\n        bool terminated; // 16\\n        address marketOwner; // 17\\n        uint32 bucketInterval; // 18 time interval in seconds for each bucket (e.g., 86400 for 1 day)\\n        address riskPremiumOracle; // 19 - optional oracle for risk premium added to buyer's swap rate (0 address = no premium)\\n        bool lpWhitelistEnabled; // 20 - if true, only whitelisted LPs can supply to this market\\n        uint88 minCollateral; // 21 - minimum collateral required from both buyer and LP per swap (in swap token decimals, must be > 0)\\n    }\\n\\n    // LP position struct\\n    struct LpPosition {\\n        uint256 shares; // Pool shares owned by this LP\\n        // Profit-vest anchor. Stored as the sharePrice at the deposit that began the\\n        // current vest window. While block.timestamp < vestEndTimestamp, withdrawals\\n        // burn at min(currentSharePrice, entryPrice); see SwapCore.withdrawCollateral.\\n        // Mid-vest top-ups of a nonzero position never RAISE this value: a top-up at or\\n        // above the anchor holds it steady, while one below the anchor blends it DOWN to\\n        // the share-weighted average of existing and new shares \\u2014 so fresh capital inherits\\n        // only a share-weighted FRACTION of a stale-high anchor, asymptotically all of it\\n        // for a dust top-up. The anchor is (re-)set only when the\\n        // prior vest has fully expired OR when the position has zero shares\\n        // outstanding \\u2014 see SwapCore.supplyCollateral for the full invariant. (WAD)\\n        uint256 entryPrice;\\n        // lastDepositBlock and vestEndTimestamp share one storage slot \\u2014 a block number\\n        // and a Unix-seconds timestamp, both with vast uint64 headroom.\\n        uint64 lastDepositBlock; // Block of most recent deposit (1-block withdrawal lock)\\n        // Unix seconds. The cap binds while block.timestamp < this. Always extended\\n        // on every deposit by the current admin.lpProfitVestSeconds() so the latest\\n        // deposit gets a full window of protection at whatever value is configured\\n        // at deposit time (existing positions are not re-derived on config changes).\\n        uint64 vestEndTimestamp;\\n    }\\n\\n    // Add new Pool struct\\n    struct Pool {\\n        uint256 totalShares; // Total pool shares outstanding\\n        uint256 totalCollateral; // Total collateral in the pool\\n        uint256 lockedCollateral; // Collateral backing active swaps\\n    }\\n\\n    // Per-market EMA of pool.totalCollateral, used only for utilization-fee seasoning.\\n    // Storage lives in SwapCore; Utils mutates the slot under DELEGATECALL. avgTotalCollateral is\\n    // uint256 to match pool.totalCollateral exactly \\u2014 no silent truncation for high-supply or\\n    // high-decimal tokens. uint64 timestamp is millennia-safe.\\n    struct UtilAccumulator {\\n        uint256 avgTotalCollateral; // exponential moving average of totalCollateral\\n        uint64 lastUpdate; // timestamp of last accrual (0 = uninitialized)\\n    }\\n\\n    // CANONICAL description of the vesting mechanism \\u2014 other sites point here.\\n    // Per-market reserve for the NAV jump a forced settlement realizes beyond a swap's fair mark: an\\n    // early exit's forfeited buyer-favorable leg or unaccrued remaining-term fee, or a buyer-side\\n    // liquidation's seized collateral. That excess is recorded here and SUBTRACTED from NAV by\\n    // PoolInternalsLib.vestingOutstanding, decaying linearly from `amount` at `dripStart` to zero at\\n    // `dripEnd` \\u2014 the swap's original expiry (now + its canceled remaining term), or the later of\\n    // that and a live reserve's horizon when a new crystallization blends in. No tokens move and\\n    // nothing is poked \\u2014 the withheld\\n    // amount is a pure function of block.timestamp, so every share-price / capacity / withdrawal read\\n    // excludes it and it drips in on its own, keeping share price continuous across the settlement so\\n    // a share minted an instant before cannot capture the jump. The decay is ceil-rounded, so >= 1\\n    // atom stays withheld until dripEnd and `outstanding > 0` \\u27fa `amount > 0 && now < dripEnd` (the\\n    // E419 last-LP guard's condition). Storage lives in SwapCore; written under DELEGATECALL.\\n    // uint64 timestamps are millennia-safe.\\n    struct VestingReserve {\\n        uint256 amount; // outstanding withheld amount as of dripStart (swap token decimals)\\n        uint64 dripStart; // timestamp the current outstanding baseline was set\\n        uint64 dripEnd; // horizon; outstanding decays to zero by this time\\n    }\\n\\n    // Aggregates swap positions per sub-bucket, keyed by (time interval, entry-rate band):\\n    // id = timeIdx * Utils.NUM_RATE_BANDS + rateBand (see Utils.getBucketId). Cohorting by rate as\\n    // well as time bounds within-bucket heterogeneity so the value boxes below stay tight. Keys at\\n    // Utils.OCCUPANCY_KEY_BASE+ are reserved for occupancy bitmap words (raw word in lpNotional).\\n    struct Bucket {\\n        uint256 lpNotional; // Total notional for LP positions in this bucket\\n        int256 weightedLpRate; // Sum of (lpRate * notional), where lpRate is swap.baseRate for BOTH rate types (see Utils.lpRateOf) - signed to support negative rates\\n        uint256 weightedEntryTime; // Sum of (entryTimestamp * notional) for duration calculations\\n        uint256 weightedInverseIndex; // Sum of (notional * RAY / entryFloatingIndex) for harmonic mean floating rate calculations\\n        // Arithmetic index moment: Sum of (notional * entryFloatingIndex). Maintained for EVERY\\n        // convention (it anchors the certified box tightening below); consumed for NETTING on\\n        // SpotRate only, where the accrued float payment n\\u00b7(oracleIdx \\u2212 entryIdx)/INITIAL_INDEX\\n        // is linear in the entry index, so this moment nets the bucket's float leg exactly where\\n        // the harmonic mean cannot. (token units \\u00d7 RAY)\\n        uint256 weightedEntryIndex;\\n        // Log index moment: Sum of (notional * WAD-log of entryIdx/INITIAL, symmetric-ratio form \\u2014\\n        // see SwapFormulas.lnIndexMoment, the ONE definition every maintenance site uses).\\n        // Maintained for SpotCompoundRate markets ONLY (conditional in Utils.add/removeSwapFromBucket;\\n        // convention is immutable per oracle so add/remove always agree): the SpotCompound float\\n        // payment n\\u00b7ln(oracleIdx/entryIdx) is linear\\n        // in ln(entryIdx), so this moment nets the float leg exactly via the geometric mean.\\n        // SIGNED \\u2014 entryIdx < INITIAL (negative rates) gives negative logs, and zero is a\\n        // legitimate value (entryIdx == INITIAL), so netting eligibility keys presence on\\n        // weightedInverseIndex instead. That makes the add/remove lockstep the correctness\\n        // invariant: a desynced log moment nets against a wrong geometric mean (zero\\n        // reconstructs to INITIAL), it does NOT fall back to the bracket. Zero on other\\n        // conventions.\\n        int256 weightedLnIndex;\\n        uint256 weightedUtilFee; // Sum of (utilFee * notional) for MTM fee-accrual term\\n        uint256 weightedRiskPremium; // Sum of (riskPremium * notional) for MTM fee-accrual term\\n        uint256 totalBuyerCollateral; // Sum of buyer collateralBalance for all swaps in this bucket\\n        uint256 totalPoolBacking; // Sum of poolCollateralBacking for all swaps in this bucket\\n        uint256 weightedFeeTime; // Sum of ((utilFee + riskPremium) * notional * entryTimestamp) \\u2014 exact per-swap fee accrual (eliminates fee/entry-time covariance bias)\\n        // Second moments of (baseRate, entryTime), consumed by SwapFormulas.calculateBucketUnrealizedPnL\\n        // to correct the compounded fixed leg's base-rate/entry-time covariance (see that function for\\n        // the mechanism). baseRate is swap.baseRate (fees excluded). Maintained for every bucket by\\n        // Utils.addSwapToBucket / removeSwapFromBucket. weightedRateSq holds baseRate^2 / WAD to keep the\\n        // sum well inside uint256; weightedRateTime is signed (baseRate may be negative off that path).\\n        uint256 weightedRateSq; // Sum of (notional * baseRate^2 / WAD)\\n        int256 weightedRateTime; // Sum of (notional * baseRate * entryTimestamp)\\n        uint256 weightedTimeSq; // Sum of (notional * entryTimestamp^2)\\n        // \\u2500\\u2500 Value boxes: per-member parameter ranges for BucketBoundsLib's conservative NAV\\n        // bounds. INVARIANT: every active member's parameters lie inside these ranges. Adds widen\\n        // them (reset to the incoming swap's point values when an empty bucket is (re)opened);\\n        // removal re-certifies them from the survivors' moments (PoolInternalsLib.certifiedBoxTighten,\\n        // intersected with the pre-removal box so it can only tighten) \\u2014 a departed extreme no\\n        // longer taxes the surviving cohort with its ghost corner. All narrowing casts are CHECKED\\n        // (revert, never saturate) so the invariant cannot be silently broken; the ranges dwarf\\n        // every protocol bound (MAX_RATE_WAD = 1e27 vs int128 ~1.7e38, uint112 index headroom\\n        // ~5e6x growth).\\n        int128 minLpRate; // WAD; the same rate addSwapToBucket folds into weightedLpRate\\n        int128 maxLpRate;\\n        uint112 minEntryIndex; // RAY\\n        uint112 maxEntryIndex;\\n        uint32 memberCount; // active members; scales the bounds' rounding-dust margin\\n        // ONE merged fee axis: min/max over members of (utilFee + riskPremium), WAD. Every\\n        // valuation consumes the pair only through its sum (SwapFormulas.calculateSwapPayment,\\n        // calculateBuyerCollateral, the fee exclusion), so the sum range is the exact box \\u2014\\n        // and tracking the SUM per member is strictly tighter than summing per-axis extremes\\n        // when members' fee/premium are anticorrelated (equal sums \\u21d2 a degenerate axis).\\n        uint128 minFeeSum;\\n        uint128 maxFeeSum;\\n        uint40 minEntryTime; // actual member entry-time range (tighter than the window)\\n        uint40 maxEntryTime;\\n        // \\u2500\\u2500 Certified-tightening moments (PoolInternalsLib.certifiedBoxTighten): second moments of\\n        // the box dimensions that drive the danger gate (lpRate, entryIndex, feeSum; entryTime\\n        // reuses weightedTimeSq) + the minimum member notional, letting removal re-certify those\\n        // value boxes from survivor aggregates via the weighted Samuelson bound |x\\u1d62 \\u2212 \\u03bc| \\u2264\\n        // \\u03c3\\u00b7\\u221a((N\\u2212n\\u2098\\u1d62\\u2099)/n\\u2098\\u1d62\\u2099) instead of leaving them stale-wide. minMemberNotional is the min over\\n        // every member EVER added (removal cannot raise it without enumeration); the certifier\\n        // floors n\\u2098\\u1d62\\u2099 at the fresh survivor-min bound it derives from sumNotionalSq, so a departed\\n        // historical minimum cannot pin the envelope stale-wide. Squares are scaled (\\u00f7WAD, \\u00f7INITIAL)\\n        // to stay inside uint256; the per-term floor loss is covered by a memberCount pad in the\\n        // certifier. weightedFeeSq certifies the merged fee-sum box (its mean comes free from\\n        // weightedUtilFee + weightedRiskPremium); the fee axis is UNBANDED (bucket key is baseRate\\n        // only), so it is the box a departed extreme most plausibly poisons.\\n        uint256 weightedLpRateSq; // Sum of (notional * lpRate^2 / WAD)\\n        uint256 weightedIndexSq; // Sum of (notional * entryFloatingIndex^2 / INITIAL_INDEX)\\n        uint256 minMemberNotional; // min notional over all members ever added (0 = never opened)\\n        uint256 sumNotionalSq; // Sum of (notional^2), unscaled \\u2014 the checked add caps a member at 2^128\\n        uint256 weightedFeeSq; // Sum of (notional * (utilFee + riskPremium)^2 / WAD)\\n        // \\u2500\\u2500 Cap-surplus axis: buyer collateral is sized off the PAIR-level base rate (the\\n        // larger-magnitude quote of the market and its twin \\u2014 see SwapCore.buySwap), while the\\n        // lpRate box carries this market's own rate. A member's cap surplus is the fee-like\\n        // delta recovering its true posted cap: the LARGEST d with\\n        // calculateBuyerCollateral(n, lpRate, feeSum + d, 0, term, leverage) <= collateralBalance\\n        // (PoolInternalsLib.capSurplusOf \\u2014 a pure function of stored position fields, so add and\\n        // remove derive identical values and the moments stay in exact lockstep). Reconstructing\\n        // buyer caps at (rate box, fee box + minCapSurplus) therefore never overstates any\\n        // member's real cap, and recovers the paired-collateral basis the local rate box omits \\u2014\\n        // without it the understated cap fires a false cap-bind and the bracket floor taxes LP\\n        // burns. WAD rate units; min/max maintained like the fee box, the square moment certifies\\n        // the box on removal (weightedCapSurplus supplies the mean).\\n        uint128 minCapSurplus;\\n        uint128 maxCapSurplus; // no pricing consumer \\u2014 cap consumption is min-only for soundness; kept for slot-free box symmetry + containment testing\\n        uint256 weightedCapSurplus; // Sum of (capSurplus * notional)\\n        uint256 weightedCapSurplusSq; // Sum of (notional * capSurplus^2 / WAD)\\n    }\\n\\n    // Swap position struct\\n    // Layout: 14 fields, 12 storage slots (userAddress + settled + isEarlyExit pack into 1 slot)\\n    struct SwapPosition {\\n        bytes32 marketId; // 0\\n        address userAddress; // 1 (20B, packed with settled + isEarlyExit)\\n        bool settled; // 1 (1B, packed)\\n        bool isEarlyExit; // 1 (1B, packed)\\n        uint256 collateralBalance; // 2 - bucket-moment input (capSurplusOf): mid-life mutation requires bucket remove/re-add \\u2014 see PoolInternalsLib.capSurplusOf precondition\\n        uint256 notionalAmount; // 3\\n        int256 baseRate; // 4 - signed to support negative rates\\n        int256 swapRate; // 5 - signed to support negative rates (0 for BUY_FLOATING: rate derived from index at settlement)\\n        uint256 entryTimestamp; // 6\\n        uint256 entryFloatingIndex; // 7\\n        uint256 poolCollateralBacking; // 8\\n        uint256 utilFee; // 9\\n        uint256 riskPremium; // 10 - risk premium at time of swap entry (for BUY_FLOATING fee calculation)\\n        uint256 liquidationBounty; // 11 - prefunded liquidator reward, excluded from bucket totalBuyerCollateral\\n    }\\n\\n    // Market creation parameters struct\\n    struct CreateMarketParams {\\n        // Must be poke-invariant \\u2014 its read must not change across an oracle poke()\\n        // (e.g. Aave live-read index, or Pyth via PythAdapter). A protocol-pokeable,\\n        // \\\"stale-until-poked\\\" oracle here breaks NAV/settlement consistency; see\\n        // SwapCore._initializeMarket for the rationale.\\n        address referenceRateOracle;\\n        address swapToken;\\n        uint64 leverageMultiplier;\\n        uint32 swapTerm;\\n        RateType rateType;\\n        address baseSwapRateOracle;\\n        bytes32 correspondingMarketId;\\n        uint256 utilFeeSlopeWad; // Fee per unit utilization in linear portion\\n        uint256 kinkUtilization; // Utilization level where quadratic fee kicks in\\n        uint256 maxKinkFeeWad; // Max additional fee from quadratic portion\\n        bool earlyExitAllowed;\\n        uint256 earlyExitFee;\\n        uint256 liquidationIncentive;\\n        uint32 numBuckets; // Number of buckets for swap aggregation\\n        uint32 bucketInterval; // Time interval in seconds for each bucket\\n        address riskPremiumOracle; // Optional oracle for risk premium (0 address = no premium)\\n        bool lpWhitelistEnabled; // If true, only whitelisted LPs can supply to this market\\n        uint88 minCollateral; // Minimum collateral required from both buyer and LP per swap (in swap token decimals, must be > 0)\\n        RateConvention rateConvention; // How the reference rate oracle provides index data\\n    }\\n\\n    // Early exit request pairing a swap with its slippage guard\\n    struct ExitRequest {\\n        bytes32 swapId;\\n        uint256 minExitAmount; // Minimum buyer payout (0 to skip check)\\n    }\\n\\n    // Settlement result returned by makePayment and exitSwapEarly\\n    struct SettlementResult {\\n        uint256 settlementAmount; // Net obligation in swap token decimals\\n        uint8 netRecipient; // 0 = LP receives, 1 = buyer receives\\n    }\\n\\n}\\n\",\"keccak256\":\"0xb259dab76fce8213ee3340a342b13f14ace43590f7fa06a0b63c6b391e5d91fb\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x6080604052346101fe5733156101eb575f8054336001600160a01b0319821681178355916001600160a01b03909116907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3335f52600160205260405f20600160ff19825416179055335f52600260205260405f20600160ff19825416179055335f52600360205260405f20600160ff19825416179055600454680100000000000000008110156101d75760018101806004558110156101c35760045f527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b0180546001600160a01b03191633179055600554680100000000000000008110156101d75760018101806005558110156101c35760055f527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00180546001600160a01b03191633179055600654680100000000000000008110156101d75760018101806006558110156101c35760065f527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0180546001600160a01b031916331790556007805462ffffff191662010000179055604051610df490816102038239f35b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52604160045260245ffd5b631e4fbdf760e01b5f525f60045260245ffd5b5f80fdfe6080806040526004361015610012575f80fd5b5f3560e01c9081631806a6e614610b3b57508063307e954e14610afd5780633ccbb25e14610a995780634a8b8e2b14610a775780634dc08bd714610a3b57806354797392146109ff5780635e672594146109c257806360db25f01461099d578063715018a6146109465780637afd338e146107dc57806385c6f3de1461073d57806389bfd0f0146106d95780638ab1d681146105255780638da5cb5b146104fe57806391964e8c1461045b5780639ba4fd8c1461041e5780639c2b440e146103a6578063a19c6bb9146102f0578063bc93233f14610239578063cb5b64e814610214578063f0f8fde3146101d7578063f2fde38b146101525763fdd2bae514610119575f80fd5b3461014e57602036600319011261014e57610132610c18565b61013a610d98565b60ff80196007541691151516176007555f80f35b5f80fd5b3461014e57602036600319011261014e5761016b610c4b565b610173610d98565b6001600160a01b031680156101c4575f80546001600160a01b03198116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b631e4fbdf760e01b5f525f60045260245ffd5b3461014e57602036600319011261014e576001600160a01b036101f8610c4b565b165f526001602052602060ff60405f2054166040519015158152f35b3461014e575f36600319011261014e57602060ff60075460101c166040519015158152f35b3461014e57604036600319011261014e57610252610c4b565b61025a610c27565b90610263610d98565b6001600160a01b0381165f8181526001602052604090205490929060ff16156102cb575b806102b4575b61029357005b6102b2915f52600260205260405f20600160ff19825416179055610d73565b005b50815f52600260205260ff60405f2054161561028d565b825f52600160205260405f20600160ff198254161790556102eb82610d4c565b610287565b3461014e57602036600319011261014e57610309610c4b565b610311610d98565b6001600160a01b0381165f8181526003602052604090205460ff161561033357005b5f52600360205260405f20600160ff1982541617905560065490600160401b8210156103925761036e8260016102b294016006556006610c36565b81546001600160a01b0393841660039290921b91821b9390911b1916919091179055565b634e487b7160e01b5f52604160045260245ffd5b3461014e57602036600319011261014e5760043560055481101561014e5760055481101561040a5760055f527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db001546040516001600160a01b039091168152602090f35b634e487b7160e01b5f52603260045260245ffd5b3461014e57602036600319011261014e576001600160a01b0361043f610c4b565b165f526003602052602060ff60405f2054166040519015158152f35b3461014e575f36600319011261014e5760405180602060045491828152019060045f527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b905f5b8181106104df57505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b0390f35b82546001600160a01b03168452602090930192600192830192016104a2565b3461014e575f36600319011261014e575f546040516001600160a01b039091168152602090f35b3461014e57602036600319011261014e5761053e610c4b565b610546610d98565b6001600160a01b03165f818152600160209081526040808320805460ff1990811690915560029092528220805490911690555b60045490818110156106d25782610591826004610c36565b905460039190911b1c6001600160a01b0316146105b2576001915001610579565b5f1982019182116106be5761036e6105ce6105e8936004610c36565b905460039190911b1c6001600160a01b0316916004610c36565b60045480156106aa575f1901610617610602826004610c36565b81549060018060a01b039060031b1b19169055565b6004555b5f5b600554808210156102b25782610634836005610c36565b905460039190911b1c6001600160a01b031614610654575060010161061d565b5f198101925082116106be5761036e61067161068b936005610c36565b905460039190911b1c6001600160a01b0316916005610c36565b60055480156106aa575f19016106a5610602826005610c36565b600555005b634e487b7160e01b5f52603160045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b505061061b565b3461014e57602036600319011261014e5760043560045481101561014e5760045481101561040a5760045f527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b01546040516001600160a01b039091168152602090f35b3461014e575f36600319011261014e5760405180602060055491828152019060055f527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db0905f5b8181106107bd57505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b82546001600160a01b0316845260209093019260019283019201610784565b3461014e57604036600319011261014e5760043567ffffffffffffffff811161014e573660238201121561014e57806004013567ffffffffffffffff811161014e576024820191602436918360051b01011161014e5761083a610c27565b610842610d98565b5f5b82811061084d57005b6001906001600160a01b0361086b610866838789610d28565b610d38565b165f528160205260ff60405f20541615610902575b82806108d7575b610892575b01610844565b818060a01b036108a6610866838789610d28565b165f52600260205260405f208260ff198254161790556108d26108cd610866838789610d28565b610d73565b61088c565b50818060a01b036108ec610866838789610d28565b165f52600260205260ff60405f20541615610887565b818060a01b03610916610866838789610d28565b165f528160205260405f208260ff1982541617905561094161093c610866838789610d28565b610d4c565b610880565b3461014e575f36600319011261014e5761095e610d98565b5f80546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b3461014e575f36600319011261014e57602060ff60075460081c166040519015158152f35b3461014e57602036600319011261014e576001600160a01b036109e3610c4b565b165f526002602052602060ff60405f2054166040519015158152f35b3461014e57604036600319011261014e57610a18610c4b565b60243590600382101561014e57602091610a3191610c61565b6040519015158152f35b3461014e57602036600319011261014e57610a54610c18565b610a5c610d98565b61ff0060075491151560081b169061ff001916176007555f80f35b3461014e575f36600319011261014e57602060ff600754166040519015158152f35b3461014e57602036600319011261014e5760043560065481101561014e5760065481101561040a5760065f527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f01546040516001600160a01b039091168152602090f35b3461014e57602036600319011261014e57610b16610c18565b610b1e610d98565b62ff000060075491151560101b169062ff00001916176007555f80f35b3461014e575f36600319011261014e57600654808252602082019060065f527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f905f5b818110610bb757505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b82546001600160a01b0316845260209093019260019283019201610b7e565b60206040818301928281528451809452019201905f5b818110610bf95750505090565b82516001600160a01b0316845260209384019390920191600101610bec565b60043590811515820361014e57565b60243590811515820361014e57565b805482101561040a575f5260205f2001905f90565b600435906001600160a01b038216820361014e57565b906003811015610d14578015610ce35760018114610cb557600214610c8557505f90565b60ff60075460101c16610c985750600190565b6001600160a01b03165f9081526003602052604090205460ff1690565b5060ff60075416610cc65750600190565b6001600160a01b03165f9081526001602052604090205460ff1690565b5060ff60075460081c16610cf75750600190565b6001600160a01b03165f9081526002602052604090205460ff1690565b634e487b7160e01b5f52602160045260245ffd5b919081101561040a5760051b0190565b356001600160a01b038116810361014e5790565b60045490600160401b8210156103925761036e826001610d7194016004556004610c36565b565b60055490600160401b8210156103925761036e826001610d7194016005556005610c36565b5f546001600160a01b03163303610dab57565b63118cdaa760e01b5f523360045260245ffdfea26469706673582212200d1b08d804acc61bf562b62a8896cc4970549c969f90ce5f833e6df9eddee57264736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c9081631806a6e614610b3b57508063307e954e14610afd5780633ccbb25e14610a995780634a8b8e2b14610a775780634dc08bd714610a3b57806354797392146109ff5780635e672594146109c257806360db25f01461099d578063715018a6146109465780637afd338e146107dc57806385c6f3de1461073d57806389bfd0f0146106d95780638ab1d681146105255780638da5cb5b146104fe57806391964e8c1461045b5780639ba4fd8c1461041e5780639c2b440e146103a6578063a19c6bb9146102f0578063bc93233f14610239578063cb5b64e814610214578063f0f8fde3146101d7578063f2fde38b146101525763fdd2bae514610119575f80fd5b3461014e57602036600319011261014e57610132610c18565b61013a610d98565b60ff80196007541691151516176007555f80f35b5f80fd5b3461014e57602036600319011261014e5761016b610c4b565b610173610d98565b6001600160a01b031680156101c4575f80546001600160a01b03198116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b631e4fbdf760e01b5f525f60045260245ffd5b3461014e57602036600319011261014e576001600160a01b036101f8610c4b565b165f526001602052602060ff60405f2054166040519015158152f35b3461014e575f36600319011261014e57602060ff60075460101c166040519015158152f35b3461014e57604036600319011261014e57610252610c4b565b61025a610c27565b90610263610d98565b6001600160a01b0381165f8181526001602052604090205490929060ff16156102cb575b806102b4575b61029357005b6102b2915f52600260205260405f20600160ff19825416179055610d73565b005b50815f52600260205260ff60405f2054161561028d565b825f52600160205260405f20600160ff198254161790556102eb82610d4c565b610287565b3461014e57602036600319011261014e57610309610c4b565b610311610d98565b6001600160a01b0381165f8181526003602052604090205460ff161561033357005b5f52600360205260405f20600160ff1982541617905560065490600160401b8210156103925761036e8260016102b294016006556006610c36565b81546001600160a01b0393841660039290921b91821b9390911b1916919091179055565b634e487b7160e01b5f52604160045260245ffd5b3461014e57602036600319011261014e5760043560055481101561014e5760055481101561040a5760055f527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db001546040516001600160a01b039091168152602090f35b634e487b7160e01b5f52603260045260245ffd5b3461014e57602036600319011261014e576001600160a01b0361043f610c4b565b165f526003602052602060ff60405f2054166040519015158152f35b3461014e575f36600319011261014e5760405180602060045491828152019060045f527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b905f5b8181106104df57505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b0390f35b82546001600160a01b03168452602090930192600192830192016104a2565b3461014e575f36600319011261014e575f546040516001600160a01b039091168152602090f35b3461014e57602036600319011261014e5761053e610c4b565b610546610d98565b6001600160a01b03165f818152600160209081526040808320805460ff1990811690915560029092528220805490911690555b60045490818110156106d25782610591826004610c36565b905460039190911b1c6001600160a01b0316146105b2576001915001610579565b5f1982019182116106be5761036e6105ce6105e8936004610c36565b905460039190911b1c6001600160a01b0316916004610c36565b60045480156106aa575f1901610617610602826004610c36565b81549060018060a01b039060031b1b19169055565b6004555b5f5b600554808210156102b25782610634836005610c36565b905460039190911b1c6001600160a01b031614610654575060010161061d565b5f198101925082116106be5761036e61067161068b936005610c36565b905460039190911b1c6001600160a01b0316916005610c36565b60055480156106aa575f19016106a5610602826005610c36565b600555005b634e487b7160e01b5f52603160045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b505061061b565b3461014e57602036600319011261014e5760043560045481101561014e5760045481101561040a5760045f527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b01546040516001600160a01b039091168152602090f35b3461014e575f36600319011261014e5760405180602060055491828152019060055f527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db0905f5b8181106107bd57505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b82546001600160a01b0316845260209093019260019283019201610784565b3461014e57604036600319011261014e5760043567ffffffffffffffff811161014e573660238201121561014e57806004013567ffffffffffffffff811161014e576024820191602436918360051b01011161014e5761083a610c27565b610842610d98565b5f5b82811061084d57005b6001906001600160a01b0361086b610866838789610d28565b610d38565b165f528160205260ff60405f20541615610902575b82806108d7575b610892575b01610844565b818060a01b036108a6610866838789610d28565b165f52600260205260405f208260ff198254161790556108d26108cd610866838789610d28565b610d73565b61088c565b50818060a01b036108ec610866838789610d28565b165f52600260205260ff60405f20541615610887565b818060a01b03610916610866838789610d28565b165f528160205260405f208260ff1982541617905561094161093c610866838789610d28565b610d4c565b610880565b3461014e575f36600319011261014e5761095e610d98565b5f80546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b3461014e575f36600319011261014e57602060ff60075460081c166040519015158152f35b3461014e57602036600319011261014e576001600160a01b036109e3610c4b565b165f526002602052602060ff60405f2054166040519015158152f35b3461014e57604036600319011261014e57610a18610c4b565b60243590600382101561014e57602091610a3191610c61565b6040519015158152f35b3461014e57602036600319011261014e57610a54610c18565b610a5c610d98565b61ff0060075491151560081b169061ff001916176007555f80f35b3461014e575f36600319011261014e57602060ff600754166040519015158152f35b3461014e57602036600319011261014e5760043560065481101561014e5760065481101561040a5760065f527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f01546040516001600160a01b039091168152602090f35b3461014e57602036600319011261014e57610b16610c18565b610b1e610d98565b62ff000060075491151560101b169062ff00001916176007555f80f35b3461014e575f36600319011261014e57600654808252602082019060065f527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f905f5b818110610bb757505050819003601f01601f191681019067ffffffffffffffff821181831017610392576104db82918260405282610bd6565b82546001600160a01b0316845260209093019260019283019201610b7e565b60206040818301928281528451809452019201905f5b818110610bf95750505090565b82516001600160a01b0316845260209384019390920191600101610bec565b60043590811515820361014e57565b60243590811515820361014e57565b805482101561040a575f5260205f2001905f90565b600435906001600160a01b038216820361014e57565b906003811015610d14578015610ce35760018114610cb557600214610c8557505f90565b60ff60075460101c16610c985750600190565b6001600160a01b03165f9081526003602052604090205460ff1690565b5060ff60075416610cc65750600190565b6001600160a01b03165f9081526001602052604090205460ff1690565b5060ff60075460081c16610cf75750600190565b6001600160a01b03165f9081526002602052604090205460ff1690565b634e487b7160e01b5f52602160045260245ffd5b919081101561040a5760051b0190565b356001600160a01b038116810361014e5790565b60045490600160401b8210156103925761036e826001610d7194016004556004610c36565b565b60055490600160401b8210156103925761036e826001610d7194016005556005610c36565b5f546001600160a01b03163303610dab57565b63118cdaa760e01b5f523360045260245ffdfea26469706673582212200d1b08d804acc61bf562b62a8896cc4970549c969f90ce5f833e6df9eddee57264736f6c63430008220033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "title": "Whitelist",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Whitelist for buyers and LPs",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 15365,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelist",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 15369,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelist",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 15373,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelist",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 15376,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelistAddresses",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 15379,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelistAddresses",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 15382,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelistAddresses",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 15384,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelistEnabled",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_bool"
+      },
+      {
+        "astId": 15386,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelistEnabled",
+        "offset": 1,
+        "slot": "7",
+        "type": "t_bool"
+      },
+      {
+        "astId": 15388,
+        "contract": "contracts/dev/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelistEnabled",
+        "offset": 2,
+        "slot": "7",
+        "type": "t_bool"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      }
+    }
+  }
+}

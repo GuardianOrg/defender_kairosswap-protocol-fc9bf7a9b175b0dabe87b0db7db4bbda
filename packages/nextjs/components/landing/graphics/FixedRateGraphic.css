@@ -1,0 +1,259 @@
+/* ================================================================
+   FIXED-RATE GRAPHIC (FixedRateGraphic.tsx)
+   The homepage fixed-rate section's illustration. Every class here
+   starts with fxg-, so nothing reaches another component. Colours are
+   --l-* and --color-* tokens only, mixed with color-mix().
+
+   Performance: only transform, opacity and stroke-dashoffset animate;
+   no filters, no backdrop-filter. Animations exist only under
+   prefers-reduced-motion: no-preference, so the base styles below are
+   the finished, static frame. They pause while the graphic is
+   off-screen (data-fxg-play="off", set from an IntersectionObserver).
+   ================================================================ */
+
+/* ===== TOKENS ===== */
+/* Light mode darkens the pale teal and amber strokes toward --l-text-1 so the lines keep at least 3:1
+   against the card, and Aave's rate after the lock at least 3:1 against the protected range's tint;
+   dark mode uses the accents as they are. */
+.fxg {
+  --fxg-fixed: color-mix(in srgb, var(--l-accent) 72%, var(--l-text-1));
+  --fxg-var: color-mix(in srgb, var(--color-warning) 70%, var(--l-text-1));
+  --fxg-band: color-mix(in srgb, var(--l-accent) 12%, transparent);
+  --fxg-band-edge: color-mix(in srgb, var(--fxg-fixed) 50%, transparent);
+  --fxg-grid: color-mix(in srgb, var(--l-text-4) 32%, transparent);
+  --fxg-axis: color-mix(in srgb, var(--l-text-4) 75%, transparent);
+  --fxg-glow: color-mix(in srgb, var(--l-accent) 14%, transparent);
+  --fxg-surface: var(--l-bg);
+  --fxg-chip: color-mix(in srgb, var(--l-bg) 90%, transparent);
+  --fxg-chip-border: var(--l-glass-border-hover);
+}
+[data-theme="dark"] .fxg {
+  --fxg-fixed: var(--l-accent);
+  --fxg-var: var(--color-warning);
+  --fxg-band: color-mix(in srgb, var(--l-accent) 8%, transparent);
+  --fxg-glow: color-mix(in srgb, var(--l-accent) 9%, transparent);
+}
+
+/* ===== LAYOUT ===== */
+/* Display is left to Tailwind (hidden lg:block / lg:hidden): an unlayered display here would beat it. */
+.fxg-svg { width: 100%; height: auto; }
+/* Below lg the card is capped at max-w-md (LandingFixedRates), whose inner width is 400 to 408px; the
+   short picture fills it and stays at most 190px tall. */
+.fxg-svg--m { max-width: 400px; margin-inline: auto; }
+
+/* The card holding the graphic. Below lg it sits on the flat page background, so its glass blur
+   has nothing to blur; drop it, as the landing RESPONSIVE block does for the other glass. */
+@media (max-width: 1023px) {
+  .landing-root .card.fxg-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* ===== STATIC FRAME ===== */
+.fxg-glow-stop { stop-color: var(--fxg-glow); stop-opacity: 0; }
+.fxg-glow-stop--in { stop-opacity: 1; }
+
+.fxg-grid path { fill: none; stroke: var(--fxg-grid); stroke-width: 1; stroke-dasharray: 2 6; }
+.fxg-axis path { fill: none; stroke: var(--fxg-axis); stroke-width: 1.25; }
+
+.fxg-mono {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+/* 14 units renders at about 11.4px at the narrowest lg column (about 390px of drawing). */
+.fxg-axis-label { font-size: 14px; fill: var(--l-text-3); }
+.fxg-band-label { font-size: 14px; fill: var(--l-accent-ink); }
+
+.fxg-band-fill { fill: var(--fxg-band); }
+.fxg-band-edge { fill: none; stroke: var(--fxg-band-edge); stroke-width: 1.25; stroke-dasharray: 5 5; }
+
+.fxg-guide { fill: none; stroke: var(--fxg-axis); stroke-width: 1; stroke-dasharray: 3 5; }
+.fxg-progress { fill: none; stroke: var(--fxg-fixed); stroke-width: 2.5; }
+
+.fxg-var { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fxg-var--pre { stroke: var(--fxg-var); stroke-width: 2.5; }
+/* After the lock Aave's rate is context, not the headline: thinner than the fixed line. In light mode the
+   quieter look comes from width alone, since any transparency over the range's tint drops it below 3:1;
+   dark mode has the contrast to spare and also softens it. */
+.fxg-var--post { stroke: var(--fxg-var); stroke-width: 1.75; }
+[data-theme="dark"] .fxg .fxg-var--post {
+  stroke: color-mix(in srgb, var(--fxg-var) 70%, transparent);
+  stroke-width: 2;
+}
+
+.fxg-fixed { fill: none; stroke: var(--fxg-fixed); stroke-width: 3.5; stroke-linecap: round; }
+.fxg-fixed--glow { stroke-width: 12; stroke-opacity: 0.16; stroke-linecap: butt; }
+
+.fxg-chip rect { fill: var(--fxg-chip); stroke: var(--fxg-chip-border); stroke-width: 1; }
+.fxg-chip text {
+  font-family: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--l-text-1);
+}
+.fxg-chip--var circle { fill: var(--fxg-var); }
+.fxg-chip--fixed circle { fill: var(--fxg-fixed); }
+
+.fxg-badge-aura { fill: color-mix(in srgb, var(--fxg-fixed) 12%, transparent); }
+.fxg-badge-ring {
+  fill: var(--fxg-surface);
+  stroke: color-mix(in srgb, var(--fxg-fixed) 65%, transparent);
+  stroke-width: 1.5;
+}
+.fxg-shackle { fill: none; stroke: var(--fxg-fixed); stroke-width: 2.4; stroke-linecap: round; }
+.fxg-lock-body { fill: var(--fxg-fixed); }
+.fxg-keyhole { fill: var(--fxg-surface); }
+
+.fxg-node { fill: var(--fxg-fixed); stroke: var(--fxg-surface); stroke-width: 2.5; }
+.fxg-halo { fill: color-mix(in srgb, var(--fxg-fixed) 35%, transparent); opacity: 0; }
+
+/* The "now" marker exists only while the term plays; the static frame shows the finished term. */
+.fxg-head { opacity: 0; }
+.fxg-head-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--fxg-fixed) 45%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.fxg-head-dot { fill: var(--fxg-fixed); stroke: var(--fxg-surface); stroke-width: 2; }
+
+/* Mobile legend */
+.fxg-m-label { font-size: 14.5px; letter-spacing: 0.05em; fill: var(--l-text-2); }
+.fxg-key { fill: none; stroke-width: 3; stroke-linecap: round; }
+.fxg-key--var { stroke: var(--fxg-var); }
+.fxg-key--fixed { stroke: var(--fxg-fixed); }
+.fxg-key-swatch { stroke: var(--fxg-band-edge); stroke-width: 1; stroke-dasharray: 3 2; }
+
+/* ===== MOTION ===== */
+/* Scale and translate origins: each scaled shape is drawn around (0, 0) inside a translated group,
+   so the origin is the local user-space origin. */
+.fxg-badge, .fxg-shackle, .fxg-halo, .fxg-node, .fxg-band, .fxg-progress, .fxg-head, .fxg-chip,
+.fxg-band-label, .fxg-m-flow {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Desktop: one 10 s loop. Times as a share of it:
+       0 to 18%    Aave's variable rate draws in up to the lock; the "Variable" chip rises (3 to 10%).
+       17 to 26%   the lock: node, guide, padlock drops in, shackle snaps shut (23 to 26.5%).
+       26 to 40%   a ripple leaves the lock point; the protected range grows out of the fixed rate
+                   (26 to 35%); "Your fixed rate" and "Protected range" fade in (31 to 38%).
+       30 to 80%   the term runs Day 0 to Day 90: the fixed line stays flat while Aave's rate keeps
+                   moving inside the range; a "now" marker and the axis fill keep pace.
+       80 to 92%   hold on the finished picture.
+       92 to 98%   the story fades out and resets while invisible.
+     Every element shares the 10 s duration and no element has a delay, so they stay in step. */
+  .fxg-svg--d .fxg-stage { animation: fxg-stage 10s linear infinite both; }
+  .fxg-svg--d .fxg-var--pre { stroke-dasharray: 1 1; animation: fxg-pre 10s linear infinite both; }
+  .fxg-svg--d .fxg-var--post { stroke-dasharray: 1 1; animation: fxg-post 10s linear infinite both; }
+  .fxg-svg--d .fxg-fixed { stroke-dasharray: 1 1; animation: fxg-fixed 10s linear infinite both; }
+  .fxg-svg--d .fxg-head { animation: fxg-head 10s linear infinite both; }
+  .fxg-svg--d .fxg-progress { animation: fxg-progress 10s linear infinite both; }
+  .fxg-svg--d .fxg-chip--var { animation: fxg-chip-var 10s linear infinite both; }
+  .fxg-svg--d .fxg-chip--fixed { animation: fxg-chip-fixed 10s linear infinite both; }
+  .fxg-svg--d .fxg-band-label { animation: fxg-band-label 10s linear infinite both; }
+  .fxg-svg--d .fxg-node { animation: fxg-node 10s linear infinite both; }
+  .fxg-svg--d .fxg-guide { animation: fxg-guide 10s linear infinite both; }
+  .fxg-svg--d .fxg-badge { animation: fxg-badge 10s linear infinite both; }
+  .fxg-svg--d .fxg-shackle { animation: fxg-shackle 10s linear infinite both; }
+  .fxg-svg--d .fxg-halo { animation: fxg-halo 10s linear infinite both; }
+  .fxg-svg--d .fxg-band { animation: fxg-band 10s linear infinite both; }
+
+  /* Mobile: the only motion. Aave's rate drifts through the lock and on inside the range, one
+     320-unit period every 16 s, while the fixed line and the padlock stay still. */
+  .fxg-svg--m .fxg-m-flow { animation: fxg-m-flow 16s linear infinite both; }
+
+  /* Off-screen (or not yet seen): hold the current frame. One class more specific than the rules above,
+     whose animation shorthand resets the play state. */
+  .fxg[data-fxg-play="off"] .fxg-svg * { animation-play-state: paused; }
+}
+
+@keyframes fxg-stage {
+  0%, 92% { opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  98%, 100% { opacity: 0; }
+}
+@keyframes fxg-pre {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  18%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+/* Piecewise-linear in arc length so the line's tip stays on the "now" marker, which moves at a constant
+   speed in x: each step is 30 units of x (a tenth of the term). Derived from POST in the TSX. */
+@keyframes fxg-post {
+  0%, 29.9% { stroke-dashoffset: 1; opacity: 0; }
+  30% { stroke-dashoffset: 1; opacity: 1; }
+  35% { stroke-dashoffset: 0.9223; }
+  40% { stroke-dashoffset: 0.8166; }
+  45% { stroke-dashoffset: 0.7093; }
+  50% { stroke-dashoffset: 0.6184; }
+  55% { stroke-dashoffset: 0.5158; }
+  60% { stroke-dashoffset: 0.4323; }
+  65% { stroke-dashoffset: 0.3213; }
+  70% { stroke-dashoffset: 0.2129; }
+  75% { stroke-dashoffset: 0.0952; }
+  80%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes fxg-fixed {
+  0%, 29.9% { stroke-dashoffset: 1; opacity: 0; }
+  30% { stroke-dashoffset: 1; opacity: 1; }
+  80%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+/* Constant speed while visible, 6 units per 1% (300 over 30 to 80%). It stays hidden until it has cleared the
+   lock node (9 units at 31.5%) and fades in by 35%, so the two dots never sit side by side at Day 0. */
+@keyframes fxg-head {
+  0% { opacity: 0; transform: translateX(0); }
+  31.5% { opacity: 0; transform: translateX(9px); }
+  35% { opacity: 1; transform: translateX(30px); }
+  80% { opacity: 1; transform: translateX(300px); }
+  84%, 100% { opacity: 0; transform: translateX(300px); }
+}
+@keyframes fxg-progress {
+  0%, 30% { transform: scaleX(0); }
+  80%, 100% { transform: scaleX(1); }
+}
+@keyframes fxg-chip-var {
+  0%, 3% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  10%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fxg-chip-fixed {
+  0%, 31% { opacity: 0; transform: translateY(6px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fxg-band-label {
+  0%, 32% { opacity: 0; transform: translateY(4px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  38%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fxg-node {
+  0%, 17% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  20%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fxg-guide {
+  0%, 18% { opacity: 0; }
+  23%, 100% { opacity: 1; }
+}
+@keyframes fxg-badge {
+  0%, 19% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  24%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Open (lifted) until the badge has landed, then a quick ease-in snap shut. */
+@keyframes fxg-shackle {
+  0%, 23% { transform: translateY(-5px); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4); }
+  26.5%, 100% { transform: translateY(0); }
+}
+@keyframes fxg-halo {
+  0%, 26.5% { opacity: 0; transform: scale(0.6); }
+  27% { opacity: 0.9; transform: scale(0.6); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  40%, 100% { opacity: 0; transform: scale(3); }
+}
+@keyframes fxg-band {
+  0%, 26% { opacity: 0; transform: scaleY(0.04); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  35%, 100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes fxg-m-flow {
+  from { transform: translateX(-320px); }
+  to { transform: translateX(0); }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@se-2/api",
+  "version": "1.0.0",
+  "description": "KairosSwap API backend",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "tsx src/util/referralId.test.ts && tsx src/util/internalAuth.test.ts && tsx src/util/referralBindings.test.ts",
+    "backfill:referral-ids": "tsx src/scripts/backfillReferralIds.ts",
+    "export:raffle-entrants": "tsx src/scripts/exportRaffleEntrants.ts",
+    "export:referral-bindings": "tsx src/scripts/exportReferralBindings.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.500.0",
+    "@aws-sdk/client-ses": "3.993.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.20.0"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^20.14.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.5"
+  }
+}

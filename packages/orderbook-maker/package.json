@@ -1,0 +1,24 @@
+{
+  "name": "@kairosswap/orderbook-maker",
+  "version": "0.1.0",
+  "description": "Market maker for the KairosSwap rate order books, run as a Fargate service",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --format=cjs --target=node22 --packages=external --outfile=dist/main.js",
+    "check-types": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "test": "tsx --test test/*.test.ts",
+    "address": "tsx src/address.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-kms": "3.993.0",
+    "ethers": "~6.13.2"
+  },
+  "devDependencies": {
+    "@types/node": "~18.19.50",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.8.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@se-2/keeper",
+  "version": "1.0.0",
+  "description": "Automated swap settlement and stale rate index keeper",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "dist/keeper.js",
+  "scripts": {
+    "start": "node dist/keeper.js",
+    "build": "npx tsx build.ts",
+    "build:tsc": "npx tsc -p tsconfig.json",
+    "test": "npx tsx --test *.test.ts",
+    "deploy": "./deploy/deploy.sh dev"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-kms": "^3.500.0",
+    "@aws-sdk/client-secrets-manager": "^3.500.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.2"
+  }
+}

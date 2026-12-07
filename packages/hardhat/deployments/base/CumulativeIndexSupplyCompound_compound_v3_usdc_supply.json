@@ -1,0 +1,155 @@
+{
+  "address": "0x2b0a2318Ce94C17C2bCCFf73be59C417c462582f",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_comet",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "description_",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "comet",
+      "outputs": [
+        {
+          "internalType": "contract IComet",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCumulativeIndex",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "cumulativeIndex",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x71d128cf6352d5641e17a7440d717b78a61de1bc397fa57c4ec6bdcae081519f",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x2b0a2318Ce94C17C2bCCFf73be59C417c462582f",
+    "transactionIndex": 156,
+    "gasUsed": "453048",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0x71d128cf6352d5641e17a7440d717b78a61de1bc397fa57c4ec6bdcae081519f",
+    "logs": [],
+    "blockNumber": 45912790,
+    "cumulativeGasUsed": "22319697",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xb125E6687d4313864e53df431d5425969c15Eb2F",
+    "Compound V3 Base USDC supply index"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "7b1d03f418170b50099bdc87b6a64656",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_comet\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"description_\",\"type\":\"string\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"comet\",\"outputs\":[{\"internalType\":\"contract IComet\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCumulativeIndex\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"cumulativeIndex\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"stateVariables\":{\"FACTOR_SCALE\":{\"details\":\"Compound V3 FACTOR_SCALE = 1e18 \\u2014 used in mulFactor for interest accrual\"},\"SCALE_FACTOR\":{\"details\":\"Compound V3 BASE_INDEX_SCALE = 1e15; multiply by 1e12 to get RAY (1e27)\"}},\"title\":\"CumulativeIndexSupplyCompound\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Adapter that exposes Compound V3's baseSupplyIndex as a cumulative oracle,         projected forward to the current block using the same formula as Comet's         internal accruedInterestIndices(). Compound V3 stores the index at 1e15 scale         (BASE_INDEX_SCALE); this adapter scales it to RAY (1e27) for RateIndexLib's         Cumulative convention.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/cumulativeIndex/CumulativeIndexSupplyCompound.sol\":\"CumulativeIndexSupplyCompound\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x2c8b7d92afe729e4341cbbbec8e90ef0ffe846f35982e8471a6d31a054fba7dd\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/AbstractCumulativeIndex.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { ICumulativeRateOracle } from \\\"../../interfaces/External.sol\\\";\\n\\n/// @title AbstractCumulativeIndex\\n/// @notice Base contract for cumulative index oracle adapters.\\n///         Provides shared boilerplate: description storage and setReferenceRate no-op.\\n///         Children must implement getCumulativeIndex() and decimals().\\nabstract contract AbstractCumulativeIndex is ICumulativeRateOracle {\\n    string private _description;\\n\\n    constructor(string memory description_) {\\n        _description = description_;\\n    }\\n\\n    function description() external view returns (string memory) {\\n        return _description;\\n    }\\n\\n    function setReferenceRate(int256) external {\\n        // No-op \\u2014 cumulative index is read from an external protocol, not settable\\n    }\\n}\\n\",\"keccak256\":\"0x509f027ea5475aa66328ecd118618a46021336217ded2fbe5c95338a14dabc81\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/CumulativeIndexSupplyCompound.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { AbstractCumulativeIndex } from \\\"./AbstractCumulativeIndex.sol\\\";\\n\\n/// @dev Compound V3 Comet TotalsBasic struct \\u2014 matches on-chain layout (CometStorage.sol)\\nstruct TotalsBasic {\\n    uint64 baseSupplyIndex;\\n    uint64 baseBorrowIndex;\\n    uint64 trackingSupplyIndex;\\n    uint64 trackingBorrowIndex;\\n    uint104 totalSupplyBase;\\n    uint104 totalBorrowBase;\\n    uint40 lastAccrualTime;\\n    uint8 pauseFlags;\\n}\\n\\n/// @notice Minimal interface for Compound V3 Comet contract\\ninterface IComet {\\n    function totalsBasic() external view returns (TotalsBasic memory);\\n    function getUtilization() external view returns (uint256);\\n    function getSupplyRate(uint256 utilization) external view returns (uint256);\\n}\\n\\n/// @title CumulativeIndexSupplyCompound\\n/// @notice Adapter that exposes Compound V3's baseSupplyIndex as a cumulative oracle,\\n///         projected forward to the current block using the same formula as Comet's\\n///         internal accruedInterestIndices(). Compound V3 stores the index at 1e15 scale\\n///         (BASE_INDEX_SCALE); this adapter scales it to RAY (1e27) for RateIndexLib's\\n///         Cumulative convention.\\ncontract CumulativeIndexSupplyCompound is AbstractCumulativeIndex {\\n    IComet public immutable comet;\\n\\n    /// @dev Compound V3 BASE_INDEX_SCALE = 1e15; multiply by 1e12 to get RAY (1e27)\\n    uint256 internal constant SCALE_FACTOR = 1e12;\\n\\n    /// @dev Compound V3 FACTOR_SCALE = 1e18 \\u2014 used in mulFactor for interest accrual\\n    uint256 internal constant FACTOR_SCALE = 1e18;\\n\\n    constructor(address _comet, string memory description_)\\n        AbstractCumulativeIndex(description_)\\n    {\\n        require(_comet != address(0), \\\"Invalid comet\\\");\\n        comet = IComet(_comet);\\n    }\\n\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid) {\\n        try comet.totalsBasic() returns (TotalsBasic memory t) {\\n            uint256 supplyIndex = uint256(t.baseSupplyIndex);\\n            if (supplyIndex == 0) return (0, false);\\n\\n            uint256 elapsed = block.timestamp - uint256(t.lastAccrualTime);\\n            if (elapsed > 0) {\\n                supplyIndex = _tryProject(supplyIndex, elapsed);\\n            }\\n\\n            return (supplyIndex * SCALE_FACTOR, true);\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n\\n    /// @dev Projects baseSupplyIndex forward using Comet's accruedInterestIndices() formula.\\n    ///      Falls back to stale index if getUtilization() or getSupplyRate() reverts.\\n    function _tryProject(uint256 supplyIndex, uint256 elapsed) private view returns (uint256) {\\n        try comet.getUtilization() returns (uint256 utilization) {\\n            try comet.getSupplyRate(utilization) returns (uint256 supplyRate) {\\n                return supplyIndex + supplyIndex * supplyRate * elapsed / FACTOR_SCALE;\\n            } catch {\\n                return supplyIndex;\\n            }\\n        } catch {\\n            return supplyIndex;\\n        }\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 27;\\n    }\\n}\\n\",\"keccak256\":\"0xb13b21b4a8dbccfd9016483fd33b7f112be53bb60a0ec1271804043b2d87f497\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60a06040523461029857610893803803806100198161029d565b9283398101906040818303126102985780516001600160a01b0381169190829003610298576020810151906001600160401b038211610298570182601f82011215610298578051906001600160401b03821161026d57610082601f8301601f191660200161029d565b93828552602083830101116102985760005b82811061028357505060009083016020015281516001600160401b03811161026d57600054600181811c91168015610263575b602082101461024d57601f81116101dc575b50602092601f8211600114610178579281929360009261016d575b50508160011b916000199060031b1c1916176000555b8015610138576080526040516105d090816102c38239608051818181609a015281816102da01526104930152f35b60405162461bcd60e51b815260206004820152600d60248201526c125b9d985b1a590818dbdb595d609a1b6044820152606490fd5b0151905038806100f4565b601f1982169360008052806000209160005b8681106101c457508360019596106101ab575b505050811b0160005561010a565b015160001960f88460031b161c1916905538808061019d565b9192602060018192868501518155019401920161018a565b818111156100d95760008052601f820160051c7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e56360208410610244575b81601f9101920160051c039060005b8281106102365750506100d9565b600082820155600101610228565b60009150610219565b634e487b7160e01b600052602260045260246000fd5b90607f16906100c7565b634e487b7160e01b600052604160045260246000fd5b80602080928401015182828801015201610094565b600080fd5b6040519190601f01601f191682016001600160401b0381118382101761026d5760405256fe608080604052600436101561001357600080fd5b60003560e01c908163313ce5671461021a575080637284e416146100dc5780637b9146ce146100c9578063ba3e9c12146100845763cd6d49471461005657600080fd5b3461007f57600036600319011261007f5760406100716102c4565b825191825215156020820152f35b600080fd5b3461007f57600036600319011261007f576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461007f57602036600319011261007f57005b3461007f57600036600319011261007f5760405160008054908160011c91600181168015610210575b6020841081146101fc5783855284929181156101dd575060011461017f575b61013092500382610234565b60405190602082528181519182602083015260005b8381106101675750508160006040809484010152601f80199101168101030190f35b60208282018101516040878401015285935001610145565b50600080805290917f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b8183106101c157505090602061013092820101610124565b60209193508060019154838588010152019101909183926101a9565b6020925061013094915060ff191682840152151560051b820101610124565b634e487b7160e01b83526022600452602483fd5b92607f1692610105565b3461007f57600036600319011261007f5780601b60209252f35b90601f8019910116810190811067ffffffffffffffff82111761025657604052565b634e487b7160e01b600052604160045260246000fd5b519067ffffffffffffffff8216820361007f57565b51906cffffffffffffffffffffffffff8216820361007f57565b818102929181159184041417156102ae57565b634e487b7160e01b600052601160045260246000fd5b60405163b9f0baf760e01b8152610100816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa60009181610387575b5061031b5750600090600090565b67ffffffffffffffff81511690811561037d5760c064ffffffffff91015116804203904282116102ae57420361036e575b5064e8d4a5100081029080820464e8d4a5100014901517156102ae5790600190565b61037791610481565b3861034c565b5050600090600090565b9091610100823d8211610479575b816103a36101009383610234565b8101031261045e5760405191610100830183811067ffffffffffffffff821117610465576040526103d38161026c565b83526103e16020820161026c565b60208401526103f26040820161026c565b60408401526104036060820161026c565b606084015261041460808201610281565b608084015261042560a08201610281565b60a084015260c081015164ffffffffff811681036104615760c084015260e001519060ff8216820361045e575060e0820152903861030d565b80fd5b8280fd5b634e487b7160e01b83526041600452602483fd5b3d9150610395565b604051637eb7113160e01b81529091907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031690602081600481855afa60009181610566575b506104d95750505090565b60209060246040518094819363d955759d60e01b835260048301525afa60009181610532575b5061050957505090565b670de0b6b3a764000091610520610525928561029b565b61029b565b0481018091116102ae5790565b9091506020813d60201161055e575b8161054e60209383610234565b8101031261007f575190386104ff565b3d9150610541565b9091506020813d602011610592575b8161058260209383610234565b8101031261007f575190386104ce565b3d915061057556fea2646970667358221220a9ccf824796ebd09f9aba76ace5264771c76af69571ea6762140abaf6abc78a864736f6c63430008220033",
+  "deployedBytecode": "0x608080604052600436101561001357600080fd5b60003560e01c908163313ce5671461021a575080637284e416146100dc5780637b9146ce146100c9578063ba3e9c12146100845763cd6d49471461005657600080fd5b3461007f57600036600319011261007f5760406100716102c4565b825191825215156020820152f35b600080fd5b3461007f57600036600319011261007f576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461007f57602036600319011261007f57005b3461007f57600036600319011261007f5760405160008054908160011c91600181168015610210575b6020841081146101fc5783855284929181156101dd575060011461017f575b61013092500382610234565b60405190602082528181519182602083015260005b8381106101675750508160006040809484010152601f80199101168101030190f35b60208282018101516040878401015285935001610145565b50600080805290917f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b8183106101c157505090602061013092820101610124565b60209193508060019154838588010152019101909183926101a9565b6020925061013094915060ff191682840152151560051b820101610124565b634e487b7160e01b83526022600452602483fd5b92607f1692610105565b3461007f57600036600319011261007f5780601b60209252f35b90601f8019910116810190811067ffffffffffffffff82111761025657604052565b634e487b7160e01b600052604160045260246000fd5b519067ffffffffffffffff8216820361007f57565b51906cffffffffffffffffffffffffff8216820361007f57565b818102929181159184041417156102ae57565b634e487b7160e01b600052601160045260246000fd5b60405163b9f0baf760e01b8152610100816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa60009181610387575b5061031b5750600090600090565b67ffffffffffffffff81511690811561037d5760c064ffffffffff91015116804203904282116102ae57420361036e575b5064e8d4a5100081029080820464e8d4a5100014901517156102ae5790600190565b61037791610481565b3861034c565b5050600090600090565b9091610100823d8211610479575b816103a36101009383610234565b8101031261045e5760405191610100830183811067ffffffffffffffff821117610465576040526103d38161026c565b83526103e16020820161026c565b60208401526103f26040820161026c565b60408401526104036060820161026c565b606084015261041460808201610281565b608084015261042560a08201610281565b60a084015260c081015164ffffffffff811681036104615760c084015260e001519060ff8216820361045e575060e0820152903861030d565b80fd5b8280fd5b634e487b7160e01b83526041600452602483fd5b3d9150610395565b604051637eb7113160e01b81529091907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031690602081600481855afa60009181610566575b506104d95750505090565b60209060246040518094819363d955759d60e01b835260048301525afa60009181610532575b5061050957505090565b670de0b6b3a764000091610520610525928561029b565b61029b565b0481018091116102ae5790565b9091506020813d60201161055e575b8161054e60209383610234565b8101031261007f575190386104ff565b3d9150610541565b9091506020813d602011610592575b8161058260209383610234565b8101031261007f575190386104ce565b3d915061057556fea2646970667358221220a9ccf824796ebd09f9aba76ace5264771c76af69571ea6762140abaf6abc78a864736f6c63430008220033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "stateVariables": {
+      "FACTOR_SCALE": {
+        "details": "Compound V3 FACTOR_SCALE = 1e18 — used in mulFactor for interest accrual"
+      },
+      "SCALE_FACTOR": {
+        "details": "Compound V3 BASE_INDEX_SCALE = 1e15; multiply by 1e12 to get RAY (1e27)"
+      }
+    },
+    "title": "CumulativeIndexSupplyCompound",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Adapter that exposes Compound V3's baseSupplyIndex as a cumulative oracle,         projected forward to the current block using the same formula as Comet's         internal accruedInterestIndices(). Compound V3 stores the index at 1e15 scale         (BASE_INDEX_SCALE); this adapter scales it to RAY (1e27) for RateIndexLib's         Cumulative convention.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 40800,
+        "contract": "contracts/oracles/cumulativeIndex/CumulativeIndexSupplyCompound.sol:CumulativeIndexSupplyCompound",
+        "label": "_description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      }
+    ],
+    "types": {
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

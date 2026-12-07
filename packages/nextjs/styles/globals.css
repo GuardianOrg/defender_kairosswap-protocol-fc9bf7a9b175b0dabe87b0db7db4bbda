@@ -1,0 +1,1312 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@plugin "daisyui" {
+  themes:
+    light,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+
+  /* Primary palette - Neutral base (themes override) */
+  --color-primary: #3b82f6;
+  --color-primary-content: #ffffff;
+  --color-secondary: #6366f1;
+  --color-secondary-content: #ffffff;
+  --color-accent: #3b82f6;
+  --color-accent-content: #ffffff;
+  --color-neutral: #212638;
+  --color-neutral-content: #ffffff;
+
+  /* Base (background shades) */
+  --color-base-100: #ffffff;
+  --color-base-200: #f9fafb;
+  --color-base-300: #f3f4f6;
+  --color-base-content: #1f2937;
+  --color-base-content-rgb: 31, 41, 55;
+
+  /* Status colors */
+  --color-info: #3b82f6;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+
+  /* Border radius tokens - Soft rounded */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-badge: 6px;
+  --radius-input: 8px;
+  --radius-modal: 16px;
+  --radius-field: 8px;
+  --radius-box: 12px;
+
+  /* Chart/visualization colors */
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #34d399;
+  --color-chart-3: #8b5cf6;
+
+  /* Semantic aliases for P/L displays */
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+
+  /* Skeleton colors */
+  --color-skeleton-base: #f3f4f6;
+  --color-skeleton-highlight: #e5e7eb;
+
+  /* Button glow */
+  --color-primary-glow: rgba(59, 130, 246, 0.3);
+
+  /* Tooltip/misc */
+  --tt-tailw: 6px;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  /* Primary palette - Neutral base (themes override) */
+  --color-primary: #60a5fa;
+  --color-primary-content: #000000;
+  --color-secondary: #818cf8;
+  --color-secondary-content: #ffffff;
+  --color-accent: #60a5fa;
+  --color-accent-content: #000000;
+  --color-neutral: #f8f9fa;
+  --color-neutral-content: #000000;
+
+  /* Base (background shades) - Charcoal */
+  --color-base-100: #111827;
+  --color-base-200: #1f2937;
+  --color-base-300: #374151;
+  --color-base-content: #f8f9fa;
+  --color-base-content-rgb: 248, 249, 250;
+
+  /* Status colors */
+  --color-info: #60a5fa;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+
+  /* Border radius tokens - Soft rounded */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-badge: 6px;
+  --radius-input: 8px;
+  --radius-modal: 16px;
+  --radius-field: 8px;
+  --radius-box: 12px;
+
+  /* Chart/visualization colors */
+  --color-chart-1: #60a5fa;
+  --color-chart-2: #34d399;
+  --color-chart-3: #a78bfa;
+
+  /* Semantic aliases for P/L displays */
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+
+  /* Skeleton colors */
+  --color-skeleton-base: #374151;
+  --color-skeleton-highlight: #4b5563;
+
+  /* Button glow */
+  --color-primary-glow: rgba(96, 165, 250, 0.3);
+
+  /* Tooltip/misc */
+  --tt-tailw: 6px;
+  --tt-bg: var(--color-primary);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+}
+
+@layer utilities {
+  .font-audiowide {
+    font-family: "Audiowide", "Courier New", monospace;
+  }
+
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .glitch-title {
+    color: white;
+    font-weight: 800;
+    position: relative;
+    font-size: 60px;
+    padding: 30px;
+    text-align: center;
+    text-shadow: 3px 3px 1px var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .glitch-title {
+      font-size: 40px;
+      padding: 20px;
+    }
+  }
+
+  /* Alliance glow effect for hero */
+  .alliance-glow {
+    filter: drop-shadow(0 0 10px var(--color-primary)) drop-shadow(0 0 20px var(--color-primary));
+  }
+
+  /* Long/Short button active states */
+  .btn-long-active {
+    background-color: var(--color-success) !important;
+    color: white !important;
+    opacity: 1 !important;
+  }
+
+  .btn-short-active {
+    background-color: var(--color-error) !important;
+    color: white !important;
+    opacity: 1 !important;
+  }
+
+  /* Leaderboard row highlight defaults */
+  .leaderboard-top3 {
+    background: linear-gradient(to right, #fefce8, #fff7ed);
+  }
+  .leaderboard-connected-user {
+    background: linear-gradient(to right, #dbeafe, #bfdbfe);
+    border: 2px solid #60a5fa;
+  }
+
+  /* Force dark override for leaderboard top-3 rows */
+  [data-theme="dark"] .leaderboard-top3 {
+    background: var(--color-base-300) !important;
+    color: var(--color-base-content) !important;
+  }
+  [data-theme="dark"] .leaderboard-connected-user {
+    background: linear-gradient(to right, #1e3a5f, #1e40af) !important;
+    border-color: #60a5fa !important;
+    color: white !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 td:not(.pl-column),
+  [data-theme="dark"] .leaderboard-top3 th {
+    background: var(--color-base-300) !important;
+    color: var(--color-base-content) !important;
+  }
+
+  /* Allow P/L colors to show through in top 3 rows */
+  [data-theme="dark"] .leaderboard-top3 td.text-success,
+  [data-theme="dark"] .leaderboard-top3 td[class*="text-success"] {
+    color: var(--color-success) !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 td.text-error,
+  [data-theme="dark"] .leaderboard-top3 td[class*="text-error"] {
+    color: var(--color-error) !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 tr td:nth-child(6),
+  [data-theme="dark"] .leaderboard-top3 tr td:nth-child(7) {
+    color: inherit !important;
+  }
+}
+
+/* uvcanvas styles for proper shader display */
+@layer components {
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .shader-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* ============================================
+   SOFT GOLD DESIGN: Rounded corners
+   ============================================ */
+.btn {
+  border-radius: var(--radius-btn) !important;
+}
+
+.input,
+.select,
+.textarea,
+.input-group .input,
+.input-group .select,
+.input-group .textarea,
+.form-control .input,
+.form-control .select,
+.form-control .textarea,
+.input.input-bordered,
+.select.select-bordered,
+.textarea.textarea-bordered {
+  border-radius: var(--radius-input) !important;
+}
+
+/* iOS Safari zooms the page when a field under 16px is focused (DaisyUI's default is
+   14px). Touch-size viewports get 16px; lg+ keeps the DaisyUI sizing. */
+@media (max-width: 1023px) {
+  .input,
+  .textarea,
+  .select,
+  .input input {
+    font-size: 16px;
+  }
+}
+
+.tab,
+.tabs.tabs-boxed .tab {
+  border-radius: var(--radius-md) !important;
+}
+
+.card {
+  border-radius: var(--radius-card) !important;
+}
+
+.modal-box {
+  border-radius: var(--radius-modal) !important;
+}
+
+.dropdown-content {
+  border-radius: var(--radius-md) !important;
+}
+
+.menu {
+  border-radius: var(--radius-md) !important;
+}
+
+.menu li > * {
+  border-radius: var(--radius-sm) !important;
+}
+
+.badge {
+  border-radius: var(--radius-badge) !important;
+}
+
+[data-testid="connect-wallet-button"] {
+  border-radius: var(--radius-btn) !important;
+}
+
+/* ============================================
+   TOOLTIP ALIGNMENT
+   daisyUI centres the bubble on its trigger (left: 50% + translateX(-50%)),
+   so a trigger in a narrow column pushes a 20rem bubble past the card edge.
+   These pin the bubble's start/end edge to the trigger's instead; `translate`
+   composes with `transform`, so +50% cancels the centring shift. The tail
+   stays centred on the trigger.
+   ============================================ */
+.tooltip-start[data-tip]::before,
+.tooltip-start > .tooltip-content {
+  inset-inline: 0 auto;
+  translate: 50% 0;
+}
+
+.tooltip-end[data-tip]::before,
+.tooltip-end > .tooltip-content {
+  inset-inline: auto 0;
+  translate: 50% 0;
+}
+
+/* ============================================
+   ROOT BACKGROUND
+   ============================================ */
+:root,
+[data-theme] {
+  background: var(--color-base-200);
+}
+
+/* ============================================
+   BUTTON BASE STYLES (structural only)
+   Theme-specific colors live in each theme's CSS file.
+   ============================================ */
+.btn {
+  font-weight: 600 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Button sizes */
+.btn.btn-sm {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.75rem !important;
+  min-height: 2rem !important;
+}
+
+.btn.btn-lg {
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  min-height: 3rem !important;
+}
+
+/* ============================================
+   LINK STYLES
+   ============================================ */
+.link {
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  opacity: 80%;
+}
+
+/* ============================================
+   NAVBAR STYLES
+   ============================================ */
+.navbar {
+  align-items: center !important;
+}
+
+.navbar-start,
+.navbar-end {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+/* Navbar buttons and links - sizing */
+.navbar .btn,
+.navbar .menu li a,
+.navbar .dropdown .btn,
+.navbar [data-testid="connect-wallet-button"] {
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* Navigation menu links */
+.navbar .menu-horizontal li a,
+.navbar .dropdown-content li a,
+.navbar .menu li a {
+  border: 2px solid transparent !important;
+  font-weight: 600 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.navbar .menu-horizontal li a:hover,
+.navbar .dropdown-content li a:hover,
+.navbar .menu li a:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Menu dropdown buttons */
+.navbar .menu .btn,
+.navbar .dropdown-content .btn {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* Balance display alignment */
+.navbar .flex.flex-col.items-center {
+  height: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* RainbowKit connect button — structural only */
+[data-testid="connect-wallet-button"] {
+  font-weight: 600 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ============================================
+   BADGE STYLES (structural only)
+   ============================================ */
+.badge {
+  font-weight: 500 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ============================================
+   SKELETON LOADING ANIMATION
+   ============================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================
+   CARD ENHANCEMENTS
+   ============================================ */
+.card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid var(--color-base-300) !important;
+}
+
+/* Card hover shadow removed — content panels no longer react to hover. */
+[data-theme="dark"] .card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ============================================
+   KAIROS V0 THEME OVERRIDES
+   When data-style-theme="kairos-v0" is set
+   (Aurora/v1 has its own overrides in globals.aurora.css)
+   ============================================ */
+
+/* Kairos v0: Override CSS custom properties - Light mode */
+[data-style-theme="kairos-v0"] {
+  --color-primary: #00b4d8;
+  --color-primary-content: #ffffff;
+  --color-accent: #00b4d8;
+  --color-accent-content: #ffffff;
+  --color-secondary: #f8f9fa;
+  --color-secondary-content: #212638;
+  --color-base-100: #ffffff;
+  --color-base-200: #fafafa;
+  --color-base-300: #f5f5f5;
+  --color-success: #34eeb6;
+  --color-error: #ff8863;
+  --color-warning: #ffcf72;
+  --color-info: #00b4d8;
+  --color-chart-1: #00b4d8;
+  --color-chart-2: #34eeb6;
+  --color-chart-3: #838bed;
+  --color-positive: #34eeb6;
+  --color-negative: #ff8863;
+  --color-primary-glow: rgba(0, 180, 216, 0.3);
+  --color-skeleton-base: #f0f0f0;
+  --color-skeleton-highlight: #e0e0e0;
+}
+
+/* Kairos v0: Override CSS custom properties - Dark mode */
+[data-style-theme="kairos-v0"][data-theme="dark"] {
+  --color-primary: #5decf0;
+  --color-primary-content: #000000;
+  --color-accent: #5decf0;
+  --color-accent-content: #000000;
+  --color-secondary: #374151;
+  --color-secondary-content: #f8f9fa;
+  --color-base-100: #000000;
+  --color-base-200: #0a0a0a;
+  --color-base-300: #141414;
+  --color-base-content: #f8f9fa;
+  --color-success: #34eeb6;
+  --color-error: #ff8863;
+  --color-warning: #ffcf72;
+  --color-info: #5decf0;
+  --color-chart-1: #5decf0;
+  --color-chart-2: #34eeb6;
+  --color-chart-3: #838bed;
+  --color-positive: #34eeb6;
+  --color-negative: #ff8863;
+  --color-primary-glow: rgba(93, 236, 240, 0.3);
+  --color-skeleton-base: #2a2a2a;
+  --color-skeleton-highlight: #3a3a3a;
+}
+
+/* Kairos v0: Square corners everywhere */
+[data-style-theme="kairos-v0"] .btn,
+[data-style-theme="kairos-v0"] .input,
+[data-style-theme="kairos-v0"] .select,
+[data-style-theme="kairos-v0"] .textarea,
+[data-style-theme="kairos-v0"] .input-group .input,
+[data-style-theme="kairos-v0"] .input-group .select,
+[data-style-theme="kairos-v0"] .input-group .textarea,
+[data-style-theme="kairos-v0"] .form-control .input,
+[data-style-theme="kairos-v0"] .form-control .select,
+[data-style-theme="kairos-v0"] .form-control .textarea,
+[data-style-theme="kairos-v0"] .input.input-bordered,
+[data-style-theme="kairos-v0"] .select.select-bordered,
+[data-style-theme="kairos-v0"] .textarea.textarea-bordered,
+[data-style-theme="kairos-v0"] .range,
+[data-style-theme="kairos-v0"] .tab,
+[data-style-theme="kairos-v0"] .tabs.tabs-boxed .tab,
+[data-style-theme="kairos-v0"] .card,
+[data-style-theme="kairos-v0"] .modal-box,
+[data-style-theme="kairos-v0"] .dropdown-content,
+[data-style-theme="kairos-v0"] .menu,
+[data-style-theme="kairos-v0"] .menu li > *,
+[data-style-theme="kairos-v0"] .badge,
+[data-style-theme="kairos-v0"] [data-testid="connect-wallet-button"],
+[data-style-theme="kairos-v0"] .skeleton {
+  border-radius: 0 !important;
+}
+
+[data-style-theme="kairos-v0"] .range::-webkit-slider-thumb,
+[data-style-theme="kairos-v0"] .range::-moz-range-thumb {
+  border-radius: 0 !important;
+}
+
+/* Kairos v0: Button styling - uppercase, sharp shadows */
+[data-style-theme="kairos-v0"] .btn {
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+[data-style-theme="kairos-v0"] .btn.btn-primary {
+  background: #00b4d8 !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid #00b4d8 !important;
+  color: #ffffff !important;
+}
+
+[data-style-theme="kairos-v0"] .btn.btn-primary:hover {
+  background: #0096c7 !important;
+  box-shadow:
+    0 6px 0 rgba(255, 255, 255, 0.4),
+    0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .btn.btn-primary {
+  background: #5decf0 !important;
+  border: 2px solid #5decf0 !important;
+  color: #000000 !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .btn.btn-primary:hover {
+  background: #4dd8dc !important;
+  box-shadow:
+    0 6px 0 rgba(255, 255, 255, 0.3),
+    0 12px 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-style-theme="kairos-v0"] .btn.btn-secondary {
+  background: #f8f9fa !important;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.1),
+    0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  border: 2px solid #f8f9fa !important;
+  color: #212638 !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .btn.btn-secondary {
+  background: #141414 !important;
+  box-shadow:
+    0 4px 0 #5decf0,
+    0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid #141414 !important;
+  color: #f8f9fa !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .btn.btn-secondary:hover {
+  background: #1a1a1a !important;
+  box-shadow:
+    0 6px 0 #5decf0,
+    0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Kairos v0: btn-accent styling */
+[data-style-theme="kairos-v0"] .btn.btn-accent {
+  background: #00b4d8 !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid #00b4d8 !important;
+  color: #ffffff !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .btn.btn-accent {
+  background: #5decf0 !important;
+  border: 2px solid #5decf0 !important;
+  color: #000000 !important;
+}
+
+/* Kairos v0: btn-ghost styling */
+[data-style-theme="kairos-v0"] .btn.btn-ghost {
+  border: 2px solid var(--color-base-content) !important;
+}
+
+/* Kairos v0: Badge styling - uppercase */
+[data-style-theme="kairos-v0"] .badge {
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+[data-style-theme="kairos-v0"] .badge.badge-primary {
+  background: #00b4d8 !important;
+  color: #ffffff !important;
+  border-color: #00b4d8 !important;
+  box-shadow: 0 2px 8px rgba(0, 180, 216, 0.3) !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .badge.badge-primary {
+  background: #5decf0 !important;
+  color: #000000 !important;
+  border-color: #5decf0 !important;
+}
+
+[data-style-theme="kairos-v0"] .badge.badge-secondary {
+  background: #34eeb6 !important;
+  color: #000000 !important;
+  border-color: #34eeb6 !important;
+  box-shadow: 0 2px 8px rgba(52, 238, 182, 0.3) !important;
+}
+
+/* Kairos v0: Card styling - no hover shadow increase */
+[data-style-theme="kairos-v0"] .card {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-style-theme="kairos-v0"] .card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .card {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Kairos v0: Connect wallet button */
+[data-style-theme="kairos-v0"] [data-testid="connect-wallet-button"] {
+  border: 2px solid #00b4d8 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] [data-testid="connect-wallet-button"] {
+  border: 2px solid #5decf0 !important;
+}
+
+[data-style-theme="kairos-v0"] [data-testid="connect-wallet-button"]:hover {
+  box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3) !important;
+}
+
+/* Kairos v0: Glitch title with cyan glow */
+[data-style-theme="kairos-v0"] .glitch-title {
+  text-shadow: 3px 3px 1px #00b4d8;
+}
+
+[data-style-theme="kairos-v0"][data-theme="dark"] .glitch-title {
+  text-shadow: 3px 3px 1px #5decf0;
+}
+
+/* Kairos v0: btn-success and btn-error styling */
+[data-style-theme="kairos-v0"] .btn.btn-success {
+  background: #34eeb6 !important;
+  border: 2px solid #34eeb6 !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-style-theme="kairos-v0"] .btn.btn-error {
+  background: #ff8863 !important;
+  border: 2px solid #ff8863 !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Kairos v0: Navbar menu link styling */
+[data-style-theme="kairos-v0"] .navbar .menu-horizontal li a,
+[data-style-theme="kairos-v0"] .navbar .dropdown-content li a,
+[data-style-theme="kairos-v0"] .navbar .menu li a {
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+/* ============================================
+   RATE CHART — Base / v0 styles (default)
+   ============================================ */
+
+/* Widget wrapper */
+.rate-chart-widget__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 640px) {
+  .rate-chart-widget__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.rate-chart-widget__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-base-content);
+}
+
+.rate-chart-widget__subtitle {
+  font-size: 0.875rem;
+  color: var(--color-base-content);
+  opacity: 0.5;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Phones: wrap the oracle description instead of clipping it with an ellipsis. */
+@media (max-width: 639px) {
+  .rate-chart-widget__subtitle {
+    white-space: normal;
+  }
+}
+
+.rate-chart-widget__timeframes {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.rate-chart-widget__tf-btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--color-base-300);
+  background: transparent;
+  color: var(--color-base-content);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: var(--radius-btn, 8px);
+}
+
+.rate-chart-widget__tf-btn:hover {
+  opacity: 1;
+  background: var(--color-base-200);
+}
+
+.rate-chart-widget__tf-btn--active {
+  background: var(--color-primary) !important;
+  color: white !important;
+  border-color: var(--color-primary) !important;
+  opacity: 1;
+}
+
+/* Tooltip */
+
+/* Recharts paints the tooltip wrapper in the positioned-descendant layer at
+   z-index auto, so any themed chart overlay that sets a z-index (the grid and
+   annotation layers on .rate-chart) covers the readout. Pin the wrapper above
+   the chart surface. */
+.rate-chart .recharts-tooltip-wrapper {
+  z-index: 10;
+}
+
+.rate-chart__tooltip {
+  background: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rate-chart__tooltip-time {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--color-base-content);
+  margin-bottom: 0.5rem;
+}
+
+.rate-chart__tooltip-entry {
+  font-size: 0.8125rem;
+  margin: 0.125rem 0;
+}
+
+.rate-chart__tooltip-value {
+  font-weight: 700;
+}
+
+/* Muted derivation caption under each tooltip rate row (rate + risk premium). */
+.rate-chart__tooltip-note {
+  font-size: 0.6875rem;
+  color: var(--color-base-content);
+  opacity: 0.6;
+  margin-bottom: 0.25rem;
+}
+
+/* Axis ticks */
+.rate-chart__tick {
+  font-size: 11px;
+  fill: var(--color-base-content);
+  opacity: 0.55;
+}
+
+/* Legend */
+.rate-chart__legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+}
+
+.rate-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rate-chart__legend-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rate-chart__legend-swatch--dashed {
+  width: 0.75rem;
+  height: 2px;
+  border-radius: 0;
+  background: none;
+  border-top: 2px dashed;
+}
+
+.rate-chart__legend-label {
+  color: var(--color-base-content);
+  opacity: 0.7;
+}
+
+/* Caption under the legend: names the leg the risk premium is baked into. */
+.rate-chart__legend-note {
+  margin-top: 0.375rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  color: var(--color-base-content);
+  opacity: 0.55;
+}
+
+/* Legal/document pages (Terms of Service, Privacy Policy) — Tailwind's
+   preflight strips list markers; restore them for the .kairos-terms wrapper. */
+.kairos-terms ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.kairos-terms ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+/* Honor the HTML `type` attribute, which Tailwind's preflight otherwise nullifies. */
+.kairos-terms ol[type="a"] {
+  list-style-type: lower-alpha;
+}
+
+.kairos-terms ol[type="A"] {
+  list-style-type: upper-alpha;
+}
+
+.kairos-terms ol[type="i"] {
+  list-style-type: lower-roman;
+}
+
+.kairos-terms ol[type="I"] {
+  list-style-type: upper-roman;
+}
+
+.kairos-terms li {
+  margin: 0.35rem 0;
+}
+
+/* Headings on legal/document pages — Tailwind's preflight resets heading
+   size/weight to inherit, leaving them indistinguishable from body text. */
+.kairos-terms h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.kairos-terms h2 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.kairos-terms h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ----------------------------------------------------------------
+   Fixed-rate banner schematic (components/FixedRateLoansBanner.tsx)
+   Lines draw in on load: variable segment first, then the fixed
+   segment, with a slow energy pulse flowing along the locked line.
+   Dash lengths exceed each path's length so a no-animation fallback
+   (reduced motion) still renders solid lines.
+   ---------------------------------------------------------------- */
+@keyframes frl-draw {
+  from {
+    stroke-dashoffset: 700;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes frl-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes frl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.frl-line-variable {
+  stroke-dasharray: 700;
+  animation: frl-draw 1.4s ease-out both;
+}
+
+.frl-line-fixed {
+  stroke-dasharray: 700;
+  animation: frl-draw 1s ease-out 1.1s both;
+}
+
+.frl-line-flow {
+  stroke-dasharray: 2 14;
+  stroke-linecap: round;
+  animation:
+    frl-flow 1.8s linear 2.1s infinite,
+    frl-fade 0.4s ease-out 2.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frl-line-variable,
+  .frl-line-fixed,
+  .frl-line-flow {
+    animation: none;
+  }
+
+  /* The flow overlay is purely kinetic — hide it when static. */
+  .frl-line-flow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Native (iOS-feel) foundation — phones and tablets
+   ========================================================================== */
+
+:root {
+  /* Height of MobileTabBar above the home indicator (components/MobileTabBar.tsx). */
+  --app-tabbar-h: 56px;
+  /* Distance bottom-anchored UI must keep from the bottom edge: the home indicator, plus the
+     tab bar wherever it is showing. Use it instead of hard-coded bottom offsets. */
+  --app-bottom-inset: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 1023px) {
+  :root:has(.mobile-tabbar) {
+    --app-bottom-inset: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom));
+  }
+}
+
+html {
+  /* No grey flash on tap, no font inflation on rotate. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* viewport-fit=cover lets the page draw under the notch in landscape; keep content clear of it. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Remove the double-tap-to-zoom delay on controls. */
+a,
+button,
+label,
+summary,
+select,
+[role="button"],
+[role="tab"],
+[role="switch"],
+.btn,
+.tab {
+  touch-action: manipulation;
+}
+
+/* App chrome is not text (phones/tablets; desktop keeps the header selectable). */
+@media (max-width: 1023px) {
+  .mobile-tabbar,
+  .kv1h__inner {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Dark mode: sheets sit on an elevated surface, as iOS lifts presented sheets off the page. */
+[data-theme="dark"] .bottom-sheet {
+  background-color: var(--color-base-200);
+}
+
+/* Sheet titles read as iOS navigation titles (semibold sans), not the aurora serif display face. */
+.bottom-sheet .bottom-sheet__title {
+  font-family: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.tabbar-item svg {
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Press feedback on touch screens: controls give way under the finger like UIKit buttons and
+   list rows highlight, instead of relying on hover states a touch screen never shows. */
+@media (hover: none) and (pointer: coarse) {
+  /* .btn already transitions all properties (with !important) above, so the press animates. */
+  .btn:active:not(:disabled, [disabled], .btn-disabled) {
+    transform: scale(0.97);
+  }
+  .tabbar-item:active svg {
+    transform: scale(0.86);
+  }
+  .list-row-press {
+    transition: background-color 160ms ease;
+  }
+  .list-row-press:active {
+    background-color: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .tabbar-item:active svg {
+    transform: none !important;
+  }
+}
+
+/* ── Portfolio Krystals card: crystal cluster (components/portfolio/KrystalShowcase.tsx) ── */
+.krystal-showcase {
+  overflow: visible;
+}
+.krystal-showcase__rise {
+  transform-box: view-box;
+  transform-origin: 100% 100%;
+  animation: krystal-rise 900ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+@keyframes krystal-rise {
+  from {
+    opacity: 0;
+    transform: translate(28%, 34%) scale(0.55) rotate(8deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.krystal-showcase__aura {
+  animation: krystal-aura 1.4s ease-out both;
+}
+@keyframes krystal-aura {
+  0% {
+    opacity: 0.7;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+.krystal-showcase__band {
+  animation: krystal-band 1.1s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+@keyframes krystal-band {
+  from {
+    transform: translateX(0) skewX(-18deg);
+  }
+  to {
+    transform: translateX(340px) skewX(-18deg);
+  }
+}
+.krystal-showcase__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: krystal-sparkle 900ms ease-out both;
+}
+@keyframes krystal-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-30deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(var(--s, 1)) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(calc(var(--s, 1) * 0.2)) rotate(40deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .krystal-showcase__rise,
+  .krystal-showcase__band,
+  .krystal-showcase__aura {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Rate order book (app/orderbook/_components/OrderBookCard.tsx)
+   A price row flashes when its size changes (green added, red taken
+   or cancelled), and a trade flashes as it lands, by the taker's side.
+   ---------------------------------------------------------------- */
+@keyframes ob-flash-up {
+  from {
+    background-color: color-mix(in oklab, var(--color-success) 24%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes ob-flash-down {
+  from {
+    background-color: color-mix(in oklab, var(--color-error) 24%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.ob-flash-up {
+  animation: ob-flash-up 0.8s ease-out;
+}
+
+.ob-flash-down {
+  animation: ob-flash-down 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-flash-up,
+  .ob-flash-down {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------
+   BETA STICKER (app/orderbook/_components/BetaSticker.tsx): tilted like a sticker,
+   with a sheen sweeping across the seal, then a pause, every few seconds.
+   ---------------------------------------------------------------- */
+.beta-sticker {
+  transform: rotate(12deg);
+}
+.beta-sticker__sheen {
+  animation: beta-sticker-sheen 3.6s ease-in-out infinite;
+}
+@keyframes beta-sticker-sheen {
+  0% {
+    transform: translateX(0);
+  }
+  45%,
+  100% {
+    transform: translateX(180px);
+  }
+}
+/* A card waiting beneath in the swipe stack (components/predict/SwipeDeck.tsx) would show through the theme's
+   glass card on top: cards in the stack are solid, and the sticker of one beneath stays hidden until it comes up
+   (its own overhang isn't covered by the card on top). :root lifts this past the theme's glass rule. */
+:root [role="group"][aria-roledescription="slide"] .card {
+  background: var(--color-base-200);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[aria-roledescription="slide"][aria-hidden="true"] .beta-sticker {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beta-sticker__sheen {
+    animation: none;
+    opacity: 0;
+  }
+}

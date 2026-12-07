@@ -1,0 +1,90 @@
+{
+  "_comment": "Network registry for the Risk Premium Oracle \u2014 DATA only (logic stays in config.py). Per network: chain_id, alchemy slug (archive tier), poa flag, quorum anchor confirmations, uniblock_provider (the upstream Uniblock is pinned to via ?provider= \u2014 case-sensitive, never Alchemy/QuickNode which we read directly; \"\" = Uniblock is not a quorum member on that network; an unpinned (auto-routed) endpoint is never admitted because it may proxy Alchemy/QuickNode; verify a pin with scripts/probe_uniblock_provider.py before setting it), low-balance alert threshold, EIP-1559 tip floor (min_priority_fee_gwei; set legacy_gas=true for a chain without 1559), public full-node RPC fallbacks (NOT archive \u2014 historical reads past ~128 blocks fail there by design), and `assets`: the read id per model asset (Aave reserve address / Morpho market bytes32). Which oracles run, with which model and tenors, is the per-environment schedule file (deploy/schedules.<env>.json) \u2014 see README.",
+  "networks": {
+    "mainnet": {
+      "chain_id": 1,
+      "alchemy": "eth-mainnet",
+      "uniblock_provider": "Chainstack",
+      "poa": false,
+      "min_signer_balance_eth": 0.05,
+      "confirmations": 3,
+      "public_rpcs": [
+        "https://ethereum-rpc.publicnode.com",
+        "https://eth.llamarpc.com"
+      ],
+      "assets": {
+        "usdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "cbbtc-usdc": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+        "usdt": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "wbtc-usdc": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+        "wsteth-usdc": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+      },
+      "min_priority_fee_gwei": 0.1
+    },
+    "base": {
+      "chain_id": 8453,
+      "alchemy": "base-mainnet",
+      "uniblock_provider": "",
+      "poa": true,
+      "min_signer_balance_eth": 0.01,
+      "confirmations": 10,
+      "public_rpcs": [
+        "https://mainnet.base.org",
+        "https://base-rpc.publicnode.com"
+      ],
+      "assets": {
+        "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      "min_priority_fee_gwei": 0.01
+    },
+    "sepolia": {
+      "chain_id": 11155111,
+      "alchemy": "eth-sepolia",
+      "poa": false,
+      "min_signer_balance_eth": 0.01,
+      "confirmations": 3,
+      "public_rpcs": [
+        "https://ethereum-sepolia-rpc.publicnode.com"
+      ],
+      "assets": {
+        "usdc": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8"
+      },
+      "min_priority_fee_gwei": 1.0
+    },
+    "baseSepolia": {
+      "chain_id": 84532,
+      "alchemy": "base-sepolia",
+      "poa": true,
+      "min_signer_balance_eth": 0.01,
+      "confirmations": 10,
+      "public_rpcs": [
+        "https://sepolia.base.org"
+      ],
+      "min_priority_fee_gwei": 0.01
+    },
+    "arbitrum": {
+      "chain_id": 42161,
+      "alchemy": "arb-mainnet",
+      "poa": true,
+      "min_signer_balance_eth": 0.01,
+      "confirmations": 10,
+      "public_rpcs": [
+        "https://arb1.arbitrum.io/rpc",
+        "https://arbitrum-one-rpc.publicnode.com"
+      ],
+      "min_priority_fee_gwei": 0.01
+    },
+    "optimism": {
+      "chain_id": 10,
+      "alchemy": "opt-mainnet",
+      "poa": true,
+      "min_signer_balance_eth": 0.01,
+      "confirmations": 10,
+      "public_rpcs": [
+        "https://mainnet.optimism.io",
+        "https://optimism-rpc.publicnode.com"
+      ],
+      "min_priority_fee_gwei": 0.01
+    }
+  }
+}

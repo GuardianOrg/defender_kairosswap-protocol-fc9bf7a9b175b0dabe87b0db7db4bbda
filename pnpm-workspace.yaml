@@ -1,0 +1,8 @@
+# pnpm-workspace.yaml
+packages:
+  - 'packages/*'
+  # Output of `pnpm bounty:export` (a gitignored standalone repo); not part of this workspace or its lockfile.
+  - '!packages/bounty'
+  
+# https://pnpm.io/next/settings#minimumreleaseage
+minimumReleaseAge: 1440

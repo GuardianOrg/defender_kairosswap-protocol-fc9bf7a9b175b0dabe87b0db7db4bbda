@@ -1,0 +1,10 @@
+*.env
+
+# CRE CLI build intermediates
+.cre_build_tmp.*
+.workflow-temp-*
+*.wasm
+*.wasm.br.b64
+
+# Per-run: receiver address of a fork-deployed feed
+hl-funding/config.local-fork.json

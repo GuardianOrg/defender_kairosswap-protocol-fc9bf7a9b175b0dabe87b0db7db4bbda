@@ -1,0 +1,30 @@
+# python
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# lab caches
+**/cache/**
+**/cache_archive/**
+**/data_cache/**
+
+# datakit working data — untracked by default: raw datasets are re-fetchable
+# from chain at the block range their manifest records, and the other markets
+# are exploration.
+data/**/*.parquet
+data/**/*.manifest.json
+data/**/*.csv
+
+# ...EXCEPT the calibration inputs of shipped artifacts. These are pinned
+# inputs, not working data: without them a table or parameter set in the
+# lambda cannot be reproduced from anything in this repo.
+!data/aave/mainnet/usdc/derived/panel_1h.parquet
+!data/aave/mainnet/usdc/derived/panel_1h.manifest.json
+!data/morpho/mainnet/cbbtc-usdc/derived/panel_1h.parquet
+!data/morpho/mainnet/cbbtc-usdc/derived/panel_1h.manifest.json
+# ...and the raw index/IRM history the 1d signal-engine artifact is
+# calibrated from (full refetch needs archive RPC).
+!data/aave/mainnet/usdc/raw/indices_1h.parquet
+!data/aave/mainnet/usdc/raw/indices_1h.manifest.json
+!data/aave/mainnet/usdc/raw/irm_regimes.parquet
+!data/aave/mainnet/usdc/raw/irm_regimes.manifest.json

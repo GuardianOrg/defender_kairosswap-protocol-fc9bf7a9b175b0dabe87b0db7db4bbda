@@ -1,0 +1,184 @@
+# KairosSwap
+
+> KairosSwap is an on-chain interest rate swap protocol on Ethereum mainnet. Use it to lock a fixed rate on an Aave V3 USDC or USDT loan, hedge rising or falling DeFi borrow rates, take a leveraged view on where rates go, or earn yield by providing liquidity to the swap pool. Positions are fully collateralized, settle permissionlessly, and every price is readable from on-chain view functions.
+
+This file is written for AI agents and bots. For the full protocol reference see [llms-full.txt](https://kairosswap.com/llms-full.txt).
+
+## How to connect (pick the first that fits)
+
+1. **MCP server (recommended):** `https://kairosswap.com/api/mcp`. A remote MCP server (Streamable HTTP) with nothing to install and no key. Its tools find markets, price swaps and fixed-rate Aave loans, monitor positions, and return ready-to-sign transactions to open, exit and settle them. See [MCP server](#mcp-server) below.
+2. **HTTP API:** `https://kairosswap.com/api/public/*`, described by [openapi.json](https://kairosswap.com/api/public/openapi.json). Use this if your framework speaks OpenAPI or plain HTTP rather than MCP. It returns the same numbers as the MCP tools.
+3. **Direct RPC:** call the contracts yourself with `eth_call` and signed transactions. See [Direct RPC](#direct-rpc-trustless). Use this to verify anything the other two tell you.
+
+None of these hold keys or send transactions: your own wallet signs.
+
+## Before you act
+
+- **Network:** Ethereum mainnet (chain id 1) is the live deployment. Base (8453) has test markets with test tokens only. Sepolia (11155111) is a testnet.
+- **Restrictions:** Not available to US persons, anyone located in the United States, or residents of sanctioned or restricted territories, and not to sanctioned parties. Use is subject to the [Terms](https://kairosswap.com/terms). If you act for a user, make sure they are eligible.
+- **Only use listed markets.** Market creation is permissionless, so a market existing on-chain does not make it safe. The listed set is at [/api/public/market-whitelist](https://kairosswap.com/api/public/market-whitelist) (`markets` = offer these; `retired` = never open).
+- **Risk:** A swap can lose its whole posted collateral. It is liquidated, by anyone, once the net amount the buyer owes, accrued to now, reaches the buyer's collateral. Never open a swap without slippage bounds (see "Opening a swap").
+- **Units:** Rates are WAD (1e18 = 100%) and signed (they can be negative). Amounts are in the swap token's base units (USDC and USDT have 6 decimals).
+
+## What do you want to do?
+
+### Lock a fixed rate on a new Aave loan
+Borrow USDC or USDT on Aave V3 and fix the rate in one transaction. `AaveFixedRateLoanRouter.openFixedRateLoan` supplies your collateral to Aave, borrows at Aave's variable rate, and buys a matching BUY_FIXED swap (you pay fixed, receive the Aave variable borrow rate), so the variable rate you pay Aave and receive from the swap cancel out. The swap's upfront cost comes out of the borrowed amount.
+- MCP: `list_loan_options` → `quote_fixed_rate_loan` → `build_fixed_rate_loan` (or the `loan-options`, `loan-quote` and `build-loan` endpoints).
+- App: [kairosswap.com/borrow](https://kairosswap.com/borrow)
+- Terms offered for loans: 30, 60 and 90 days (the 1-day markets are rate-signal markets, not loan products).
+
+### Fix the rate on an Aave loan you already have
+Same router, with `collateralAmount = 0`, `borrowAmount` covering only the swap's upfront cost, and `notional` = the debt to fix. Or buy a BUY_FIXED swap directly on the market matching your loan asset and term.
+- MCP: the same loan tools with `mode: "hedge"` and `amount` = the debt to fix.
+- App: [kairosswap.com/fix-rate](https://kairosswap.com/fix-rate)
+
+### Hedge against rising borrow rates
+Buy a **BUY_FIXED** swap: you pay a fixed rate and receive the floating Aave V3 borrow rate on the notional. You profit if the floating rate averages above your fixed rate over the term.
+
+### Hedge against falling rates or lock a fixed yield
+Buy a **BUY_FLOATING** swap: you receive a fixed rate (the market's `baseRate`) and pay the floating rate plus the utilization fee and risk premium. You profit if the floating rate averages below the fixed rate.
+
+### Trade a view on rates
+Same two directions, sized with leverage: notional ÷ posted collateral is set by each market's `leverageMultiplier` (1-day markets 8x, 30- and 60-day 2x, 90-day 1.75x). Gains and losses apply to the full notional.
+- App: [kairosswap.com/markets](https://kairosswap.com/markets)
+
+### Earn yield as a liquidity provider
+Supply the swap token to a market's pool (`SwapCore.supplyCollateral`) and receive shares priced mark-to-market. LPs earn utilization fees and risk premiums and take the other side of buyers' rate P&L. While a deposit's vest window runs, withdrawals are priced at no more than the share price you entered at.
+- App: [kairosswap.com/earn](https://kairosswap.com/earn), managed vaults at [kairosswap.com/vaults](https://kairosswap.com/vaults)
+
+### Find carry trades
+Borrow at a Kairos fixed rate and earn a higher yield elsewhere: [kairosswap.com/carry](https://kairosswap.com/carry).
+
+## Live markets (Ethereum mainnet)
+
+Every listed market is an Aave V3 variable-borrow-rate market, in pairs (BUY_FIXED + BUY_FLOATING):
+
+| Asset | Terms | Leverage | Early exit |
+|---|---|---|---|
+| USDC | 1d | 8x | off |
+| USDC | 30d, 60d | 2x | per market (`earlyExitAllowed`) |
+| USDC | 90d | 1.75x | per market |
+| USDT | 1d | 8x | off |
+| USDT | 30d, 60d | 2x | per market |
+| USDT | 90d | 1.75x | per market |
+
+Get the ids, live rates and capacity from `GET /api/public/markets` rather than hard-coding them.
+
+## MCP server
+
+Endpoint: `https://kairosswap.com/api/mcp` (Streamable HTTP, stateless, no key). Connect with:
+
+- **Claude Code:** `claude mcp add --transport http kairosswap https://kairosswap.com/api/mcp`
+- **Claude (claude.ai / Desktop):** Settings → Connectors → Add custom connector → `https://kairosswap.com/api/mcp`
+- **Cursor and other `mcp.json` clients:** `{ "mcpServers": { "kairosswap": { "url": "https://kairosswap.com/api/mcp" } } }`
+- **Clients that only speak stdio:** bridge it with `npx mcp-remote https://kairosswap.com/api/mcp`
+
+Tools (all read-only; none sign or send):
+
+| Tool | Use it to |
+|---|---|
+| `list_markets` | Find markets: direction, token, term, leverage, fixed rate, floating rate now, capacity. Filter by `token` or `direction`. |
+| `get_market` | Read one market's full parameters (fees, liquidation, early exit, pool). |
+| `quote_swap` | Price a notional: fixed rate, fees, exact `totalIn`, `maxLoss` / `maxGain` / `maxReturn`, warnings. No account needed. |
+| `build_open_swap` | Get the unsigned transactions for `account`: only the approvals needed (including USDT's reset), then `buySwap` with slippage bounds. The account is wallet-screened, and a quote that would revert is refused. |
+| `get_contracts` | Get contract addresses and roles (ABIs on request) for direct RPC. |
+| `get_positions` | List an account's open swaps with value, unrealized P&L, time to maturity, liquidation health and available actions. Paged: follow `nextCursor`. Pass `swapIds` if a new swap isn't indexed yet. |
+| `get_position_health` | Check one swap: state, value, collateral used by the accrued loss, cushion before liquidation, gain-cap usage. |
+| `build_early_exit` | Get the unsigned early-exit transaction with a minimum payout, simulated from the owner first. On E415 it lists `blockingSwapIds` to settle first. If the gain has reached its cap (`POOL_LIQUIDATABLE`), it returns a `liquidateSwap` transaction instead: sent by the owner, it pays out more than any exit. |
+| `build_settle` | Get the unsigned, permissionless `makePayment` transaction for matured swaps; each swap pays its own owner. |
+| `list_loan_options` | See what a fixed-rate Aave loan can be opened with: assets, terms, fixed rates, Aave's variable APR now, and accepted collateral. |
+| `quote_fixed_rate_loan` | Price a fixed-rate Aave loan: fixed rate, borrowed and received amounts, Aave health factor after, protection band. `mode: "hedge"` fixes existing Aave debt. |
+| `build_fixed_rate_loan` | Get the unsigned transactions to open it: any collateral approve and Aave credit delegation still needed, then the one-transaction router call. Wallet-screened. |
+
+Recommended flow:
+1. **Open:** `list_markets` → `quote_swap` → show the user the fixed rate, `totalIn` and `maxLoss` and get their go-ahead → `build_open_swap` → sign and send the transactions in order. Re-quote if more than about a minute passes or `buySwap` reverts with E510/E511/E513.
+2. **Monitor:** `get_positions` (or `get_position_health` for one swap). Warn the user when `risk` is `elevated` or `high`. At `liquidatable`, `liquidationSide` says which trigger fired: `buyer` means the accrued loss reached the collateral, so anyone can liquidate and the user loses it. `pool` means the gain reached its cap, so anyone can close the swap and the user is paid the capped gain.
+3. **Close:** before maturity, use `build_early_exit` where the market allows it and confirm the payout with the user. At maturity (`awaiting_settlement`), use `build_settle`.
+
+Fixed-rate loan flow: `list_loan_options` → `quote_fixed_rate_loan` with the account → show the user the fixed rate, the Aave health factor after and the protection band, and get their go-ahead → `build_fixed_rate_loan` → send the approvals, then the loan call. If approvals were pending, build again after they confirm to get a simulated call. The loan is a real Aave debt, so watch its health factor too: below 1, Aave can liquidate it independently of the swap.
+
+Wallet screening applies to opening positions only. Exits and settlement are never blocked.
+
+The tools wrap the HTTP API below, so MCP, API and app quotes always match.
+
+## Public API (no key; 60 requests/min per IP; CORS open)
+
+- `GET https://kairosswap.com/api/public/markets?chainId=1`: every listed market with direction, term, leverage, base rate, current floating rate, risk premium, available notional, pool state, an indicative all-in fixed rate, and the contract addresses.
+- `GET https://kairosswap.com/api/public/quote?marketId=0x…&notional=2500&account=0x…`: executable quote. Returns the fixed rate, fees, the exact tokens `buySwap` will pull (`totalIn`), max loss, max gain (the pool-funded gain cap) and max gross return, preflight warnings, and the transactions to send in order (any ERC-20 approvals needed, then `buySwap` with slippage bounds already filled in). With `account` it includes ready-to-sign calldata. The account is wallet-screened first (same rules as the app): a blocked wallet gets `403 ACCOUNT_BLOCKED`, and requests with `account` are limited to 10/min per IP. Omit `account` for a price-only quote. Optional: `rateSlippageBps` (default 10), `feeSlippageBps` (10), `totalInSlippageBps` (50).
+- `GET https://kairosswap.com/api/public/positions?account=0x…[&includeClosed=true][&cursor=…][&closedCursor=…][&swapIds=0x…,0x…]`: an account's open swaps with value, unrealized P&L, liquidation health and available actions. Pages of 50 open and 100 closed; follow `nextCursor`. `swapIds` bypasses the indexer.
+- `GET https://kairosswap.com/api/public/position?swapId=0x…`: one swap's state, value and health.
+- `GET https://kairosswap.com/api/public/build-exit?swapId=0x…&account=0x…[&exitSlippageBps=50]`: unsigned `exitSwapEarly` with a minimum payout, simulated from the owner. Reverts come back as 409 with the error code (E415 includes `blockingSwapIds`).
+- `GET https://kairosswap.com/api/public/build-settle?swapIds=0x…,0x…`: unsigned, permissionless `makePayment` for matured swaps; others are listed under `skipped`.
+- `GET https://kairosswap.com/api/public/loan-options`: fixed-rate Aave loan assets, terms, indicative fixed rates, Aave variable APR, and accepted collateral with LTV and liquidation threshold.
+- `GET https://kairosswap.com/api/public/loan-quote?asset=USDC&amount=10000&termDays=30[&mode=new|hedge][&collateral=ETH&collateralAmount=5][&account=0x…]`: priced loan with the protection band and, with an account (or collateral, for a new loan), the Aave health factor after. A hedge's health figures need the account, since the debt being fixed is on it.
+- `GET https://kairosswap.com/api/public/build-loan?…same…&account=0x…`: unsigned approvals (only those needed) plus `openFixedRateLoan`. Wallet-screened; 409 lists blocking warnings.
+- `GET https://kairosswap.com/api/public/contracts?chainId=1`: addresses and full JSON ABIs.
+- `GET https://kairosswap.com/api/public/openapi.json`: OpenAPI 3.1 spec.
+
+The API never signs or sends anything. Every number in it comes from the view functions below, so you can verify a quote, or skip the API entirely, over plain RPC.
+
+## Direct RPC (trustless)
+
+Contracts on Ethereum mainnet (chain id 1):
+
+| Contract | Address | Use |
+|---|---|---|
+| SwapCore | `0x8d271F5196Dd19E9C4A117ff8053285134582895` | Protocol entry point and token custody. Approve tokens to this address. |
+| Views | `0x91a42cAEB51C016465A99396aF63cAe2D5Ac8bC0` | Quotes and market views |
+| Utils | `0xa98DD284776b4eF615984a90596ef7DF58D9D17A` | `getOracleRate`, `getRiskPremiumOracleRate` |
+| SwapFormulas | `0x02761017D3BC913388D5b3F41c165Cc3F4318410` | `calculateBuyerCollateral` |
+| Admin | `0x270C1E07Bb33a57B2081012DeB9ba00b40268999` | `PROTOCOL_FEE_RATE` |
+| AaveFixedRateLoanRouter | `0x1f8651daaD4500140E083A7303d9c53240654a6C` | One-transaction fixed-rate Aave loans |
+| SwapPositionWrapper | `0xF2FB84cC6cfB178EF4c9F559A1beaaD2A698457E` | Optional ERC-721 wrapper for positions |
+
+### Quoting a swap with eth_call (what /api/public/quote does)
+1. `Views.viewMarkets([marketId])` gives the config: `rateType` (0 = BUY_FIXED, 1 = BUY_FLOATING), `swapToken`, `swapTerm` (seconds), `leverageMultiplier` (WAD), `liquidationIncentive`, `minCollateral`, `riskPremiumOracle`, `correspondingMarketId` (the paired market), `terminated`.
+2. `Views.getBaseRate(marketId)` gives the fixed base rate. Read it for the paired market too.
+3. `Views.previewUtilizationFee(marketId, notional)` gives the util fee exactly as `buySwap` charges it. Don't reimplement it: it depends on an on-chain moving average.
+4. `Utils.getRiskPremiumOracleRate(riskPremiumOracle)` gives the risk premium (0 when there is no premium oracle).
+5. BUY_FIXED only: `Views.calculateSwapRate(marketId, notional)` gives the all-in fixed rate you pay (base + util fee + premium).
+6. `SwapFormulas.calculateBuyerCollateral(notional, collateralBaseRate, utilFee, riskPremium, swapTerm, leverageMultiplier)` gives the collateral. `collateralBaseRate` is whichever of this market's and the paired market's base rate has the larger absolute value.
+7. Total pulled: `totalIn = collateral + collateral × liquidationIncentive / 1e18 + notional × Admin.PROTOCOL_FEE_RATE() × swapTerm / (31536000 × 1e18)`.
+8. Capacity: `Views.getCalculatedAvailableLiquidity(marketId)` gives the maximum notional right now.
+
+### Opening a swap
+1. `swapToken.approve(SwapCore, maxTotalIn)`, skipped if your allowance already covers it. **USDT rejects raising a non-zero allowance**: if yours is non-zero but too low, call `approve(SwapCore, 0)` first. `/api/public/quote` with `account` does this check for you and lists exactly the approvals needed.
+2. `SwapCore.buySwap(bytes32 marketId, uint256 notionalAmount, address onBehalfOf, int256 rateBound, uint256 maxMarkup, uint256 maxTotalIn)` returns `swapId`.
+   - BUY_FIXED: `rateBound = swapRate + tolerance` (caps the fixed rate you pay); `maxMarkup = 0`.
+   - BUY_FLOATING: `rateBound = baseRate − tolerance` (floors the fixed rate you receive); `maxMarkup = utilFee + riskPremium + tolerance`.
+   - `maxTotalIn = totalIn × (1 + tolerance)`. Required: collateral moves with the base rate, which `rateBound` alone does not bound.
+   - The app's defaults are 10 bps rate, 10 bps fee and 50 bps total-in (1 bps = 1e14 WAD). `type(int256).max`, `0` and `type(uint256).max` disable the three checks. Don't use them.
+
+### Managing a position
+The `get_positions`, `get_position_health`, `build_early_exit` and `build_settle` tools (and the matching API endpoints) do all of the following for you. Over raw RPC:
+- Value now: `SwapCore.getSwapNetAmount(swapId)` returns `(netAmount, netRecipient)`, with `netRecipient` 1 = buyer is owed and 0 = buyer owes. Position details: `Views.viewSwap(swapId)`.
+- Liquidation: there are two triggers. Buyer side: the accrued amount the buyer owes reaches `collateralBalance`. Pool side: the accrued amount owed to the buyer reaches `poolCollateralBacking × (1 − liquidationIncentive)`, and the swap closes paying that capped gain.
+- Early exit (if `earlyExitAllowed`): `SwapCore.exitSwapEarly([{swapId, minExitAmount}], yourAddress)`. An early-exit fee applies, and on gain-capped markets an early exit only realizes losses.
+- Maturity: `SwapCore.makePayment([swapId])` after `entryTimestamp + swapTerm`. It is permissionless and pays the buyer's wallet directly.
+- Your positions: GraphQL at `https://idx.kairosswap.com/graphql`, e.g. `{ swapss(where: { buyer: "0x…lowercase", chain: "mainnet", status: "open" }) { items { swapId marketId notionalAmount buyerCollateral swapRate baseRate entryTimestamp swapTerm status } } }`. Addresses are stored lowercase.
+
+### Errors you will see
+- `E510`, `E511`, `E513`: rate, markup or total-in moved past your bound. Re-quote and retry.
+- `E508`: notional exceeds available liquidity.
+- `E503`: notional too small (collateral below the market minimum).
+- `E423`: per-window buy budget used up. Retry later or buy less.
+- `E304`: market terminated.
+- `E415`: an expired swap must be settled first. Call `makePayment`.
+- `E610`, `E611`: oracle stale. Retry later.
+- `E206`: `onBehalfOf` hasn't authorized you.
+
+## Key pages
+
+- [Markets](https://kairosswap.com/markets): every market with live rates
+- [Market detail](https://kairosswap.com/market/{marketId}): trade one market, with rate charts
+- [Fixed-rate Aave loans](https://kairosswap.com/borrow)
+- [Fix your loan's rate](https://kairosswap.com/fix-rate)
+- [Carry trades](https://kairosswap.com/carry)
+- [Predict](https://kairosswap.com/predict): daily up-or-down rounds on Aave borrow rates
+- [Earn](https://kairosswap.com/earn) and [Vaults](https://kairosswap.com/vaults): provide liquidity
+- [Portfolio](https://kairosswap.com/portfolio): positions, P&L, collateral
+- [Swaps 101](https://kairosswap.com/learn): how Kairos works
+- [Leaderboard](https://kairosswap.com/leaderboard)
+- [Terms](https://kairosswap.com/terms)
+- [Docs](https://docs.kairosswap.com)

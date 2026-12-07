@@ -1,0 +1,22 @@
+// AUTO-GENERATED from the KairosSwap deployments. Do not edit.
+
+export const deployments = {
+  "1": {
+    "SwapCore": "0x8d271F5196Dd19E9C4A117ff8053285134582895",
+    "Views": "0x91a42cAEB51C016465A99396aF63cAe2D5Ac8bC0",
+    "SwapPositionWrapper": "0xF2FB84cC6cfB178EF4c9F559A1beaaD2A698457E",
+    "Admin": "0x270C1E07Bb33a57B2081012DeB9ba00b40268999"
+  },
+  "8453": {
+    "SwapCore": "0x43AA61834a0beBdC2023a0140aCFAb00A675EE90",
+    "Views": "0x233Df4536C38Bdc029ff54BfAC5F408A79dE95c4",
+    "SwapPositionWrapper": "0xdeD1FEE348C8793B46896F27A7D3B299FdA4a70D",
+    "Admin": "0xa41704146AA45cb89D29aE2B317ee05D4d7bbB2C"
+  },
+  "11155111": {
+    "SwapCore": "0xa85A0ceba1332986B30d33EA1A90519Ce2c1c3D2",
+    "Views": "0x181B9a99f2b2296Dd70529b5A4C8C7091C50aFF3",
+    "SwapPositionWrapper": "0x776E9aB4705B11f4a49E6E0d85F04b3016C8135e",
+    "Admin": "0xbf32BbEB3F71249e390FB1b16F0a935644aC87Ba"
+  }
+} as const;

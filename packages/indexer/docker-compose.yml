@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kairos
+      POSTGRES_USER: kairos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kairos"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  ponder:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://kairos:${POSTGRES_PASSWORD}@postgres:5432/kairos
+      DATABASE_SCHEMA: ${DATABASE_SCHEMA:-public}
+      PONDER_RPC_URL_BASE: ${PONDER_RPC_URL_BASE}
+      PONDER_RPC_URL_SEPOLIA: ${PONDER_RPC_URL_SEPOLIA}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${APP_PORT:-42069}:42069"
+
+volumes:
+  pgdata:

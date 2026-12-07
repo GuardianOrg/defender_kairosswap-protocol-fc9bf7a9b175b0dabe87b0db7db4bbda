@@ -1,0 +1,171 @@
+{
+  "address": "0xDDE346CD3DF4100E69074EAAadE54717AbB56683",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint8",
+          "name": "decimals_",
+          "type": "uint8"
+        },
+        {
+          "internalType": "string",
+          "name": "description_",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRate",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x1acd137b750e0056275a52add892f25e02494bb01bc87f8849905dd482763697",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xDDE346CD3DF4100E69074EAAadE54717AbB56683",
+    "transactionIndex": 87,
+    "gasUsed": "283902",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xc9a8e282835c463fe57fa49e32658c248917390851ce592d36ee3b1735723fff",
+    "transactionHash": "0x1acd137b750e0056275a52add892f25e02494bb01bc87f8849905dd482763697",
+    "logs": [],
+    "blockNumber": 11558924,
+    "cumulativeGasUsed": "6955714",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "1000000000000000",
+    18,
+    "Static 0.1% risk premium (Sepolia mock, Aave V3 USDC borrow)"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "19f478b8395a4e336f2e9ed0b114ed24",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"uint8\",\"name\":\"decimals_\",\"type\":\"uint8\"},{\"internalType\":\"string\",\"name\":\"description_\",\"type\":\"string\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRate\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Used to add a static spread to swap rates. Advertises `IRateOracle` and      `IOracleMetadata` via ERC-165 so it can sit downstream of an      `UpgradableRateOracle` wrapper.\",\"kind\":\"dev\",\"methods\":{\"constructor\":{\"params\":{\"decimals_\":\"The number of decimals for the rate\",\"description_\":\"Human-readable description of this oracle\",\"rate\":\"The static risk premium value (e.g., 1e15 for 0.1% in 18 decimals)\"}},\"supportsInterface(bytes4)\":{\"details\":\"See {IERC165-supportsInterface}.\"}},\"title\":\"StaticRiskPremiumOracle\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"A simple oracle that returns a fixed risk premium value\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/dev/oracles/dev/StaticRiskPremiumOracle.sol\":\"StaticRiskPremiumOracle\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /**\\n     * @dev See {IERC165-supportsInterface}.\\n     */\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/dev/oracles/dev/StaticRiskPremiumOracle.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { ERC165 } from \\\"@openzeppelin/contracts/utils/introspection/ERC165.sol\\\";\\nimport \\\"../../../interfaces/External.sol\\\";\\n\\n/**\\n * @title StaticRiskPremiumOracle\\n * @notice A simple oracle that returns a fixed risk premium value\\n * @dev Used to add a static spread to swap rates. Advertises `IRateOracle` and\\n *      `IOracleMetadata` via ERC-165 so it can sit downstream of an\\n *      `UpgradableRateOracle` wrapper.\\n */\\ncontract StaticRiskPremiumOracle is IRateOracle, ERC165 {\\n    int256 private immutable _rate;\\n    uint8 private immutable _decimals;\\n    string public description;\\n\\n    /**\\n     * @param rate The static risk premium value (e.g., 1e15 for 0.1% in 18 decimals)\\n     * @param decimals_ The number of decimals for the rate\\n     * @param description_ Human-readable description of this oracle\\n     */\\n    constructor(int256 rate, uint8 decimals_, string memory description_) {\\n        require(rate >= 0, \\\"Risk premium cannot be negative\\\");\\n        _rate = rate;\\n        _decimals = decimals_;\\n        description = description_;\\n    }\\n\\n    function getRate() external view override returns (int256, bool) {\\n        return (_rate, true);\\n    }\\n\\n    function decimals() external view override returns (uint8) {\\n        return _decimals;\\n    }\\n\\n    function setReferenceRate(int256) external pure {\\n        // Static oracle does not support rate updates\\n        // This function is required by the IRateOracle interface but does nothing\\n    }\\n\\n    /// @inheritdoc ERC165\\n    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165) returns (bool) {\\n        return interfaceId == type(IRateOracle).interfaceId\\n            || interfaceId == type(IOracleMetadata).interfaceId\\n            || super.supportsInterface(interfaceId);\\n    }\\n}\\n\",\"keccak256\":\"0x90586fe3b65ef8b962d97d117a49f453d343f81aa292b5ceb3e91547c677c760\",\"license\":\"BUSL-1.1\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting a simple/un-bumped rate\\n///         return `false` (or omit this interface, treated as `false`) and keep straight-line accrual.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x43bcd89ec81288bdbf0995d638773f938f4cb895ef9065603e562d99e00ff8c6\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c06040523461027857610561803803806100198161027c565b92833981019060608183031261027857805160208201519160ff83168303610278576040810151906001600160401b038211610278570183601f82011215610278578051906001600160401b03821161021f5761007f601f8301601f191660200161027c565b948286526020838301011161027857815f9260208093018388015e850101525f81126102335760805260a05280516001600160401b03811161021f575f54600181811c91168015610215575b602082101461020157601f8111610194575b50602091601f8211600114610136579181925f9261012b575b50508160011b915f199060031b1c1916175f555b6040516102bf90816102a28239608051816101b7015260a051816101fa0152f35b015190505f806100f6565b601f198216925f8052805f20915f5b85811061017c57508360019510610164575b505050811b015f5561010a565b01515f1960f88460031b161c191690555f8080610157565b91926020600181928685015181550194019201610145565b818111156100dd575f8052601f820160051c7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563602084106101f9575b81601f9101920160051c03905f5b8281106101ec5750506100dd565b5f828201556001016101de565b5f91506101d0565b634e487b7160e01b5f52602260045260245ffd5b90607f16906100cb565b634e487b7160e01b5f52604160045260245ffd5b60405162461bcd60e51b815260206004820152601f60248201527f5269736b207072656d69756d2063616e6e6f74206265206e65676174697665006044820152606490fd5b5f80fd5b6040519190601f01601f191682016001600160401b0381118382101761021f5760405256fe6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461021e57508063313ce567146101e1578063679aefce146101a15780637284e4161461006a57637b9146ce14610053575f80fd5b3461006657602036600319011261006657005b5f80fd5b34610066575f366003190112610066576040515f5f54908160011c60018316928315610197575b60208210841461018357818552602085019390811561016a5750600114610116575b50829003601f01601f191682019167ffffffffffffffff831181841017610102576040918391828452602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b634e487b7160e01b5f52604160045260245ffd5b90505f80527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635f905b828210610154575060209150830101836100b3565b600181602092548385890101520191019061013f565b60ff1916845250151560051b83016020019050836100b3565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610091565b34610066575f36600319011261006657604080517f0000000000000000000000000000000000000000000000000000000000000000815260016020820152f35b34610066575f36600319011261006657602060405160ff7f0000000000000000000000000000000000000000000000000000000000000000168152f35b34610066576020366003190112610066576004359063ffffffff60e01b8216809203610066576020916333cd77e760e11b8114908115610278575b8115610267575b5015158152f35b6301ffc9a760e01b14905083610260565b6343b8017160e01b8114915061025956fea2646970667358221220129e53d8cee3e6f663fcb34a8bb1e566c8c9ee0cc4e8a5f339ef94fe07b02dc664736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461021e57508063313ce567146101e1578063679aefce146101a15780637284e4161461006a57637b9146ce14610053575f80fd5b3461006657602036600319011261006657005b5f80fd5b34610066575f366003190112610066576040515f5f54908160011c60018316928315610197575b60208210841461018357818552602085019390811561016a5750600114610116575b50829003601f01601f191682019167ffffffffffffffff831181841017610102576040918391828452602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b634e487b7160e01b5f52604160045260245ffd5b90505f80527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635f905b828210610154575060209150830101836100b3565b600181602092548385890101520191019061013f565b60ff1916845250151560051b83016020019050836100b3565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610091565b34610066575f36600319011261006657604080517f0000000000000000000000000000000000000000000000000000000000000000815260016020820152f35b34610066575f36600319011261006657602060405160ff7f0000000000000000000000000000000000000000000000000000000000000000168152f35b34610066576020366003190112610066576004359063ffffffff60e01b8216809203610066576020916333cd77e760e11b8114908115610278575b8115610267575b5015158152f35b6301ffc9a760e01b14905083610260565b6343b8017160e01b8114915061025956fea2646970667358221220129e53d8cee3e6f663fcb34a8bb1e566c8c9ee0cc4e8a5f339ef94fe07b02dc664736f6c63430008220033",
+  "devdoc": {
+    "details": "Used to add a static spread to swap rates. Advertises `IRateOracle` and      `IOracleMetadata` via ERC-165 so it can sit downstream of an      `UpgradableRateOracle` wrapper.",
+    "kind": "dev",
+    "methods": {
+      "constructor": {
+        "params": {
+          "decimals_": "The number of decimals for the rate",
+          "description_": "Human-readable description of this oracle",
+          "rate": "The static risk premium value (e.g., 1e15 for 0.1% in 18 decimals)"
+        }
+      },
+      "supportsInterface(bytes4)": {
+        "details": "See {IERC165-supportsInterface}."
+      }
+    },
+    "title": "StaticRiskPremiumOracle",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "A simple oracle that returns a fixed risk premium value",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 24517,
+        "contract": "contracts/dev/oracles/dev/StaticRiskPremiumOracle.sol:StaticRiskPremiumOracle",
+        "label": "description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      }
+    ],
+    "types": {
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

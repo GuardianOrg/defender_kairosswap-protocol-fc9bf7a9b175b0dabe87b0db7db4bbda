@@ -1,0 +1,223 @@
+{
+  "address": "0xb41076315A9EdD46Cceeb1b30FDa8fDA5F32358b",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_pool",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "_description",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "_borrowToken",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "borrowToken",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRate",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getTotalBorrow",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pool",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "newRate",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x7ce10a963ed05426075397ed0c466d831279e8bf5da8ff2a4456971ef58fc577",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xb41076315A9EdD46Cceeb1b30FDa8fDA5F32358b",
+    "transactionIndex": 85,
+    "gasUsed": "432482",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x33aef2a9b00ac55b01a705070816b202238ce396643d3768bf0006e33b86cf74",
+    "transactionHash": "0x7ce10a963ed05426075397ed0c466d831279e8bf5da8ff2a4456971ef58fc577",
+    "logs": [],
+    "blockNumber": 11558758,
+    "cumulativeGasUsed": "11832352",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x3e9708d80f7B3e43118013075F7e95CE3AB31F31",
+    "AAVE USDC Borrow APR",
+    "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8"
+  ],
+  "numDeployments": 6,
+  "solcInputHash": "19f478b8395a4e336f2e9ed0b114ed24",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_pool\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"_description\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"_borrowToken\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"borrowToken\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRate\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getTotalBorrow\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"latestRoundData\",\"outputs\":[{\"internalType\":\"uint80\",\"name\":\"roundId\",\"type\":\"uint80\"},{\"internalType\":\"int256\",\"name\":\"answer\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"startedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"updatedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint80\",\"name\":\"answeredInRound\",\"type\":\"uint80\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pool\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"newRate\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/dev/oracles/dev/ReferenceRate/ReferenceRateAave.sol\":\"ReferenceRateAave\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/dev/oracles/dev/ReferenceRate/AbstractReferenceRate.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { IRateOracle } from \\\"../../../../interfaces/External.sol\\\";\\n\\nabstract contract AbstractReferenceRate is IRateOracle {\\n    string public description;\\n    address public pool;\\n\\n    constructor(address _pool, string memory _description) {\\n        require(_pool != address(0), \\\"Pool is not set\\\");\\n        description = _description;\\n        pool = _pool;\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 18;\\n    }\\n\\n    function latestRoundData()\\n        public\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)\\n    {\\n        // Chainlink-compatible surface: fail closed when the underlying source does not\\n        // exist, rather than reporting a fresh-timestamped phantom 0 that a Chainlink-style\\n        // consumer cannot tell apart from a genuine live 0% rate. Core protocol accounting\\n        // reads validity through getRate() (which never routes here); this guard protects\\n        // any external integrator that only reads latestRoundData().\\n        (uint256 rate, bool isValid) = _getRate(pool);\\n        require(isValid, \\\"Reference source not valid\\\");\\n        return (0, int256(rate), block.timestamp, block.timestamp, 0);\\n    }\\n\\n    /// @dev Returns the source rate and whether the underlying source is a real,\\n    ///      created market/reserve. A child MUST return isValid=false (rather than a\\n    ///      phantom 0 rate) when the source does not exist, so getRate() can fail closed.\\n    function _getRate(address pool) internal view virtual returns (uint256 rate, bool isValid);\\n\\n    function getTotalBorrow() external view virtual returns (uint256);\\n\\n    function getRate() external view virtual returns (int256 rate, bool isValid) {\\n        (uint256 r, bool ok) = _getRate(pool);\\n        return (int256(r), ok);\\n    }\\n\\n    function setReferenceRate(int256 newRate) external virtual {\\n        // Default implementation does nothing - can be overridden by child contracts\\n        // This is required by the IRateOracle interface\\n    }\\n}\\n\",\"keccak256\":\"0xbff93448a420cb54809d60c7cb90159e179cada219bf7b96fd1d2f517e83dd1a\",\"license\":\"BUSL-1.1\"},\"contracts/dev/oracles/dev/ReferenceRate/ReferenceRateAave.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { AbstractReferenceRate } from \\\"./AbstractReferenceRate.sol\\\";\\n\\n// Interface for Aave V3 Protocol Data Provider\\ninterface IAaveProtocolDataProvider {\\n    function getReserveData(\\n        address asset\\n    )\\n        external\\n        view\\n        returns (\\n            uint256, // configuration (unnamed)\\n            uint256 accruedToTreasuryScaled,\\n            uint256 totalAToken,\\n            uint256, // totalStableDebt (unnamed)\\n            uint256 totalVariableDebt,\\n            uint256 liquidityRate,\\n            uint256 variableBorrowRate, // This is what we want!\\n            uint256, // stableBorrowRate (unnamed)\\n            uint256, // averageStableRate (unnamed)\\n            uint256 liquidityIndex,\\n            uint256 variableBorrowIndex,\\n            uint40 lastUpdateTimestamp\\n        );\\n}\\n\\ncontract ReferenceRateAave is AbstractReferenceRate {\\n    address public immutable borrowToken;\\n\\n    constructor(\\n        address _pool,\\n        string memory _description,\\n        address _borrowToken\\n    ) AbstractReferenceRate(_pool, _description) {\\n        require(_borrowToken != address(0), \\\"Borrow token is not set\\\");\\n        borrowToken = _borrowToken;\\n    }\\n\\n    function _getRate(address pool) internal view override returns (uint256 rate, bool isValid) {\\n        require(pool != address(0), \\\"Pool is not set\\\");\\n\\n        // Call Aave Protocol Data Provider\\n        IAaveProtocolDataProvider aaveDataProvider = IAaveProtocolDataProvider(pool);\\n\\n        // We want variableBorrowRate (index 6) and liquidityIndex (index 9). An\\n        // unconfigured reserve returns all-zero data; Aave seeds liquidityIndex to\\n        // RAY at reserve init and it is never 0 afterwards, so it is the reliable\\n        // \\\"reserve exists\\\" signal (more so than lastUpdateTimestamp, which is 0\\n        // until the reserve's first interaction).\\n        (, , , , , , uint256 variableBorrowRate, , , uint256 liquidityIndex, , ) = aaveDataProvider.getReserveData(\\n            borrowToken\\n        );\\n\\n        // Fail closed on an unconfigured reserve rather than reporting a phantom 0% rate.\\n        if (liquidityIndex == 0) {\\n            return (0, false);\\n        }\\n\\n        // Convert the rate from ray (1e27) to WAD (1e18)\\n        uint256 rateInWad = (variableBorrowRate * 1e18) / 1e27;\\n        return (rateInWad, true);\\n    }\\n\\n    function getTotalBorrow() external view override returns (uint256) {\\n        require(pool != address(0), \\\"Pool is not set\\\");\\n\\n        // Call Aave Protocol Data Provider\\n        IAaveProtocolDataProvider aaveDataProvider = IAaveProtocolDataProvider(pool);\\n        (, , , uint256 totalStableDebt, uint256 totalVariableDebt, , , , , , , ) = aaveDataProvider.getReserveData(\\n            borrowToken\\n        );\\n        return totalStableDebt + totalVariableDebt;\\n    }\\n}\\n\",\"keccak256\":\"0x645d224ed8aa23889fa23938d570fe5db3335a0549ddc3c78729bf267549c0b8\",\"license\":\"BUSL-1.1\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting a simple/un-bumped rate\\n///         return `false` (or omit this interface, treated as `false`) and keep straight-line accrual.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x43bcd89ec81288bdbf0995d638773f938f4cb895ef9065603e562d99e00ff8c6\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60a0604052346102e5576108f180380380610019816102e9565b9283398101906060818303126102e5576100328161030e565b60208201519091906001600160401b0381116102e557810183601f820112156102e5578051916001600160401b03831161029a57610079601f8401601f19166020016102e9565b94838652602084840101116102e5575f6020846100a3958260409601838a015e870101520161030e565b906001600160a01b031680156102ae5782516001600160401b03811161029a575f54600181811c91168015610290575b602082101461027c57601f811161020f575b506020601f82116001146101ae57819293945f926101a3575b50508160011b915f199060031b1c1916175f555b600180546001600160a01b0319169190911790556001600160a01b0381161561015e576080526040516105ce908161032382396080518181816101470152818161037401526104e40152f35b60405162461bcd60e51b815260206004820152601760248201527f426f72726f7720746f6b656e206973206e6f74207365740000000000000000006044820152606490fd5b015190505f806100fe565b601f198216905f8052805f20915f5b8181106101f7575095836001959697106101df575b505050811b015f55610112565b01515f1960f88460031b161c191690555f80806101d2565b9192602060018192868b0151815501940192016101bd565b818111156100e5575f8052601f820160051c7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e56360208410610274575b81601f9101920160051c03905f5b8281106102675750506100e5565b5f82820155600101610259565b5f915061024b565b634e487b7160e01b5f52602260045260245ffd5b90607f16906100d3565b634e487b7160e01b5f52604160045260245ffd5b60405162461bcd60e51b815260206004820152600f60248201526e141bdbdb081a5cc81b9bdd081cd95d608a1b6044820152606490fd5b5f80fd5b6040519190601f01601f191682016001600160401b0381118382101761029a57604052565b51906001600160a01b03821682036102e55756fe6080806040526004361015610012575f80fd5b5f3560e01c90816316f0115b146103be57508063313ce567146103a3578063456dc17a1461035f578063679aefce146103295780637284e4161461020f5780637b9146ce146101fc578063e37f8a7e1461010a5763feaf968c14610074575f80fd5b34610106575f36600319011261010657600154610099906001600160a01b03166104ba565b156100c15760a090604051905f825260208201524260408201524260608201525f6080820152f35b60405162461bcd60e51b815260206004820152601a60248201527f5265666572656e636520736f75726365206e6f742076616c69640000000000006044820152606490fd5b5f80fd5b34610106575f36600319011261010657600154602490610180906001600160a01b0316610138811515610417565b6040516335ea6a7560e01b81527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316600482015292839182905afa80156101f1575f915f916101b3575b50810180911161019f57602090604051908152f35b634e487b7160e01b5f52601160045260245ffd5b90506101d791506101803d81116101ea575b6101cf81836103e1565b810190610455565b505050505050509350915050908261018a565b503d6101c5565b6040513d5f823e3d90fd5b3461010657602036600319011261010657005b34610106575f366003190112610106576040515f905f54918260011c6001841693841561031f575b60208210851461030b5781845260208401949081156102f05750600114610294575b50906102698160409303826103e1565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b5f8080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563939250905b8082106102d657509091508101602001610269610259565b9192600181602092548385880101520191019092916102be565b60ff1916855250151560051b82016020019050610269610259565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610237565b34610106575f36600319011261010657600154604090610351906001600160a01b03166104ba565b825191825215156020820152f35b34610106575f366003190112610106576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610106575f36600319011261010657602060405160128152f35b34610106575f366003190112610106576001546001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761040357604052565b634e487b7160e01b5f52604160045260245ffd5b1561041e57565b60405162461bcd60e51b815260206004820152600f60248201526e141bdbdb081a5cc81b9bdd081cd95d608a1b6044820152606490fd5b9190826101809103126101065781519160208101519160408201519160608101519160808201519160a08101519160c08201519160e081015191610100820151916101208101519161016061014083015192015164ffffffffff811681036101065790565b602490610180906001600160a01b03166104d5811515610417565b6040516335ea6a7560e01b81527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316600482015292839182905afa80156101f1575f915f9161056a575b501561056357670de0b6b3a7640000810290808204670de0b6b3a7640000149015171561019f576b033b2e3c9fd0803ce8000000900490600190565b505f905f90565b905061058591506101803d81116101ea576101cf81836103e1565b505098505050945050505050905f61052756fea2646970667358221220e453926e795db9d85233a9342a4ec6d36c48ca5d10067c5910e6d91bf183729064736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816316f0115b146103be57508063313ce567146103a3578063456dc17a1461035f578063679aefce146103295780637284e4161461020f5780637b9146ce146101fc578063e37f8a7e1461010a5763feaf968c14610074575f80fd5b34610106575f36600319011261010657600154610099906001600160a01b03166104ba565b156100c15760a090604051905f825260208201524260408201524260608201525f6080820152f35b60405162461bcd60e51b815260206004820152601a60248201527f5265666572656e636520736f75726365206e6f742076616c69640000000000006044820152606490fd5b5f80fd5b34610106575f36600319011261010657600154602490610180906001600160a01b0316610138811515610417565b6040516335ea6a7560e01b81527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316600482015292839182905afa80156101f1575f915f916101b3575b50810180911161019f57602090604051908152f35b634e487b7160e01b5f52601160045260245ffd5b90506101d791506101803d81116101ea575b6101cf81836103e1565b810190610455565b505050505050509350915050908261018a565b503d6101c5565b6040513d5f823e3d90fd5b3461010657602036600319011261010657005b34610106575f366003190112610106576040515f905f54918260011c6001841693841561031f575b60208210851461030b5781845260208401949081156102f05750600114610294575b50906102698160409303826103e1565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b5f8080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563939250905b8082106102d657509091508101602001610269610259565b9192600181602092548385880101520191019092916102be565b60ff1916855250151560051b82016020019050610269610259565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610237565b34610106575f36600319011261010657600154604090610351906001600160a01b03166104ba565b825191825215156020820152f35b34610106575f366003190112610106576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610106575f36600319011261010657602060405160128152f35b34610106575f366003190112610106576001546001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761040357604052565b634e487b7160e01b5f52604160045260245ffd5b1561041e57565b60405162461bcd60e51b815260206004820152600f60248201526e141bdbdb081a5cc81b9bdd081cd95d608a1b6044820152606490fd5b9190826101809103126101065781519160208101519160408201519160608101519160808201519160a08101519160c08201519160e081015191610100820151916101208101519161016061014083015192015164ffffffffff811681036101065790565b602490610180906001600160a01b03166104d5811515610417565b6040516335ea6a7560e01b81527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316600482015292839182905afa80156101f1575f915f9161056a575b501561056357670de0b6b3a7640000810290808204670de0b6b3a7640000149015171561019f576b033b2e3c9fd0803ce8000000900490600190565b505f905f90565b905061058591506101803d81116101ea576101cf81836103e1565b505098505050945050505050905f61052756fea2646970667358221220e453926e795db9d85233a9342a4ec6d36c48ca5d10067c5910e6d91bf183729064736f6c63430008220033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 23880,
+        "contract": "contracts/dev/oracles/dev/ReferenceRate/ReferenceRateAave.sol:ReferenceRateAave",
+        "label": "description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      },
+      {
+        "astId": 23882,
+        "contract": "contracts/dev/oracles/dev/ReferenceRate/ReferenceRateAave.sol:ReferenceRateAave",
+        "label": "pool",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

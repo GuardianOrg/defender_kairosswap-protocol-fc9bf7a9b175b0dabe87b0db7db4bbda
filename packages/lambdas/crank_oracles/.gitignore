@@ -1,0 +1,5 @@
+dist/
+.env
+.yarn/
+
+lambda-deployment.zip

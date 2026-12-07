@@ -1,0 +1,12 @@
+{
+  "mode": "production",
+  "schedule": "30 0-10,15,20,30,45 * * * *",
+  "infoUrl": "https://api.hyperliquid.xyz/info",
+  "coin": "BTC",
+  "lookbackHours": 24,
+  "skipAfterHours": 6,
+  "maxAbsHourlyRate": "0.04",
+  "chainSelectorName": "ethereum-mainnet-base-1",
+  "receiver": "0x037c26656c63008EfdF18712E284BeD95fd31014",
+  "gasLimit": "8000000"
+}

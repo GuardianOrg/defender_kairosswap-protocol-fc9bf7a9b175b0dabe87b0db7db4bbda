@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090E" />
+    <title>Kairos · Offline</title>
+    <!-- Served by the service worker when a navigation fails, so it must be fully self-contained:
+         no app CSS, fonts or scripts are available offline. Colours mirror the aurora dark theme. -->
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+        background: #08090e;
+        color: #e8e9ee;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 320px;
+      }
+      svg {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+      p {
+        font-size: 15px;
+        line-height: 1.5;
+        color: #9a9cab;
+        margin: 0 0 28px;
+      }
+      button {
+        min-height: 48px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #00ffc8, #00d4ff);
+        color: #08090e;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 2px solid #00d4ff;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00ffc8" />
+            <stop offset="100%" stop-color="#00d4ff" />
+          </linearGradient>
+        </defs>
+        <path d="M 30 15 L 70 15 L 50 50 L 70 85 L 30 85 L 50 50 Z" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round" />
+        <path d="M 35 20 L 65 20 L 50 35 Z" fill="url(#g)" opacity="0.7" />
+        <line x1="50" y1="35" x2="50" y2="65" stroke="url(#g)" stroke-width="4" />
+        <path d="M 50 65 L 40 80 L 60 80 Z" fill="url(#g)" opacity="0.9" />
+      </svg>
+      <h1>You're offline</h1>
+      <p>Kairos needs a connection to load live rates and your positions. Check your connection and try again.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

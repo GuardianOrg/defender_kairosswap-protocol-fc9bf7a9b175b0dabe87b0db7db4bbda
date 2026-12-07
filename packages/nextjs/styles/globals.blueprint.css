@@ -1,0 +1,2490 @@
+/* ================================================================
+   BLUEPRINT HERO STYLES (kairos-hero-v11)
+   Architectural blueprint aesthetic. Blue background, white lines,
+   technical annotations, dimension markers, grid overlay.
+   Font: Azeret Mono
+   ================================================================ */
+
+@keyframes kh11-fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== DARK TOKENS (blueprint blue) ===== */
+.kairos-hero-v11 {
+  --kh11-bg: #0b1a3a;
+  --kh11-text: rgba(180, 210, 255, 0.85);
+  --kh11-text-bright: rgba(200, 230, 255, 0.95);
+  --kh11-text-dim: rgba(140, 170, 220, 0.45);
+  --kh11-text-muted: rgba(100, 140, 200, 0.25);
+  --kh11-line: rgba(140, 180, 240, 0.15);
+  --kh11-line-bright: rgba(140, 180, 240, 0.35);
+  --kh11-accent: #5ac8fa;
+  --kh11-accent-dim: rgba(90, 200, 250, 0.1);
+  --kh11-green: #4ae68c;
+  --kh11-yellow: #ffd666;
+  --kh11-grid-line: rgba(140, 180, 240, 0.06);
+  --kh11-corner: rgba(140, 180, 240, 0.2);
+  --kh11-card-bg: rgba(11, 26, 58, 0.5);
+  --kh11-card-border: var(--kh11-line);
+  --kh11-btn-primary-bg: var(--kh11-accent);
+  --kh11-btn-primary-text: #0b1a3a;
+  --kh11-btn-secondary-bg: transparent;
+  --kh11-btn-secondary-border: var(--kh11-line-bright);
+  --kh11-btn-secondary-text: var(--kh11-text);
+  --kh11-titleblock-bg: rgba(11, 26, 58, 0.8);
+  --kh11-titleblock-border: var(--kh11-line-bright);
+  --kh11-titleblock-label: var(--kh11-text-dim);
+  --kh11-titleblock-val: var(--kh11-text-bright);
+  --kh11-nav-border: var(--kh11-line);
+  --kh11-footer-border: var(--kh11-line);
+  --kh11-footer-text: var(--kh11-text-dim);
+}
+
+/* ===== LIGHT TOKENS ===== */
+[data-theme="light"] .kairos-hero-v11 {
+  --kh11-bg: #eef2f8;
+  --kh11-text: rgba(20, 40, 80, 0.75);
+  --kh11-text-bright: rgba(10, 25, 60, 0.9);
+  --kh11-text-dim: rgba(40, 70, 130, 0.35);
+  --kh11-text-muted: rgba(60, 90, 150, 0.18);
+  --kh11-line: rgba(20, 50, 100, 0.08);
+  --kh11-line-bright: rgba(20, 50, 100, 0.18);
+  --kh11-accent: #1a6aca;
+  --kh11-accent-dim: rgba(26, 106, 202, 0.06);
+  --kh11-green: #2a9a5a;
+  --kh11-yellow: #b88a20;
+  --kh11-grid-line: rgba(20, 50, 100, 0.04);
+  --kh11-corner: rgba(20, 50, 100, 0.12);
+  --kh11-card-bg: rgba(255, 255, 255, 0.5);
+  --kh11-card-border: var(--kh11-line);
+  --kh11-btn-primary-bg: var(--kh11-accent);
+  --kh11-btn-primary-text: #fff;
+  --kh11-btn-secondary-bg: transparent;
+  --kh11-btn-secondary-border: var(--kh11-line-bright);
+  --kh11-btn-secondary-text: var(--kh11-text);
+  --kh11-titleblock-bg: rgba(255, 255, 255, 0.6);
+  --kh11-titleblock-border: var(--kh11-line-bright);
+  --kh11-titleblock-label: var(--kh11-text-dim);
+  --kh11-titleblock-val: var(--kh11-text-bright);
+  --kh11-nav-border: var(--kh11-line);
+  --kh11-footer-border: var(--kh11-line);
+  --kh11-footer-text: var(--kh11-text-dim);
+}
+
+/* ===== ROOT ===== */
+.kairos-hero-v11 {
+  position: relative;
+  min-height: 100vh;
+  background: var(--kh11-bg);
+  color: var(--kh11-text);
+  font-family: "Azeret Mono", "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    background 0.5s,
+    color 0.5s;
+}
+.kairos-hero-v11 *,
+.kairos-hero-v11 *::before,
+.kairos-hero-v11 *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.kairos-hero-v11 .kh11-anim {
+  animation: kh11-fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== GRID ===== */
+.kairos-hero-v11 .kh11-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(0deg, var(--kh11-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--kh11-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== CORNERS ===== */
+.kairos-hero-v11 .kh11-corner {
+  position: absolute;
+  z-index: 1;
+  font-size: 24px;
+  color: var(--kh11-corner);
+  line-height: 1;
+}
+.kairos-hero-v11 .kh11-corner--tl {
+  top: 12px;
+  left: 12px;
+}
+.kairos-hero-v11 .kh11-corner--tr {
+  top: 12px;
+  right: 12px;
+}
+.kairos-hero-v11 .kh11-corner--bl {
+  bottom: 12px;
+  left: 12px;
+}
+.kairos-hero-v11 .kh11-corner--br {
+  bottom: 12px;
+  right: 12px;
+}
+
+/* ===== TITLE BLOCK ===== */
+.kairos-hero-v11 .kh11-titleblock {
+  position: absolute;
+  bottom: 48px;
+  right: 48px;
+  z-index: 5;
+  background: var(--kh11-titleblock-bg);
+  border: 1px solid var(--kh11-titleblock-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 2px;
+}
+.kairos-hero-v11 .kh11-titleblock__row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-bottom: 1px solid var(--kh11-line);
+  font-size: 10px;
+}
+.kairos-hero-v11 .kh11-titleblock__row:last-child {
+  border-bottom: none;
+}
+.kairos-hero-v11 .kh11-titleblock__label {
+  padding: 5px 8px;
+  color: var(--kh11-titleblock-label);
+  border-right: 1px solid var(--kh11-line);
+  letter-spacing: 0.06em;
+}
+.kairos-hero-v11 .kh11-titleblock__val {
+  padding: 5px 12px;
+  color: var(--kh11-titleblock-val);
+  font-weight: 500;
+}
+
+/* ===== PERPETUAL MOTION ILLUSTRATION ===== */
+.kairos-hero-v11 .kh11-perp {
+  position: absolute;
+  right: 48px;
+  top: 32px;
+  width: 55%;
+  max-width: 650px;
+  height: auto;
+  color: var(--kh11-text-bright);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-theme="light"] .kairos-hero-v11 .kh11-perp {
+  color: var(--kh11-accent);
+  opacity: 0.4;
+}
+@media (max-width: 1024px) {
+  .kairos-hero-v11 .kh11-perp {
+    width: 45%;
+    opacity: 0.3;
+    right: -10px;
+  }
+}
+@media (max-width: 767px) {
+  .kairos-hero-v11 .kh11-perp {
+    display: none;
+  }
+}
+
+/* ===== HERO ===== */
+.kairos-hero-v11 .kh11-hero {
+  position: relative;
+  z-index: 5;
+  padding: 56px 48px 0;
+  max-width: 800px;
+}
+.kairos-hero-v11 .kh11-annotation {
+  font-size: 10px;
+  color: var(--kh11-text-dim);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.kairos-hero-v11 .kh11-annotation__line {
+  width: 24px;
+  height: 1px;
+  background: var(--kh11-line-bright);
+}
+.kairos-hero-v11 .kh11-h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--kh11-text-bright);
+  margin-bottom: 16px;
+}
+.kairos-hero-v11 .kh11-h1__accent {
+  color: var(--kh11-accent);
+}
+
+/* ===== DIMENSION LINE ===== */
+.kairos-hero-v11 .kh11-dimension {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--kh11-text-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+.kairos-hero-v11 .kh11-dimension__line {
+  flex: 0 0 24px;
+  height: 1px;
+  background: var(--kh11-line-bright);
+}
+.kairos-hero-v11 .kh11-dimension__end {
+  color: var(--kh11-line-bright);
+}
+
+.kairos-hero-v11 .kh11-sub {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--kh11-text-dim);
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+/* ===== BUTTONS ===== */
+.kairos-hero-v11 .kh11-btn-row {
+  display: flex;
+  gap: 10px;
+}
+.kairos-hero-v11 .kh11-btn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 14px 32px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+.kairos-hero-v11 .kh11-btn--primary {
+  background: var(--kh11-btn-primary-bg);
+  color: var(--kh11-btn-primary-text);
+  border: none;
+}
+.kairos-hero-v11 .kh11-btn--primary:hover {
+  opacity: 0.85;
+}
+.kairos-hero-v11 .kh11-btn--secondary {
+  background: var(--kh11-btn-secondary-bg);
+  border: 1px solid var(--kh11-btn-secondary-border);
+  color: var(--kh11-btn-secondary-text);
+}
+.kairos-hero-v11 .kh11-btn--secondary:hover {
+  border-color: var(--kh11-accent);
+  color: var(--kh11-accent);
+}
+
+/* ===== SECTION HEAD ===== */
+.kairos-hero-v11 .kh11-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--kh11-text-dim);
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+.kairos-hero-v11 .kh11-section-head__line {
+  flex: 1;
+  height: 1px;
+  background: var(--kh11-line);
+}
+
+/* ===== SPECS ===== */
+.kairos-hero-v11 .kh11-specs {
+  position: relative;
+  z-index: 5;
+  padding: 40px 48px 0;
+}
+.kairos-hero-v11 .kh11-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--kh11-line);
+  border: 1px solid var(--kh11-line);
+}
+.kairos-hero-v11 .kh11-spec {
+  padding: 16px;
+  background: var(--kh11-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kairos-hero-v11 .kh11-spec__id {
+  font-size: 9px;
+  color: var(--kh11-text-muted);
+  letter-spacing: 0.08em;
+}
+.kairos-hero-v11 .kh11-spec__val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--kh11-accent);
+  letter-spacing: -0.02em;
+}
+.kairos-hero-v11 .kh11-spec__label {
+  font-size: 10px;
+  color: var(--kh11-text-dim);
+}
+.kairos-hero-v11 .kh11-spec__unit {
+  font-size: 9px;
+  color: var(--kh11-text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ===== MODULES TABLE ===== */
+.kairos-hero-v11 .kh11-modules {
+  position: relative;
+  z-index: 5;
+  padding: 32px 48px 0;
+}
+.kairos-hero-v11 .kh11-modules-table {
+  border: 1px solid var(--kh11-line);
+  background: var(--kh11-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.kairos-hero-v11 .kh11-modules__head {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--kh11-accent-dim);
+  border-bottom: 1px solid var(--kh11-line);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--kh11-text-dim);
+  letter-spacing: 0.1em;
+}
+.kairos-hero-v11 .kh11-modules__row {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 12px 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--kh11-line);
+  font-size: 12px;
+  transition: background 0.15s;
+}
+.kairos-hero-v11 .kh11-modules__row:last-child {
+  border-bottom: none;
+}
+.kairos-hero-v11 .kh11-modules__row:hover {
+  background: var(--kh11-accent-dim);
+}
+.kairos-hero-v11 .kh11-modules__code {
+  font-size: 10px;
+  color: var(--kh11-text-dim);
+}
+.kairos-hero-v11 .kh11-modules__name {
+  font-weight: 600;
+  color: var(--kh11-text-bright);
+}
+.kairos-hero-v11 .kh11-modules__fixed {
+  color: var(--kh11-accent);
+  font-weight: 600;
+}
+.kairos-hero-v11 .kh11-modules__status {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--kh11-green);
+  letter-spacing: 0.04em;
+}
+.kairos-hero-v11 .kh11-modules__status--new {
+  color: var(--kh11-yellow);
+}
+
+/* ===== BACKERS ===== */
+.kairos-hero-v11 .kh11-backers {
+  position: relative;
+  z-index: 5;
+  padding: 24px 48px 0;
+}
+.kairos-hero-v11 .kh11-backers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--kh11-line);
+  border: 1px solid var(--kh11-line);
+}
+.kairos-hero-v11 .kh11-backer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 16px;
+  background: var(--kh11-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.kairos-hero-v11 a.kh11-backer:hover {
+  background: var(--kh11-accent-dim);
+}
+.kairos-hero-v11 .kh11-backer__logo {
+  height: 25px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+.kairos-hero-v11 .kh11-backer__logo--lg {
+  height: 35px;
+}
+[data-theme="light"] .kairos-hero-v11 .kh11-backer__logo {
+  filter: brightness(0);
+}
+.kairos-hero-v11 a.kh11-backer:hover .kh11-backer__logo {
+  opacity: 1;
+}
+.kairos-hero-v11 .kh11-backer__name {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kh11-text-dim);
+}
+.kairos-hero-v11 .kh11-backer--placeholder {
+  opacity: 0.4;
+}
+.kairos-hero-v11 .kh11-backer__logo-placeholder {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--kh11-line-bright);
+  font-size: 12px;
+  color: var(--kh11-text-muted);
+}
+
+/* ===== FOOTER ===== */
+.kairos-hero-v11 .kh11-footer {
+  position: relative;
+  z-index: 5;
+  padding: 20px 48px;
+  border-top: 1px solid var(--kh11-footer-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kh11-footer-text);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.kairos-hero-v11 .kh11-footer__link {
+  color: var(--kh11-accent);
+  opacity: 0.5;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.kairos-hero-v11 .kh11-footer__link:hover {
+  opacity: 1;
+}
+
+/* ========================================================================
+   BLUEPRINT HEADER — .bph-* namespace
+   Technical nav bar with scan line, drawing-style hover underlines,
+   active-state dot indicator, corner brackets on mobile menu.
+   ======================================================================== */
+
+/* ---- Keyframes ---- */
+@keyframes bph-scanline {
+  0%   { left: -20%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+@keyframes bph-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes bph-draw-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ---- Header shell ---- */
+.bph {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  font-family: "Azeret Mono", "Courier New", monospace;
+  background: var(--color-base-100, #0B1A3A);
+  border-bottom: 1px solid rgba(140, 180, 240, 0.12);
+}
+
+/* Subtle grid texture on the header */
+.bph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(0deg, rgba(140, 180, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 180, 240, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Scan line track — clips the moving element without affecting dropdown */
+.bph__scanline-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scan line — slow sweep across the nav bar */
+.bph__scanline {
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 15%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(90, 200, 250, 0.06),
+    transparent
+  );
+  animation: bph-scanline 8s ease-in-out infinite;
+}
+
+/* ---- Inner layout ---- */
+.bph__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 52px;
+}
+
+/* ---- Left group (burger + logo) ---- */
+.bph__left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- Logo ---- */
+.bph__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.bph__logo-mark {
+  transition: filter 0.3s;
+}
+
+.bph__logo:hover .bph__logo-mark {
+  filter: drop-shadow(0 0 6px rgba(90, 200, 250, 0.5));
+}
+
+.bph__logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-primary, #5AC8FA);
+}
+
+/* ---- Desktop nav ---- */
+.bph__nav {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  align-items: center;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .bph__nav {
+    display: flex;
+  }
+}
+
+.bph__nav-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.bph__nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  height: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(140, 170, 220, 0.4);
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+
+.bph__nav-link:hover {
+  color: rgba(200, 230, 255, 0.9);
+}
+
+/* Active state */
+.bph__nav-link--active {
+  color: var(--color-primary, #5AC8FA) !important;
+}
+
+/* Pulsing dot indicator for active link */
+.bph__nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary, #5AC8FA);
+  box-shadow: 0 0 6px rgba(90, 200, 250, 0.6);
+  animation: bph-dot-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Underline — draws in on hover, stays on active */
+.bph__nav-underline {
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: var(--color-primary, #5AC8FA);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bph__nav-link:hover .bph__nav-underline {
+  transform: scaleX(1);
+}
+
+.bph__nav-link--active .bph__nav-underline {
+  transform: scaleX(1);
+  box-shadow: 0 1px 8px rgba(90, 200, 250, 0.3);
+}
+
+/* ---- Right section ---- */
+.bph__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Scale down wallet button + krystals on small screens.
+   Use zoom instead of transform: scale() so that position:fixed
+   modals inside .bph__right still reference the viewport. */
+@media (max-width: 1023px) {
+  .bph__right {
+    gap: 4px;
+    zoom: 0.85;
+  }
+}
+
+/* ---- Mobile burger ---- */
+.bph__burger {
+  position: relative;
+}
+
+/* Hide burger on desktop */
+@media (min-width: 1024px) {
+  .bph__burger {
+    display: none;
+  }
+}
+
+.bph__burger-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-primary, #5AC8FA);
+}
+
+.bph__burger-btn::-webkit-details-marker {
+  display: none;
+}
+
+.bph__burger-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Toggle open/close icons */
+.bph__burger-icon--close { display: none; }
+.bph__burger[open] .bph__burger-icon--open { display: none; }
+.bph__burger[open] .bph__burger-icon--close { display: block; }
+
+/* ---- Mobile dropdown menu ---- */
+.bph__mobile-menu {
+  z-index: 30;
+  min-width: 220px;
+  list-style: none;
+  margin-top: 8px !important;
+  padding: 8px 0;
+  background: var(--color-base-200, #0a1a3a);
+  border: 1px solid rgba(140, 180, 240, 0.15);
+  /* Corner brackets via background-image */
+  background-image:
+    linear-gradient(var(--kh11-accent, #5AC8FA), var(--kh11-accent, #5AC8FA)),
+    linear-gradient(var(--kh11-accent, #5AC8FA), var(--kh11-accent, #5AC8FA)),
+    linear-gradient(var(--kh11-accent, #5AC8FA), var(--kh11-accent, #5AC8FA)),
+    linear-gradient(var(--kh11-accent, #5AC8FA), var(--kh11-accent, #5AC8FA));
+  background-size:
+    2px 12px, 12px 2px,
+    2px 12px, 12px 2px;
+  background-position:
+    left top, left top,
+    right bottom, right bottom;
+  background-repeat: no-repeat;
+  background-color: var(--color-base-200, #0a1a3a);
+}
+
+.bph__mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(180, 210, 255, 0.7);
+  transition: color 0.2s, background 0.2s;
+}
+
+.bph__mobile-link:hover {
+  color: rgba(200, 230, 255, 0.95);
+  background: rgba(90, 200, 250, 0.06);
+}
+
+.bph__mobile-link--active {
+  color: var(--color-primary, #5AC8FA) !important;
+  background: rgba(90, 200, 250, 0.08);
+  border-left: 2px solid var(--color-primary, #5AC8FA);
+}
+
+.bph__mobile-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary, #5AC8FA);
+  box-shadow: 0 0 4px rgba(90, 200, 250, 0.6);
+  animation: bph-dot-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ---- Light mode ---- */
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph {
+  border-bottom-color: rgba(20, 50, 100, 0.1);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph::before {
+  background-image:
+    linear-gradient(0deg, rgba(20, 50, 100, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 50, 100, 0.03) 1px, transparent 1px);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__scanline {
+  background: linear-gradient(90deg, transparent, rgba(26, 106, 202, 0.06), transparent);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__nav-link {
+  color: rgba(20, 50, 100, 0.35);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__nav-link:hover {
+  color: rgba(20, 50, 100, 0.85);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__mobile-menu {
+  background-color: var(--color-base-100, #f0f4fa);
+  border-color: rgba(20, 50, 100, 0.1);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__mobile-link {
+  color: rgba(20, 50, 100, 0.6);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bph__mobile-link:hover {
+  color: rgba(20, 50, 100, 0.9);
+  background: rgba(26, 106, 202, 0.05);
+}
+
+/* ========================================================================
+   BLUEPRINT THEME — GLOBAL COMPONENT OVERRIDES
+   Architectural / technical schematic aesthetic. Sharp corners, monospace
+   typography, cyan accents, grid-like precision. Every element looks like
+   it belongs on an engineering drawing.
+   ======================================================================== */
+
+/* ----------------------------------------------------------------
+   CSS Variables — Light mode (default)
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] {
+  --color-primary: #1a6aca;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0d4a8a;
+  --color-secondary-content: #eef2f8;
+  --color-accent: #5ac8fa;
+  --color-accent-content: #0b1a3a;
+  --color-neutral: #2a3a5a;
+  --color-neutral-content: #e0e8f4;
+  --color-base-100: #eef2f8;
+  --color-base-200: #e2e8f2;
+  --color-base-300: #d0d8e8;
+  --color-base-content: #0b1a3a;
+  --color-success: #2a9a5a;
+  --color-warning: #b88a20;
+  --color-error: #c0392b;
+  --color-info: #1a6aca;
+  --color-chart-1: #1a6aca;
+  --color-chart-2: #5ac8fa;
+  --color-chart-3: #0d4a8a;
+  /* Sharp corners — override DaisyUI radius variables */
+  --radius-none: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-btn: 0;
+  --radius-card: 0;
+  --radius-badge: 0;
+  --radius-input: 0;
+  --radius-modal: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+}
+
+/* ----------------------------------------------------------------
+   CSS Variables — Dark mode
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"][data-theme="dark"] {
+  --color-primary: #5ac8fa;
+  --color-primary-content: #0b1a3a;
+  --color-secondary: #8bd8ff;
+  --color-secondary-content: #0b1a3a;
+  --color-accent: #5ac8fa;
+  --color-accent-content: #0b1a3a;
+  --color-neutral: #b4d2ff;
+  --color-neutral-content: #0b1a3a;
+  --color-base-100: #0b1a3a;
+  --color-base-200: #0f2248;
+  --color-base-300: #142a56;
+  --color-base-content: #c0d4f0;
+  --color-success: #4ae68c;
+  --color-warning: #ffd666;
+  --color-error: #ff6b6b;
+  --color-info: #5ac8fa;
+  --color-chart-1: #5ac8fa;
+  --color-chart-2: #8bd8ff;
+  --color-chart-3: #3a8ad0;
+  /* Sharp corners — override DaisyUI radius variables */
+  --radius-none: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-btn: 0;
+  --radius-card: 0;
+  --radius-badge: 0;
+  --radius-input: 0;
+  --radius-modal: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+}
+
+/* ----------------------------------------------------------------
+   Typography — Monospace EVERYWHERE, like a technical drawing
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"],
+[data-style-theme="blueprint"] * {
+  font-family: "Azeret Mono", "Courier New", "Consolas", monospace !important;
+}
+
+/* ----------------------------------------------------------------
+   Zero border-radius — Sharp corners on everything
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] *,
+[data-style-theme="blueprint"] *::before,
+[data-style-theme="blueprint"] *::after {
+  border-radius: 0 !important;
+}
+
+/* ----------------------------------------------------------------
+   Rounded exceptions — Chain logos stay circular
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .chain-logo,
+[data-style-theme="blueprint"] .chain-logo * {
+  border-radius: 50% !important;
+}
+
+/* ----------------------------------------------------------------
+   No shadows — Clean, flat, technical
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .btn,
+[data-style-theme="blueprint"] .card,
+[data-style-theme="blueprint"] .badge,
+[data-style-theme="blueprint"] .modal-box,
+[data-style-theme="blueprint"] .dropdown-content,
+[data-style-theme="blueprint"] .tooltip::before {
+  box-shadow: none !important;
+}
+
+/* ----------------------------------------------------------------
+   Buttons — Uppercase, wide letter-spacing, technical precision
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .btn {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  padding: 12px 28px !important;
+  transition: all 0.15s ease !important;
+}
+
+/* Primary — Solid cyan fill (matches kh11-btn--primary) */
+[data-style-theme="blueprint"] .btn-primary {
+  background: var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+}
+
+[data-style-theme="blueprint"] .btn-primary:hover {
+  background: var(--color-primary) !important;
+  opacity: 0.85 !important;
+  transform: none !important;
+}
+
+/* Secondary — Transparent, thin border (matches kh11-btn--secondary) */
+[data-style-theme="blueprint"] .btn-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(140, 180, 240, 0.35) !important;
+  color: var(--color-base-content) !important;
+}
+
+[data-style-theme="blueprint"] .btn-secondary:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+  background: transparent !important;
+}
+
+/* Outline — Same as secondary for blueprint */
+[data-style-theme="blueprint"] .btn-outline {
+  background: transparent !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+[data-style-theme="blueprint"] .btn-outline:hover {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  transform: none !important;
+}
+
+/* Ghost — Invisible until hover */
+[data-style-theme="blueprint"] .btn-ghost {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--color-base-content) !important;
+}
+
+[data-style-theme="blueprint"] .btn-ghost:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+  background: transparent !important;
+}
+
+/* Success — Green fill */
+[data-style-theme="blueprint"] .btn-success {
+  background: var(--color-success) !important;
+  border: 1px solid var(--color-success) !important;
+  color: #ffffff !important;
+}
+
+[data-style-theme="blueprint"] .btn-success:hover {
+  background: var(--color-success) !important;
+  opacity: 0.85 !important;
+}
+
+/* Warning — Cyan alt (no yellow) */
+[data-style-theme="blueprint"] .btn-warning {
+  background: var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  opacity: 0.8;
+}
+
+[data-style-theme="blueprint"] .btn-warning:hover {
+  background: var(--color-primary) !important;
+  opacity: 0.65 !important;
+}
+
+/* Error — Red fill */
+[data-style-theme="blueprint"] .btn-error {
+  background: var(--color-error) !important;
+  border: 1px solid var(--color-error) !important;
+  color: #ffffff !important;
+}
+
+[data-style-theme="blueprint"] .btn-error:hover {
+  background: var(--color-error) !important;
+  opacity: 0.85 !important;
+}
+
+/* Disabled — Dashed border, dim */
+[data-style-theme="blueprint"] .btn:disabled,
+[data-style-theme="blueprint"] .btn[disabled] {
+  opacity: 0.25 !important;
+  border-style: dashed !important;
+}
+
+/* Size variants — Proportional to base 11px */
+[data-style-theme="blueprint"] .btn-xs {
+  font-size: 9px !important;
+  padding: 6px 14px !important;
+  letter-spacing: 0.08em !important;
+}
+
+[data-style-theme="blueprint"] .btn-sm {
+  font-size: 10px !important;
+  padding: 8px 20px !important;
+}
+
+[data-style-theme="blueprint"] .btn-lg {
+  font-size: 12px !important;
+  padding: 16px 36px !important;
+}
+
+/* ----------------------------------------------------------------
+   Cards — 1px border, no fill in dark, blueprint-style
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .card {
+  background: var(--color-base-200) !important;
+  border: 1px solid rgba(26, 106, 202, 0.12) !important;
+  border-radius: 0 !important;
+  transition: border-color 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] .card:hover {
+  border-color: var(--color-primary) !important;
+  transform: none !important;
+}
+
+[data-style-theme="blueprint"][data-theme="dark"] .card {
+  background: rgba(11, 26, 58, 0.5) !important;
+  border: 1px solid rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"][data-theme="dark"] .card:hover {
+  border-color: var(--color-primary) !important;
+  background: rgba(90, 200, 250, 0.04) !important;
+}
+
+/* ----------------------------------------------------------------
+   Prediction Cards — Full blueprint treatment with embellishments
+   Corner brackets, spec-style data, annotation labels, dividers
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .prediction-card {
+  position: relative;
+  overflow: visible !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none !important;
+}
+
+/* Corner brackets — top-left ┌ via ::before */
+[data-style-theme="blueprint"] .prediction-card::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid rgba(140, 180, 240, 0.35);
+  border-left: 1px solid rgba(140, 180, 240, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Corner brackets — bottom-right ┘ via ::after */
+[data-style-theme="blueprint"] .prediction-card::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.35);
+  border-right: 1px solid rgba(140, 180, 240, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Light mode corner brackets */
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card::before,
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card::after {
+  border-color: rgba(20, 50, 100, 0.2);
+}
+
+/* Additional corners via card-body pseudo-elements */
+[data-style-theme="blueprint"] .prediction-card > .card-body::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid rgba(140, 180, 240, 0.35);
+  border-right: 1px solid rgba(140, 180, 240, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-style-theme="blueprint"] .prediction-card > .card-body::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.35);
+  border-left: 1px solid rgba(140, 180, 240, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card > .card-body::before,
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card > .card-body::after {
+  border-color: rgba(20, 50, 100, 0.2);
+}
+
+[data-style-theme="blueprint"] .prediction-card > .card-body {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Hover: corners brighten to accent */
+[data-style-theme="blueprint"] .prediction-card:hover::before,
+[data-style-theme="blueprint"] .prediction-card:hover::after,
+[data-style-theme="blueprint"] .prediction-card:hover > .card-body::before,
+[data-style-theme="blueprint"] .prediction-card:hover > .card-body::after {
+  border-color: var(--color-primary) !important;
+}
+
+/* Header section — oracle name as annotation label */
+[data-style-theme="blueprint"] .prediction-card__header h3 {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.6;
+}
+
+/* Reference rate — spec-style large accent value */
+[data-style-theme="blueprint"] .prediction-card__rate > div {
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-primary) !important;
+  opacity: 1 !important;
+}
+
+/* Meta section (Duration/Expiration) — blueprint titleblock style */
+[data-style-theme="blueprint"] .prediction-card__meta {
+  border-top: 1px solid rgba(140, 180, 240, 0.1) !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.1) !important;
+  padding: 10px 12px !important;
+  margin-bottom: 12px !important;
+  background: rgba(90, 200, 250, 0.03);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card__meta {
+  border-color: rgba(20, 50, 100, 0.06) !important;
+  background: rgba(26, 106, 202, 0.02);
+}
+
+/* Labels — annotation style (9px, uppercase, dim) */
+[data-style-theme="blueprint"] .prediction-card__label {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.4 !important;
+}
+
+/* Meta values — monospace, slightly brighter */
+[data-style-theme="blueprint"] .prediction-card__meta .font-semibold {
+  font-size: 11px !important;
+  letter-spacing: 0.02em !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.75;
+}
+
+/* Rate change section — divider + spec row */
+[data-style-theme="blueprint"] .prediction-card__change {
+  padding: 8px 12px !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.08) !important;
+  margin-bottom: 10px !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card__change {
+  border-bottom-color: rgba(20, 50, 100, 0.06) !important;
+}
+
+/* Rate change value — mono, accent-tinted */
+[data-style-theme="blueprint"] .prediction-card__change .font-mono {
+  font-size: 14px !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Yield section — emphasized area */
+[data-style-theme="blueprint"] .prediction-card__yield {
+  padding: 8px 0 4px !important;
+}
+
+/* Yield values — large spec-style numbers */
+[data-style-theme="blueprint"] .prediction-card__yield .text-2xl {
+  font-size: 20px !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Action buttons — blueprint technical style */
+[data-style-theme="blueprint"] .prediction-card__actions {
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card__actions {
+  border-top-color: rgba(20, 50, 100, 0.06) !important;
+}
+
+[data-style-theme="blueprint"] .prediction-card__actions .btn {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  border-radius: 0 !important;
+}
+
+/* Prediction card hover — subtle glow */
+[data-style-theme="blueprint"][data-theme="dark"] .prediction-card:hover {
+  box-shadow: 0 0 20px rgba(90, 200, 250, 0.06) !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .prediction-card:hover {
+  box-shadow: 0 0 20px rgba(26, 106, 202, 0.06) !important;
+}
+
+/* ----------------------------------------------------------------
+   Badges — Outlined, technical labels
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .badge {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  padding: 4px 10px !important;
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+}
+
+[data-style-theme="blueprint"] .badge-primary {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+[data-style-theme="blueprint"] .badge-success {
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+}
+
+[data-style-theme="blueprint"] .badge-error {
+  border-color: var(--color-error) !important;
+  color: var(--color-error) !important;
+}
+
+[data-style-theme="blueprint"] .badge-warning {
+  border-color: var(--color-warning) !important;
+  color: var(--color-warning) !important;
+}
+
+[data-style-theme="blueprint"] .badge-secondary {
+  border-color: var(--color-base-content) !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.5 !important;
+}
+
+/* Fix pill — Uses accent blue like hero's kh11-modules__fixed */
+[data-style-theme="blueprint"] .badge-fix {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  border-color: var(--color-primary) !important;
+  opacity: 1 !important;
+}
+
+/* ----------------------------------------------------------------
+   Inputs — Bottom border only, technical input fields
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .input,
+[data-style-theme="blueprint"] .select,
+[data-style-theme="blueprint"] .textarea {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.2) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+  transition: border-color 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] .input:focus,
+[data-style-theme="blueprint"] .select:focus,
+[data-style-theme="blueprint"] .textarea:focus {
+  border-bottom: 2px solid var(--color-primary) !important;
+  outline: none !important;
+}
+
+/* ----------------------------------------------------------------
+   Toggle — Cyan accent, sharp
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .toggle {
+  border: 1px solid rgba(140, 180, 240, 0.2) !important;
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"] .toggle:checked {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Navbar — Technical header bar
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .navbar {
+  background: var(--color-base-100) !important;
+  border-bottom: 1px solid rgba(26, 106, 202, 0.1) !important;
+}
+
+[data-style-theme="blueprint"][data-theme="dark"] .navbar {
+  background: #0b1a3a !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"] .navbar .menu-horizontal li a,
+[data-style-theme="blueprint"] .navbar .dropdown-content li a,
+[data-style-theme="blueprint"] .navbar .menu li a {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.5 !important;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] .navbar .menu-horizontal li a:hover,
+[data-style-theme="blueprint"] .navbar .dropdown-content li a:hover,
+[data-style-theme="blueprint"] .navbar .menu li a:hover {
+  opacity: 1 !important;
+  color: var(--color-primary) !important;
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"] .navbar .menu-horizontal li a.bg-secondary,
+[data-style-theme="blueprint"] .navbar .menu li a.bg-secondary {
+  opacity: 1 !important;
+  color: var(--color-primary) !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Dropdown — Clean bordered panel
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .dropdown-content {
+  background: var(--color-base-100) !important;
+  border: 1px solid rgba(26, 106, 202, 0.15) !important;
+}
+
+[data-style-theme="blueprint"][data-theme="dark"] .dropdown-content {
+  background: #0f2248 !important;
+  border: 1px solid rgba(140, 180, 240, 0.12) !important;
+}
+
+/* ----------------------------------------------------------------
+   Table — Exact replica of kh11-modules-table from the hero
+
+   Hero layering (what makes it look semi-opaque):
+     1. Hero bg: #0B1A3A
+     2. Grid div (sibling): rgba(140,180,240,0.06) lines at 40px
+     3. Table bg: rgba(11,26,58,0.5) — grid visible through this
+
+   App problem: body::before grid can't show through normal-flow
+   content due to stacking. Fix: embed the grid pattern directly
+   into the table wrapper using CSS multi-layer backgrounds.
+   ---------------------------------------------------------------- */
+
+/* Wrapper = kh11-modules-table
+   Multi-background replicates the hero's exact layering:
+     top:    semi-transparent card-bg (same as --kh11-card-bg)
+     middle: horizontal grid lines   (same as --kh11-grid-line)
+     bottom: vertical grid lines     (same as --kh11-grid-line) */
+[data-style-theme="blueprint"] .overflow-x-auto {
+  background: rgba(11, 26, 58, 0.5) !important;
+  border: 1px solid rgba(140, 180, 240, 0.15) !important;
+  padding-bottom: 8px !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .overflow-x-auto {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(20, 50, 100, 0.1) !important;
+}
+
+/* Kill ALL opaque backgrounds on table elements so wrapper bg shows through */
+[data-style-theme="blueprint"] .table,
+[data-style-theme="blueprint"] .table thead,
+[data-style-theme="blueprint"] .table tbody,
+[data-style-theme="blueprint"] .table tr,
+[data-style-theme="blueprint"] .table th,
+[data-style-theme="blueprint"] .table td {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+[data-style-theme="blueprint"] .table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+/* Table header = kh11-modules__head: accent-dim bg */
+[data-style-theme="blueprint"] .table th {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.45 !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.15) !important;
+  background: rgba(90, 200, 250, 0.1) !important;
+  padding: 10px 16px !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .table th {
+  background: rgba(26, 106, 202, 0.06) !important;
+  border-bottom-color: rgba(20, 50, 100, 0.08) !important;
+}
+
+/* Table cells = kh11-modules__row */
+[data-style-theme="blueprint"] .table td {
+  border-bottom: 1px solid rgba(140, 180, 240, 0.08) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.01em !important;
+  padding: 12px 16px !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .table td {
+  border-bottom-color: rgba(20, 50, 100, 0.06) !important;
+}
+
+/* Last row — no bottom border */
+[data-style-theme="blueprint"] .table tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Hover = kh11-modules__row:hover uses accent-dim */
+[data-style-theme="blueprint"] .table tbody tr:hover td {
+  background: rgba(90, 200, 250, 0.1) !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .table tbody tr:hover td {
+  background: rgba(26, 106, 202, 0.06) !important;
+}
+
+/* Kill zebra striping */
+[data-style-theme="blueprint"] .table-zebra tbody tr:nth-child(even) td,
+[data-style-theme="blueprint"] .table-zebra tbody tr:nth-child(even) th {
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"] .table-zebra tbody tr:nth-child(even):hover td {
+  background: rgba(90, 200, 250, 0.1) !important;
+}
+
+/* Card body */
+[data-style-theme="blueprint"][data-theme="dark"] .card .card-body {
+  background: rgba(11, 26, 58, 0.5) !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .card .card-body {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ----------------------------------------------------------------
+   Stats — Monospace values, annotation-style labels
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .stat {
+  border-color: rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"] .stat-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-primary) !important;
+}
+
+[data-style-theme="blueprint"] .stat-title {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  opacity: 0.4 !important;
+}
+
+/* ----------------------------------------------------------------
+   Modal — Technical panel with border
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .modal-box {
+  background: var(--color-base-100) !important;
+  border: 1px solid var(--color-primary) !important;
+}
+
+[data-style-theme="blueprint"][data-theme="dark"] .modal-box {
+  background: #0f2248 !important;
+  border: 1px solid rgba(90, 200, 250, 0.3) !important;
+}
+
+/* ----------------------------------------------------------------
+   Tooltip — Technical annotation
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .tooltip::before {
+  background: var(--color-base-content) !important;
+  color: var(--color-base-100) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* ----------------------------------------------------------------
+   Logo font — Monospace, bold, uppercase
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .font-audiowide {
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+/* ----------------------------------------------------------------
+   Headings — Monospace precision
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] h1,
+[data-style-theme="blueprint"] h2,
+[data-style-theme="blueprint"] h3,
+[data-style-theme="blueprint"] h4 {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+[data-style-theme="blueprint"] .text-4xl {
+  font-size: 2rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ----------------------------------------------------------------
+   Links — Cyan on hover, no decoration
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] a {
+  transition: color 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] a:hover {
+  color: var(--color-primary) !important;
+}
+
+/* Preserve button text colors on hover — don't let the global a:hover override them */
+[data-style-theme="blueprint"] .kh11-btn--primary:hover {
+  color: var(--kh11-btn-primary-text) !important;
+}
+[data-style-theme="blueprint"] .btn-primary:hover,
+[data-style-theme="blueprint"] a.btn-primary:hover {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+}
+
+/* ----------------------------------------------------------------
+   Focus states — Cyan outline
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] *:focus-visible {
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* ----------------------------------------------------------------
+   Loading — Cyan spinner
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .loading {
+  color: var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Background utility overrides
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .bg-primary {
+  background: var(--color-primary) !important;
+}
+
+[data-style-theme="blueprint"] .bg-base-200 {
+  background: var(--color-base-200) !important;
+}
+
+[data-style-theme="blueprint"] .bg-base-100 {
+  background: var(--color-base-100) !important;
+}
+
+/* ----------------------------------------------------------------
+   Connect wallet — Technical button
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] [data-testid="connect-wallet-button"] {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  border: none !important;
+  transition: opacity 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] [data-testid="connect-wallet-button"]:hover {
+  opacity: 0.85 !important;
+  transform: none !important;
+}
+
+/* ----------------------------------------------------------------
+   Alerts — Bordered, no fill
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .alert {
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+  font-size: 11px !important;
+  letter-spacing: 0.02em !important;
+}
+
+[data-style-theme="blueprint"] .alert-success {
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+}
+
+[data-style-theme="blueprint"] .alert-error {
+  border-color: var(--color-error) !important;
+  color: var(--color-error) !important;
+}
+
+[data-style-theme="blueprint"] .alert-warning {
+  border-color: var(--color-warning) !important;
+  color: var(--color-warning) !important;
+}
+
+/* ----------------------------------------------------------------
+   Tabs — Underline indicator, technical labels
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .tabs-boxed {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.1) !important;
+  padding: 0 !important;
+}
+
+[data-style-theme="blueprint"] .tab {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-style-theme="blueprint"] .tab-active,
+[data-style-theme="blueprint"] .tab:hover {
+  background: transparent !important;
+  border-bottom: 2px solid var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Divider — Blueprint line
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .divider {
+  border-color: rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"] .divider::before,
+[data-style-theme="blueprint"] .divider::after {
+  background: rgba(140, 180, 240, 0.1) !important;
+}
+
+/* ----------------------------------------------------------------
+   Checkbox / Radio — Sharp, technical
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .checkbox,
+[data-style-theme="blueprint"] .radio {
+  border: 1px solid rgba(140, 180, 240, 0.25) !important;
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"] .checkbox:checked,
+[data-style-theme="blueprint"] .radio:checked {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Progress — Cyan fill
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .progress {
+  background: rgba(140, 180, 240, 0.1) !important;
+}
+
+[data-style-theme="blueprint"] .progress::-webkit-progress-value {
+  background: var(--color-primary) !important;
+}
+
+/* ----------------------------------------------------------------
+   Glitch title — Clean monospace, no glitch animation
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .glitch-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  animation: none !important;
+}
+
+[data-style-theme="blueprint"] .glitch-title::before,
+[data-style-theme="blueprint"] .glitch-title::after {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------------
+   Remove hover transforms — Flat and precise
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] *:hover {
+  transform: none !important;
+}
+
+/* ========================================================================
+   PAGE-LEVEL DECORATIONS
+   Grid overlay, corner markers, title block — shown on all pages
+   ======================================================================== */
+
+/* ----------------------------------------------------------------
+   Page Grid Overlay — Blueprint grid across every page
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(0deg, rgba(140, 180, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 180, 240, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) body::before {
+  background-image:
+    linear-gradient(0deg, rgba(20, 50, 100, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 50, 100, 0.03) 1px, transparent 1px);
+}
+
+/* ----------------------------------------------------------------
+   Corner Markers — Fixed at viewport corners
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .bp-corners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-style-theme="blueprint"] .bp-corner {
+  position: absolute;
+  font-size: 20px;
+  color: rgba(140, 180, 240, 0.15);
+  font-family: "Azeret Mono", monospace;
+  line-height: 1;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bp-corner {
+  color: rgba(20, 50, 100, 0.1);
+}
+
+[data-style-theme="blueprint"] .bp-corner--tl {
+  top: 8px;
+  left: 8px;
+}
+[data-style-theme="blueprint"] .bp-corner--tr {
+  top: 8px;
+  right: 8px;
+}
+[data-style-theme="blueprint"] .bp-corner--bl {
+  bottom: 8px;
+  left: 8px;
+}
+[data-style-theme="blueprint"] .bp-corner--br {
+  bottom: 8px;
+  right: 8px;
+}
+
+/* ----------------------------------------------------------------
+   Title Block — Fixed bottom-right (like architectural drawings)
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .bp-titleblock {
+  position: fixed;
+  bottom: 60px;
+  right: 24px;
+  z-index: 5;
+  background: rgba(11, 26, 58, 0.8);
+  border: 1px solid rgba(140, 180, 240, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 2px;
+  font-size: 10px;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bp-titleblock {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(20, 50, 100, 0.15);
+}
+
+/* Clickable titleblock — whole block is an <a> */
+[data-style-theme="blueprint"] .bp-titleblock--link {
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+
+[data-style-theme="blueprint"] .bp-titleblock--link:hover {
+  opacity: 1;
+  border-color: var(--color-primary);
+  background: rgba(90, 200, 250, 0.12);
+}
+
+[data-style-theme="blueprint"] .bp-titleblock--link:hover .bp-titleblock__val {
+  color: var(--color-primary) !important;
+  opacity: 1;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .bp-titleblock--link:hover {
+  background: rgba(26, 106, 202, 0.08);
+  border-color: var(--color-primary);
+}
+
+[data-style-theme="blueprint"] .bp-titleblock__row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  border-bottom: 1px solid rgba(140, 180, 240, 0.1);
+}
+
+[data-style-theme="blueprint"] .bp-titleblock__row:last-child {
+  border-bottom: none;
+}
+
+[data-style-theme="blueprint"] .bp-titleblock__label {
+  padding: 4px 6px;
+  color: var(--color-base-content);
+  opacity: 0.3;
+  border-right: 1px solid rgba(140, 180, 240, 0.1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-style-theme="blueprint"] .bp-titleblock__val {
+  padding: 4px 10px;
+  color: var(--color-base-content);
+  opacity: 0.6;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* ========================================================================
+   GENERIC COMPONENT CLASS OVERRIDES
+   These classes are used by shared React components. Each theme can style
+   them differently. Below are the Blueprint-specific overrides.
+   ======================================================================== */
+
+/* ----------------------------------------------------------------
+   Section Header — Blueprint schematic callout with bracket frame
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .page-section-header {
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative;
+  padding: 28px 32px 24px;
+  border: 1px solid rgba(140, 180, 240, 0.12);
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  /* Corner bracket decorations via background-image */
+  background-image:
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent)),
+    linear-gradient(var(--kh11-accent), var(--kh11-accent));
+  background-size:
+    2px 16px, 16px 2px,   /* top-left corner */
+    2px 16px, 16px 2px,   /* top-right corner */
+    2px 16px, 16px 2px,   /* bottom-left corner */
+    2px 16px, 16px 2px;   /* bottom-right corner */
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+
+/* Title — large, uppercase, monospace feel */
+[data-style-theme="blueprint"] .page-section-header h1 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.9;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  position: relative;
+}
+
+/* Hairline rule under the title */
+[data-style-theme="blueprint"] .page-section-header h1::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(140, 180, 240, 0.15);
+  margin: 14px auto 0;
+  width: 60%;
+}
+
+/* Subtitle — spec annotation style */
+[data-style-theme="blueprint"] .page-section-header p {
+  font-size: 12px !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.45;
+  letter-spacing: 0.05em;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Light mode */
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .page-section-header {
+  border-color: rgba(20, 50, 100, 0.1);
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .page-section-header h1::after {
+  background: rgba(20, 50, 100, 0.08);
+}
+
+/* ----------------------------------------------------------------
+   Stat Grid — Blueprint spec-style grid
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  background: rgba(140, 180, 240, 0.1);
+  border: 1px solid rgba(140, 180, 240, 0.1);
+  margin-bottom: 24px;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .stat-grid {
+  background: rgba(20, 50, 100, 0.06);
+  border-color: rgba(20, 50, 100, 0.08);
+}
+
+[data-style-theme="blueprint"] .stat-card {
+  padding: 16px;
+  background: rgba(11, 26, 58, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .stat-card {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-style-theme="blueprint"] .stat-card__id {
+  font-size: 9px;
+  color: var(--color-base-content);
+  opacity: 0.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style-theme="blueprint"] .stat-card__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+[data-style-theme="blueprint"] .stat-card[data-status="success"] .stat-card__value {
+  color: var(--color-success);
+}
+[data-style-theme="blueprint"] .stat-card[data-status="error"] .stat-card__value {
+  color: var(--color-error);
+}
+[data-style-theme="blueprint"] .stat-card[data-status="warning"] .stat-card__value {
+  color: var(--color-warning);
+}
+[data-style-theme="blueprint"] .stat-card[data-status="default"] .stat-card__value {
+  color: var(--color-base-content);
+}
+
+[data-style-theme="blueprint"] .stat-card__label {
+  font-size: 10px;
+  color: var(--color-base-content);
+  opacity: 0.45;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-style-theme="blueprint"] .stat-card__unit {
+  font-size: 9px;
+  color: var(--color-base-content);
+  opacity: 0.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------
+   Filter Bar — Bottom-border separator with label
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .filter-bar {
+  border-bottom: 1px solid rgba(140, 180, 240, 0.1) !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 20px !important;
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .filter-bar {
+  border-bottom-color: rgba(20, 50, 100, 0.08) !important;
+}
+
+[data-style-theme="blueprint"] .filter-bar__label {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.35;
+}
+
+/* ----------------------------------------------------------------
+   Empty State — Dashed border, centered annotation text
+   ---------------------------------------------------------------- */
+[data-style-theme="blueprint"] .empty-state {
+  border: 1px dashed rgba(140, 180, 240, 0.2) !important;
+  padding: 48px 24px !important;
+  text-align: center !important;
+  background: transparent !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .empty-state {
+  border-color: rgba(20, 50, 100, 0.15) !important;
+}
+
+[data-style-theme="blueprint"] .empty-state__title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+[data-style-theme="blueprint"] .empty-state__subtitle {
+  font-size: 11px !important;
+  color: var(--color-base-content) !important;
+  opacity: 0.25;
+  letter-spacing: 0.04em;
+}
+
+/* ----------------------------------------------------------------
+   Loading State — Pulsing blueprint-style loader
+   ---------------------------------------------------------------- */
+@keyframes bp-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+[data-style-theme="blueprint"] .loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+[data-style-theme="blueprint"] .loading-state__text {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--color-primary) !important;
+  animation: bp-pulse 2s ease-in-out infinite;
+}
+
+[data-style-theme="blueprint"] .loading-state__bar {
+  width: 120px;
+  height: 1px;
+  background: var(--color-primary);
+  animation: bp-pulse 2s ease-in-out infinite;
+}
+
+[data-style-theme="blueprint"] .loading-state .loading {
+  color: var(--color-primary) !important;
+}
+
+/* ========================================================================
+   LEADERBOARD OVERRIDES
+   Replace gradient highlights with blueprint-style flat accents
+   ======================================================================== */
+
+[data-style-theme="blueprint"] .leaderboard-top3 {
+  background: transparent !important;
+  border-left: 2px solid var(--color-warning) !important;
+}
+
+[data-style-theme="blueprint"] .leaderboard-connected-user {
+  background: rgba(90, 200, 250, 0.06) !important;
+  border-left: 2px solid var(--color-primary) !important;
+  border-color: rgba(90, 200, 250, 0.2) !important;
+}
+
+[data-style-theme="blueprint"] .leaderboard-connected-user td {
+  color: var(--color-base-content) !important;
+}
+
+/* ========================================================================
+   RESPONSIVE BREAKPOINTS
+   ======================================================================== */
+
+@media (max-width: 767px) {
+  [data-style-theme="blueprint"] body::before {
+    background-size: 20px 20px;
+  }
+
+  [data-style-theme="blueprint"] .bp-corners,
+  [data-style-theme="blueprint"] .bp-titleblock {
+    display: none;
+  }
+
+  [data-style-theme="blueprint"] .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-style-theme="blueprint"] .stat-card__value {
+    font-size: 18px;
+  }
+
+  /* Hero specs: 3 columns, hide 4th item */
+  .kairos-hero-v11 .kh11-specs {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kairos-hero-v11 .kh11-specs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kairos-hero-v11 .kh11-spec:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  [data-style-theme="blueprint"] .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Rate Chart — Blueprint architectural / patent sketch style
+   ---------------------------------------------------------------- */
+
+/* Widget card — sharp edges, blueprint grid */
+[data-style-theme="blueprint"] .rate-chart-widget {
+  background: var(--kh11-card-bg) !important;
+  border: 1px solid var(--kh11-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative;
+}
+
+/* Corner brackets on the chart card */
+[data-style-theme="blueprint"] .rate-chart-widget::before,
+[data-style-theme="blueprint"] .rate-chart-widget::after {
+  position: absolute;
+  font-size: 18px;
+  color: var(--kh11-corner);
+  font-family: 'Azeret Mono', monospace;
+  pointer-events: none;
+  line-height: 1;
+  z-index: 1;
+}
+[data-style-theme="blueprint"] .rate-chart-widget::before {
+  content: '┌';
+  top: -1px;
+  left: -1px;
+}
+[data-style-theme="blueprint"] .rate-chart-widget::after {
+  content: '┐';
+  top: -1px;
+  right: -1px;
+}
+
+/* Title — monospace, blueprint spec */
+[data-style-theme="blueprint"] .rate-chart-widget__title {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kh11-text-bright);
+}
+
+[data-style-theme="blueprint"] .rate-chart-widget__subtitle {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kh11-text-dim);
+}
+
+/* Timeframe buttons — technical switches */
+[data-style-theme="blueprint"] .rate-chart-widget__tf-btn {
+  border-radius: 0;
+  border: 1px solid var(--kh11-line);
+  background: transparent;
+  font-family: 'Azeret Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kh11-text-dim);
+  padding: 0.25rem 0.625rem;
+  transition: all 0.15s ease;
+}
+
+[data-style-theme="blueprint"] .rate-chart-widget__tf-btn:hover {
+  border-color: var(--kh11-accent);
+  color: var(--kh11-accent);
+  background: var(--kh11-accent-dim);
+}
+
+[data-style-theme="blueprint"] .rate-chart-widget__tf-btn--active {
+  background: var(--kh11-accent) !important;
+  border-color: var(--kh11-accent) !important;
+  color: var(--kh11-bg) !important;
+}
+
+[data-style-theme="blueprint"]:not([data-theme="dark"]) .rate-chart-widget__tf-btn--active {
+  background: var(--kh11-accent) !important;
+  border-color: var(--kh11-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Chart area — grid overlay like drafting paper */
+[data-style-theme="blueprint"] .rate-chart--blueprint {
+  position: relative;
+}
+
+[data-style-theme="blueprint"] .rate-chart--blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--kh11-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--kh11-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Dimension annotation line above chart */
+[data-style-theme="blueprint"] .rate-chart--blueprint::after {
+  content: 'RATE HISTORY ─── APY% vs TIME';
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-family: 'Azeret Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kh11-text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tooltip — technical readout */
+[data-style-theme="blueprint"] .rate-chart__tooltip--blueprint {
+  background: var(--kh11-bg);
+  border: 1px solid var(--kh11-line-bright);
+  border-radius: 0;
+  padding: 0.625rem 0.75rem;
+  box-shadow: none;
+  position: relative;
+}
+
+/* Corner bracket on tooltip */
+[data-style-theme="blueprint"] .rate-chart__tooltip--blueprint::before {
+  content: '┌';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  font-size: 12px;
+  color: var(--kh11-corner);
+  font-family: 'Azeret Mono', monospace;
+  line-height: 1;
+}
+
+[data-style-theme="blueprint"] .rate-chart__tooltip--blueprint .rate-chart__tooltip-time {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--kh11-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.375rem;
+  border-bottom: 1px solid var(--kh11-line);
+}
+
+[data-style-theme="blueprint"] .rate-chart__tooltip--blueprint .rate-chart__tooltip-entry {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 11px;
+}
+
+[data-style-theme="blueprint"] .rate-chart__tooltip--blueprint .rate-chart__tooltip-value {
+  font-family: 'Azeret Mono', monospace;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Axis ticks — monospace, technical */
+[data-style-theme="blueprint"] .rate-chart__tick--blueprint {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  fill: var(--kh11-text-dim);
+}
+
+/* Legend — technical label style */
+[data-style-theme="blueprint"] .rate-chart__legend--blueprint {
+  font-family: 'Azeret Mono', monospace;
+  gap: 2rem;
+}
+
+[data-style-theme="blueprint"] .rate-chart__legend--blueprint .rate-chart__legend-swatch {
+  border-radius: 0;
+  width: 12px;
+  height: 3px;
+}
+
+[data-style-theme="blueprint"] .rate-chart__legend--blueprint .rate-chart__legend-swatch--dashed {
+  height: 0;
+  border-top-style: dashed;
+}
+
+[data-style-theme="blueprint"] .rate-chart__legend--blueprint .rate-chart__legend-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kh11-text-dim);
+}
+
+/* ----------------------------------------------------------------
+   Shared widget titles — Blueprint (mirrors Rate Chart title)
+   ---------------------------------------------------------------- */
+
+[data-style-theme="blueprint"] .widget-title,
+[data-style-theme="blueprint"] .supply-liquidity-widget__title,
+[data-style-theme="blueprint"] .market-meta-widget__title,
+[data-style-theme="blueprint"] .market-header-widget__title,
+[data-style-theme="blueprint"] .positions-widget__title {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kh11-text-bright);
+}

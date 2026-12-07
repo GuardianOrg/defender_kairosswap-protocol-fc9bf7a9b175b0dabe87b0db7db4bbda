@@ -1,0 +1,12 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the Compound 7-day book only
+collateralBudget,40,
+sigma.6,72.7,compound 7-day sigma (bp/yr) by hours left (required: default's are Aave's daily)
+sigma.12,83.2,
+sigma.24,81.9,
+sigma.48,82.1,
+sigma.72,81.4,
+sigma.96,85,
+sigma.120,88.1,
+sigma.144,91.5,
+sigma.168,92.7,

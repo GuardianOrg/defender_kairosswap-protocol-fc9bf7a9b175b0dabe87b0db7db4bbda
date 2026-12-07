@@ -1,0 +1,1530 @@
+{
+  "address": "0xbf32BbEB3F71249e390FB1b16F0a935644aC87Ba",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "multisig",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "feeRate",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "marketFeeToken",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "marketFeeAmount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "CreatorFeeShareCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldShare",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newShare",
+          "type": "uint256"
+        }
+      ],
+      "name": "CreatorFeeShareChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newShare",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "CreatorFeeShareQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "LpProfitVestSecondsChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "LpProfitVestSecondsQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "MarketCreationFeeAmountChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "MarketCreationFeeCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newToken",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "MarketCreationFeeQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oldToken",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newToken",
+          "type": "address"
+        }
+      ],
+      "name": "MarketCreationFeeTokenChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "OwnershipRenounceCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "OwnershipRenounceQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "OwnershipRenounced",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "OwnershipTransferCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "OwnershipTransferQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "oldValue",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "newValue",
+          "type": "uint32"
+        }
+      ],
+      "name": "PokeMinSpacingSecChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldRate",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newRate",
+          "type": "uint256"
+        }
+      ],
+      "name": "ProtocolFeeRateChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newRate",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "ProtocolFeeRateQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oldMultisig",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newMultisig",
+          "type": "address"
+        }
+      ],
+      "name": "ProtocolMultisigChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newMultisig",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "ProtocolMultisigQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "SettlementGracePeriodChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "SettlementGracePeriodQueued",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "CREATE_MARKET_FEE_AMOUNT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "CREATE_MARKET_FEE_TOKEN",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "CREATOR_FEE_SHARE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "FEE_RATE_TIMELOCK",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_CREATOR_FEE_SHARE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_LP_PROFIT_VEST_SECONDS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_PROTOCOL_FEE_RATE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_SETTLEMENT_GRACE_PERIOD",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_LP_PROFIT_VEST_SECONDS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_POKE_MIN_SPACING_SEC",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_SETTLEMENT_GRACE_PERIOD",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "OWNERSHIP_TIMELOCK",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PROTOCOL_FEE_RATE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PROTOCOL_MULTISIG",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "RENOUNCE_TIMELOCK",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateCreatorFeeShare",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateLpProfitVestSeconds",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateMarketCreationFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateProtocolFeeRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateProtocolMultisig",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateSettlementGracePeriod",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelOwnershipTransfer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelRenounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "disableCreatorFeeShare",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "disableMarketCreationFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "disableProtocolFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCreatorFeeShare",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getFeeConfig",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "feeRate",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "creatorShare",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "multisig",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getProtocolFeeRate",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getProtocolMultisig",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lpProfitVestSeconds",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingCreateMarketFeeActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingCreateMarketFeeAmount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingCreateMarketFeeToken",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingCreatorFeeShare",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingCreatorFeeShareActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingFeeActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingFeeRate",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingLpProfitVestSeconds",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingLpProfitVestSecondsActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwnerActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingProtocolMultisig",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingProtocolMultisigActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingRenounceActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingSettlementGracePeriodActivationTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingSettlementGracePeriodSec",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pokeMinSpacingSec",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "share",
+          "type": "uint256"
+        }
+      ],
+      "name": "queueCreatorFeeShare",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "queueLpProfitVestSeconds",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "queueMarketCreationFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "rate",
+          "type": "uint256"
+        }
+      ],
+      "name": "queueProtocolFeeRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "multisig",
+          "type": "address"
+        }
+      ],
+      "name": "queueProtocolMultisig",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "queueRenounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "queueSettlementGracePeriod",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "newValue",
+          "type": "uint32"
+        }
+      ],
+      "name": "setPokeMinSpacingSec",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "multisig",
+          "type": "address"
+        }
+      ],
+      "name": "setProtocolMultisig",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "settlementGracePeriodSec",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x9b48d8026a0fc6f6c9fd2441272738af09132f0cc1da7e7c95626ebbfd861f7f",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xbf32BbEB3F71249e390FB1b16F0a935644aC87Ba",
+    "transactionIndex": 87,
+    "gasUsed": "1674449",
+    "logsBloom": "0x00000000000000000000000000000000000000000008000000800000000000000000000000000000000000000000000000000020000000000000200000000100000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xe42ddc35293de3146142e554ea5faa8bec18d7ce15eabf22bf596aec82a34dae",
+    "transactionHash": "0x9b48d8026a0fc6f6c9fd2441272738af09132f0cc1da7e7c95626ebbfd861f7f",
+    "logs": [
+      {
+        "transactionIndex": 87,
+        "blockNumber": 11558787,
+        "transactionHash": "0x9b48d8026a0fc6f6c9fd2441272738af09132f0cc1da7e7c95626ebbfd861f7f",
+        "address": "0xbf32BbEB3F71249e390FB1b16F0a935644aC87Ba",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 112,
+        "blockHash": "0xe42ddc35293de3146142e554ea5faa8bec18d7ce15eabf22bf596aec82a34dae"
+      }
+    ],
+    "blockNumber": 11558787,
+    "cumulativeGasUsed": "8416542",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    0,
+    "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "50000000"
+  ],
+  "numDeployments": 8,
+  "solcInputHash": "888f42ac87fa971ca0b9d4a2aad4bbda",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"multisig\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"feeRate\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"marketFeeToken\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"marketFeeAmount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"CreatorFeeShareCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldShare\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newShare\",\"type\":\"uint256\"}],\"name\":\"CreatorFeeShareChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newShare\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"CreatorFeeShareQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"LpProfitVestSecondsChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"LpProfitVestSecondsQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newAmount\",\"type\":\"uint256\"}],\"name\":\"MarketCreationFeeAmountChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"MarketCreationFeeCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newToken\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"MarketCreationFeeQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldToken\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newToken\",\"type\":\"address\"}],\"name\":\"MarketCreationFeeTokenChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"OwnershipRenounceCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"OwnershipRenounceQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"OwnershipRenounced\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"OwnershipTransferCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"OwnershipTransferQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint32\",\"name\":\"oldValue\",\"type\":\"uint32\"},{\"indexed\":false,\"internalType\":\"uint32\",\"name\":\"newValue\",\"type\":\"uint32\"}],\"name\":\"PokeMinSpacingSecChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldRate\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newRate\",\"type\":\"uint256\"}],\"name\":\"ProtocolFeeRateChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newRate\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"ProtocolFeeRateQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldMultisig\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newMultisig\",\"type\":\"address\"}],\"name\":\"ProtocolMultisigChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newMultisig\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"ProtocolMultisigQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"SettlementGracePeriodChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"SettlementGracePeriodQueued\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"CREATE_MARKET_FEE_AMOUNT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"CREATE_MARKET_FEE_TOKEN\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"CREATOR_FEE_SHARE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"FEE_RATE_TIMELOCK\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_CREATOR_FEE_SHARE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_LP_PROFIT_VEST_SECONDS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_PROTOCOL_FEE_RATE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_SETTLEMENT_GRACE_PERIOD\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_LP_PROFIT_VEST_SECONDS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_POKE_MIN_SPACING_SEC\",\"outputs\":[{\"internalType\":\"uint32\",\"name\":\"\",\"type\":\"uint32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_SETTLEMENT_GRACE_PERIOD\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"OWNERSHIP_TIMELOCK\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"PROTOCOL_FEE_RATE\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"PROTOCOL_MULTISIG\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"RENOUNCE_TIMELOCK\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateCreatorFeeShare\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateLpProfitVestSeconds\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateMarketCreationFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateProtocolFeeRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateProtocolMultisig\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateSettlementGracePeriod\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelOwnershipTransfer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelRenounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"disableCreatorFeeShare\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"disableMarketCreationFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"disableProtocolFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCreatorFeeShare\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getFeeConfig\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"feeRate\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"creatorShare\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"multisig\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getProtocolFeeRate\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getProtocolMultisig\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lpProfitVestSeconds\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingCreateMarketFeeActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingCreateMarketFeeAmount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingCreateMarketFeeToken\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingCreatorFeeShare\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingCreatorFeeShareActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingFeeActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingFeeRate\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingLpProfitVestSeconds\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingLpProfitVestSecondsActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwnerActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingProtocolMultisig\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingProtocolMultisigActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingRenounceActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingSettlementGracePeriodActivationTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingSettlementGracePeriodSec\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pokeMinSpacingSec\",\"outputs\":[{\"internalType\":\"uint32\",\"name\":\"\",\"type\":\"uint32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"share\",\"type\":\"uint256\"}],\"name\":\"queueCreatorFeeShare\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"queueLpProfitVestSeconds\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"token\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"queueMarketCreationFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"rate\",\"type\":\"uint256\"}],\"name\":\"queueProtocolFeeRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"multisig\",\"type\":\"address\"}],\"name\":\"queueProtocolMultisig\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"queueRenounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"queueSettlementGracePeriod\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint32\",\"name\":\"newValue\",\"type\":\"uint32\"}],\"name\":\"setPokeMinSpacingSec\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"multisig\",\"type\":\"address\"}],\"name\":\"setProtocolMultisig\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"settlementGracePeriodSec\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"queueMarketCreationFee(address,uint256)\":{\"details\":\"`token` (address(0) = native ETH) is trusted: choose a standard ERC20 with predictable,      bounded-gas `transfer()`. Delivery of the collected fee to PROTOCOL_MULTISIG is graceful      (Utils.deliverCreationFeeOrRefund) so an unreceivable token cannot brick market creation \\u2014      but that also means the fee can be foregone rather than collected. A token with unusually      expensive transfer logic lets a creator fail the delivery via the 63/64 gas-forwarding rule      while leaving enough gas for the refund, and a token-level pause or blacklist authority over      PROTOCOL_MULTISIG blocks delivery outright. Either way the payer is refunded and SwapCore      emits MarketCreationFeeForegone.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"MAX_LP_PROFIT_VEST_SECONDS()\":{\"notice\":\"Hard ceiling on `lpProfitVestSeconds`. Beyond this LP shares         become operationally illiquid for profit-taking.\"},\"MAX_SETTLEMENT_GRACE_PERIOD()\":{\"notice\":\"Hard ceiling on `settlementGracePeriodSec`. An unbounded grace         would let a compromised owner re-create the permanent settlement         lockout this parameter exists to prevent.\"},\"MIN_LP_PROFIT_VEST_SECONDS()\":{\"notice\":\"Hard floor on `lpProfitVestSeconds`. Below this the sandwich         defense is effectively off \\u2014 most public oracle paths can land         an update inside an hour.\"},\"MIN_POKE_MIN_SPACING_SEC()\":{\"notice\":\"Floor on `pokeMinSpacingSec`. Setting below this is rejected.         Guards against effectively disabling the rate limit by accident         while still permitting fast pokes for high-frequency oracles.\"},\"MIN_SETTLEMENT_GRACE_PERIOD()\":{\"notice\":\"Hard floor on `settlementGracePeriodSec`. Must exceed the oracle         wrappers' 3-day DOWNSTREAM_TIMELOCK so governance always has time         to repoint a wrapper-fronted oracle to a live feed before the         extrapolation fallback becomes reachable.\"},\"disableCreatorFeeShare()\":{\"notice\":\"Queue disabling creator fee share (subject to FEE_RATE_TIMELOCK).         Disabling hurts market creators, so it requires advance notice.\"},\"disableMarketCreationFee()\":{\"notice\":\"Disable market creation fee immediately (always benefits users).\"},\"disableProtocolFee()\":{\"notice\":\"Disable protocol fees immediately (always benefits users).         Also clears creator fee share since it's a share of the protocol fee.\"},\"getFeeConfig()\":{\"notice\":\"Returns all fee config in a single call (gas optimization)\"},\"lpProfitVestSeconds()\":{\"notice\":\"LP profit-vest window in seconds. While a position's vest is         active, withdrawals are silently CAPPED at the position's         entry sharePrice (burns price at min(current, entry)) \\u2014         defends LP shares against deposit ->         oracle-update -> withdraw NAV sandwich attacks. Read live by         SwapCore (`admin.lpProfitVestSeconds()`); changes apply only to         deposits made AFTER activation since `vestEndTimestamp` is         stamped at deposit time and never re-derived. A DECREASE is not         retroactive even via a later top-up: SwapCore ratchets an active         position's deadline forward only, so capital         already under a longer deadline keeps it until it lapses.         The right magnitude is driven by the slowest legitimate oracle         cadence across active markets. Both directions are timelocked         via `FEE_RATE_TIMELOCK`: shortening weakens the sandwich         defense; lengthening extends LPs' realizable-value lockup.         `[MIN_LP_PROFIT_VEST_SECONDS, MAX_LP_PROFIT_VEST_SECONDS]`         brackets operational sanity.\"},\"pokeMinSpacingSec()\":{\"notice\":\"Minimum seconds between two pokes of the same oracle (consumed by         OraclePokeLib via SwapCore). Read live each call \\u2014 no caching in         SwapCore. Owner-controlled, no timelock: operational tuning of         keeper-spam protection, not a value-at-risk parameter.\"},\"queueCreatorFeeShare(uint256)\":{\"notice\":\"Queue a new creator fee share (subject to FEE_RATE_TIMELOCK).         Share must be > 0; use disableCreatorFeeShare() to queue disabling.\"},\"queueLpProfitVestSeconds(uint256)\":{\"notice\":\"Queue a new LP profit-vest window (subject to FEE_RATE_TIMELOCK).         Both directions go through the timelock \\u2014 shortening weakens the         sandwich defense, lengthening extends LPs' realizable-value         lockup. Re-queueing overwrites any pending value and resets the         timelock.\"},\"queueMarketCreationFee(address,uint256)\":{\"notice\":\"Queue a new market creation fee config (subject to FEE_RATE_TIMELOCK).         Amount must be > 0; use disableMarketCreationFee() to disable immediately.\"},\"queueProtocolFeeRate(uint256)\":{\"notice\":\"Queue a new protocol fee rate (subject to FEE_RATE_TIMELOCK).         Rate must be > 0; use disableProtocolFee() to set to 0 immediately.\"},\"queueProtocolMultisig(address)\":{\"notice\":\"Queue a new protocol multisig (subject to FEE_RATE_TIMELOCK).         Re-queueing overwrites any pending multisig and resets the timelock.         Rotation only \\u2014 initial setup must go through setProtocolMultisig.\"},\"queueRenounceOwnership()\":{\"notice\":\"Queue an ownership renouncement (subject to RENOUNCE_TIMELOCK, 2x the         transfer timelock). Cancellable via cancelRenounceOwnership until activated.         Re-queueing resets the timelock.\"},\"queueSettlementGracePeriod(uint256)\":{\"notice\":\"Queue a new settlement grace period (subject to FEE_RATE_TIMELOCK).         Both directions go through the timelock \\u2014 shortening accelerates         extrapolated settlement of oracle-dead swaps, lengthening extends         the market freeze during an oracle outage. Re-queueing overwrites         any pending value and resets the timelock.\"},\"renounceOwnership()\":{\"notice\":\"Activate a matured renouncement \\u2014 force-sets owner to address(0) forever.         Also clears any pending ownership transfer.\"},\"setPokeMinSpacingSec(uint32)\":{\"notice\":\"Updates the protocol-wide oracle-poke rate limit. Owner only,         no timelock \\u2014 operational keeper-spam tuning. Enforces a 60s         floor so this cannot be inadvertently set to ~0.\"},\"setProtocolMultisig(address)\":{\"notice\":\"Bootstrap the protocol multisig. Direct set is only allowed before any multisig         is configured; once set, changes must go through queueProtocolMultisig / activateProtocolMultisig.\"},\"settlementGracePeriodSec()\":{\"notice\":\"Post-expiry window during which normal-expiry settlement still         requires a real at-or-after-maturity reference-oracle snapshot         (reverts E450 without one). Once `expiry + settlementGracePeriodSec`         elapses, settlement proceeds permissionlessly at the extrapolated         last-known index (Utils.resolveExpiryIndex) so a permanently dead         oracle cannot brick settlement and freeze LP ops forever.         Read live by SwapCore settlement \\u2014 only on the no-snapshot branch.         Both directions are timelocked via `FEE_RATE_TIMELOCK`: shortening         accelerates stale-index settlement; lengthening extends the freeze         LPs and buyers must sit through during an oracle outage.\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/Admin.sol\":\"Admin\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/Admin.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { Ownable2Step } from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\ncontract Admin is Ownable2Step {\\n    // Protocol fee state\\n    address public PROTOCOL_MULTISIG;\\n    uint256 public PROTOCOL_FEE_RATE = 0; // Fee rate in WAD (1e18 = 100%), 0 = disabled\\n    uint256 public constant MAX_PROTOCOL_FEE_RATE = 0.03e18; // 3% max cap\\n\\n    // Protocol fee timelock\\n    uint256 public constant FEE_RATE_TIMELOCK = 3 days;\\n    uint256 public pendingFeeRate;\\n    uint256 public pendingFeeActivationTime;\\n\\n    // Creator fee share state (share of protocol fee sent to market creator)\\n    uint256 public CREATOR_FEE_SHARE = 0; // Share in WAD (1e18 = 100%), 0 = disabled\\n    uint256 public constant MAX_CREATOR_FEE_SHARE = 0.25e18; // 25% max cap\\n\\n    // Creator fee share timelock\\n    uint256 public pendingCreatorFeeShare;\\n    uint256 public pendingCreatorFeeShareActivationTime;\\n\\n    // Ownership transfer timelock\\n    uint256 public constant OWNERSHIP_TIMELOCK = 7 days;\\n    uint256 public pendingOwnerActivationTime;\\n\\n    // Ownership renounce timelock (2x the transfer timelock)\\n    uint256 public constant RENOUNCE_TIMELOCK = 2 * OWNERSHIP_TIMELOCK;\\n    uint256 public pendingRenounceActivationTime;\\n\\n    // Protocol multisig timelock (uses FEE_RATE_TIMELOCK)\\n    address public pendingProtocolMultisig;\\n    uint256 public pendingProtocolMultisigActivationTime;\\n\\n    // Market creation fee state\\n    address public CREATE_MARKET_FEE_TOKEN;\\n    uint256 public CREATE_MARKET_FEE_AMOUNT;\\n\\n    // Market creation fee timelock\\n    address public pendingCreateMarketFeeToken;\\n    uint256 public pendingCreateMarketFeeAmount;\\n    uint256 public pendingCreateMarketFeeActivationTime;\\n\\n    /// @notice Minimum seconds between two pokes of the same oracle (consumed by\\n    ///         OraclePokeLib via SwapCore). Read live each call \\u2014 no caching in\\n    ///         SwapCore. Owner-controlled, no timelock: operational tuning of\\n    ///         keeper-spam protection, not a value-at-risk parameter.\\n    uint32 public pokeMinSpacingSec = 3600; // 1 hour default\\n\\n    /// @notice Floor on `pokeMinSpacingSec`. Setting below this is rejected.\\n    ///         Guards against effectively disabling the rate limit by accident\\n    ///         while still permitting fast pokes for high-frequency oracles.\\n    uint32 public constant MIN_POKE_MIN_SPACING_SEC = 60;\\n\\n    /// @notice LP profit-vest window in seconds. While a position's vest is\\n    ///         active, withdrawals are silently CAPPED at the position's\\n    ///         entry sharePrice (burns price at min(current, entry)) \\u2014\\n    ///         defends LP shares against deposit ->\\n    ///         oracle-update -> withdraw NAV sandwich attacks. Read live by\\n    ///         SwapCore (`admin.lpProfitVestSeconds()`); changes apply only to\\n    ///         deposits made AFTER activation since `vestEndTimestamp` is\\n    ///         stamped at deposit time and never re-derived. A DECREASE is not\\n    ///         retroactive even via a later top-up: SwapCore ratchets an active\\n    ///         position's deadline forward only, so capital\\n    ///         already under a longer deadline keeps it until it lapses.\\n    ///\\n    ///         The right magnitude is driven by the slowest legitimate oracle\\n    ///         cadence across active markets. Both directions are timelocked\\n    ///         via `FEE_RATE_TIMELOCK`: shortening weakens the sandwich\\n    ///         defense; lengthening extends LPs' realizable-value lockup.\\n    ///         `[MIN_LP_PROFIT_VEST_SECONDS, MAX_LP_PROFIT_VEST_SECONDS]`\\n    ///         brackets operational sanity.\\n    uint256 public lpProfitVestSeconds = 12 hours;\\n\\n    /// @notice Hard floor on `lpProfitVestSeconds`. Below this the sandwich\\n    ///         defense is effectively off \\u2014 most public oracle paths can land\\n    ///         an update inside an hour.\\n    uint256 public constant MIN_LP_PROFIT_VEST_SECONDS = 1 hours;\\n\\n    /// @notice Hard ceiling on `lpProfitVestSeconds`. Beyond this LP shares\\n    ///         become operationally illiquid for profit-taking.\\n    uint256 public constant MAX_LP_PROFIT_VEST_SECONDS = 7 days;\\n\\n    // LP profit-vest window timelock\\n    uint256 public pendingLpProfitVestSeconds;\\n    uint256 public pendingLpProfitVestSecondsActivationTime;\\n\\n    /// @notice Post-expiry window during which normal-expiry settlement still\\n    ///         requires a real at-or-after-maturity reference-oracle snapshot\\n    ///         (reverts E450 without one). Once `expiry + settlementGracePeriodSec`\\n    ///         elapses, settlement proceeds permissionlessly at the extrapolated\\n    ///         last-known index (Utils.resolveExpiryIndex) so a permanently dead\\n    ///         oracle cannot brick settlement and freeze LP ops forever.\\n    ///         Read live by SwapCore settlement \\u2014 only on the no-snapshot branch.\\n    ///\\n    ///         Both directions are timelocked via `FEE_RATE_TIMELOCK`: shortening\\n    ///         accelerates stale-index settlement; lengthening extends the freeze\\n    ///         LPs and buyers must sit through during an oracle outage.\\n    uint256 public settlementGracePeriodSec = 14 days;\\n\\n    /// @notice Hard floor on `settlementGracePeriodSec`. Must exceed the oracle\\n    ///         wrappers' 3-day DOWNSTREAM_TIMELOCK so governance always has time\\n    ///         to repoint a wrapper-fronted oracle to a live feed before the\\n    ///         extrapolation fallback becomes reachable.\\n    uint256 public constant MIN_SETTLEMENT_GRACE_PERIOD = 7 days;\\n\\n    /// @notice Hard ceiling on `settlementGracePeriodSec`. An unbounded grace\\n    ///         would let a compromised owner re-create the permanent settlement\\n    ///         lockout this parameter exists to prevent.\\n    uint256 public constant MAX_SETTLEMENT_GRACE_PERIOD = 90 days;\\n\\n    // Settlement grace period timelock\\n    uint256 public pendingSettlementGracePeriodSec;\\n    uint256 public pendingSettlementGracePeriodActivationTime;\\n\\n    // Events\\n    event ProtocolFeeRateChanged(uint256 oldRate, uint256 newRate);\\n    event ProtocolFeeRateQueued(uint256 newRate, uint256 activationTime);\\n    event ProtocolMultisigChanged(address oldMultisig, address newMultisig);\\n    event ProtocolMultisigQueued(address newMultisig, uint256 activationTime);\\n    event OwnershipTransferQueued(address indexed newOwner, uint256 activationTime);\\n    event OwnershipTransferCancelled();\\n    event OwnershipRenounceQueued(uint256 activationTime);\\n    event OwnershipRenounceCancelled();\\n    event OwnershipRenounced();\\n    event MarketCreationFeeTokenChanged(address oldToken, address newToken);\\n    event MarketCreationFeeAmountChanged(uint256 oldAmount, uint256 newAmount);\\n    event MarketCreationFeeQueued(address newToken, uint256 newAmount, uint256 activationTime);\\n    event MarketCreationFeeCancelled();\\n    event CreatorFeeShareQueued(uint256 newShare, uint256 activationTime);\\n    event CreatorFeeShareChanged(uint256 oldShare, uint256 newShare);\\n    event CreatorFeeShareCancelled();\\n    event PokeMinSpacingSecChanged(uint32 oldValue, uint32 newValue);\\n    event LpProfitVestSecondsQueued(uint256 newValue, uint256 activationTime);\\n    event LpProfitVestSecondsChanged(uint256 oldValue, uint256 newValue);\\n    event SettlementGracePeriodQueued(uint256 newValue, uint256 activationTime);\\n    event SettlementGracePeriodChanged(uint256 oldValue, uint256 newValue);\\n\\n    constructor(address multisig, uint256 feeRate, address marketFeeToken, uint256 marketFeeAmount) Ownable(msg.sender) {\\n        if (multisig != address(0)) {\\n            PROTOCOL_MULTISIG = multisig;\\n        }\\n        if (feeRate > 0) {\\n            require(multisig != address(0), \\\"Multisig not set\\\");\\n            require(feeRate <= MAX_PROTOCOL_FEE_RATE, \\\"Rate exceeds max\\\");\\n            PROTOCOL_FEE_RATE = feeRate;\\n        }\\n        if (marketFeeAmount > 0) {\\n            require(multisig != address(0), \\\"Multisig not set\\\");\\n            CREATE_MARKET_FEE_TOKEN = marketFeeToken;\\n            CREATE_MARKET_FEE_AMOUNT = marketFeeAmount;\\n        }\\n    }\\n\\n    // Ownership transfer with timelock\\n    function transferOwnership(address newOwner) public override onlyOwner {\\n        require(newOwner != address(0), \\\"Invalid Owner 0x0\\\");\\n        pendingOwnerActivationTime = block.timestamp + OWNERSHIP_TIMELOCK;\\n        super.transferOwnership(newOwner);\\n        emit OwnershipTransferQueued(newOwner, pendingOwnerActivationTime);\\n    }\\n\\n    function acceptOwnership() public override {\\n        require(pendingOwnerActivationTime != 0, \\\"No pending transfer\\\");\\n        require(block.timestamp >= pendingOwnerActivationTime, \\\"Timelock not elapsed\\\");\\n        pendingOwnerActivationTime = 0;\\n        super.acceptOwnership();\\n    }\\n\\n    function cancelOwnershipTransfer() external onlyOwner {\\n        require(pendingOwnerActivationTime != 0, \\\"No pending transfer\\\");\\n        pendingOwnerActivationTime = 0;\\n        super.transferOwnership(address(0));\\n        emit OwnershipTransferCancelled();\\n    }\\n\\n    /// @notice Queue an ownership renouncement (subject to RENOUNCE_TIMELOCK, 2x the\\n    ///         transfer timelock). Cancellable via cancelRenounceOwnership until activated.\\n    ///         Re-queueing resets the timelock.\\n    function queueRenounceOwnership() external onlyOwner {\\n        pendingRenounceActivationTime = block.timestamp + RENOUNCE_TIMELOCK;\\n        emit OwnershipRenounceQueued(pendingRenounceActivationTime);\\n    }\\n\\n    /// @notice Activate a matured renouncement \\u2014 force-sets owner to address(0) forever.\\n    ///         Also clears any pending ownership transfer.\\n    function renounceOwnership() public override onlyOwner {\\n        require(pendingRenounceActivationTime != 0, \\\"No pending renounce\\\");\\n        require(block.timestamp >= pendingRenounceActivationTime, \\\"Timelock not elapsed\\\");\\n        pendingRenounceActivationTime = 0;\\n        pendingOwnerActivationTime = 0;\\n        super.renounceOwnership();\\n        emit OwnershipRenounced();\\n    }\\n\\n    function cancelRenounceOwnership() external onlyOwner {\\n        require(pendingRenounceActivationTime != 0, \\\"No pending renounce\\\");\\n        pendingRenounceActivationTime = 0;\\n        emit OwnershipRenounceCancelled();\\n    }\\n\\n    // Protocol fee admin functions\\n\\n    /// @notice Queue a new protocol fee rate (subject to FEE_RATE_TIMELOCK).\\n    ///         Rate must be > 0; use disableProtocolFee() to set to 0 immediately.\\n    function queueProtocolFeeRate(uint256 rate) external onlyOwner {\\n        require(rate > 0, \\\"Use disableProtocolFee\\\");\\n        require(rate <= MAX_PROTOCOL_FEE_RATE, \\\"Rate exceeds max\\\");\\n        require(PROTOCOL_MULTISIG != address(0), \\\"Multisig not set\\\");\\n        pendingFeeRate = rate;\\n        pendingFeeActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit ProtocolFeeRateQueued(rate, pendingFeeActivationTime);\\n    }\\n\\n    function activateProtocolFeeRate() external onlyOwner {\\n        require(pendingFeeActivationTime != 0, \\\"No pending fee rate\\\");\\n        require(block.timestamp >= pendingFeeActivationTime, \\\"Timelock not elapsed\\\");\\n        uint256 oldRate = PROTOCOL_FEE_RATE;\\n        PROTOCOL_FEE_RATE = pendingFeeRate;\\n        emit ProtocolFeeRateChanged(oldRate, pendingFeeRate);\\n        pendingFeeRate = 0;\\n        pendingFeeActivationTime = 0;\\n    }\\n\\n    /// @notice Disable protocol fees immediately (always benefits users).\\n    ///         Also clears creator fee share since it's a share of the protocol fee.\\n    function disableProtocolFee() external onlyOwner {\\n        uint256 oldRate = PROTOCOL_FEE_RATE;\\n        PROTOCOL_FEE_RATE = 0;\\n        pendingFeeRate = 0;\\n        pendingFeeActivationTime = 0;\\n        emit ProtocolFeeRateChanged(oldRate, 0);\\n\\n        uint256 oldShare = CREATOR_FEE_SHARE;\\n        CREATOR_FEE_SHARE = 0;\\n        pendingCreatorFeeShare = 0;\\n        bool hadPendingShare = pendingCreatorFeeShareActivationTime != 0;\\n        pendingCreatorFeeShareActivationTime = 0;\\n        if (oldShare > 0) {\\n            emit CreatorFeeShareChanged(oldShare, 0);\\n        }\\n        if (hadPendingShare) {\\n            emit CreatorFeeShareCancelled();\\n        }\\n    }\\n\\n    // Creator fee share admin functions\\n\\n    /// @notice Queue a new creator fee share (subject to FEE_RATE_TIMELOCK).\\n    ///         Share must be > 0; use disableCreatorFeeShare() to queue disabling.\\n    function queueCreatorFeeShare(uint256 share) external onlyOwner {\\n        require(share > 0, \\\"Use disableCreatorFeeShare\\\");\\n        require(share <= MAX_CREATOR_FEE_SHARE, \\\"Share exceeds max\\\");\\n        pendingCreatorFeeShare = share;\\n        pendingCreatorFeeShareActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit CreatorFeeShareQueued(share, pendingCreatorFeeShareActivationTime);\\n    }\\n\\n    function activateCreatorFeeShare() external onlyOwner {\\n        require(pendingCreatorFeeShareActivationTime != 0, \\\"No pending creator fee share\\\");\\n        require(block.timestamp >= pendingCreatorFeeShareActivationTime, \\\"Timelock not elapsed\\\");\\n        uint256 oldShare = CREATOR_FEE_SHARE;\\n        CREATOR_FEE_SHARE = pendingCreatorFeeShare;\\n        emit CreatorFeeShareChanged(oldShare, pendingCreatorFeeShare);\\n        pendingCreatorFeeShare = 0;\\n        pendingCreatorFeeShareActivationTime = 0;\\n    }\\n\\n    /// @notice Queue disabling creator fee share (subject to FEE_RATE_TIMELOCK).\\n    ///         Disabling hurts market creators, so it requires advance notice.\\n    function disableCreatorFeeShare() external onlyOwner {\\n        pendingCreatorFeeShare = 0;\\n        pendingCreatorFeeShareActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit CreatorFeeShareQueued(0, pendingCreatorFeeShareActivationTime);\\n    }\\n\\n    /// @notice Bootstrap the protocol multisig. Direct set is only allowed before any multisig\\n    ///         is configured; once set, changes must go through queueProtocolMultisig / activateProtocolMultisig.\\n    function setProtocolMultisig(address multisig) external onlyOwner {\\n        require(multisig != address(0), \\\"Invalid multisig address\\\");\\n        require(PROTOCOL_MULTISIG == address(0), \\\"Already set, use queue\\\");\\n        PROTOCOL_MULTISIG = multisig;\\n        emit ProtocolMultisigChanged(address(0), multisig);\\n    }\\n\\n    /// @notice Queue a new protocol multisig (subject to FEE_RATE_TIMELOCK).\\n    ///         Re-queueing overwrites any pending multisig and resets the timelock.\\n    ///         Rotation only \\u2014 initial setup must go through setProtocolMultisig.\\n    function queueProtocolMultisig(address multisig) external onlyOwner {\\n        require(multisig != address(0), \\\"Invalid multisig address\\\");\\n        require(PROTOCOL_MULTISIG != address(0), \\\"Multisig not set\\\");\\n        pendingProtocolMultisig = multisig;\\n        pendingProtocolMultisigActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit ProtocolMultisigQueued(multisig, pendingProtocolMultisigActivationTime);\\n    }\\n\\n    function activateProtocolMultisig() external onlyOwner {\\n        require(pendingProtocolMultisigActivationTime != 0, \\\"No pending multisig\\\");\\n        require(block.timestamp >= pendingProtocolMultisigActivationTime, \\\"Timelock not elapsed\\\");\\n        address oldMultisig = PROTOCOL_MULTISIG;\\n        PROTOCOL_MULTISIG = pendingProtocolMultisig;\\n        emit ProtocolMultisigChanged(oldMultisig, pendingProtocolMultisig);\\n        pendingProtocolMultisig = address(0);\\n        pendingProtocolMultisigActivationTime = 0;\\n    }\\n\\n    // Market creation fee admin functions\\n\\n    /// @notice Queue a new market creation fee config (subject to FEE_RATE_TIMELOCK).\\n    ///         Amount must be > 0; use disableMarketCreationFee() to disable immediately.\\n    /// @dev `token` (address(0) = native ETH) is trusted: choose a standard ERC20 with predictable,\\n    ///      bounded-gas `transfer()`. Delivery of the collected fee to PROTOCOL_MULTISIG is graceful\\n    ///      (Utils.deliverCreationFeeOrRefund) so an unreceivable token cannot brick market creation \\u2014\\n    ///      but that also means the fee can be foregone rather than collected. A token with unusually\\n    ///      expensive transfer logic lets a creator fail the delivery via the 63/64 gas-forwarding rule\\n    ///      while leaving enough gas for the refund, and a token-level pause or blacklist authority over\\n    ///      PROTOCOL_MULTISIG blocks delivery outright. Either way the payer is refunded and SwapCore\\n    ///      emits MarketCreationFeeForegone.\\n    function queueMarketCreationFee(address token, uint256 amount) external onlyOwner {\\n        require(amount > 0, \\\"Use disableMarketCreationFee\\\");\\n        require(PROTOCOL_MULTISIG != address(0), \\\"Set multisig first\\\");\\n        pendingCreateMarketFeeToken = token;\\n        pendingCreateMarketFeeAmount = amount;\\n        pendingCreateMarketFeeActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit MarketCreationFeeQueued(token, amount, pendingCreateMarketFeeActivationTime);\\n    }\\n\\n    function activateMarketCreationFee() external onlyOwner {\\n        require(pendingCreateMarketFeeActivationTime != 0, \\\"No pending market creation fee\\\");\\n        require(block.timestamp >= pendingCreateMarketFeeActivationTime, \\\"Timelock not elapsed\\\");\\n        address oldToken = CREATE_MARKET_FEE_TOKEN;\\n        uint256 oldAmount = CREATE_MARKET_FEE_AMOUNT;\\n        CREATE_MARKET_FEE_TOKEN = pendingCreateMarketFeeToken;\\n        CREATE_MARKET_FEE_AMOUNT = pendingCreateMarketFeeAmount;\\n        emit MarketCreationFeeTokenChanged(oldToken, CREATE_MARKET_FEE_TOKEN);\\n        emit MarketCreationFeeAmountChanged(oldAmount, CREATE_MARKET_FEE_AMOUNT);\\n        pendingCreateMarketFeeToken = address(0);\\n        pendingCreateMarketFeeAmount = 0;\\n        pendingCreateMarketFeeActivationTime = 0;\\n    }\\n\\n    /// @notice Disable market creation fee immediately (always benefits users).\\n    function disableMarketCreationFee() external onlyOwner {\\n        address oldToken = CREATE_MARKET_FEE_TOKEN;\\n        uint256 oldAmount = CREATE_MARKET_FEE_AMOUNT;\\n        CREATE_MARKET_FEE_TOKEN = address(0);\\n        CREATE_MARKET_FEE_AMOUNT = 0;\\n        pendingCreateMarketFeeToken = address(0);\\n        pendingCreateMarketFeeAmount = 0;\\n        bool hadPendingFee = pendingCreateMarketFeeActivationTime != 0;\\n        pendingCreateMarketFeeActivationTime = 0;\\n        if (oldToken != address(0)) {\\n            emit MarketCreationFeeTokenChanged(oldToken, address(0));\\n        }\\n        if (oldAmount > 0) {\\n            emit MarketCreationFeeAmountChanged(oldAmount, 0);\\n        }\\n        if (hadPendingFee) {\\n            emit MarketCreationFeeCancelled();\\n        }\\n    }\\n\\n    // Protocol fee getter functions\\n    function getProtocolFeeRate() external view returns (uint256) {\\n        return PROTOCOL_FEE_RATE;\\n    }\\n\\n    function getProtocolMultisig() external view returns (address) {\\n        return PROTOCOL_MULTISIG;\\n    }\\n\\n    function getCreatorFeeShare() external view returns (uint256) {\\n        return CREATOR_FEE_SHARE;\\n    }\\n\\n    /// @notice Returns all fee config in a single call (gas optimization)\\n    function getFeeConfig() external view returns (uint256 feeRate, uint256 creatorShare, address multisig) {\\n        return (PROTOCOL_FEE_RATE, CREATOR_FEE_SHARE, PROTOCOL_MULTISIG);\\n    }\\n\\n    /// @notice Updates the protocol-wide oracle-poke rate limit. Owner only,\\n    ///         no timelock \\u2014 operational keeper-spam tuning. Enforces a 60s\\n    ///         floor so this cannot be inadvertently set to ~0.\\n    function setPokeMinSpacingSec(uint32 newValue) external onlyOwner {\\n        require(newValue >= MIN_POKE_MIN_SPACING_SEC, \\\"Below min spacing\\\");\\n        uint32 oldValue = pokeMinSpacingSec;\\n        pokeMinSpacingSec = newValue;\\n        emit PokeMinSpacingSecChanged(oldValue, newValue);\\n    }\\n\\n    // LP profit-vest window admin functions\\n\\n    /// @notice Queue a new LP profit-vest window (subject to FEE_RATE_TIMELOCK).\\n    ///         Both directions go through the timelock \\u2014 shortening weakens the\\n    ///         sandwich defense, lengthening extends LPs' realizable-value\\n    ///         lockup. Re-queueing overwrites any pending value and resets the\\n    ///         timelock.\\n    function queueLpProfitVestSeconds(uint256 newValue) external onlyOwner {\\n        require(newValue >= MIN_LP_PROFIT_VEST_SECONDS, \\\"Below min vest\\\");\\n        require(newValue <= MAX_LP_PROFIT_VEST_SECONDS, \\\"Exceeds max vest\\\");\\n        pendingLpProfitVestSeconds = newValue;\\n        pendingLpProfitVestSecondsActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit LpProfitVestSecondsQueued(newValue, pendingLpProfitVestSecondsActivationTime);\\n    }\\n\\n    function activateLpProfitVestSeconds() external onlyOwner {\\n        require(pendingLpProfitVestSecondsActivationTime != 0, \\\"No pending vest\\\");\\n        require(block.timestamp >= pendingLpProfitVestSecondsActivationTime, \\\"Timelock not elapsed\\\");\\n        uint256 oldValue = lpProfitVestSeconds;\\n        lpProfitVestSeconds = pendingLpProfitVestSeconds;\\n        emit LpProfitVestSecondsChanged(oldValue, pendingLpProfitVestSeconds);\\n        pendingLpProfitVestSeconds = 0;\\n        pendingLpProfitVestSecondsActivationTime = 0;\\n    }\\n\\n    // Settlement grace period admin functions\\n\\n    /// @notice Queue a new settlement grace period (subject to FEE_RATE_TIMELOCK).\\n    ///         Both directions go through the timelock \\u2014 shortening accelerates\\n    ///         extrapolated settlement of oracle-dead swaps, lengthening extends\\n    ///         the market freeze during an oracle outage. Re-queueing overwrites\\n    ///         any pending value and resets the timelock.\\n    function queueSettlementGracePeriod(uint256 newValue) external onlyOwner {\\n        require(newValue >= MIN_SETTLEMENT_GRACE_PERIOD, \\\"Below min grace\\\");\\n        require(newValue <= MAX_SETTLEMENT_GRACE_PERIOD, \\\"Exceeds max grace\\\");\\n        pendingSettlementGracePeriodSec = newValue;\\n        pendingSettlementGracePeriodActivationTime = block.timestamp + FEE_RATE_TIMELOCK;\\n        emit SettlementGracePeriodQueued(newValue, pendingSettlementGracePeriodActivationTime);\\n    }\\n\\n    function activateSettlementGracePeriod() external onlyOwner {\\n        require(pendingSettlementGracePeriodActivationTime != 0, \\\"No pending grace\\\");\\n        require(block.timestamp >= pendingSettlementGracePeriodActivationTime, \\\"Timelock not elapsed\\\");\\n        uint256 oldValue = settlementGracePeriodSec;\\n        settlementGracePeriodSec = pendingSettlementGracePeriodSec;\\n        emit SettlementGracePeriodChanged(oldValue, pendingSettlementGracePeriodSec);\\n        pendingSettlementGracePeriodSec = 0;\\n        pendingSettlementGracePeriodActivationTime = 0;\\n    }\\n}\\n\",\"keccak256\":\"0x1146a90f32be2158287db25a4b99c15f2c40ba2cc30a341c3f49b5207dd43a37\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x6080346101c257601f611c5938819003918201601f19168301916001600160401b038311848410176101c6578084926080946040528339810103126101c257610047816101da565b906020810151606061005b604084016101da565b9201519233156101af57600180546001600160a01b03199081169091555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a35f60038190556006556012805463ffffffff1916610e1017905561a8c0601355621275006016556001600160a01b0316801515919082610195575b508061013d575b5082610109575b604051611a2b908161022e8239f35b610112906101ee565b600d80546001600160a01b0319166001600160a01b0392909216919091179055600e555f80806100fa565b610146826101ee565b666a94d74f430000811161015d576003555f6100f3565b60405162461bcd60e51b815260206004820152601060248201526f0a4c2e8ca40caf0c6cacac8e640dac2f60831b6044820152606490fd5b600280546001600160a01b0319169190911790555f6100ec565b631e4fbdf760e01b5f525f60045260245ffd5b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b03821682036101c257565b156101f557565b60405162461bcd60e51b815260206004820152601060248201526f135d5b1d1a5cda59c81b9bdd081cd95d60821b6044820152606490fdfe6080806040526004361015610012575f80fd5b5f3560e01c90816302d4835a1461183e575080630a4e75231461181c57806310f0dde4146102c6578063113fec5114611735578063122046361461170d57806316aeb216146116f05780631f106bf3146116d3578063233076c0146116b657806323452b9c1461161f57806329d99e1f146116025780632a0f42451461032c5780633470926e1461150c57806335a0135b1461143a5780633aa1b0641461141d5780633b9aa0fa146113755780633ee184e11461135857806341615081146112b157806342d903011461120e57806344f942d6146111af5780634a99fcde146111925780634f004fc91461116f57806352aec4b01461109b578063568408f81461107e578063590b5ace14610f9a5780635fbbc0d214610f645780636b77687814610f465780636c72e9bd14610ef0578063715018a614610e4857806371e3f24614610d2c57806372734e3f14610c2857806379ba509714610b865780637a2af6ae14610b6b5780637e5f0ec214610a695780638bed26ff14610a4c5780638da5cb5b14610a25578063939c7764146106b957806394bfa9831461097a5780639e34d4a11461095d578063a3bde6ac14610893578063a79de93714610876578063ac4b41b91461084e578063af4d66df14610831578063b2ece25a14610814578063b451b812146107c5578063b4ac36bd146107a8578063cdcc121f1461078b578063cee715f7146106d6578063d28bd3871461052c578063d6badc95146106b9578063d7bf61811461069c578063dc42c8401461067f578063dc79a41614610559578063e30c397814610531578063e34bbf951461052c578063e71557141461052c578063e94989ad14610510578063ecaaa1321461045d578063f2fde38b14610354578063f4fee16c1461032c578063f704dc9b14610304578063f71551c1146102e75763f7fab94f146102c6575f80fd5b346102e3575f3660031901126102e3576020600354604051908152f35b5f80fd5b346102e3575f3660031901126102e35760206040516203f4808152f35b346102e3575f3660031901126102e357600d546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e3576002546040516001600160a01b039091168152602090f35b346102e35760203660031901126102e35761036d61185d565b6103756119e2565b6001600160a01b031680156104245762093a804201804211610410576020817fde5f5376b5d3255a525f04908222f7e0d6c0754c8af1f86e9eb245df6cae5a03926009556103c16119e2565b600180546001600160a01b031916851790555f8054604051929186916001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a38152a2005b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b81526020600482015260116024820152700496e76616c6964204f776e65722030783607c1b6044820152606490fd5b346102e35760203660031901126102e35760043563ffffffff81168091036102e3576104876119e2565b603c81106104d75760407f510061ea2765ee3366cafb3ef960b5985c7e057f6c8f6090cdb48bed6fbe613691601254908063ffffffff1983161760125563ffffffff8351921682526020820152a1005b60405162461bcd60e51b815260206004820152601160248201527042656c6f77206d696e2073706163696e6760781b6044820152606490fd5b346102e3575f3660031901126102e3576020604051610e108152f35b611873565b346102e3575f3660031901126102e3576001546040516001600160a01b039091168152602090f35b346102e35760403660031901126102e35761057261185d565b6024359061057e6119e2565b811561063a576002546001600160a01b0316156106005760018060a01b031690816001600160601b0360a01b600f541617600f55806010556203f48042019182421161041057826060927f68de609d2048ff854803ef6f57d45fd0d36050da4be5cad47b1b39d7f8ca58999460115560405192835260208301526040820152a1005b60405162461bcd60e51b815260206004820152601260248201527114d95d081b5d5b1d1a5cda59c8199a5c9cdd60721b6044820152606490fd5b60405162461bcd60e51b815260206004820152601c60248201527f5573652064697361626c654d61726b65744372656174696f6e466565000000006044820152606490fd5b346102e3575f3660031901126102e3576020601054604051908152f35b346102e3575f3660031901126102e3576020601654604051908152f35b346102e3575f3660031901126102e3576020600654604051908152f35b346102e3575f3660031901126102e3576106ee6119e2565b600854801561074657610703904210156118d2565b7febf9283bc3321ff9262c10eb34a29bb2d5bcb0288d93de0433e21b6890cf713a60406006546007548060065582519182526020820152a15f6007819055600855005b60405162461bcd60e51b815260206004820152601c60248201527f4e6f2070656e64696e672063726561746f7220666565207368617265000000006044820152606490fd5b346102e3575f3660031901126102e3576020600554604051908152f35b346102e3575f3660031901126102e3576020601754604051908152f35b346102e3575f3660031901126102e3576107dd6119e2565b6107ea600a5415156119a0565b5f600a557f0354568ef26d6e40ab9ad6564ef863519e60e91b9aeb52cd648a3c56521c3fda5f80a1005b346102e3575f3660031901126102e3576020600454604051908152f35b346102e3575f3660031901126102e3576020600854604051908152f35b346102e3575f3660031901126102e357600f546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e3576020600c54604051908152f35b346102e35760203660031901126102e3576108ac61185d565b6108b46119e2565b6001600160a01b03166108c8811515611915565b600254906001600160a01b03821661091f576001600160a01b03199091168117600255604080515f815260208101929092527fc8f65ccf667bf58c96591c9fea4bae845d80c101054f4190d344fa489e58437d91a1005b60405162461bcd60e51b8152602060048201526016602482015275416c7265616479207365742c2075736520717565756560501b6044820152606490fd5b346102e3575f3660031901126102e3576020601454604051908152f35b346102e3575f3660031901126102e3576109926119e2565b60055480156109ea576109a7904210156118d2565b7fff4822c8e0d70b6faad0b6d31ab91a6a9a16096f3e70328edbb21b483815b7e660406003546004548060035582519182526020820152a15f6004819055600555005b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e6720666565207261746560681b6044820152606490fd5b346102e3575f3660031901126102e3575f546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e35760206040516276a7008152f35b346102e3575f3660031901126102e357610a816119e2565b600d5460018060a01b03811690600e54906001600160601b0360a01b16600d555f600e556001600160601b0360a01b600f5416600f555f6010556011541515915f60115580610b35575b5080610aff575b50610ad957005b7f9d740680a0ea19249f9ca63a3c5de7d3117d622ad614de723896513cfc02c0a75f80a1005b60407f07454cea53c586a9541f12ed684e2c33ce193c178ee2e435544e69d202f36ea19181519081525f6020820152a181610ad2565b604080519182525f60208301527f42c73794faa14097c9e06fc393cedacfefdc6982a7aac4521f49386ccd09211e91a182610acb565b346102e3575f3660031901126102e3576020604051603c8152f35b346102e3575f3660031901126102e357610baf600954610ba7811515611890565b4210156118d2565b5f600955600154336001600160a01b0390911603610c1557600180546001600160a01b03199081169091555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b346102e35760203660031901126102e357600435610c446119e2565b8015610cee57666a94d74f4300008111610cb657600254610c6f906001600160a01b03161515611961565b806004556203f4804201804211610410577f566e0450b59c6f7e0530dd8e20dd355858f518ba3b31dff186ea644a86ac4686918160409260055582519182526020820152a1005b60405162461bcd60e51b815260206004820152601060248201526f0a4c2e8ca40caf0c6cacac8e640dac2f60831b6044820152606490fd5b60405162461bcd60e51b81526020600482015260166024820152755573652064697361626c6550726f746f636f6c46656560501b6044820152606490fd5b346102e3575f3660031901126102e357610d446119e2565b6011548015610e0357610d59904210156118d2565b600d8054600e8054600f546001600160a01b031984166001600160a01b0380831691821790965560105493849055604080519690951686526020860152937f07454cea53c586a9541f12ed684e2c33ce193c178ee2e435544e69d202f36ea19392907f42c73794faa14097c9e06fc393cedacfefdc6982a7aac4521f49386ccd09211e908490a182519182526020820152a16001600160a01b031916600f555f6010819055601155005b60405162461bcd60e51b815260206004820152601e60248201527f4e6f2070656e64696e67206d61726b6574206372656174696f6e2066656500006044820152606490fd5b346102e3575f3660031901126102e357610e606119e2565b610e71600a54610ba78115156119a0565b5f600a555f600955610e816119e2565b600180546001600160a01b03199081169091555f80549182168155906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a37fd1f66c3d2bc1993a86be5e3d33709d98f0442381befcedd29f578b9b2506b1ce5f80a1005b346102e3575f3660031901126102e357610f086119e2565b621275004201804211610410576020817fe88f85923e93bf6f5f7e5a8e6a05e97e763b4c3c490fbed2e8be3029bb6e357e92600a55604051908152a1005b346102e3575f3660031901126102e357602062127500604051908152f35b346102e3575f3660031901126102e357606060035460065460018060a01b03600254169060405192835260208301526040820152f35b346102e35760203660031901126102e357600435610fb66119e2565b610e1081106110485762093a80811161101057806014556203f4804201804211610410577f0c783f4300cca17e255da152a757039124cfc37a12de53cee30e0f1b8ae816ae918160409260155582519182526020820152a1005b60405162461bcd60e51b815260206004820152601060248201526f115e18d959591cc81b585e081d995cdd60821b6044820152606490fd5b60405162461bcd60e51b815260206004820152600e60248201526d10995b1bddc81b5a5b881d995cdd60921b6044820152606490fd5b346102e3575f3660031901126102e3576020600954604051908152f35b346102e3575f3660031901126102e3576110b36119e2565b7fff4822c8e0d70b6faad0b6d31ab91a6a9a16096f3e70328edbb21b483815b7e660406003545f6003555f6004555f60055581519081525f6020820152a16006545f6006555f6007556008541515905f60085580611139575b5061111357005b7f4c40700024b31b92d3fd3de6fa556a9f8648bb8a7b3aa4dc513295564f71e2695f80a1005b60407febf9283bc3321ff9262c10eb34a29bb2d5bcb0288d93de0433e21b6890cf713a9181519081525f6020820152a18161110c565b346102e3575f3660031901126102e357602063ffffffff60125416604051908152f35b346102e3575f3660031901126102e3576020601854604051908152f35b346102e3575f3660031901126102e3576111c76119e2565b5f6007556203f4804201804211610410576040817fd5aabc5e0f4c92fb7ab2a7105c8c99d069b0b04835a8f7e079e93a12ff5a7058926008558151905f82526020820152a1005b346102e35760203660031901126102e35761122761185d565b61122f6119e2565b6001600160a01b0316611243811515611915565b60025461125a906001600160a01b03161515611961565b806001600160601b0360a01b600b541617600b556203f4804201804211610410577fcb475a0d1cc09cac9045878f9a3820560150859b6a494217292f09ed9b5c6e1c9181604092600c5582519182526020820152a1005b346102e3575f3660031901126102e3576112c96119e2565b6015548015611321576112de904210156118d2565b7ffcd43c52c5c42f0c4ebe61a01f4e8b0a042ecdc49a504878108d5a1d5fa5555160406013546014548060135582519182526020820152a15f6014819055601555005b60405162461bcd60e51b815260206004820152600f60248201526e139bc81c195b991a5b99c81d995cdd608a1b6044820152606490fd5b346102e3575f3660031901126102e3576020601354604051908152f35b346102e3575f3660031901126102e35761138d6119e2565b60185480156113e5576113a2904210156118d2565b7f36e8b3e54897eeae7a10312d6b235ec9a923eabfcea5e8bad9a09c53cec85f1f60406016546017548060165582519182526020820152a15f6017819055601855005b60405162461bcd60e51b815260206004820152601060248201526f4e6f2070656e64696e6720677261636560801b6044820152606490fd5b346102e3575f3660031901126102e3576020600e54604051908152f35b346102e3575f3660031901126102e3576114526119e2565b600c5480156114d157611467904210156118d2565b60028054600b546001600160a01b031982166001600160a01b03808316918217909455604080519490931684526020840152917fc8f65ccf667bf58c96591c9fea4bae845d80c101054f4190d344fa489e58437d9190a16001600160a01b031916600b555f600c55005b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e67206d756c746973696760681b6044820152606490fd5b346102e35760203660031901126102e3576004356115286119e2565b80156115bd576703782dace9d90000811161158457806007556203f4804201804211610410577fd5aabc5e0f4c92fb7ab2a7105c8c99d069b0b04835a8f7e079e93a12ff5a7058918160409260085582519182526020820152a1005b60405162461bcd60e51b81526020600482015260116024820152700a6d0c2e4ca40caf0c6cacac8e640dac2f607b1b6044820152606490fd5b60405162461bcd60e51b815260206004820152601a60248201527f5573652064697361626c6543726561746f7246656553686172650000000000006044820152606490fd5b346102e3575f3660031901126102e3576020601554604051908152f35b346102e3575f3660031901126102e3576116376119e2565b6116446009541515611890565b5f6009556116506119e2565b600180546001600160a01b03191690555f80546001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008280a37fd67eabf3b3e3b75c4f6f76a995f6d6d1577fd6497b1f34fcb35879ee1b8653735f80a1005b346102e3575f3660031901126102e3576020600754604051908152f35b346102e3575f3660031901126102e3576020600a54604051908152f35b346102e3575f3660031901126102e3576020601154604051908152f35b346102e3575f3660031901126102e357600b546040516001600160a01b039091168152602090f35b346102e35760203660031901126102e3576004356117516119e2565b62093a8081106117e5576276a70081116117ac57806017556203f4804201804211610410577fa901da54bf36a39afc1e849e7862919783663836009da7432c43208458a5c991918160409260185582519182526020820152a1005b60405162461bcd60e51b815260206004820152601160248201527045786365656473206d617820677261636560781b6044820152606490fd5b60405162461bcd60e51b815260206004820152600f60248201526e42656c6f77206d696e20677261636560881b6044820152606490fd5b346102e3575f3660031901126102e35760206040516703782dace9d900008152f35b346102e3575f3660031901126102e35780666a94d74f43000060209252f35b600435906001600160a01b03821682036102e357565b346102e3575f3660031901126102e357602060405162093a808152f35b1561189757565b60405162461bcd60e51b81526020600482015260136024820152722737903832b73234b733903a3930b739b332b960691b6044820152606490fd5b156118d957565b60405162461bcd60e51b8152602060048201526014602482015273151a5b595b1bd8dac81b9bdd08195b185c1cd95960621b6044820152606490fd5b1561191c57565b60405162461bcd60e51b815260206004820152601860248201527f496e76616c6964206d756c7469736967206164647265737300000000000000006044820152606490fd5b1561196857565b60405162461bcd60e51b815260206004820152601060248201526f135d5b1d1a5cda59c81b9bdd081cd95d60821b6044820152606490fd5b156119a757565b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e672072656e6f756e636560681b6044820152606490fd5b5f546001600160a01b03163303610c155756fea2646970667358221220969be151794cf4da2a031cea5512a9dbe792fa6aeeec0a44749a2332aeb773bc64736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816302d4835a1461183e575080630a4e75231461181c57806310f0dde4146102c6578063113fec5114611735578063122046361461170d57806316aeb216146116f05780631f106bf3146116d3578063233076c0146116b657806323452b9c1461161f57806329d99e1f146116025780632a0f42451461032c5780633470926e1461150c57806335a0135b1461143a5780633aa1b0641461141d5780633b9aa0fa146113755780633ee184e11461135857806341615081146112b157806342d903011461120e57806344f942d6146111af5780634a99fcde146111925780634f004fc91461116f57806352aec4b01461109b578063568408f81461107e578063590b5ace14610f9a5780635fbbc0d214610f645780636b77687814610f465780636c72e9bd14610ef0578063715018a614610e4857806371e3f24614610d2c57806372734e3f14610c2857806379ba509714610b865780637a2af6ae14610b6b5780637e5f0ec214610a695780638bed26ff14610a4c5780638da5cb5b14610a25578063939c7764146106b957806394bfa9831461097a5780639e34d4a11461095d578063a3bde6ac14610893578063a79de93714610876578063ac4b41b91461084e578063af4d66df14610831578063b2ece25a14610814578063b451b812146107c5578063b4ac36bd146107a8578063cdcc121f1461078b578063cee715f7146106d6578063d28bd3871461052c578063d6badc95146106b9578063d7bf61811461069c578063dc42c8401461067f578063dc79a41614610559578063e30c397814610531578063e34bbf951461052c578063e71557141461052c578063e94989ad14610510578063ecaaa1321461045d578063f2fde38b14610354578063f4fee16c1461032c578063f704dc9b14610304578063f71551c1146102e75763f7fab94f146102c6575f80fd5b346102e3575f3660031901126102e3576020600354604051908152f35b5f80fd5b346102e3575f3660031901126102e35760206040516203f4808152f35b346102e3575f3660031901126102e357600d546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e3576002546040516001600160a01b039091168152602090f35b346102e35760203660031901126102e35761036d61185d565b6103756119e2565b6001600160a01b031680156104245762093a804201804211610410576020817fde5f5376b5d3255a525f04908222f7e0d6c0754c8af1f86e9eb245df6cae5a03926009556103c16119e2565b600180546001600160a01b031916851790555f8054604051929186916001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a38152a2005b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b81526020600482015260116024820152700496e76616c6964204f776e65722030783607c1b6044820152606490fd5b346102e35760203660031901126102e35760043563ffffffff81168091036102e3576104876119e2565b603c81106104d75760407f510061ea2765ee3366cafb3ef960b5985c7e057f6c8f6090cdb48bed6fbe613691601254908063ffffffff1983161760125563ffffffff8351921682526020820152a1005b60405162461bcd60e51b815260206004820152601160248201527042656c6f77206d696e2073706163696e6760781b6044820152606490fd5b346102e3575f3660031901126102e3576020604051610e108152f35b611873565b346102e3575f3660031901126102e3576001546040516001600160a01b039091168152602090f35b346102e35760403660031901126102e35761057261185d565b6024359061057e6119e2565b811561063a576002546001600160a01b0316156106005760018060a01b031690816001600160601b0360a01b600f541617600f55806010556203f48042019182421161041057826060927f68de609d2048ff854803ef6f57d45fd0d36050da4be5cad47b1b39d7f8ca58999460115560405192835260208301526040820152a1005b60405162461bcd60e51b815260206004820152601260248201527114d95d081b5d5b1d1a5cda59c8199a5c9cdd60721b6044820152606490fd5b60405162461bcd60e51b815260206004820152601c60248201527f5573652064697361626c654d61726b65744372656174696f6e466565000000006044820152606490fd5b346102e3575f3660031901126102e3576020601054604051908152f35b346102e3575f3660031901126102e3576020601654604051908152f35b346102e3575f3660031901126102e3576020600654604051908152f35b346102e3575f3660031901126102e3576106ee6119e2565b600854801561074657610703904210156118d2565b7febf9283bc3321ff9262c10eb34a29bb2d5bcb0288d93de0433e21b6890cf713a60406006546007548060065582519182526020820152a15f6007819055600855005b60405162461bcd60e51b815260206004820152601c60248201527f4e6f2070656e64696e672063726561746f7220666565207368617265000000006044820152606490fd5b346102e3575f3660031901126102e3576020600554604051908152f35b346102e3575f3660031901126102e3576020601754604051908152f35b346102e3575f3660031901126102e3576107dd6119e2565b6107ea600a5415156119a0565b5f600a557f0354568ef26d6e40ab9ad6564ef863519e60e91b9aeb52cd648a3c56521c3fda5f80a1005b346102e3575f3660031901126102e3576020600454604051908152f35b346102e3575f3660031901126102e3576020600854604051908152f35b346102e3575f3660031901126102e357600f546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e3576020600c54604051908152f35b346102e35760203660031901126102e3576108ac61185d565b6108b46119e2565b6001600160a01b03166108c8811515611915565b600254906001600160a01b03821661091f576001600160a01b03199091168117600255604080515f815260208101929092527fc8f65ccf667bf58c96591c9fea4bae845d80c101054f4190d344fa489e58437d91a1005b60405162461bcd60e51b8152602060048201526016602482015275416c7265616479207365742c2075736520717565756560501b6044820152606490fd5b346102e3575f3660031901126102e3576020601454604051908152f35b346102e3575f3660031901126102e3576109926119e2565b60055480156109ea576109a7904210156118d2565b7fff4822c8e0d70b6faad0b6d31ab91a6a9a16096f3e70328edbb21b483815b7e660406003546004548060035582519182526020820152a15f6004819055600555005b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e6720666565207261746560681b6044820152606490fd5b346102e3575f3660031901126102e3575f546040516001600160a01b039091168152602090f35b346102e3575f3660031901126102e35760206040516276a7008152f35b346102e3575f3660031901126102e357610a816119e2565b600d5460018060a01b03811690600e54906001600160601b0360a01b16600d555f600e556001600160601b0360a01b600f5416600f555f6010556011541515915f60115580610b35575b5080610aff575b50610ad957005b7f9d740680a0ea19249f9ca63a3c5de7d3117d622ad614de723896513cfc02c0a75f80a1005b60407f07454cea53c586a9541f12ed684e2c33ce193c178ee2e435544e69d202f36ea19181519081525f6020820152a181610ad2565b604080519182525f60208301527f42c73794faa14097c9e06fc393cedacfefdc6982a7aac4521f49386ccd09211e91a182610acb565b346102e3575f3660031901126102e3576020604051603c8152f35b346102e3575f3660031901126102e357610baf600954610ba7811515611890565b4210156118d2565b5f600955600154336001600160a01b0390911603610c1557600180546001600160a01b03199081169091555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b346102e35760203660031901126102e357600435610c446119e2565b8015610cee57666a94d74f4300008111610cb657600254610c6f906001600160a01b03161515611961565b806004556203f4804201804211610410577f566e0450b59c6f7e0530dd8e20dd355858f518ba3b31dff186ea644a86ac4686918160409260055582519182526020820152a1005b60405162461bcd60e51b815260206004820152601060248201526f0a4c2e8ca40caf0c6cacac8e640dac2f60831b6044820152606490fd5b60405162461bcd60e51b81526020600482015260166024820152755573652064697361626c6550726f746f636f6c46656560501b6044820152606490fd5b346102e3575f3660031901126102e357610d446119e2565b6011548015610e0357610d59904210156118d2565b600d8054600e8054600f546001600160a01b031984166001600160a01b0380831691821790965560105493849055604080519690951686526020860152937f07454cea53c586a9541f12ed684e2c33ce193c178ee2e435544e69d202f36ea19392907f42c73794faa14097c9e06fc393cedacfefdc6982a7aac4521f49386ccd09211e908490a182519182526020820152a16001600160a01b031916600f555f6010819055601155005b60405162461bcd60e51b815260206004820152601e60248201527f4e6f2070656e64696e67206d61726b6574206372656174696f6e2066656500006044820152606490fd5b346102e3575f3660031901126102e357610e606119e2565b610e71600a54610ba78115156119a0565b5f600a555f600955610e816119e2565b600180546001600160a01b03199081169091555f80549182168155906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a37fd1f66c3d2bc1993a86be5e3d33709d98f0442381befcedd29f578b9b2506b1ce5f80a1005b346102e3575f3660031901126102e357610f086119e2565b621275004201804211610410576020817fe88f85923e93bf6f5f7e5a8e6a05e97e763b4c3c490fbed2e8be3029bb6e357e92600a55604051908152a1005b346102e3575f3660031901126102e357602062127500604051908152f35b346102e3575f3660031901126102e357606060035460065460018060a01b03600254169060405192835260208301526040820152f35b346102e35760203660031901126102e357600435610fb66119e2565b610e1081106110485762093a80811161101057806014556203f4804201804211610410577f0c783f4300cca17e255da152a757039124cfc37a12de53cee30e0f1b8ae816ae918160409260155582519182526020820152a1005b60405162461bcd60e51b815260206004820152601060248201526f115e18d959591cc81b585e081d995cdd60821b6044820152606490fd5b60405162461bcd60e51b815260206004820152600e60248201526d10995b1bddc81b5a5b881d995cdd60921b6044820152606490fd5b346102e3575f3660031901126102e3576020600954604051908152f35b346102e3575f3660031901126102e3576110b36119e2565b7fff4822c8e0d70b6faad0b6d31ab91a6a9a16096f3e70328edbb21b483815b7e660406003545f6003555f6004555f60055581519081525f6020820152a16006545f6006555f6007556008541515905f60085580611139575b5061111357005b7f4c40700024b31b92d3fd3de6fa556a9f8648bb8a7b3aa4dc513295564f71e2695f80a1005b60407febf9283bc3321ff9262c10eb34a29bb2d5bcb0288d93de0433e21b6890cf713a9181519081525f6020820152a18161110c565b346102e3575f3660031901126102e357602063ffffffff60125416604051908152f35b346102e3575f3660031901126102e3576020601854604051908152f35b346102e3575f3660031901126102e3576111c76119e2565b5f6007556203f4804201804211610410576040817fd5aabc5e0f4c92fb7ab2a7105c8c99d069b0b04835a8f7e079e93a12ff5a7058926008558151905f82526020820152a1005b346102e35760203660031901126102e35761122761185d565b61122f6119e2565b6001600160a01b0316611243811515611915565b60025461125a906001600160a01b03161515611961565b806001600160601b0360a01b600b541617600b556203f4804201804211610410577fcb475a0d1cc09cac9045878f9a3820560150859b6a494217292f09ed9b5c6e1c9181604092600c5582519182526020820152a1005b346102e3575f3660031901126102e3576112c96119e2565b6015548015611321576112de904210156118d2565b7ffcd43c52c5c42f0c4ebe61a01f4e8b0a042ecdc49a504878108d5a1d5fa5555160406013546014548060135582519182526020820152a15f6014819055601555005b60405162461bcd60e51b815260206004820152600f60248201526e139bc81c195b991a5b99c81d995cdd608a1b6044820152606490fd5b346102e3575f3660031901126102e3576020601354604051908152f35b346102e3575f3660031901126102e35761138d6119e2565b60185480156113e5576113a2904210156118d2565b7f36e8b3e54897eeae7a10312d6b235ec9a923eabfcea5e8bad9a09c53cec85f1f60406016546017548060165582519182526020820152a15f6017819055601855005b60405162461bcd60e51b815260206004820152601060248201526f4e6f2070656e64696e6720677261636560801b6044820152606490fd5b346102e3575f3660031901126102e3576020600e54604051908152f35b346102e3575f3660031901126102e3576114526119e2565b600c5480156114d157611467904210156118d2565b60028054600b546001600160a01b031982166001600160a01b03808316918217909455604080519490931684526020840152917fc8f65ccf667bf58c96591c9fea4bae845d80c101054f4190d344fa489e58437d9190a16001600160a01b031916600b555f600c55005b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e67206d756c746973696760681b6044820152606490fd5b346102e35760203660031901126102e3576004356115286119e2565b80156115bd576703782dace9d90000811161158457806007556203f4804201804211610410577fd5aabc5e0f4c92fb7ab2a7105c8c99d069b0b04835a8f7e079e93a12ff5a7058918160409260085582519182526020820152a1005b60405162461bcd60e51b81526020600482015260116024820152700a6d0c2e4ca40caf0c6cacac8e640dac2f607b1b6044820152606490fd5b60405162461bcd60e51b815260206004820152601a60248201527f5573652064697361626c6543726561746f7246656553686172650000000000006044820152606490fd5b346102e3575f3660031901126102e3576020601554604051908152f35b346102e3575f3660031901126102e3576116376119e2565b6116446009541515611890565b5f6009556116506119e2565b600180546001600160a01b03191690555f80546001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008280a37fd67eabf3b3e3b75c4f6f76a995f6d6d1577fd6497b1f34fcb35879ee1b8653735f80a1005b346102e3575f3660031901126102e3576020600754604051908152f35b346102e3575f3660031901126102e3576020600a54604051908152f35b346102e3575f3660031901126102e3576020601154604051908152f35b346102e3575f3660031901126102e357600b546040516001600160a01b039091168152602090f35b346102e35760203660031901126102e3576004356117516119e2565b62093a8081106117e5576276a70081116117ac57806017556203f4804201804211610410577fa901da54bf36a39afc1e849e7862919783663836009da7432c43208458a5c991918160409260185582519182526020820152a1005b60405162461bcd60e51b815260206004820152601160248201527045786365656473206d617820677261636560781b6044820152606490fd5b60405162461bcd60e51b815260206004820152600f60248201526e42656c6f77206d696e20677261636560881b6044820152606490fd5b346102e3575f3660031901126102e35760206040516703782dace9d900008152f35b346102e3575f3660031901126102e35780666a94d74f43000060209252f35b600435906001600160a01b03821682036102e357565b346102e3575f3660031901126102e357602060405162093a808152f35b1561189757565b60405162461bcd60e51b81526020600482015260136024820152722737903832b73234b733903a3930b739b332b960691b6044820152606490fd5b156118d957565b60405162461bcd60e51b8152602060048201526014602482015273151a5b595b1bd8dac81b9bdd08195b185c1cd95960621b6044820152606490fd5b1561191c57565b60405162461bcd60e51b815260206004820152601860248201527f496e76616c6964206d756c7469736967206164647265737300000000000000006044820152606490fd5b1561196857565b60405162461bcd60e51b815260206004820152601060248201526f135d5b1d1a5cda59c81b9bdd081cd95d60821b6044820152606490fd5b156119a757565b60405162461bcd60e51b81526020600482015260136024820152724e6f2070656e64696e672072656e6f756e636560681b6044820152606490fd5b5f546001600160a01b03163303610c155756fea2646970667358221220969be151794cf4da2a031cea5512a9dbe792fa6aeeec0a44749a2332aeb773bc64736f6c63430008220033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "queueMarketCreationFee(address,uint256)": {
+        "details": "`token` (address(0) = native ETH) is trusted: choose a standard ERC20 with predictable,      bounded-gas `transfer()`. Delivery of the collected fee to PROTOCOL_MULTISIG is graceful      (Utils.deliverCreationFeeOrRefund) so an unreceivable token cannot brick market creation —      but that also means the fee can be foregone rather than collected. A token with unusually      expensive transfer logic lets a creator fail the delivery via the 63/64 gas-forwarding rule      while leaving enough gas for the refund, and a token-level pause or blacklist authority over      PROTOCOL_MULTISIG blocks delivery outright. Either way the payer is refunded and SwapCore      emits MarketCreationFeeForegone."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "MAX_LP_PROFIT_VEST_SECONDS()": {
+        "notice": "Hard ceiling on `lpProfitVestSeconds`. Beyond this LP shares         become operationally illiquid for profit-taking."
+      },
+      "MAX_SETTLEMENT_GRACE_PERIOD()": {
+        "notice": "Hard ceiling on `settlementGracePeriodSec`. An unbounded grace         would let a compromised owner re-create the permanent settlement         lockout this parameter exists to prevent."
+      },
+      "MIN_LP_PROFIT_VEST_SECONDS()": {
+        "notice": "Hard floor on `lpProfitVestSeconds`. Below this the sandwich         defense is effectively off — most public oracle paths can land         an update inside an hour."
+      },
+      "MIN_POKE_MIN_SPACING_SEC()": {
+        "notice": "Floor on `pokeMinSpacingSec`. Setting below this is rejected.         Guards against effectively disabling the rate limit by accident         while still permitting fast pokes for high-frequency oracles."
+      },
+      "MIN_SETTLEMENT_GRACE_PERIOD()": {
+        "notice": "Hard floor on `settlementGracePeriodSec`. Must exceed the oracle         wrappers' 3-day DOWNSTREAM_TIMELOCK so governance always has time         to repoint a wrapper-fronted oracle to a live feed before the         extrapolation fallback becomes reachable."
+      },
+      "disableCreatorFeeShare()": {
+        "notice": "Queue disabling creator fee share (subject to FEE_RATE_TIMELOCK).         Disabling hurts market creators, so it requires advance notice."
+      },
+      "disableMarketCreationFee()": {
+        "notice": "Disable market creation fee immediately (always benefits users)."
+      },
+      "disableProtocolFee()": {
+        "notice": "Disable protocol fees immediately (always benefits users).         Also clears creator fee share since it's a share of the protocol fee."
+      },
+      "getFeeConfig()": {
+        "notice": "Returns all fee config in a single call (gas optimization)"
+      },
+      "lpProfitVestSeconds()": {
+        "notice": "LP profit-vest window in seconds. While a position's vest is         active, withdrawals are silently CAPPED at the position's         entry sharePrice (burns price at min(current, entry)) —         defends LP shares against deposit ->         oracle-update -> withdraw NAV sandwich attacks. Read live by         SwapCore (`admin.lpProfitVestSeconds()`); changes apply only to         deposits made AFTER activation since `vestEndTimestamp` is         stamped at deposit time and never re-derived. A DECREASE is not         retroactive even via a later top-up: SwapCore ratchets an active         position's deadline forward only, so capital         already under a longer deadline keeps it until it lapses.         The right magnitude is driven by the slowest legitimate oracle         cadence across active markets. Both directions are timelocked         via `FEE_RATE_TIMELOCK`: shortening weakens the sandwich         defense; lengthening extends LPs' realizable-value lockup.         `[MIN_LP_PROFIT_VEST_SECONDS, MAX_LP_PROFIT_VEST_SECONDS]`         brackets operational sanity."
+      },
+      "pokeMinSpacingSec()": {
+        "notice": "Minimum seconds between two pokes of the same oracle (consumed by         OraclePokeLib via SwapCore). Read live each call — no caching in         SwapCore. Owner-controlled, no timelock: operational tuning of         keeper-spam protection, not a value-at-risk parameter."
+      },
+      "queueCreatorFeeShare(uint256)": {
+        "notice": "Queue a new creator fee share (subject to FEE_RATE_TIMELOCK).         Share must be > 0; use disableCreatorFeeShare() to queue disabling."
+      },
+      "queueLpProfitVestSeconds(uint256)": {
+        "notice": "Queue a new LP profit-vest window (subject to FEE_RATE_TIMELOCK).         Both directions go through the timelock — shortening weakens the         sandwich defense, lengthening extends LPs' realizable-value         lockup. Re-queueing overwrites any pending value and resets the         timelock."
+      },
+      "queueMarketCreationFee(address,uint256)": {
+        "notice": "Queue a new market creation fee config (subject to FEE_RATE_TIMELOCK).         Amount must be > 0; use disableMarketCreationFee() to disable immediately."
+      },
+      "queueProtocolFeeRate(uint256)": {
+        "notice": "Queue a new protocol fee rate (subject to FEE_RATE_TIMELOCK).         Rate must be > 0; use disableProtocolFee() to set to 0 immediately."
+      },
+      "queueProtocolMultisig(address)": {
+        "notice": "Queue a new protocol multisig (subject to FEE_RATE_TIMELOCK).         Re-queueing overwrites any pending multisig and resets the timelock.         Rotation only — initial setup must go through setProtocolMultisig."
+      },
+      "queueRenounceOwnership()": {
+        "notice": "Queue an ownership renouncement (subject to RENOUNCE_TIMELOCK, 2x the         transfer timelock). Cancellable via cancelRenounceOwnership until activated.         Re-queueing resets the timelock."
+      },
+      "queueSettlementGracePeriod(uint256)": {
+        "notice": "Queue a new settlement grace period (subject to FEE_RATE_TIMELOCK).         Both directions go through the timelock — shortening accelerates         extrapolated settlement of oracle-dead swaps, lengthening extends         the market freeze during an oracle outage. Re-queueing overwrites         any pending value and resets the timelock."
+      },
+      "renounceOwnership()": {
+        "notice": "Activate a matured renouncement — force-sets owner to address(0) forever.         Also clears any pending ownership transfer."
+      },
+      "setPokeMinSpacingSec(uint32)": {
+        "notice": "Updates the protocol-wide oracle-poke rate limit. Owner only,         no timelock — operational keeper-spam tuning. Enforces a 60s         floor so this cannot be inadvertently set to ~0."
+      },
+      "setProtocolMultisig(address)": {
+        "notice": "Bootstrap the protocol multisig. Direct set is only allowed before any multisig         is configured; once set, changes must go through queueProtocolMultisig / activateProtocolMultisig."
+      },
+      "settlementGracePeriodSec()": {
+        "notice": "Post-expiry window during which normal-expiry settlement still         requires a real at-or-after-maturity reference-oracle snapshot         (reverts E450 without one). Once `expiry + settlementGracePeriodSec`         elapses, settlement proceeds permissionlessly at the extrapolated         last-known index (Utils.resolveExpiryIndex) so a permanently dead         oracle cannot brick settlement and freeze LP ops forever.         Read live by SwapCore settlement — only on the no-snapshot branch.         Both directions are timelocked via `FEE_RATE_TIMELOCK`: shortening         accelerates stale-index settlement; lengthening extends the freeze         LPs and buyers must sit through during an oracle outage."
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 156,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 6136,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "PROTOCOL_MULTISIG",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      },
+      {
+        "astId": 6139,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "PROTOCOL_FEE_RATE",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6147,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingFeeRate",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6149,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingFeeActivationTime",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6152,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "CREATOR_FEE_SHARE",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6157,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingCreatorFeeShare",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6159,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingCreatorFeeShareActivationTime",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6164,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingOwnerActivationTime",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6171,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingRenounceActivationTime",
+        "offset": 0,
+        "slot": "10",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6173,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingProtocolMultisig",
+        "offset": 0,
+        "slot": "11",
+        "type": "t_address"
+      },
+      {
+        "astId": 6175,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingProtocolMultisigActivationTime",
+        "offset": 0,
+        "slot": "12",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6177,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "CREATE_MARKET_FEE_TOKEN",
+        "offset": 0,
+        "slot": "13",
+        "type": "t_address"
+      },
+      {
+        "astId": 6179,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "CREATE_MARKET_FEE_AMOUNT",
+        "offset": 0,
+        "slot": "14",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6181,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingCreateMarketFeeToken",
+        "offset": 0,
+        "slot": "15",
+        "type": "t_address"
+      },
+      {
+        "astId": 6183,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingCreateMarketFeeAmount",
+        "offset": 0,
+        "slot": "16",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6185,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingCreateMarketFeeActivationTime",
+        "offset": 0,
+        "slot": "17",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6189,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pokeMinSpacingSec",
+        "offset": 0,
+        "slot": "18",
+        "type": "t_uint32"
+      },
+      {
+        "astId": 6197,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "lpProfitVestSeconds",
+        "offset": 0,
+        "slot": "19",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6207,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingLpProfitVestSeconds",
+        "offset": 0,
+        "slot": "20",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6209,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingLpProfitVestSecondsActivationTime",
+        "offset": 0,
+        "slot": "21",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6213,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "settlementGracePeriodSec",
+        "offset": 0,
+        "slot": "22",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6223,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingSettlementGracePeriodSec",
+        "offset": 0,
+        "slot": "23",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 6225,
+        "contract": "contracts/Admin.sol:Admin",
+        "label": "pendingSettlementGracePeriodActivationTime",
+        "offset": 0,
+        "slot": "24",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint32": {
+        "encoding": "inplace",
+        "label": "uint32",
+        "numberOfBytes": "4"
+      }
+    }
+  }
+}

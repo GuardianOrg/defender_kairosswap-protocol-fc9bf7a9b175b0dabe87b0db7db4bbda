@@ -1,0 +1,1141 @@
+{
+  "address": "0x578a8e197898260576f9eF09BDA3Aa09da5F2b4D",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_defaultTenorSeconds",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum Types.RateConvention",
+          "name": "_rateConvention",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "_downstream",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyRenounced",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BatchLengthMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ChangeAlreadyPending",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CompoundedQuoteMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CutoffAlreadyEngaged",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CutoffLocked",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CutoffNotEngaged",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "expected",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint8",
+          "name": "actual",
+          "type": "uint8"
+        }
+      ],
+      "name": "DecimalsMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DownstreamNotPokeable",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DownstreamUnhealthy",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "InterfaceNotSupported",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTenor",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tenorSeconds",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        }
+      ],
+      "name": "NegativeDownstreamRate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoPendingChange",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RenounceOwnershipDisabled",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Renounced",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "SameDownstream",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "TimelockNotElapsed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldDownstream",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newDownstream",
+          "type": "address"
+        }
+      ],
+      "name": "DownstreamActivated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "cancelledDownstream",
+          "type": "address"
+        }
+      ],
+      "name": "DownstreamCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newDownstream",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "DownstreamQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "EmergencyCutoffEngaged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "EmergencyCutoffLockedPermanent",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "EmergencyCutoffReleased",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "RenounceUpgradabilityCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "RenounceUpgradabilityQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "tenors",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "RequiredTenorsUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [],
+      "name": "UpgradabilityRenounced",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DOWNSTREAM_TIMELOCK",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateDownstream",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateRenounceUpgradability",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "baseRateRing",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cachedDownstreamDecimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelPendingDownstream",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelRenounceUpgradability",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cutoffPermanent",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "defaultTenorSeconds",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "downstream",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "emergencyCutoff",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "engageEmergencyCutoff",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRate",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tenorSeconds",
+          "type": "uint256"
+        }
+      ],
+      "name": "getRateByTenor",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "tenorListSeconds",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "getRates",
+      "outputs": [
+        {
+          "internalType": "int256[]",
+          "name": "rates",
+          "type": "int256[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isCompoundedTenorQuote",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lockEmergencyCutoffPermanent",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingDownstream",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingDownstreamActivation",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingRenouncementActivation",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "poke",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newDownstream",
+          "type": "address"
+        }
+      ],
+      "name": "queueDownstream",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "queueRenounceUpgradability",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rateConvention",
+      "outputs": [
+        {
+          "internalType": "enum Types.RateConvention",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "releaseEmergencyCutoff",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "requiredDownstreamInterface",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "requiredTenors",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "requiredTenorsCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "tenors",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "setRequiredTenors",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "upgradabilityRenounced",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x5448183bcda013e46907eecf771fb18909ba117f543104edd51d2978d287ee58",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x578a8e197898260576f9eF09BDA3Aa09da5F2b4D",
+    "transactionIndex": 210,
+    "gasUsed": "1910142",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000001000000000000000020000000000000000300000100000000000000000000000000100000000001000000000000000000000000000000000001020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000020020000040000000000000000000000000000080000080000000000000000000000",
+    "blockHash": "0xc5847096f4ed3f2b70fd27be1ba3d33f8b4d953bfeb4f8c970375aa2659d0c1f",
+    "transactionHash": "0x5448183bcda013e46907eecf771fb18909ba117f543104edd51d2978d287ee58",
+    "logs": [
+      {
+        "transactionIndex": 210,
+        "blockNumber": 26299601,
+        "transactionHash": "0x5448183bcda013e46907eecf771fb18909ba117f543104edd51d2978d287ee58",
+        "address": "0x578a8e197898260576f9eF09BDA3Aa09da5F2b4D",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 538,
+        "blockHash": "0xc5847096f4ed3f2b70fd27be1ba3d33f8b4d953bfeb4f8c970375aa2659d0c1f"
+      },
+      {
+        "transactionIndex": 210,
+        "blockNumber": 26299601,
+        "transactionHash": "0x5448183bcda013e46907eecf771fb18909ba117f543104edd51d2978d287ee58",
+        "address": "0x578a8e197898260576f9eF09BDA3Aa09da5F2b4D",
+        "topics": [
+          "0x78c0fddb1909ae45b09adb36a97aa61ad72e7c118570e3c4661ea4ea6379f5ee",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x0000000000000000000000006f3977f1291ef57cbd5ed696a3cab095524b067f"
+        ],
+        "data": "0x",
+        "logIndex": 539,
+        "blockHash": "0xc5847096f4ed3f2b70fd27be1ba3d33f8b4d953bfeb4f8c970375aa2659d0c1f"
+      }
+    ],
+    "blockNumber": 26299601,
+    "cumulativeGasUsed": "25054991",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    2592000,
+    0,
+    "0x6f3977F1291ef57CBD5Ed696A3cAb095524b067F",
+    "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "1a6a7ce98ffa7aacb56f3a175a71769a",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_defaultTenorSeconds\",\"type\":\"uint256\"},{\"internalType\":\"enum Types.RateConvention\",\"name\":\"_rateConvention\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"_downstream\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyRenounced\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BatchLengthMismatch\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ChangeAlreadyPending\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CompoundedQuoteMismatch\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CutoffAlreadyEngaged\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CutoffLocked\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"CutoffNotEngaged\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint8\",\"name\":\"expected\",\"type\":\"uint8\"},{\"internalType\":\"uint8\",\"name\":\"actual\",\"type\":\"uint8\"}],\"name\":\"DecimalsMismatch\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"DownstreamNotPokeable\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"DownstreamUnhealthy\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"InterfaceNotSupported\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTenor\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tenorSeconds\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"}],\"name\":\"NegativeDownstreamRate\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoPendingChange\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RenounceOwnershipDisabled\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Renounced\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"SameDownstream\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"TimelockNotElapsed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"oldDownstream\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newDownstream\",\"type\":\"address\"}],\"name\":\"DownstreamActivated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"cancelledDownstream\",\"type\":\"address\"}],\"name\":\"DownstreamCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newDownstream\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"DownstreamQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"EmergencyCutoffEngaged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"EmergencyCutoffLockedPermanent\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"EmergencyCutoffReleased\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"RenounceUpgradabilityCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"RenounceUpgradabilityQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"tenors\",\"type\":\"uint256[]\"}],\"name\":\"RequiredTenorsUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[],\"name\":\"UpgradabilityRenounced\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"DOWNSTREAM_TIMELOCK\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateDownstream\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateRenounceUpgradability\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"baseRateRing\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cachedDownstreamDecimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelPendingDownstream\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelRenounceUpgradability\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cutoffPermanent\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultTenorSeconds\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"downstream\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"emergencyCutoff\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"engageEmergencyCutoff\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRate\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tenorSeconds\",\"type\":\"uint256\"}],\"name\":\"getRateByTenor\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"tenorListSeconds\",\"type\":\"uint256[]\"}],\"name\":\"getRates\",\"outputs\":[{\"internalType\":\"int256[]\",\"name\":\"rates\",\"type\":\"int256[]\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"isCompoundedTenorQuote\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lockEmergencyCutoffPermanent\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDownstream\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingDownstreamActivation\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingRenouncementActivation\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"poke\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newDownstream\",\"type\":\"address\"}],\"name\":\"queueDownstream\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"queueRenounceUpgradability\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rateConvention\",\"outputs\":[{\"internalType\":\"enum Types.RateConvention\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"releaseEmergencyCutoff\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"requiredDownstreamInterface\",\"outputs\":[{\"internalType\":\"bytes4\",\"name\":\"\",\"type\":\"bytes4\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"requiredTenors\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"requiredTenorsCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"tenors\",\"type\":\"uint256[]\"}],\"name\":\"setRequiredTenors\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"upgradabilityRenounced\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"BatchLengthMismatch()\":[{\"details\":\"Downstream `getRates` returned an array whose length differs from the      requested tenor list. Positional consumers (`Utils.getBaseRateOracleBatch`)      rely on `rates[i]` being the rate for `tenors[i]`.\"}],\"CompoundedQuoteMismatch()\":[{\"details\":\"A queued downstream advertises a different compounded-quote type than the active one.      The quote type must stay constant while the wrapper backs live swaps (see check (C) in      `_validateDownstreamHealth`).\"}],\"NegativeDownstreamRate(uint256,int256)\":[{\"details\":\"A downstream probe (at construction/activation) or forwarded read returned a negative      rate that the wrapper's numeric-domain profile forbids \\u2014 e.g. a Cumulative-profile base      wrapper or a risk-premium wrapper, whose consumers reject negative values outright      (E512 / E612). Catching the sign at activation keeps a 3-day-timelocked downstream      swap from wedging every projected-rate consumer of a live market.      `tenorSeconds` is the probed tenor, or 0 for tenor-less `getRate()` wrappers.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"engageEmergencyCutoff()\":{\"details\":\"Reverts if cutoff is already engaged so off-chain monitors don't see a      no-op `EmergencyCutoffEngaged` event.      Subclass read functions check `emergencyCutoff` *before* calling the      downstream and short-circuit to a zeroed invalid response. This makes the      cutoff a true emergency lever: it produces a stable `(\\u2026, false)` regardless      of downstream state, including a downstream that has started reverting \\u2014      the exact failure mode an operator engages the cutoff to contain.      On a SpotRate/SpotCompoundRate reference slot, once the index has been cached      at timestamp `T`, the cutoff does not block further operations at `T` (they      reuse the cached index without reading `getRate()`); it takes effect once      `block.timestamp` advances.\"},\"getRates(uint256[])\":{\"details\":\"When the emergency cutoff is engaged, returns a zero-filled array matching      the requested tenor count with `isValid = false`, without touching the      downstream \\u2014 a stable invalid response even if the downstream is reverting.\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"poke()\":{\"details\":\"Pure passthrough: the wrapper advertises `IPokeable` exactly when the active      downstream does (see `supportsInterface`), and callers probe that live. The      guard here is the last line of defence for a caller that decided to poke before      a downstream swap landed: it reverts `DownstreamNotPokeable` (which      `OraclePokeLib.poke` treats as a completed no-op) rather than letting the      selector blindly reach an unrelated function on a non-pokeable downstream. Not      gated by `emergencyCutoff`: a poke only refreshes the downstream's own internal      state.\"},\"setRequiredTenors(uint256[])\":{\"details\":\"Owner-only; frozen once upgradability is renounced. Each tenor must be non-zero, and the      proposed set must pass the SAME full `_validateDownstreamHealth` invariant enforced on      every construction/queue/activate \\u2014 not merely per-tenor single reads, but      the combined `getRates([default, ...requiredTenors])` batch: right length, isValid=true,      and positionally consistent with the single reads. Validating only single reads here      could record a set the live downstream serves individually yet mis-orders or      whole-batch-invalidates, leaving the wrapper in a state `_validateDownstreamHealth`      would reject and batch consumers (`Utils.getBaseRateOracleBatch` MtM) could break. The      set is written first so the health probe reads it; any revert rolls the write back, so a      rejected set never persists. Duplicates are harmless (redundant checks).\"},\"supportsInterface(bytes4)\":{\"details\":\"Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section] to learn more about how these ids are created. This function call must use less than 30 000 gas.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"stateVariables\":{\"_isCompoundedQuote\":{\"details\":\"Compounded-quote type, frozen at construction from the initial downstream. The wrapper      advertises this for its entire life; `_validateDownstreamHealth` check (C) rejects any      downstream whose quote type differs, so the value a market reads can never change once      swaps are priced against it \\u2014 and it never depends on a live (possibly dead) downstream      read. See `ICompoundedTenorQuote`.\"},\"defaultTenorSeconds\":{\"details\":\"Representative tenor used for risk premium reads via `getRate()` and for      the downstream health check on the base rate path.\"}},\"title\":\"UpgradableTenorRateOracle\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"activateDownstream()\":{\"notice\":\"Activate a queued downstream after the timelock has elapsed. Re-validates the         downstream's read view via `_validateDownstreamHealth` (subclass-specific) to         catch a downstream that bricked between queue and activate.\"},\"activateRenounceUpgradability()\":{\"notice\":\"Activate a queued renouncement after the timelock has elapsed. Sets         `upgradabilityRenounced = true` permanently and clears any pending         downstream change (which can never be activated post-renouncement).         The current `downstream` and `emergencyCutoff` values are now permanent.\"},\"baseRateRing()\":{\"notice\":\"The base-rate observation-ring identity of the CURRENT downstream (`address(0)` when         it advertises none). Forwarded live, not frozen: a downstream retarget moves this         wrapper onto the new ring, and `createMarket`'s shared-ring gate (E615) therefore         checks the topology as it actually is. Ring continuity across a retarget is an         operational rule, not a wrapper invariant \\u2014 see `_validateDownstreamHealth`.         See `ISharedRingBaseRate`.\"},\"cachedDownstreamDecimals()\":{\"notice\":\"Downstream `decimals()` snapshotted at construction and refreshed on each         activation. Candidate downstreams are matched against THIS cached value rather         than a live call to the current downstream, so a metadata-broken current         downstream cannot block governance from queueing/activating a healthy         replacement. The decimals-consistency invariant is preserved: a         candidate whose decimals differ from this value is always rejected.\"},\"cancelPendingDownstream()\":{\"notice\":\"Cancel a queued downstream. Instant; mirrors `BaseTimelockedOracle.cancel*` patterns.\"},\"cancelRenounceUpgradability()\":{\"notice\":\"Cancel a queued renouncement. Instant.\"},\"cutoffPermanent()\":{\"notice\":\"One-way lock. When set, `releaseEmergencyCutoff` reverts. Used to retire a wrapper.\"},\"decimals()\":{\"notice\":\"Returns the decimals snapshotted at construction / last activation, so external         reads (and SwapCore's WAD normalization) never revert if the current downstream's         metadata breaks. The cache always equals the active downstream's decimals because         every activation enforces a decimals match.\"},\"description()\":{\"notice\":\"Forwards to the active downstream. Wrapper does not snapshot.\"},\"downstream()\":{\"notice\":\"Currently active downstream oracle. SwapCore reads ultimately resolve here.\"},\"emergencyCutoff()\":{\"notice\":\"When true, every read returned by subclasses surfaces `isValid = false`.\"},\"engageEmergencyCutoff()\":{\"notice\":\"Force every read to surface `isValid = false`. Instant by design.\"},\"getRates(uint256[])\":{\"notice\":\"Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\"},\"isCompoundedTenorQuote()\":{\"notice\":\"The compounded-quote type this wrapper advertises, frozen at construction from the         initial downstream (see `_isCompoundedQuote`). A downstream upgrade cannot change it \\u2014         `_validateDownstreamHealth` check (C) rejects a candidate whose quote type differs \\u2014 so         the answer is stable for the life of any swap this wrapper backs, never depends on a         live (possibly unhealthy) downstream read, and costs a single non-external read.\"},\"lockEmergencyCutoffPermanent()\":{\"notice\":\"Lock the emergency cutoff one-way. Effectively retires the wrapper while         keeping SwapCore's revert path live (E606/E610/E611). Requires the cutoff         to already be engaged and not yet locked so retirement is an explicit         two-step action that can't emit duplicate lock events.\"},\"pendingDownstream()\":{\"notice\":\"Queued upgrade target. Becomes active after `pendingDownstreamActivation`.\"},\"pendingDownstreamActivation()\":{\"notice\":\"Unix timestamp at which the queued downstream becomes activatable. 0 = no pending change.\"},\"pendingRenouncementActivation()\":{\"notice\":\"Unix timestamp at which renouncement becomes activatable. 0 = no pending renouncement.\"},\"poke()\":{\"notice\":\"Forwards a permissionless keeper poke to the active downstream oracle.\"},\"queueDownstream(address)\":{\"notice\":\"Queue a downstream replacement. Fails fast at queue time on three         distinct grounds: the candidate doesn't advertise the required ERC-165         interface; its `decimals()` doesn't match the cached downstream decimals         (which would silently shift SwapCore's WAD normalization); or its         metadata call reverts.\"},\"queueRenounceUpgradability()\":{\"notice\":\"Queue permanent renouncement of all upgrade and cutoff levers. After the         3-day timelock and `activateRenounceUpgradability`, the wrapper is frozen at         its current downstream and cutoff state forever. Use this to prove to         depositors that a market's oracle pointer cannot be redirected.\"},\"rateConvention()\":{\"notice\":\"Numeric-domain profile: the `RateConvention` of the markets this wrapper serves,         declared by the deployer and frozen for the wrapper's life. Consumers of a         Cumulative market reject negative projected base rates outright         (`Utils.requireNonNegativeCumulativeRate`, E512), so a Cumulative-profile wrapper         rejects any negative downstream probe at construction/activation (check (E) in         `_validateDownstreamHealth`) and invalidates negative forwarded reads at runtime.         Spot/SpotCompound profiles legitimately permit signed quotes (e.g.         `FixedRatePricingOracle` downstreams) and are not sign-gated. Immutable so an owner         cannot re-profile the wrapper to smuggle a signed downstream under a Cumulative         market.\"},\"releaseEmergencyCutoff()\":{\"notice\":\"Clear the emergency cutoff. Instant. Reverts if `cutoffPermanent`,         renounced, or already released (no no-op `EmergencyCutoffReleased`         events for off-chain monitors).\"},\"renounceOwnership()\":{\"notice\":\"Disabled. OpenZeppelin's `Ownable.renounceOwnership` is a single-tx,         no-timelock path to `owner() == address(0)` \\u2014 it would instantly orphan         every `onlyOwner` lever (downstream updates, emergency cutoff, the         renouncement flow itself), bypassing the 3-day timelock and leaving         `upgradabilityRenounced` false with no `UpgradabilityRenounced` event.         To permanently freeze the wrapper, use `queueRenounceUpgradability` \\u2192         `activateRenounceUpgradability` instead. Ownership remains transferable         via the `Ownable2Step` two-step handshake.\"},\"requiredDownstreamInterface()\":{\"notice\":\"ERC-165 interfaceId of the downstream read interface this wrapper requires.         Public so indexers and governance UIs can self-discover what a wrapper         expects from its downstream.\"},\"requiredTenors(uint256)\":{\"notice\":\"Governance-maintained set of market tenors the downstream MUST serve, beyond the         default. SwapCore reads each live market's swapTerm (and bucket tenors) through         this wrapper, so recording them here makes the downstream health check reject any         candidate that drops or mis-orders a live market term.\"},\"requiredTenorsCount()\":{\"notice\":\"Count of configured required tenors (read entries via `requiredTenors(i)`).\"},\"setRequiredTenors(uint256[])\":{\"notice\":\"Set the required-tenor coverage set, validated against the CURRENT downstream.\"},\"upgradabilityRenounced()\":{\"notice\":\"Once true, all upgrade and cutoff levers are permanently disabled. Set via         the timelocked `queueRenounceUpgradability` \\u2192 `activateRenounceUpgradability`         flow. Freezes the wrapper at the current downstream and cutoff state.\"}},\"notice\":\"Upgradable wrapper around an `ITenorRateOracle`. Suitable for SwapCore's         `baseSwapRateOracle` slot, which is read both as `getRateByTenor`         (entry / early-exit) and `getRates` (per-bucket LP MtM in         `Utils.getBaseRateOracleBatch`).         Required downstream interface: `ITenorRateOracle` (= `IOracleMetadata` +         `getRateByTenor` + `getRates`). The downstream must advertise         `ITenorRateOracle` and `IOracleMetadata` via ERC-165 `supportsInterface`;         the wrapper enforces this at construction, queue, and activate.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/wrappers/UpgradableTenorRateOracle.sol\":\"UpgradableTenorRateOracle\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /**\\n     * @dev See {IERC165-supportsInterface}.\\n     */\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting an un-bumped rate return\\n///         `false` (or omit this interface, treated as `false`) and keep straight-line accrual. `false`\\n///         attests only that the bump is absent, not the rate's representation: a simple annual rate\\n///         and an un-bumped continuously compounded rate (e.g. `RawIndexBaseRateV1`) both return it.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\n/// @dev Read-invariance contract. poke() may only advance internal history: it MUST NOT\\n///      change the value of a valid read and MUST NOT invalidate one. It may restore a read\\n///      that was invalid or reverting (a ring past its liveness gap), which is safe because\\n///      no consumer prices an invalid read. SwapCore reads oracles from views that cannot\\n///      poke and pokes from permissionless paths, so a value that steps at poke would let\\n///      anyone mark against the un-poked quote and settle against the post-poke one.\\n///      Non-pokeable feeds satisfy this trivially.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\",\"keccak256\":\"0x2f9afb5c83f5f915bbb3edb13690eaf9cee1f3a67748c90cc8024e0cfeb5cafe\",\"license\":\"BUSL-1.1\"},\"contracts/interfaces/Types.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\n/**\\n * @title Types\\n * @notice Common types and structs used across the protocol\\n */\\nlibrary Types {\\n    // Market role enumeration (used by Whitelist.sol)\\n    enum MarketRole {\\n        LP,\\n        Buyer,\\n        Creator\\n    }\\n\\n    // Rate type enumeration\\n    enum RateType {\\n        // Direction is stated from the BUYER's side, \\\"buy\\\" meaning PAY:\\n        BUY_FIXED, // buyer pays fixed (swap.swapRate), receives floating\\n        BUY_FLOATING // buyer pays floating, receives fixed (the fixed leg is swap.baseRate;\\n                     // swap.swapRate is left 0 and unused \\u2014 rateType is the discriminator)\\n    }\\n\\n    /// @notice How the reference rate oracle provides its rate index\\n    /// @dev Cumulative = 0 (default) so uninitialized storage defaults to current behavior\\n    enum RateConvention {\\n        Cumulative,        // Oracle provides getCumulativeIndex() directly. RateIndexLib.update\\n                           // clamps this convention to a monotonic-non-decreasing floor: a\\n                           // reading below the last recorded index is raised back up to it\\n                           // (emits IndexClamped), so a decreasing source reads as flat.\\n        SpotRate,          // Oracle provides getRate(); library accumulates via true simple interest.\\n                           // Subject to non-directional sampling error: discrete rate reads approximate\\n                           // a continuous rate function, introducing noise that averages out over time.\\n                           // LIMITATION: the index is simple-interest, floored at MIN_INDEX. If negative\\n                           // rate\\u00b7time drives the index to that floor, settlement/liquidation/MTM read\\n                           // only the floored index and understate the floating leg's negative magnitude\\n                           // (accrual below the floor is dropped). Adapters backing a SpotRate market\\n                           // MUST bound negative getRate() readings \\u2014 see the IRateOracle.getRate note.\\n        SpotCompoundRate   // Oracle provides getRate(); library accumulates via continuous compounding.\\n                           // Uses additive CRT (same as SpotRate) but derives index via exp(crt/YEAR)\\n                           // instead of linear (1 + crt/YEAR). Better models DeFi borrow rates where\\n                           // debt compounds continuously. Update-frequency-independent (no exploitation).\\n                           // LIMITATION (floor): the index is floored at MIN_INDEX, so \\u2014 exactly as for\\n                           // SpotRate \\u2014 accrual below the floor is dropped and settlement/liquidation/MTM\\n                           // understate the negative floating leg. Settlement itself stays live:\\n                           // deriveRateFromIndex takes ln(closing) \\u2212 ln(entry) on the raw indices instead of\\n                           // lnWad() of a WAD-rounded ratio, so a floored index no longer truncates to 0 and\\n                           // reverts. Adapters backing a SpotCompoundRate market MUST still bound negative\\n                           // getRate() readings to keep the floor out of reach \\u2014 see the IRateOracle.getRate\\n                           // note.\\n                           // LIMITATION (interpolation): the index is encoded exponentially, but\\n                           // RateIndexLib.getIndexAt resolves between snapshots with arithmetic\\n                           // interpolation (exact only for SpotRate). When expiry falls strictly between\\n                           // snapshots, settlement reads a linear point on a convex curve, which overstates\\n                           // the geometric truth \\u2014 a small one-sided bias on the floating leg that grows\\n                           // with bracket width and rate\\u00b7time. Negligible in practice (sub-$1 on a\\n                           // $100k / 7d / 5% APR window) and self-correcting: either party can call\\n                           // updateMarketRateIndex near expiry to tighten the bracket toward zero error.\\n    }\\n\\n    /// @notice LP share-price valuation mode for the virtual-settlement price read.\\n    /// @dev Fair marks buckets at accrued + projected P&L. AccruedOnly drops each active bucket's\\n    ///      projected leg. Conservative returns min(Fair, AccruedOnly): projected losses count,\\n    ///      projected gains don't, so the value never exceeds what a live pool-side liquidation\\n    ///      would leave in the pool (used by KairosMarketAdapter NAV).\\n    enum PriceMode {\\n        Fair,\\n        AccruedOnly,\\n        Conservative\\n    }\\n\\n    // Market struct with all tracking fields\\n    // NOTE: All static fields must come first, and all dynamic arrays must be last, for the getter to return all static fields.\\n    struct Market {\\n        // Original market parameters\\n        address baseSwapRateOracle; // 0\\n        address referenceRateOracle; // 1\\n        address swapToken; // 2\\n        uint64 leverageMultiplier; // 3\\n        uint32 swapTerm; // 4 Duration of swaps in seconds\\n        RateType rateType; // 5,  0 = BUY_FIXED (buyer pays fixed, receives floating), 1 = BUY_FLOATING (buyer pays floating, receives fixed)\\n        // Note: cumulativeFloatingIndex and lastUpdate moved to global oracle-level storage\\n        // (oracleIndices and oracleLastUpdate mappings in SwapCore)\\n        uint32 numBuckets; // 6 number of buckets for swap aggregation (bucket IDs cycle via modulo)\\n        // Market existence tracking\\n        bool exists; // 7\\n        bytes32 correspondingMarketId; // 8\\n        Pool pool; // 9\\n        uint256 utilFeeSlopeWad; // 10 - Fee per unit utilization in linear portion (e.g., 0.01e18 = 1%)\\n        uint256 kinkUtilization; // 11 - Utilization level where quadratic fee kicks in (e.g., 0.7e18 = 70%)\\n        uint256 maxKinkFeeWad; // 12 - Max additional fee from quadratic portion (e.g., 0.05e18 = 5%)\\n        bool earlyExitAllowed; // 13\\n        uint256 earlyExitFee; // 14\\n        uint256 liquidationIncentive; // 15 - Percentage of collateral paid to liquidator (in WAD, e.g., 0.05e18 = 5%)\\n        // admin controls\\n        bool terminated; // 16\\n        address marketOwner; // 17\\n        uint32 bucketInterval; // 18 time interval in seconds for each bucket (e.g., 86400 for 1 day)\\n        address riskPremiumOracle; // 19 - optional oracle for risk premium added to buyer's swap rate (0 address = no premium)\\n        bool lpWhitelistEnabled; // 20 - if true, only whitelisted LPs can supply to this market\\n        uint88 minCollateral; // 21 - minimum collateral required from both buyer and LP per swap (in swap token decimals, must be > 0)\\n    }\\n\\n    // LP position struct\\n    struct LpPosition {\\n        uint256 shares; // Pool shares owned by this LP\\n        // Profit-vest anchor. Stored as the sharePrice at the deposit that began the\\n        // current vest window. While block.timestamp < vestEndTimestamp, withdrawals\\n        // burn at min(currentSharePrice, entryPrice); see SwapCore.withdrawCollateral.\\n        // Mid-vest top-ups of a nonzero position never RAISE this value: a top-up at or\\n        // above the anchor holds it steady, while one below the anchor blends it DOWN to\\n        // the share-weighted average of existing and new shares \\u2014 so fresh capital inherits\\n        // only a share-weighted FRACTION of a stale-high anchor, asymptotically all of it\\n        // for a dust top-up. The anchor is (re-)set only when the\\n        // prior vest has fully expired OR when the position has zero shares\\n        // outstanding \\u2014 see SwapCore.supplyCollateral for the full invariant. (WAD)\\n        uint256 entryPrice;\\n        // lastDepositBlock and vestEndTimestamp share one storage slot \\u2014 a block number\\n        // and a Unix-seconds timestamp, both with vast uint64 headroom.\\n        uint64 lastDepositBlock; // Block of most recent deposit (1-block withdrawal lock)\\n        // Unix seconds. The cap binds while block.timestamp < this. Always extended\\n        // on every deposit by the current admin.lpProfitVestSeconds() so the latest\\n        // deposit gets a full window of protection at whatever value is configured\\n        // at deposit time (existing positions are not re-derived on config changes).\\n        uint64 vestEndTimestamp;\\n    }\\n\\n    // Add new Pool struct\\n    struct Pool {\\n        uint256 totalShares; // Total pool shares outstanding\\n        uint256 totalCollateral; // Total collateral in the pool\\n        uint256 lockedCollateral; // Collateral backing active swaps\\n    }\\n\\n    // Per-market EMA of pool.totalCollateral, used only for utilization-fee seasoning.\\n    // Storage lives in SwapCore; Utils mutates the slot under DELEGATECALL. avgTotalCollateral is\\n    // uint256 to match pool.totalCollateral exactly \\u2014 no silent truncation for high-supply or\\n    // high-decimal tokens. uint64 timestamp is millennia-safe.\\n    struct UtilAccumulator {\\n        uint256 avgTotalCollateral; // exponential moving average of totalCollateral\\n        uint64 lastUpdate; // timestamp of last accrual (0 = uninitialized)\\n    }\\n\\n    // CANONICAL description of the vesting mechanism \\u2014 other sites point here.\\n    // Per-market reserve for the NAV jump a forced settlement realizes beyond a swap's fair mark: an\\n    // early exit's forfeited buyer-favorable leg or unaccrued remaining-term fee, or a buyer-side\\n    // liquidation's seized collateral. That excess is recorded here and SUBTRACTED from NAV by\\n    // PoolInternalsLib.vestingOutstanding, decaying linearly from `amount` at `dripStart` to zero at\\n    // `dripEnd` \\u2014 the swap's original expiry (now + its canceled remaining term), or the later of\\n    // that and a live reserve's horizon when a new crystallization blends in. No tokens move and\\n    // nothing is poked \\u2014 the withheld\\n    // amount is a pure function of block.timestamp, so every share-price / capacity / withdrawal read\\n    // excludes it and it drips in on its own, keeping share price continuous across the settlement so\\n    // a share minted an instant before cannot capture the jump. The decay is ceil-rounded, so >= 1\\n    // atom stays withheld until dripEnd and `outstanding > 0` \\u27fa `amount > 0 && now < dripEnd` (the\\n    // E419 last-LP guard's condition). Storage lives in SwapCore; written under DELEGATECALL.\\n    // uint64 timestamps are millennia-safe.\\n    struct VestingReserve {\\n        uint256 amount; // outstanding withheld amount as of dripStart (swap token decimals)\\n        uint64 dripStart; // timestamp the current outstanding baseline was set\\n        uint64 dripEnd; // horizon; outstanding decays to zero by this time\\n    }\\n\\n    // Per-market cap on how fast buys can lock LP collateral: a token bucket holding at most\\n    // maxWad \\u00d7 seasoned totalCollateral, refilling linearly over SwapFormulas.BUY_RATE_WINDOW. Bounds\\n    // how much of the pool a mispriced quote can hand out before anyone can react. `used` only grows\\n    // on buys (settlement and exits don't refund it), so filling the budget costs real positions.\\n    // Markets start at createMarket's buyRateLimitWad. Tightening applies at once; loosening (incl.\\n    // disabling) waits SwapFormulas.BUY_RATE_LOOSEN_DELAY in pendingMaxWad and is promoted lazily by the\\n    // next buy or setter call (emitting BuyRateLimitSet). Storage lives in SwapCore; written under DELEGATECALL.\\n    struct BuyRateLimit {\\n        uint64 maxWad; // budget per window as a fraction of seasoned totalCollateral (WAD); 0 = disabled\\n        uint64 pendingMaxWad; // queued loosening, live from pendingEta\\n        uint64 pendingEta; // 0 = nothing queued\\n        uint64 lastUpdate; // timestamp `used` was last drained to\\n        uint256 used; // LP collateral locked by buys, draining at budget per window (token units)\\n    }\\n\\n    // Aggregates swap positions per sub-bucket, keyed by (time interval, entry-rate band):\\n    // id = timeIdx * Utils.NUM_RATE_BANDS + rateBand (see Utils.getBucketId). Cohorting by rate as\\n    // well as time bounds within-bucket heterogeneity so the value boxes below stay tight. Keys at\\n    // Utils.OCCUPANCY_KEY_BASE+ are reserved for occupancy bitmap words (raw word in lpNotional).\\n    struct Bucket {\\n        uint256 lpNotional; // Total notional for LP positions in this bucket\\n        int256 weightedLpRate; // Sum of (lpRate * notional), where lpRate is swap.baseRate for BOTH rate types (see Utils.lpRateOf) - signed to support negative rates\\n        uint256 weightedEntryTime; // Sum of (entryTimestamp * notional) for duration calculations\\n        uint256 weightedInverseIndex; // Sum of (notional * RAY / entryFloatingIndex) for harmonic mean floating rate calculations\\n        // Arithmetic index moment: Sum of (notional * entryFloatingIndex). Maintained for EVERY\\n        // convention (it anchors the certified box tightening below); consumed for NETTING on\\n        // SpotRate only, where the accrued float payment n\\u00b7(oracleIdx \\u2212 entryIdx)/INITIAL_INDEX\\n        // is linear in the entry index, so this moment nets the bucket's float leg exactly where\\n        // the harmonic mean cannot. (token units \\u00d7 RAY)\\n        uint256 weightedEntryIndex;\\n        // Log index moment: Sum of (notional * WAD-log of entryIdx/INITIAL, symmetric-ratio form \\u2014\\n        // see SwapFormulas.lnIndexMoment, the ONE definition every maintenance site uses).\\n        // Maintained for SpotCompoundRate markets ONLY (conditional in Utils.add/removeSwapFromBucket;\\n        // convention is immutable per oracle so add/remove always agree): the SpotCompound float\\n        // payment n\\u00b7ln(oracleIdx/entryIdx) is linear\\n        // in ln(entryIdx), so this moment nets the float leg exactly via the geometric mean.\\n        // SIGNED \\u2014 entryIdx < INITIAL (negative rates) gives negative logs, and zero is a\\n        // legitimate value (entryIdx == INITIAL), so netting eligibility keys presence on\\n        // weightedInverseIndex instead. That makes the add/remove lockstep the correctness\\n        // invariant: a desynced log moment nets against a wrong geometric mean (zero\\n        // reconstructs to INITIAL), it does NOT fall back to the bracket. Zero on other\\n        // conventions.\\n        int256 weightedLnIndex;\\n        uint256 weightedUtilFee; // Sum of (utilFee * notional) for MTM fee-accrual term\\n        uint256 weightedRiskPremium; // Sum of (riskPremium * notional) for MTM fee-accrual term\\n        uint256 totalBuyerCollateral; // Sum of buyer collateralBalance for all swaps in this bucket\\n        uint256 totalPoolBacking; // Sum of poolCollateralBacking for all swaps in this bucket\\n        uint256 weightedFeeTime; // Sum of ((utilFee + riskPremium) * notional * entryTimestamp) \\u2014 exact per-swap fee accrual (eliminates fee/entry-time covariance bias)\\n        // Second moments of (baseRate, entryTime), consumed by SwapFormulas.calculateBucketUnrealizedPnL\\n        // to correct the compounded fixed leg's base-rate/entry-time covariance (see that function for\\n        // the mechanism), and \\u2014 weightedRateSq \\u2014 by the bracket's Chebyshev mass cap as the rate-axis\\n        // variance (SwapFormulas.massCapAxes; lpRateOf keys both rate types on baseRate, so this IS\\n        // the lpRate-box axis square). baseRate is swap.baseRate (fees excluded). Maintained for every\\n        // bucket by Utils.addSwapToBucket / removeSwapFromBucket. weightedRateSq holds baseRate^2 / WAD\\n        // to keep the sum well inside uint256; weightedRateTime is signed (baseRate may be negative off\\n        // that path).\\n        uint256 weightedRateSq; // Sum of (notional * baseRate^2 / WAD)\\n        int256 weightedRateTime; // Sum of (notional * baseRate * entryTimestamp)\\n        uint256 weightedTimeSq; // Sum of (notional * entryTimestamp^2)\\n        // \\u2500\\u2500 Value boxes: per-member parameter ranges for BucketBoundsLib's conservative NAV\\n        // bounds. INVARIANT: every active member's parameters lie inside these ranges. Adds widen\\n        // them (reset to the incoming swap's point values when an empty bucket is (re)opened);\\n        // removal re-certifies them from the survivors' moments (PoolInternalsLib.certifiedBoxTighten,\\n        // intersected with the pre-removal box so it can only tighten) \\u2014 a departed extreme no\\n        // longer taxes the surviving cohort with its ghost corner. All narrowing casts are CHECKED\\n        // (revert, never saturate) so the invariant cannot be silently broken; the ranges dwarf\\n        // every protocol bound (MAX_RATE_WAD = 1e27 vs int128 ~1.7e38, uint112 index headroom\\n        // ~5e6x growth).\\n        int128 minLpRate; // WAD; the same rate addSwapToBucket folds into weightedLpRate\\n        int128 maxLpRate;\\n        uint112 minEntryIndex; // RAY\\n        uint112 maxEntryIndex;\\n        uint32 memberCount; // active members; scales the bounds' rounding-dust margin\\n        // ONE merged fee axis: min/max over members of (utilFee + riskPremium), WAD. Every\\n        // valuation consumes the pair only through its sum (SwapFormulas.calculateSwapPayment,\\n        // calculateBuyerCollateral, the fee exclusion), so the sum range is the exact box \\u2014\\n        // and tracking the SUM per member is strictly tighter than summing per-axis extremes\\n        // when members' fee/premium are anticorrelated (equal sums \\u21d2 a degenerate axis).\\n        uint128 minFeeSum;\\n        uint128 maxFeeSum;\\n        uint40 minEntryTime; // actual member entry-time range (tighter than the window)\\n        uint40 maxEntryTime;\\n        // \\u2500\\u2500 Certified-tightening moments (PoolInternalsLib.certifiedBoxTighten): second moments of\\n        // the box dimensions that drive the danger gate (lpRate, entryIndex, feeSum; entryTime\\n        // reuses weightedTimeSq) + the minimum member notional, letting removal re-certify those\\n        // value boxes from survivor aggregates via the weighted Samuelson bound |x\\u1d62 \\u2212 \\u03bc| \\u2264\\n        // \\u03c3\\u00b7\\u221a((N\\u2212n\\u2098\\u1d62\\u2099)/n\\u2098\\u1d62\\u2099) instead of leaving them stale-wide. minMemberNotional is the min over\\n        // every member EVER added (removal cannot raise it without enumeration); the certifier\\n        // floors n\\u2098\\u1d62\\u2099 at the fresh survivor-min bound it derives from sumNotionalSq, so a departed\\n        // historical minimum cannot pin the envelope stale-wide. Squares are scaled (\\u00f7WAD, \\u00f7INITIAL)\\n        // to stay inside uint256; the per-term floor loss is covered by a memberCount pad in the\\n        // certifier. weightedFeeSq certifies the merged fee-sum box (its mean comes free from\\n        // weightedUtilFee + weightedRiskPremium); the fee axis is UNBANDED (bucket key is baseRate\\n        // only), so it is the box a departed extreme most plausibly poisons.\\n        uint256 weightedLpRateSq; // Sum of (notional * lpRate^2 / WAD)\\n        uint256 weightedIndexSq; // Sum of (notional * entryFloatingIndex^2 / INITIAL_INDEX)\\n        uint256 minMemberNotional; // min notional over all members ever added (0 = never opened)\\n        uint256 sumNotionalSq; // Sum of (notional^2), unscaled \\u2014 the checked add caps a member at 2^128\\n        uint256 weightedFeeSq; // Sum of (notional * (utilFee + riskPremium)^2 / WAD)\\n        // \\u2500\\u2500 Cap-surplus axis: buyer collateral is sized off the PAIR-level base rate (the\\n        // larger-magnitude quote of the market and its twin \\u2014 see SwapCore.buySwap), while the\\n        // lpRate box carries this market's own rate. A member's cap surplus is the fee-like\\n        // delta recovering its true posted cap: the LARGEST d with\\n        // calculateBuyerCollateral(n, lpRate, feeSum + d, 0, term, leverage) <= collateralBalance\\n        // (PoolInternalsLib.capSurplusOf \\u2014 a pure function of stored position fields, so add and\\n        // remove derive identical values and the moments stay in exact lockstep). Reconstructing\\n        // buyer caps at (rate box, fee box + minCapSurplus) therefore never overstates any\\n        // member's real cap, and recovers the paired-collateral basis the local rate box omits \\u2014\\n        // without it the understated cap fires a false cap-bind and the bracket floor taxes LP\\n        // burns. WAD rate units; min/max maintained like the fee box, the square moment certifies\\n        // the box on removal (weightedCapSurplus supplies the mean).\\n        uint128 minCapSurplus;\\n        uint128 maxCapSurplus; // no pricing consumer \\u2014 cap consumption is min-only for soundness; kept for slot-free box symmetry + containment testing\\n        uint256 weightedCapSurplus; // Sum of (capSurplus * notional)\\n        uint256 weightedCapSurplusSq; // Sum of (notional * capSurplus^2 / WAD)\\n    }\\n\\n    // Swap position struct\\n    // Layout: 14 fields, 12 storage slots (userAddress + settled + isEarlyExit pack into 1 slot)\\n    struct SwapPosition {\\n        bytes32 marketId; // 0\\n        address userAddress; // 1 (20B, packed with settled + isEarlyExit)\\n        bool settled; // 1 (1B, packed)\\n        bool isEarlyExit; // 1 (1B, packed)\\n        uint256 collateralBalance; // 2 - bucket-moment input (capSurplusOf): mid-life mutation requires bucket remove/re-add \\u2014 see PoolInternalsLib.capSurplusOf precondition\\n        uint256 notionalAmount; // 3\\n        int256 baseRate; // 4 - signed to support negative rates\\n        int256 swapRate; // 5 - signed to support negative rates (0 for BUY_FLOATING: rate derived from index at settlement)\\n        uint256 entryTimestamp; // 6\\n        uint256 entryFloatingIndex; // 7\\n        uint256 poolCollateralBacking; // 8\\n        uint256 utilFee; // 9\\n        uint256 riskPremium; // 10 - risk premium at time of swap entry (for BUY_FLOATING fee calculation)\\n        uint256 liquidationBounty; // 11 - prefunded liquidator reward, excluded from bucket totalBuyerCollateral\\n    }\\n\\n    // Market creation parameters. Every oracle slot (referenceRateOracle, baseSwapRateOracle,\\n    // riskPremiumOracle) must satisfy IPokeable's read-invariance contract (External.sol).\\n    struct CreateMarketParams {\\n        address referenceRateOracle;\\n        address swapToken;\\n        uint64 leverageMultiplier;\\n        uint32 swapTerm;\\n        RateType rateType;\\n        address baseSwapRateOracle;\\n        bytes32 correspondingMarketId;\\n        uint256 utilFeeSlopeWad; // Fee per unit utilization in linear portion\\n        uint256 kinkUtilization; // Utilization level where quadratic fee kicks in\\n        uint256 maxKinkFeeWad; // Max additional fee from quadratic portion\\n        bool earlyExitAllowed;\\n        uint256 earlyExitFee;\\n        uint256 liquidationIncentive;\\n        uint32 numBuckets; // Number of buckets for swap aggregation\\n        uint32 bucketInterval; // Time interval in seconds for each bucket\\n        address riskPremiumOracle; // Optional oracle for risk premium (0 address = no premium)\\n        bool lpWhitelistEnabled; // If true, only whitelisted LPs can supply to this market\\n        uint88 minCollateral; // Minimum collateral required from both buyer and LP per swap (in swap token decimals, must be > 0)\\n        RateConvention rateConvention; // How the reference rate oracle provides index data\\n        bool earlyExitGainCapped; // If true, an early exit pays at most collateral + bounty (SwapCore.earlyExitGainCapped)\\n    }\\n\\n    // Early exit request pairing a swap with its slippage guard\\n    struct ExitRequest {\\n        bytes32 swapId;\\n        uint256 minExitAmount; // Minimum buyer payout (0 to skip check)\\n    }\\n\\n    // Settlement result returned by makePayment and exitSwapEarly\\n    struct SettlementResult {\\n        uint256 settlementAmount; // Net obligation in swap token decimals\\n        uint8 netRecipient; // 0 = LP receives, 1 = buyer receives\\n    }\\n\\n}\\n\",\"keccak256\":\"0x6d4896d216783f688de48cdb4020e69c613e058dbbe98cf24c42b66235040a25\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/wrappers/BaseUpgradableOracleWrapper.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport {Ownable2Step} from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport {Ownable} from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport {ERC165} from \\\"@openzeppelin/contracts/utils/introspection/ERC165.sol\\\";\\nimport {IERC165} from \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\nimport \\\"../../interfaces/External.sol\\\";\\n\\n/**\\n * @title BaseUpgradableOracleWrapper\\n * @notice Abstract base for thin upgradable indirection wrappers placed between SwapCore\\n *         and a concrete oracle implementation.\\n *\\n *         SwapCore stores oracle addresses immutably at market creation. To allow the\\n *         underlying oracle to be replaced (bug, deprecation, vendor change) without\\n *         migrating every market, this wrapper is what SwapCore points at. Three\\n *         governance levers, in escalating finality:\\n *\\n *           1. Timelocked downstream pointer update (3 days) \\u2014 `queueDownstream` then\\n *              `activateDownstream`. Mirrors the existing `BaseTimelockedOracle`\\n *              `SIGNER_TIMELOCK` pattern.\\n *           2. Instant emergency cutoff \\u2014 `engageEmergencyCutoff` forces every read\\n *              to return `isValid = false`, causing SwapCore to revert until cleared\\n *              (or locked permanent for retirement).\\n *           3. Timelocked upgradability renouncement (3 days) \\u2014 `queueRenounceUpgradability`\\n *              then `activateRenounceUpgradability` permanently disables the pointer\\n *              update levers AND the emergency cutoff levers, freezing the wrapper at\\n *              its current downstream and cutoff state.\\n *\\n * @dev `description()` forwards to the active downstream; `decimals()` returns a value\\n *      snapshotted at construction and refreshed on each activation. Every\\n *      state transition (constructor, queueDownstream, activateDownstream) requires the\\n *      downstream to advertise the wrapper's required interface via ERC-165\\n *      `supportsInterface` plus `IOracleMetadata`. The queue and activate paths enforce\\n *      `decimals()` consistency against the cached value so upgrades cannot silently\\n *      shift SwapCore's WAD normalization, and the downstream's actual read view is\\n *      re-validated at activation to catch a downstream that bricked between queue and\\n *      activate.\\n */\\nabstract contract BaseUpgradableOracleWrapper is Ownable2Step, ERC165, IOracleMetadata {\\n    // ============ Constants ============\\n\\n    uint256 public constant DOWNSTREAM_TIMELOCK = 3 days;\\n\\n    // ============ Storage ============\\n\\n    /// @notice Currently active downstream oracle. SwapCore reads ultimately resolve here.\\n    address public downstream;\\n\\n    /// @notice Queued upgrade target. Becomes active after `pendingDownstreamActivation`.\\n    address public pendingDownstream;\\n\\n    /// @notice Unix timestamp at which the queued downstream becomes activatable. 0 = no pending change.\\n    uint256 public pendingDownstreamActivation;\\n\\n    /// @notice When true, every read returned by subclasses surfaces `isValid = false`.\\n    bool public emergencyCutoff;\\n\\n    /// @notice One-way lock. When set, `releaseEmergencyCutoff` reverts. Used to retire a wrapper.\\n    bool public cutoffPermanent;\\n\\n    /// @notice Once true, all upgrade and cutoff levers are permanently disabled. Set via\\n    ///         the timelocked `queueRenounceUpgradability` \\u2192 `activateRenounceUpgradability`\\n    ///         flow. Freezes the wrapper at the current downstream and cutoff state.\\n    bool public upgradabilityRenounced;\\n\\n    /// @notice Unix timestamp at which renouncement becomes activatable. 0 = no pending renouncement.\\n    uint256 public pendingRenouncementActivation;\\n\\n    /// @notice Downstream `decimals()` snapshotted at construction and refreshed on each\\n    ///         activation. Candidate downstreams are matched against THIS cached value rather\\n    ///         than a live call to the current downstream, so a metadata-broken current\\n    ///         downstream cannot block governance from queueing/activating a healthy\\n    ///         replacement. The decimals-consistency invariant is preserved: a\\n    ///         candidate whose decimals differ from this value is always rejected.\\n    uint8 public cachedDownstreamDecimals;\\n\\n    // ============ Events ============\\n\\n    event DownstreamQueued(address indexed newDownstream, uint256 activationTime);\\n    event DownstreamActivated(address indexed oldDownstream, address indexed newDownstream);\\n    event DownstreamCancelled(address indexed cancelledDownstream);\\n    event EmergencyCutoffEngaged();\\n    event EmergencyCutoffReleased();\\n    event EmergencyCutoffLockedPermanent();\\n    event RenounceUpgradabilityQueued(uint256 activationTime);\\n    event UpgradabilityRenounced();\\n    event RenounceUpgradabilityCancelled();\\n\\n    // ============ Errors ============\\n\\n    error ZeroAddress();\\n    error ChangeAlreadyPending();\\n    error NoPendingChange();\\n    error TimelockNotElapsed(uint256 activationTime);\\n    error DecimalsMismatch(uint8 expected, uint8 actual);\\n    error DownstreamUnhealthy();\\n    error CutoffLocked();\\n    error CutoffNotEngaged();\\n    error SameDownstream();\\n    error Renounced();\\n    error AlreadyRenounced();\\n    error InterfaceNotSupported(bytes4 interfaceId);\\n    error CutoffAlreadyEngaged();\\n    error RenounceOwnershipDisabled();\\n    error DownstreamNotPokeable();\\n    /// @dev A downstream probe (at construction/activation) or forwarded read returned a negative\\n    ///      rate that the wrapper's numeric-domain profile forbids \\u2014 e.g. a Cumulative-profile base\\n    ///      wrapper or a risk-premium wrapper, whose consumers reject negative values outright\\n    ///      (E512 / E612). Catching the sign at activation keeps a 3-day-timelocked downstream\\n    ///      swap from wedging every projected-rate consumer of a live market.\\n    ///      `tenorSeconds` is the probed tenor, or 0 for tenor-less `getRate()` wrappers.\\n    error NegativeDownstreamRate(uint256 tenorSeconds, int256 rate);\\n\\n    // ============ Constructor ============\\n\\n    /**\\n     * @param _downstream  Initial downstream oracle. Must support ERC-165 introspection\\n     *                     for `IOracleMetadata` and the wrapper's required read interface\\n     *                     (see `requiredDownstreamInterface()`).\\n     * @param _owner       Governance address that controls upgrades and the emergency cutoff.\\n     */\\n    constructor(address _downstream, address _owner) Ownable(_owner) {\\n        // _owner zero-check is enforced by Ownable's constructor before this body executes.\\n        if (_downstream == address(0)) revert ZeroAddress();\\n        _requireDownstreamInterface(_downstream);\\n        downstream = _downstream;\\n        // Snapshot decimals up front so recovery never depends on the (possibly later\\n        // broken) current downstream's metadata. A downstream whose metadata is already\\n        // unreadable at deploy time fails closed here \\u2014 a wrapper must not be deployed\\n        // around a metadata-broken oracle.\\n        cachedDownstreamDecimals = IOracleMetadata(_downstream).decimals();\\n        // Mirror Ownable's constructor pattern: emit the lifecycle event with the\\n        // zero-address as the prior value so indexers can subscribe to a single\\n        // `DownstreamActivated` stream for the complete downstream history.\\n        emit DownstreamActivated(address(0), _downstream);\\n    }\\n\\n    // ============ Metadata (forwarded to downstream) ============\\n\\n    /// @notice Returns the decimals snapshotted at construction / last activation, so external\\n    ///         reads (and SwapCore's WAD normalization) never revert if the current downstream's\\n    ///         metadata breaks. The cache always equals the active downstream's decimals because\\n    ///         every activation enforces a decimals match.\\n    function decimals() external view override returns (uint8) {\\n        return cachedDownstreamDecimals;\\n    }\\n\\n    /// @notice Forwards to the active downstream. Wrapper does not snapshot.\\n    function description() external view override returns (string memory) {\\n        return IOracleMetadata(downstream).description();\\n    }\\n\\n    // ============ Keeper poke (forwarded to downstream) ============\\n\\n    /// @notice Forwards a permissionless keeper poke to the active downstream oracle.\\n    /// @dev Pure passthrough: the wrapper advertises `IPokeable` exactly when the active\\n    ///      downstream does (see `supportsInterface`), and callers probe that live. The\\n    ///      guard here is the last line of defence for a caller that decided to poke before\\n    ///      a downstream swap landed: it reverts `DownstreamNotPokeable` (which\\n    ///      `OraclePokeLib.poke` treats as a completed no-op) rather than letting the\\n    ///      selector blindly reach an unrelated function on a non-pokeable downstream. Not\\n    ///      gated by `emergencyCutoff`: a poke only refreshes the downstream's own internal\\n    ///      state.\\n    function poke() external {\\n        if (!_downstreamSupportsPoke()) revert DownstreamNotPokeable();\\n        IPokeable(downstream).poke();\\n    }\\n\\n    /// @dev Bounded-gas low-level staticcall, mirroring `OraclePokeLib.supportsPoke`.\\n    ///      Any of these is treated as not pokeable (without reverting):\\n    ///      revert / OOG within the 30k cap, returndata length != 32, non-canonical\\n    ///      bool encoding, EOA, or any other malformed response. The high-level\\n    ///      `try/catch` over a typed-return call is not equivalent \\u2014 Solidity's\\n    ///      typed-return decoding can revert *outside* the try/catch on certain\\n    ///      malformed responses, and the high-level call would also forward all\\n    ///      remaining gas, which the spec caps at 30k.\\n    function _downstreamSupportsPoke() internal view returns (bool result) {\\n        address ds = downstream;\\n        bytes memory data = abi.encodeCall(IERC165.supportsInterface, (type(IPokeable).interfaceId));\\n        assembly (\\\"memory-safe\\\") {\\n            let ok := staticcall(\\n                30000, // ERC-165 spec-recommended gas cap.\\n                ds,\\n                add(data, 0x20),\\n                mload(data),\\n                0x00,\\n                0x20\\n            )\\n            if and(ok, eq(returndatasize(), 0x20)) {\\n                // Strict canonical bool: only `1` registers as pokeable.\\n                result := eq(mload(0x00), 1)\\n            }\\n        }\\n    }\\n\\n    // ============ Downstream Pointer (3-day timelock) ============\\n\\n    /**\\n     * @notice Queue a downstream replacement. Fails fast at queue time on three\\n     *         distinct grounds: the candidate doesn't advertise the required ERC-165\\n     *         interface; its `decimals()` doesn't match the cached downstream decimals\\n     *         (which would silently shift SwapCore's WAD normalization); or its\\n     *         metadata call reverts.\\n     */\\n    function queueDownstream(address newDownstream) external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        if (newDownstream == address(0)) revert ZeroAddress();\\n        if (newDownstream == downstream) revert SameDownstream();\\n        if (pendingDownstreamActivation != 0) revert ChangeAlreadyPending();\\n\\n        _requireDownstreamInterface(newDownstream);\\n\\n        // Compare against the cached decimals (set at construction / last activation) rather\\n        // than live-calling the current downstream, so a metadata-broken current downstream\\n        // cannot block queueing a healthy replacement.\\n        uint8 newDecimals = IOracleMetadata(newDownstream).decimals();\\n        if (newDecimals != cachedDownstreamDecimals) revert DecimalsMismatch(cachedDownstreamDecimals, newDecimals);\\n\\n        uint256 activation = block.timestamp + DOWNSTREAM_TIMELOCK;\\n        pendingDownstream = newDownstream;\\n        pendingDownstreamActivation = activation;\\n        emit DownstreamQueued(newDownstream, activation);\\n    }\\n\\n    /// @notice Cancel a queued downstream. Instant; mirrors `BaseTimelockedOracle.cancel*` patterns.\\n    function cancelPendingDownstream() external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        if (pendingDownstreamActivation == 0) revert NoPendingChange();\\n        address cancelled = pendingDownstream;\\n        delete pendingDownstream;\\n        delete pendingDownstreamActivation;\\n        emit DownstreamCancelled(cancelled);\\n    }\\n\\n    /**\\n     * @notice Activate a queued downstream after the timelock has elapsed. Re-validates the\\n     *         downstream's read view via `_validateDownstreamHealth` (subclass-specific) to\\n     *         catch a downstream that bricked between queue and activate.\\n     */\\n    function activateDownstream() external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        uint256 activation = pendingDownstreamActivation;\\n        if (activation == 0) revert NoPendingChange();\\n        if (block.timestamp < activation) revert TimelockNotElapsed(activation);\\n\\n        address newDownstream = pendingDownstream;\\n        // Re-check ERC-165 conformance, decimals consistency, and the actual read\\n        // view in case the candidate was upgraded or bricked between queue and activate.\\n        _requireDownstreamInterface(newDownstream);\\n\\n        // Compare against the cached decimals, not the (possibly broken) current\\n        // downstream. Refresh the cache after the swap so it always tracks the active\\n        // downstream \\u2014 the match check above means it never actually drifts.\\n        uint8 newDecimals = IOracleMetadata(newDownstream).decimals();\\n        if (newDecimals != cachedDownstreamDecimals) revert DecimalsMismatch(cachedDownstreamDecimals, newDecimals);\\n\\n        _validateDownstreamHealth(newDownstream);\\n\\n        address oldDownstream = downstream;\\n        downstream = newDownstream;\\n        cachedDownstreamDecimals = newDecimals;\\n        delete pendingDownstream;\\n        delete pendingDownstreamActivation;\\n        emit DownstreamActivated(oldDownstream, newDownstream);\\n    }\\n\\n    // ============ Emergency Cutoff (instant) ============\\n\\n    /// @notice Force every read to surface `isValid = false`. Instant by design.\\n    /// @dev Reverts if cutoff is already engaged so off-chain monitors don't see a\\n    ///      no-op `EmergencyCutoffEngaged` event.\\n    ///\\n    ///      Subclass read functions check `emergencyCutoff` *before* calling the\\n    ///      downstream and short-circuit to a zeroed invalid response. This makes the\\n    ///      cutoff a true emergency lever: it produces a stable `(\\u2026, false)` regardless\\n    ///      of downstream state, including a downstream that has started reverting \\u2014\\n    ///      the exact failure mode an operator engages the cutoff to contain.\\n    ///\\n    ///      On a SpotRate/SpotCompoundRate reference slot, once the index has been cached\\n    ///      at timestamp `T`, the cutoff does not block further operations at `T` (they\\n    ///      reuse the cached index without reading `getRate()`); it takes effect once\\n    ///      `block.timestamp` advances.\\n    function engageEmergencyCutoff() external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        if (emergencyCutoff) revert CutoffAlreadyEngaged();\\n        emergencyCutoff = true;\\n        emit EmergencyCutoffEngaged();\\n    }\\n\\n    /// @notice Clear the emergency cutoff. Instant. Reverts if `cutoffPermanent`,\\n    ///         renounced, or already released (no no-op `EmergencyCutoffReleased`\\n    ///         events for off-chain monitors).\\n    function releaseEmergencyCutoff() external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        if (cutoffPermanent) revert CutoffLocked();\\n        if (!emergencyCutoff) revert CutoffNotEngaged();\\n        emergencyCutoff = false;\\n        emit EmergencyCutoffReleased();\\n    }\\n\\n    /**\\n     * @notice Lock the emergency cutoff one-way. Effectively retires the wrapper while\\n     *         keeping SwapCore's revert path live (E606/E610/E611). Requires the cutoff\\n     *         to already be engaged and not yet locked so retirement is an explicit\\n     *         two-step action that can't emit duplicate lock events.\\n     */\\n    function lockEmergencyCutoffPermanent() external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        if (!emergencyCutoff) revert CutoffNotEngaged();\\n        if (cutoffPermanent) revert CutoffLocked();\\n        cutoffPermanent = true;\\n        emit EmergencyCutoffLockedPermanent();\\n    }\\n\\n    // ============ Renounce Upgradability (3-day timelock, one-way) ============\\n\\n    /**\\n     * @notice Queue permanent renouncement of all upgrade and cutoff levers. After the\\n     *         3-day timelock and `activateRenounceUpgradability`, the wrapper is frozen at\\n     *         its current downstream and cutoff state forever. Use this to prove to\\n     *         depositors that a market's oracle pointer cannot be redirected.\\n     */\\n    function queueRenounceUpgradability() external onlyOwner {\\n        if (upgradabilityRenounced) revert AlreadyRenounced();\\n        if (pendingRenouncementActivation != 0) revert ChangeAlreadyPending();\\n\\n        uint256 activation = block.timestamp + DOWNSTREAM_TIMELOCK;\\n        pendingRenouncementActivation = activation;\\n        emit RenounceUpgradabilityQueued(activation);\\n    }\\n\\n    /// @notice Cancel a queued renouncement. Instant.\\n    function cancelRenounceUpgradability() external onlyOwner {\\n        if (upgradabilityRenounced) revert AlreadyRenounced();\\n        if (pendingRenouncementActivation == 0) revert NoPendingChange();\\n        delete pendingRenouncementActivation;\\n        emit RenounceUpgradabilityCancelled();\\n    }\\n\\n    /**\\n     * @notice Activate a queued renouncement after the timelock has elapsed. Sets\\n     *         `upgradabilityRenounced = true` permanently and clears any pending\\n     *         downstream change (which can never be activated post-renouncement).\\n     *         The current `downstream` and `emergencyCutoff` values are now permanent.\\n     */\\n    function activateRenounceUpgradability() external onlyOwner {\\n        if (upgradabilityRenounced) revert AlreadyRenounced();\\n        uint256 activation = pendingRenouncementActivation;\\n        if (activation == 0) revert NoPendingChange();\\n        if (block.timestamp < activation) revert TimelockNotElapsed(activation);\\n\\n        upgradabilityRenounced = true;\\n        delete pendingRenouncementActivation;\\n\\n        // Strand any in-flight downstream change \\u2014 it can never be activated post-renouncement.\\n        if (pendingDownstreamActivation != 0) {\\n            address strandedDownstream = pendingDownstream;\\n            delete pendingDownstream;\\n            delete pendingDownstreamActivation;\\n            emit DownstreamCancelled(strandedDownstream);\\n        }\\n\\n        emit UpgradabilityRenounced();\\n    }\\n\\n    /**\\n     * @notice Disabled. OpenZeppelin's `Ownable.renounceOwnership` is a single-tx,\\n     *         no-timelock path to `owner() == address(0)` \\u2014 it would instantly orphan\\n     *         every `onlyOwner` lever (downstream updates, emergency cutoff, the\\n     *         renouncement flow itself), bypassing the 3-day timelock and leaving\\n     *         `upgradabilityRenounced` false with no `UpgradabilityRenounced` event.\\n     *         To permanently freeze the wrapper, use `queueRenounceUpgradability` \\u2192\\n     *         `activateRenounceUpgradability` instead. Ownership remains transferable\\n     *         via the `Ownable2Step` two-step handshake.\\n     */\\n    function renounceOwnership() public pure override {\\n        revert RenounceOwnershipDisabled();\\n    }\\n\\n    // ============ ERC-165 introspection ============\\n\\n    /// @notice ERC-165 interfaceId of the downstream read interface this wrapper requires.\\n    ///         Public so indexers and governance UIs can self-discover what a wrapper\\n    ///         expects from its downstream.\\n    function requiredDownstreamInterface() external pure returns (bytes4) {\\n        return _requiredDownstreamInterfaceId();\\n    }\\n\\n    /// @inheritdoc IERC165\\n    function supportsInterface(bytes4 interfaceId)\\n        public\\n        view\\n        virtual\\n        override(ERC165)\\n        returns (bool)\\n    {\\n        // Passthrough: `IPokeable` is advertised exactly when the active downstream\\n        // advertises it, so a wrapper never claims a capability its downstream lacks and\\n        // a timelocked downstream swap changes the answer the moment it activates.\\n        return interfaceId == type(IOracleMetadata).interfaceId\\n            || (interfaceId == type(IPokeable).interfaceId && _downstreamSupportsPoke())\\n            || super.supportsInterface(interfaceId);\\n    }\\n\\n    // ============ Internal helpers ============\\n\\n    /// @dev Reverts unless `candidate` advertises both `IOracleMetadata` (decimals/\\n    ///      description, used by SwapCore's WAD normalization) and the wrapper's\\n    ///      minimal SwapCore-facing read interface (e.g. `IRateOracle` /\\n    ///      `ITenorRateOracle` / `ICumulativeRateOracle`) via ERC-165. Each\\n    ///      `supportsInterface` call is wrapped in try/catch so a non-ERC-165\\n    ///      contract surfaces `DownstreamUnhealthy` cleanly.\\n    ///\\n    ///      Self-reference is rejected up front: a wrapper advertises both\\n    ///      `IOracleMetadata` and its read interface, so `address(this)` would\\n    ///      otherwise pass introspection. Pointing `downstream` at the wrapper\\n    ///      itself makes `description()` recurse to out-of-gas with no recovery path\\n    ///      (the read paths short-circuit on `emergencyCutoff` before touching the\\n    ///      downstream, but `description()` forwards unconditionally). This single\\n    ///      chokepoint guards every downstream assignment \\u2014\\n    ///      constructor, `queueDownstream`, `activateDownstream`.\\n    function _requireDownstreamInterface(address candidate) internal view {\\n        if (candidate == address(this)) revert SameDownstream();\\n        bytes4 metaId = type(IOracleMetadata).interfaceId;\\n        bytes4 readId = _requiredDownstreamInterfaceId();\\n        try IERC165(candidate).supportsInterface(metaId) returns (bool ok) {\\n            if (!ok) revert InterfaceNotSupported(metaId);\\n        } catch {\\n            revert DownstreamUnhealthy();\\n        }\\n        try IERC165(candidate).supportsInterface(readId) returns (bool ok) {\\n            if (!ok) revert InterfaceNotSupported(readId);\\n        } catch {\\n            revert DownstreamUnhealthy();\\n        }\\n    }\\n\\n    /// @dev Subclasses return the ERC-165 interfaceId of the read interface they\\n    ///      require from their downstream (e.g. `type(IRateOracle).interfaceId`).\\n    function _requiredDownstreamInterfaceId() internal pure virtual returns (bytes4);\\n\\n    /// @dev Subclasses validate the downstream's read view at activation time. Reverts\\n    ///      with `DownstreamUnhealthy` if the call reverts or returns `isValid = false`.\\n    function _validateDownstreamHealth(address newDownstream) internal view virtual;\\n}\\n\",\"keccak256\":\"0xe53a7ad1dc22e44accc96b33679b28330a4db92935d4ed7f2b45a6ab3cb52cf0\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/wrappers/UpgradableTenorRateOracle.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport \\\"../../interfaces/External.sol\\\";\\nimport \\\"../../interfaces/Types.sol\\\";\\nimport \\\"./BaseUpgradableOracleWrapper.sol\\\";\\n\\n/**\\n * @title UpgradableTenorRateOracle\\n * @notice Upgradable wrapper around an `ITenorRateOracle`. Suitable for SwapCore's\\n *         `baseSwapRateOracle` slot, which is read both as `getRateByTenor`\\n *         (entry / early-exit) and `getRates` (per-bucket LP MtM in\\n *         `Utils.getBaseRateOracleBatch`).\\n *\\n *         Required downstream interface: `ITenorRateOracle` (= `IOracleMetadata` +\\n *         `getRateByTenor` + `getRates`). The downstream must advertise\\n *         `ITenorRateOracle` and `IOracleMetadata` via ERC-165 `supportsInterface`;\\n *         the wrapper enforces this at construction, queue, and activate.\\n */\\ncontract UpgradableTenorRateOracle is BaseUpgradableOracleWrapper, IRateOracle, ITenorRateOracle {\\n    /// @dev Representative tenor used for risk premium reads via `getRate()` and for\\n    ///      the downstream health check on the base rate path.\\n    uint256 public defaultTenorSeconds;\\n\\n    /// @dev Compounded-quote type, frozen at construction from the initial downstream. The wrapper\\n    ///      advertises this for its entire life; `_validateDownstreamHealth` check (C) rejects any\\n    ///      downstream whose quote type differs, so the value a market reads can never change once\\n    ///      swaps are priced against it \\u2014 and it never depends on a live (possibly dead) downstream\\n    ///      read. See `ICompoundedTenorQuote`.\\n    bool private immutable _isCompoundedQuote;\\n\\n    /// @notice Numeric-domain profile: the `RateConvention` of the markets this wrapper serves,\\n    ///         declared by the deployer and frozen for the wrapper's life. Consumers of a\\n    ///         Cumulative market reject negative projected base rates outright\\n    ///         (`Utils.requireNonNegativeCumulativeRate`, E512), so a Cumulative-profile wrapper\\n    ///         rejects any negative downstream probe at construction/activation (check (E) in\\n    ///         `_validateDownstreamHealth`) and invalidates negative forwarded reads at runtime.\\n    ///         Spot/SpotCompound profiles legitimately permit signed quotes (e.g.\\n    ///         `FixedRatePricingOracle` downstreams) and are not sign-gated. Immutable so an owner\\n    ///         cannot re-profile the wrapper to smuggle a signed downstream under a Cumulative\\n    ///         market.\\n    Types.RateConvention public immutable rateConvention;\\n\\n    /// @notice Governance-maintained set of market tenors the downstream MUST serve, beyond the\\n    ///         default. SwapCore reads each live market's swapTerm (and bucket tenors) through\\n    ///         this wrapper, so recording them here makes the downstream health check reject any\\n    ///         candidate that drops or mis-orders a live market term.\\n    uint256[] public requiredTenors;\\n\\n    event RequiredTenorsUpdated(uint256[] tenors);\\n\\n    error InvalidTenor();\\n    /// @dev Downstream `getRates` returned an array whose length differs from the\\n    ///      requested tenor list. Positional consumers (`Utils.getBaseRateOracleBatch`)\\n    ///      rely on `rates[i]` being the rate for `tenors[i]`.\\n    error BatchLengthMismatch();\\n    /// @dev A queued downstream advertises a different compounded-quote type than the active one.\\n    ///      The quote type must stay constant while the wrapper backs live swaps (see check (C) in\\n    ///      `_validateDownstreamHealth`).\\n    error CompoundedQuoteMismatch();\\n\\n    constructor(\\n        uint256 _defaultTenorSeconds,\\n        Types.RateConvention _rateConvention,\\n        address _downstream,\\n        address _owner\\n    ) BaseUpgradableOracleWrapper(_downstream, _owner) {\\n        if (_defaultTenorSeconds == 0) revert InvalidTenor();\\n        defaultTenorSeconds = _defaultTenorSeconds;\\n        // Freeze the numeric-domain profile before the health probe so check (E) already\\n        // binds at construction: a Cumulative-profile wrapper cannot be deployed around a\\n        // downstream that is currently reporting a negative rate.\\n        rateConvention = _rateConvention;\\n        // Freeze the compounded-quote type from the initial downstream. Set before the health probe\\n        // so check (C) inside `_validateDownstreamHealth` compares the initial downstream against this\\n        // frozen value (trivially equal at construction) and against it on every later upgrade.\\n        _isCompoundedQuote = _compoundedFlag(_downstream);\\n        // Enforce the same read/batch-length health invariant at deployment that\\n        // `activateDownstream` enforces on upgrades. Runs after `defaultTenorSeconds`\\n        // is set because the probe depends on it.\\n        _validateDownstreamHealth(_downstream);\\n    }\\n\\n    /// @notice Set the required-tenor coverage set, validated against the CURRENT downstream.\\n    /// @dev Owner-only; frozen once upgradability is renounced. Each tenor must be non-zero, and the\\n    ///      proposed set must pass the SAME full `_validateDownstreamHealth` invariant enforced on\\n    ///      every construction/queue/activate \\u2014 not merely per-tenor single reads, but\\n    ///      the combined `getRates([default, ...requiredTenors])` batch: right length, isValid=true,\\n    ///      and positionally consistent with the single reads. Validating only single reads here\\n    ///      could record a set the live downstream serves individually yet mis-orders or\\n    ///      whole-batch-invalidates, leaving the wrapper in a state `_validateDownstreamHealth`\\n    ///      would reject and batch consumers (`Utils.getBaseRateOracleBatch` MtM) could break. The\\n    ///      set is written first so the health probe reads it; any revert rolls the write back, so a\\n    ///      rejected set never persists. Duplicates are harmless (redundant checks).\\n    function setRequiredTenors(uint256[] calldata tenors) external onlyOwner {\\n        if (upgradabilityRenounced) revert Renounced();\\n        for (uint256 i = 0; i < tenors.length; i++) {\\n            if (tenors[i] == 0) revert InvalidTenor();\\n        }\\n        requiredTenors = tenors;\\n        // Full batch-health check over [default + the new required set] against the live downstream.\\n        _validateDownstreamHealth(downstream);\\n        emit RequiredTenorsUpdated(tenors);\\n    }\\n\\n    /// @notice Count of configured required tenors (read entries via `requiredTenors(i)`).\\n    function requiredTenorsCount() external view returns (uint256) {\\n        return requiredTenors.length;\\n    }\\n\\n    /// @inheritdoc ITenorRateOracle\\n    function getRateByTenor(uint256 tenorSeconds)\\n        external\\n        view\\n        override\\n        returns (int256 rate, bool isValid)\\n    {\\n        return _getRateByTenor(tenorSeconds);\\n    }\\n\\n    /// @inheritdoc ITenorRateOracle\\n    /// @dev When the emergency cutoff is engaged, returns a zero-filled array matching\\n    ///      the requested tenor count with `isValid = false`, without touching the\\n    ///      downstream \\u2014 a stable invalid response even if the downstream is reverting.\\n    function getRates(uint256[] calldata tenorListSeconds)\\n        external\\n        view\\n        override\\n        returns (int256[] memory rates, bool isValid)\\n    {\\n        if (emergencyCutoff) return (new int256[](tenorListSeconds.length), false);\\n        (rates, isValid) = ITenorRateOracle(downstream).getRates(tenorListSeconds);\\n        if (rates.length != tenorListSeconds.length) revert BatchLengthMismatch();\\n        // Cumulative profile: a downstream that turns negative post-activation is invalidated in\\n        // the exact emergency-cutoff shape (zero-filled, right length, isValid=false) so the\\n        // negative curve can never be read out, even by a consumer that ignores `isValid`.\\n        // Invalidate-don't-revert keeps `Utils.tryBaseRateOracle`'s liquidation fallback alive.\\n        if (isValid && rateConvention == Types.RateConvention.Cumulative) {\\n            for (uint256 i = 0; i < rates.length; i++) {\\n                if (rates[i] < 0) return (new int256[](tenorListSeconds.length), false);\\n            }\\n        }\\n    }\\n\\n    /// @notice The compounded-quote type this wrapper advertises, frozen at construction from the\\n    ///         initial downstream (see `_isCompoundedQuote`). A downstream upgrade cannot change it \\u2014\\n    ///         `_validateDownstreamHealth` check (C) rejects a candidate whose quote type differs \\u2014 so\\n    ///         the answer is stable for the life of any swap this wrapper backs, never depends on a\\n    ///         live (possibly unhealthy) downstream read, and costs a single non-external read.\\n    function isCompoundedTenorQuote() external view returns (bool) {\\n        return _isCompoundedQuote;\\n    }\\n\\n    /// @notice The base-rate observation-ring identity of the CURRENT downstream (`address(0)` when\\n    ///         it advertises none). Forwarded live, not frozen: a downstream retarget moves this\\n    ///         wrapper onto the new ring, and `createMarket`'s shared-ring gate (E615) therefore\\n    ///         checks the topology as it actually is. Ring continuity across a retarget is an\\n    ///         operational rule, not a wrapper invariant \\u2014 see `_validateDownstreamHealth`.\\n    ///         See `ISharedRingBaseRate`.\\n    function baseRateRing() external view returns (address) {\\n        return _ringOf(downstream);\\n    }\\n\\n    /// @inheritdoc IRateOracle\\n    function getRate()\\n        external\\n        view\\n        override\\n        returns (int256 rate, bool isValid)\\n    {\\n        return _getRateByTenor(defaultTenorSeconds);\\n    }\\n\\n    /// @dev Shared by `getRateByTenor` and `getRate`. When the emergency cutoff is\\n    ///      engaged, returns `(0, false)` without touching the downstream. Under a\\n    ///      Cumulative profile a negative downstream read is invalidated the same way\\n    ///      (never forwarded, never a revert \\u2014 see `getRates` for why): consumers see\\n    ///      the cutoff-identical E611 surface, and `Utils.tryBaseRateOracle` falls back\\n    ///      to the stored entry rate so liquidation stays live.\\n    function _getRateByTenor(uint256 tenorSeconds) internal view returns (int256 rate, bool isValid) {\\n        if (emergencyCutoff) return (0, false);\\n        (rate, isValid) = ITenorRateOracle(downstream).getRateByTenor(tenorSeconds);\\n        if (isValid && rate < 0 && rateConvention == Types.RateConvention.Cumulative) {\\n            return (0, false);\\n        }\\n    }\\n\\n    function _requiredDownstreamInterfaceId() internal pure override returns (bytes4) {\\n        return type(ITenorRateOracle).interfaceId;\\n    }\\n\\n    function _validateDownstreamHealth(address newDownstream) internal view override {\\n        ITenorRateOracle ds = ITenorRateOracle(newDownstream);\\n        uint256 n = requiredTenors.length;\\n        // (E) gate, applied inside (A) and (B): a Cumulative-profile wrapper rejects any negative\\n        //     probe value. Sign is decimals-invariant, so the raw downstream value is compared\\n        //     against zero directly. No separate batch scan is needed \\u2014 (A)/(B) already force every\\n        //     batch entry positionally equal to its single-tenor read, so a negative batch entry\\n        //     implies a negative single, which is rejected here. Spot/SpotCompound profiles are\\n        //     deliberately not gated: their domain legitimately includes negative rates.\\n        bool cumulative = rateConvention == Types.RateConvention.Cumulative;\\n\\n        // (A) Coverage + batch health over the tenors that MUST be valid \\u2014 the default and every\\n        //     required market term. Each must read valid on the single path (so the downstream is\\n        //     never activated missing a live market term), AND getRates over them must\\n        //     return isValid=true, the right length, and each entry equal to its single-tenor read\\n        //     (positional). Requiring isValid=true on a probe of ONLY known-valid tenors rejects a\\n        //     downstream whose batch path is broken \\u2014 e.g. one that always returns isValid=false \\u2014\\n        //     which would otherwise pass and then make wrapper.getRates propagate false into\\n        //     SwapCore's batch MtM.\\n        uint256[] memory validProbe = new uint256[](n + 1);\\n        validProbe[0] = defaultTenorSeconds;\\n        for (uint256 i = 0; i < n; i++) validProbe[i + 1] = requiredTenors[i];\\n\\n        int256[] memory validSingles = new int256[](validProbe.length);\\n        for (uint256 i = 0; i < validProbe.length; i++) {\\n            (int256 r, bool ok) = _tryGetRateByTenor(ds, validProbe[i]);\\n            if (!ok) revert DownstreamUnhealthy();\\n            if (cumulative && r < 0) revert NegativeDownstreamRate(validProbe[i], r);\\n            validSingles[i] = r;\\n        }\\n        try ds.getRates(validProbe) returns (int256[] memory rates, bool ok) {\\n            if (!ok) revert DownstreamUnhealthy();\\n            if (rates.length != validProbe.length) revert DownstreamUnhealthy();\\n            for (uint256 i = 0; i < validProbe.length; i++) {\\n                if (rates[i] != validSingles[i]) revert DownstreamUnhealthy();\\n            }\\n        } catch {\\n            revert DownstreamUnhealthy();\\n        }\\n\\n        // (B) Heterogeneous ORDERING probe. A position-blind downstream can still\\n        //     pass (A) when only the default is valid (no required tenors configured), so probe\\n        //     two DISTINCT tenors \\u2014 the default plus a second distinct tenor \\u2014 and require each\\n        //     batch entry to equal the single-tenor read for the SAME tenor. Position 0 is the\\n        //     validated default rate, so a transposition that moves the second tenor's value into\\n        //     slot 0 is caught.\\n        //\\n        //     The probe only runs when the second tenor itself reads VALID on the single path\\n        //     (`secondOk`). A second tenor outside the downstream's supported set is not a usable\\n        //     ordering reference: a downstream that legitimately whole-batch-invalidates (returns\\n        //     isValid=false, and may zero or otherwise alter every entry) once an unsupported tenor\\n        //     is present would be false-rejected by a positional equality check it never promised to\\n        //     satisfy. When the second tenor is valid, both reads are real, so we additionally\\n        //     require the batch isValid=true.\\n        uint256 secondTenor = defaultTenorSeconds > 1 ? defaultTenorSeconds / 2 : defaultTenorSeconds + 1;\\n        (int256 secondSingle, bool secondOk) = _tryGetRateByTenor(ds, secondTenor);\\n        if (secondOk) {\\n            if (cumulative && secondSingle < 0) revert NegativeDownstreamRate(secondTenor, secondSingle);\\n            uint256[] memory orderProbe = new uint256[](2);\\n            orderProbe[0] = defaultTenorSeconds;\\n            orderProbe[1] = secondTenor;\\n            try ds.getRates(orderProbe) returns (int256[] memory rates, bool ok) {\\n                if (!ok) revert DownstreamUnhealthy();\\n                if (rates.length != orderProbe.length) revert DownstreamUnhealthy();\\n                if (rates[0] != validSingles[0] || rates[1] != secondSingle) revert DownstreamUnhealthy();\\n            } catch {\\n                revert DownstreamUnhealthy();\\n            }\\n        }\\n\\n        // (C) Compounded-quote continuity. Markets validate this wrapper's quote type once at\\n        //     creation (Utils.probeOraclesForMarketCreation, E613/E614) and thereafter accrue and\\n        //     settle every rate it serves on the curve that type implies. A downstream swap that\\n        //     flipped the quote type would keep passing gate-shaped markets rates of the other\\n        //     numeric shape (bumped vs un-bumped full-tenor quotes), mispricing new entries and\\n        //     early exits against how those markets value them \\u2014 so the new downstream must\\n        //     advertise the same quote type as the one frozen at construction\\n        //     (`_isCompoundedQuote`) \\u2014 the value markets validated. Comparing against the frozen\\n        //     value, not a live read of the outgoing downstream, means recovery from a fully dead\\n        //     (reverting) downstream is never blocked. A missing/reverting implementation reads as\\n        //     simple (false), so a simple\\u2192simple upgrade passes.\\n        //\\n        //     Only enforced on a genuine downstream CHANGE (`newDownstream != downstream`), i.e. the\\n        //     `activateDownstream` path \\u2014 a queued candidate is always distinct (`SameDownstream`\\n        //     guard). At construction and on `setRequiredTenors` this is called with the current\\n        //     downstream, which is already consistent with the frozen value by construction, so the\\n        //     check is skipped \\u2014 avoiding a redundant read that would otherwise revert if the live\\n        //     downstream had gone dead on its flag getter.\\n        if (newDownstream != downstream && _compoundedFlag(newDownstream) != _isCompoundedQuote) {\\n            revert CompoundedQuoteMismatch();\\n        }\\n\\n        // Ring identity is deliberately NOT gated here. A market pair must read ONE shared\\n        //     observation ring (E615: it keeps the compounded quote \\u2265 the raw quote, so the paired\\n        //     position is loss-making \\u2014 H-02). An earlier revision froze the initial downstream's\\n        //     ring in the wrapper and rejected any other at activation, which made the retarget\\n        //     path unusable for its main purpose: a replacement ring (e.g. a different TWAR window)\\n        //     is a new address by construction. The wrapper cannot tell \\\"my pair moved with me\\\"\\n        //     from \\\"my pair was left behind\\\", so the pair invariant is enforced where both sides are\\n        //     visible \\u2014 at market creation, against the LIVE ring each wrapper forwards \\u2014 and kept\\n        //     across retargets by the owner: queue the compounded ring and its raw view on the fixed\\n        //     and floating wrappers together, and activate both under the emergency-cutoff bracket\\n        //     so no block reads two rings. See tasks/README.md \\\"Retargeting a base-rate ring pair\\\".\\n    }\\n\\n    /// @dev Reads the compounded-quote capability defaulting to `false` when unimplemented \\u2014\\n    ///      matching the creation gate's treatment of unattested oracles\\n    ///      (`Utils.probeOraclesForMarketCreation`).\\n    function _compoundedFlag(address ds) private view returns (bool) {\\n        try ICompoundedTenorQuote(ds).isCompoundedTenorQuote() returns (bool c) {\\n            return c;\\n        } catch {\\n            return false;\\n        }\\n    }\\n\\n    /// @dev Reads the downstream's base-rate ring identity, defaulting to `address(0)` when\\n    ///      unimplemented \\u2014 matching the creation gate's treatment of a non-ring base oracle\\n    ///      (`Utils.probeOraclesForMarketCreation`, E615).\\n    function _ringOf(address ds) private view returns (address) {\\n        try ISharedRingBaseRate(ds).baseRateRing() returns (address r) {\\n            return r;\\n        } catch {\\n            return address(0);\\n        }\\n    }\\n\\n    /// @dev try/catch wrapper around the downstream single-tenor read so a reverting\\n    ///      downstream surfaces as `(0, false)` instead of bubbling up.\\n    function _tryGetRateByTenor(ITenorRateOracle ds, uint256 tenorSeconds)\\n        private\\n        view\\n        returns (int256 rate, bool ok)\\n    {\\n        try ds.getRateByTenor(tenorSeconds) returns (int256 r, bool valid) {\\n            return (r, valid);\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n\\n    function supportsInterface(bytes4 interfaceId)\\n        public\\n        view\\n        virtual\\n        override\\n        returns (bool)\\n    {\\n        return interfaceId == type(ITenorRateOracle).interfaceId\\n            || interfaceId == type(IRateOracle).interfaceId\\n            || super.supportsInterface(interfaceId);\\n    }\\n}\\n\",\"keccak256\":\"0xe394f5acfcf4c9a9ebf920e4c0e190b7adcc817a5e701bf35ab944e8782718ab\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c080604052346105c957608081612581803803809161001f82856106c1565b8339810103126105c9578051602082015160038110156105c957610045604084016106f8565b926001600160a01b039061005b906060016106f8565b169283156106ae57600180546001600160a01b03199081169091555f80549182168617815560405195916001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a36001600160a01b03811693841561069f57308514610690576301ffc9a760e01b81526343b8017160e01b6004820152602081602481885afa5f9181610654575b5061010757632fd547dd60e21b5f5260045ffd5b15610638576040516301ffc9a760e01b815263387bc7d960e01b6004820152602081602481885afa5f91816105fc575b5061014b57632fd547dd60e21b5f5260045ffd5b156105e057600280546001600160a01b0319168517905560405163313ce56760e01b8152602081600481885afa80156105d5575f90610594575b60ff91501660ff196007541617600755835f7f78c0fddb1909ae45b09adb36a97aa61ad72e7c118570e3c4661ea4ea6379f5ee8180a38215610585576101d1918360085560a052610719565b6080526009549060a0516003811015610571571590600183019384841161027c576101fb8561078d565b9461020960405196876106c1565b808652610218601f199161078d565b0136602087013781610229866107a4565b525f5b848110156102905760095f527f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af81015460018201919082821161027c57610275600193896107d5565b520161022c565b634e487b7160e01b5f52601160045260245ffd5b508480519161029e8361078d565b926102ac60405194856106c1565b8084526102bb601f199161078d565b013660208501375f5b825181101561033e576102e16102da82856107d5565b51836108a7565b1561032f578680610326575b61030657906001916102ff82876107d5565b52016102c4565b61031082856107d5565b51638ae8db5f60e01b5f5260045260245260445ffd5b505f81126102ed565b632fd547dd60e21b5f5260045ffd5b506040516301aa6db760e31b8152919385905f8480610360896004830161086e565b0381865afa805f955f92610552575b5061038357632fd547dd60e21b5f5260045ffd5b1561032f57835186510361032f575f5b86518110156103bf576103a681866107d5565b516103b182886107d5565b510361032f57600101610393565b5084906001811115610532578060011c5b6103da81866108a7565b94909461041f575b604051611c4f90816109328239608051818181610d1f015261167a015260a051818181610be50152818161139f015281816114af01526118f50152f35b80610529575b61051257604051916104386060846106c1565b60028352604036602085013761044d836107a4565b52610457826107c5565b525f60405180956301aa6db760e31b82528180610477866004830161086e565b03915afa805f955f926104eb575b5061049957632fd547dd60e21b5f5260045ffd5b1561032f57835190510361032f576104ba6104b3846107a4565b51916107a4565b5114918215926104d6575b505061032f578080808080806103e2565b6104e19192506107c5565b51141581806104c5565b90955061050a91503d805f833e61050281836106c1565b8101906107e9565b909486610485565b8390638ae8db5f60e01b5f5260045260245260445ffd5b505f8412610425565b60018101808211156103d057634e487b7160e01b5f52601160045260245ffd5b90955061056991503d805f833e61050281836106c1565b90948861036f565b634e487b7160e01b5f52602160045260245ffd5b6382d4642560e01b5f5260045ffd5b506020813d6020116105cd575b816105ae602093836106c1565b810103126105c9575160ff811681036105c95760ff90610185565b5f80fd5b3d91506105a1565b6040513d5f823e3d90fd5b63e12142a160e01b5f90815263387bc7d960e01b600452602490fd5b9091506020813d602011610630575b81610618602093836106c1565b810103126105c9576106299061070c565b905f610137565b3d915061060b565b63e12142a160e01b5f9081526343b8017160e01b600452602490fd5b9091506020813d602011610688575b81610670602093836106c1565b810103126105c9576106819061070c565b905f6100f3565b3d9150610663565b631ebfcfbd60e11b5f5260045ffd5b63d92e233d60e01b5f5260045ffd5b631e4fbdf760e01b5f525f60045260245ffd5b601f909101601f19168101906001600160401b038211908210176106e457604052565b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b03821682036105c957565b519081151582036105c957565b6040516314fcf19560e11b815290602090829060049082906001600160a01b03165afa5f9181610751575b5061074e57505f90565b90565b9091506020813d602011610785575b8161076d602093836106c1565b810103126105c95761077e9061070c565b905f610744565b3d9150610760565b6001600160401b0381116106e45760051b60200190565b8051156107b15760200190565b634e487b7160e01b5f52603260045260245ffd5b8051600110156107b15760400190565b80518210156107b15760209160051b010190565b91906040838203126105c95782516001600160401b0381116105c95783019080601f830112156105c957815161081e8161078d565b9261082c60405194856106c1565b81845260208085019260051b8201019283116105c957602001905b82821061085e57505050602061074e91930161070c565b8151815260209182019101610847565b60206040818301928281528451809452019201905f5b8181106108915750505090565b8251845260209384019390920191600101610884565b60408051633528aa6160e01b8152600481019390935291929190839060249082906001600160a01b03165afa91825f915f946108ef575b506108eb57505f91508190565b9190565b915092506040813d604011610929575b8161090c604093836106c1565b810103126105c95761092260208251920161070c565b925f6108de565b3d91506108ff56fe60806040526004361015610011575f80fd5b5f5f3560e01c806301ffc9a71461106a578063074650f214610ef657806308ad18ac14610ece5780630c08a68114610ea95780630d536db814610e45578063114271cf14610e2857806311b9093614610e0b5780631817835814610d88578063203ec7bb14610d6257806322435f3c14610d4457806329f9e32a14610d07578063313ce56714610c295780633528aa6114610cea578063359582ca14610cc157806342e746f514610c685780634584ba2914610c4a5780634647e04814610c295780634b91dba714610bcf5780635fd1ef3214610a81578063679aefce14610a535780636a5efa9f146109e55780636c86b63714610976578063715018a6146109535780637284e416146108305780637592d95b1461073d57806379ba5097146106bd5780638da5cb5b14610696578063c080b3901461065b578063c47008821461063d578063d2efc6d11461061a578063d4fd7b4f14610584578063d9e4e5ac146104f1578063da18814b146104ce578063e30c3978146104a5578063e8f0b50c1461030d578063f2fde38b14610296578063f5c9cbc41461025c5763fcace645146101bc575f80fd5b346102595780600319360112610259576101d461143d565b60ff60055460101c1661024a5760065461023b576203f4804201804211610227576020817f156435e6ce4abe0714d154b90c9079749de6e2c5b5413105687af24dbb492b9392600655604051908152a180f35b634e487b7160e01b82526011600452602482fd5b632403388560e11b8152600490fd5b639c60170560e01b8152600490fd5b80fd5b5034610259576020366003190112610259576004359060095482101561025957602061028783611173565b90549060031b1c604051908152f35b5034610259576020366003190112610259576004356001600160a01b03811690819003610309576102c561143d565b600180546001600160a01b0319168217905581546001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008380a380f35b5080fd5b5034610259576020366003190112610259576004356001600160a01b038116908181036104a15761033c61143d565b60ff60055460101c16610492578115610483576002546001600160a01b03168214610474576004546104655761037190611968565b60405163313ce56760e01b8152602081600481855afa90811561045a57839161042b575b5060ff80600754169116908082036104155750506203f48042018042116104015760207f5a69383a24550178a9a18c76710c2f71d7baf0cc61c9b20a3e49c951327a4c5d91836bffffffffffffffffffffffff60a01b600354161760035580600455604051908152a280f35b634e487b7160e01b83526011600452602483fd5b631e43476360e11b845260045260245250604490fd5b61044d915060203d602011610453575b61044581836111c8565b810190611424565b5f610395565b503d61043b565b6040513d85823e3d90fd5b632403388560e11b8352600483fd5b631ebfcfbd60e11b8352600483fd5b63d92e233d60e01b8352600483fd5b637649e6b760e01b8352600483fd5b8280fd5b50346102595780600319360112610259576001546040516001600160a01b039091168152602090f35b5034610259578060031936011261025957602060ff600554166040519015158152f35b503461025957806003193601126102595761050a61143d565b60ff60055460101c16610575576004541561056657600380546001600160a01b0319811690915560048290556001600160a01b03167f9818970a7912e99d8f95b160b9479e7db4f1b83441d56e946aaa5b0e1e0dd4c28280a280f35b63147fde5f60e31b8152600490fd5b637649e6b760e01b8152600490fd5b503461025957806003193601126102595761059d61143d565b60055460ff8160101c1661060b5760ff8160081c166105fc5760ff8116156105ed5760ff19166005557f63c9b8d272e1317f43384de7da9afba557773aebb12f4d297be26ee533aaf4728180a180f35b630a08b88560e41b8252600482fd5b630f4db1d760e21b8252600482fd5b637649e6b760e01b8252600482fd5b503461025957806003193601126102595760405163387bc7d960e01b8152602090f35b50346102595780600319360112610259576020600954604051908152f35b5034610259578060031936011261025957600254602090610684906001600160a01b0316611ac5565b6040516001600160a01b039091168152f35b5034610259578060031936011261025957546040516001600160a01b039091168152602090f35b5034610259578060031936011261025957600154336001600160a01b0382160361072a576001600160a01b0319908116600155815433918116821783556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b63118cdaa760e01b825233600452602482fd5b503461025957806003193601126102595761075661143d565b60055460ff8160101c1661082157600654801561081257804210610800575062ff00001916620100001760055560068190556004546107b7575b7f5add18f81bbe00f28cb20b6ed9b7dea7e36c5a4bc2cfe5645578d29e7ade2e868180a180f35b600380546001600160a01b0319811690915560048290556001600160a01b03167f9818970a7912e99d8f95b160b9479e7db4f1b83441d56e946aaa5b0e1e0dd4c28280a2610790565b634086279560e11b8352600452602482fd5b63147fde5f60e31b8352600483fd5b639c60170560e01b8252600482fd5b5034610259578060031936011261025957600254604051633942720b60e11b8152908290829060049082906001600160a01b03165afa80156109485782906108a4575b604091506020825193849282845280519283918282870152018585015e828201840152601f01601f19168101030190f35b503d8083833e6108b481836111c8565b8101906020818303126104a15780519067ffffffffffffffff821161094457019080601f830112156104a15781519167ffffffffffffffff83116109305783906040519261090c6020601f19601f88011601856111c8565b84845260208583010111610309578360409460208093018386015e83010152610873565b634e487b7160e01b84526041600452602484fd5b8380fd5b6040513d84823e3d90fd5b50346102595780600319360112610259576001623f026d60e01b03198152600490fd5b503461025957806003193601126102595761098f61143d565b60055460ff8160101c1661060b5760ff81166109d65760ff19166001176005557ffe5a4ecca75a676ab550c9aac5326748164ac8168a7ce4dc6f64cd7ade4df5d18180a180f35b63a25b4b8f60e01b8252600482fd5b50346102595780600319360112610259576109fe61143d565b60055460ff8160101c1661060b5760ff8116156105ed5760ff8160081c166105fc5761ff001916610100176005557f944e72f12f49d0cea2cec4c5a5f6850013869c4502d985ad95e999727e060e568180a180f35b5034610259578060031936011261025957610a6f60085461188d565b60408051928352901515602083015290f35b5034610259578060031936011261025957610a9a61143d565b60ff60055460101c16610575576004548015610bc057804210610bae57506003546001600160a01b03811690610acf82611968565b60405163313ce56760e01b815290602082600481865afa918215610ba3578492610b82575b506007549160ff808416911690808203610b6d5750610b128461149c565b600280546001600160a01b0319808216871790925560ff19909416919091176007551660035560048390556001600160a01b03167f78c0fddb1909ae45b09adb36a97aa61ad72e7c118570e3c4661ea4ea6379f5ee8380a380f35b631e43476360e11b8652600452602452604484fd5b610b9c91925060203d6020116104535761044581836111c8565b905f610af4565b6040513d86823e3d90fd5b634086279560e11b8252600452602490fd5b63147fde5f60e31b8252600482fd5b50346102595780600319360112610259576040517f00000000000000000000000000000000000000000000000000000000000000006003811015610c1557602092508152f35b634e487b7160e01b83526021600452602483fd5b5034610259578060031936011261025957602060ff60075416604051908152f35b50346102595780600319360112610259576020600654604051908152f35b5034610259578060031936011261025957610c8161143d565b60ff60055460101c1661024a576006541561056657806006557f31e316644800d833f6a333aa189cbf35e46698f2f9edd55090be23a0a696b88a8180a180f35b50346102595780600319360112610259576002546040516001600160a01b039091168152602090f35b503461025957602036600319011261025957610a6f60043561188d565b503461025957806003193601126102595760206040517f000000000000000000000000000000000000000000000000000000000000000015158152f35b50346102595780600319360112610259576020600454604051908152f35b5034610259578060031936011261025957602060ff60055460101c166040519015158152f35b5034610df8575f366003190112610df857610da161181c565b15610dfc576002546001600160a01b0316803b15610df8575f8091600460405180948193630302f06b60e31b83525af18015610ded57610ddf575080f35b610deb91505f906111c8565b005b6040513d5f823e3d90fd5b5f80fd5b6317555eef60e21b5f5260045ffd5b34610df8575f366003190112610df85760206040516203f4808152f35b34610df8575f366003190112610df8576020600854604051908152f35b34610df857610e5c610e563661111f565b906112fb565b9060405190604082019260408352815180945260206060840192015f945b808610610e91575050829350151560208301520390f35b90926020806001928651815201940195019490610e7a565b34610df8575f366003190112610df857602060ff60055460081c166040519015158152f35b34610df8575f366003190112610df8576003546040516001600160a01b039091168152602090f35b34610df857610f043661111f565b90610f0d61143d565b60ff60055460101c1661105b575f5b82811015610f47578060051b82013515610f3857600101610f1c565b6382d4642560e01b5f5260045ffd5b509067ffffffffffffffff811161104757680100000000000000008111611047578060095481600955808210611006575b50508160095f525f5b828110610fd2577f5e3e85b6574142623667853f39285fc1316316891aaab192c2c0089f8fc812a28383610fbe60018060a01b036002541661149c565b610fcd6040519283928361119f565b0390a1005b60019060208535950194817f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af015501610f81565b035f5b81811061101857829150610f78565b5f8382017f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af0155600101611009565b634e487b7160e01b5f52604160045260245ffd5b637649e6b760e01b5f5260045ffd5b34610df8576020366003190112610df85760043563ffffffff60e01b8116809103610df85760209063387bc7d960e01b811490811561110e575b81156110b6575b506040519015158152f35b6343b8017160e01b8114915081156110e8575b81156110d7575b50826110ab565b6301ffc9a760e01b149050826110d0565b9050630302f06b60e31b811480611100575b906110c9565b5061110961181c565b6110fa565b6333cd77e760e11b811491506110a4565b906020600319830112610df85760043567ffffffffffffffff8111610df85782602382011215610df85780600401359267ffffffffffffffff8411610df85760248460051b83010111610df8576024019190565b60095481101561118b5760095f5260205f2001905f90565b634e487b7160e01b5f52603260045260245ffd5b602080825281018390526001600160fb1b038311610df85760409260051b809284830137010190565b90601f8019910116810190811067ffffffffffffffff82111761104757604052565b67ffffffffffffffff81116110475760051b60200190565b9061120c826111ea565b61121960405191826111c8565b828152809261122a601f19916111ea565b0190602036910137565b51908115158203610df857565b9190604083820312610df857825167ffffffffffffffff8111610df85783019080601f83011215610df8578151611277816111ea565b9261128560405194856111c8565b81845260208085019260051b820101928311610df857602001905b8282106112ba5750505060206112b7919301611234565b90565b81518152602091820191016112a0565b80511561118b5760200190565b80516001101561118b5760400190565b805182101561118b5760209160051b010190565b60ff6005541661141a57915f826113349460018060a01b0360025416906040518097819482936301aa6db760e31b84526004840161119f565b03915afa918215610ded575f935f936113f0575b5082818551036113e1578061139c575b61135f5750565b90925f5b8151811015611396575f61137782846112e7565b511261138557600101611363565b50506113919150611202565b905f90565b50929050565b507f000000000000000000000000000000000000000000000000000000000000000060038110156113cd5715611358565b634e487b7160e01b5f52602160045260245ffd5b6305f8ded760e21b5f5260045ffd5b9092506114109193503d805f833e61140881836111c8565b810190611241565b929092915f611348565b5061139190611202565b90816020910312610df8575160ff81168103610df85790565b5f546001600160a01b0316330361145057565b63118cdaa760e01b5f523360045260245ffd5b60206040818301928281528451809452019201905f5b8181106114865750505090565b8251845260209384019390920191600101611479565b6009546001600160a01b038216929091907f000000000000000000000000000000000000000000000000000000000000000060038110156113cd571593600184018085116117ba576114ed90611202565b9160085494856114fc856112ca565b525f5b8181106117ed5750506115128351611202565b935f5b845181101561158f5761153261152b82876112e7565b5185611b3e565b15611580578880611577575b611557579060019161155082896112e7565b5201611515565b61156182876112e7565b51638ae8db5f60e01b5f5260045260245260445ffd5b505f811261153e565b632fd547dd60e21b5f5260045ffd5b50919092959394604051946301aa6db760e31b86525f86806115b48b60048301611463565b0381865afa805f975f926117ce575b506115d757632fd547dd60e21b5f5260045ffd5b15611580578551885103611580575f5b8851811015611613576115fa81886112e7565b51611605828a6112e7565b5103611580576001016115e7565b509295919450929550600183115f146117ad578260011c5b6116358186611b3e565b9390936116a3575b505050505060018060a01b03600254161415908161166c575b5061165d57565b6321da715f60e11b5f5260045ffd5b6116769150611ba9565b15157f0000000000000000000000000000000000000000000000000000000000000000151514155f611656565b806117a4575b61178d57604051936116bc6060866111c8565b6002855260403660208701376116d1856112ca565b526116db846112d7565b526040516301aa6db760e31b8152925f84806116fa8460048301611463565b0381885afa805f955f9261176e575b5061171d57632fd547dd60e21b5f5260045ffd5b156115805783519051036115805761173e611737846112ca565b51916112ca565b511491821592611759575b5050611580575f8080808061163d565b6117649192506112d7565b5114155f80611749565b90955061178591503d805f833e61140881836111c8565b90945f611709565b9050638ae8db5f60e01b5f5260045260245260445ffd5b505f83126116a9565b600183018084111561162b575b634e487b7160e01b5f52601160045260245ffd5b9097506117e591503d805f833e61140881836111c8565b90965f6115c3565b6117f681611173565b905460018301929160031b1c8282116117ba57611815600193886112e7565b52016114ff565b5f9060205f60018060a01b0360025416604051838101906301ffc9a760e01b8252630302f06b60e31b6024820152602481526118596044826111c8565b5191617530fa60203d141661186a57565b5f516001149150565b9190826040910312610df8576112b7602083519301611234565b9060ff600554166119615760025460408051633528aa6160e01b8152600481019490945290839060249082906001600160a01b03165afa908115610ded575f925f9261192d575b50818381611923575b50806118f2575b6118ea57565b5f9250829150565b507f000000000000000000000000000000000000000000000000000000000000000060038110156113cd57156118e4565b5f9150125f6118dd565b909250611952915060403d60401161195a575b61194a81836111c8565b810190611873565b90915f6118d4565b503d611940565b5f91508190565b6001600160a01b0316308114611ab6576040516301ffc9a760e01b81526343b8017160e01b6004820152602081602481855afa5f9181611a7a575b506119b757632fd547dd60e21b5f5260045ffd5b15611a5e576040516301ffc9a760e01b815263387bc7d960e01b600482015290602090829060249082905afa5f9181611a22575b506119ff57632fd547dd60e21b5f5260045ffd5b15611a0657565b63e12142a160e01b5f90815263387bc7d960e01b600452602490fd5b9091506020813d602011611a56575b81611a3e602093836111c8565b81010312610df857611a4f90611234565b905f6119eb565b3d9150611a31565b63e12142a160e01b5f9081526343b8017160e01b600452602490fd5b9091506020813d602011611aae575b81611a96602093836111c8565b81010312610df857611aa790611234565b905f6119a3565b3d9150611a89565b631ebfcfbd60e11b5f5260045ffd5b604051630c080b3960e41b815290602090829060049082906001600160a01b03165afa5f9181611afa575b506112b757505f90565b9091506020813d602011611b36575b81611b16602093836111c8565b81010312610df857516001600160a01b0381168103610df857905f611af0565b3d9150611b09565b60408051633528aa6160e01b8152600481019390935291929190839060249082906001600160a01b03165afa91825f915f94611b86575b50611b8257505f91508190565b9190565b909350611ba2915060403d60401161195a5761194a81836111c8565b925f611b75565b6040516314fcf19560e11b815290602090829060049082906001600160a01b03165afa5f9181611bdd57506112b757505f90565b9091506020813d602011611c11575b81611bf9602093836111c8565b81010312610df857611c0a90611234565b905f611af0565b3d9150611bec56fea2646970667358221220eaceb193782f309183f4d2654cb7ead7a68bd4077e51cbd7ecca2320f57dc85d64736f6c63430008220033",
+  "deployedBytecode": "0x60806040526004361015610011575f80fd5b5f5f3560e01c806301ffc9a71461106a578063074650f214610ef657806308ad18ac14610ece5780630c08a68114610ea95780630d536db814610e45578063114271cf14610e2857806311b9093614610e0b5780631817835814610d88578063203ec7bb14610d6257806322435f3c14610d4457806329f9e32a14610d07578063313ce56714610c295780633528aa6114610cea578063359582ca14610cc157806342e746f514610c685780634584ba2914610c4a5780634647e04814610c295780634b91dba714610bcf5780635fd1ef3214610a81578063679aefce14610a535780636a5efa9f146109e55780636c86b63714610976578063715018a6146109535780637284e416146108305780637592d95b1461073d57806379ba5097146106bd5780638da5cb5b14610696578063c080b3901461065b578063c47008821461063d578063d2efc6d11461061a578063d4fd7b4f14610584578063d9e4e5ac146104f1578063da18814b146104ce578063e30c3978146104a5578063e8f0b50c1461030d578063f2fde38b14610296578063f5c9cbc41461025c5763fcace645146101bc575f80fd5b346102595780600319360112610259576101d461143d565b60ff60055460101c1661024a5760065461023b576203f4804201804211610227576020817f156435e6ce4abe0714d154b90c9079749de6e2c5b5413105687af24dbb492b9392600655604051908152a180f35b634e487b7160e01b82526011600452602482fd5b632403388560e11b8152600490fd5b639c60170560e01b8152600490fd5b80fd5b5034610259576020366003190112610259576004359060095482101561025957602061028783611173565b90549060031b1c604051908152f35b5034610259576020366003190112610259576004356001600160a01b03811690819003610309576102c561143d565b600180546001600160a01b0319168217905581546001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008380a380f35b5080fd5b5034610259576020366003190112610259576004356001600160a01b038116908181036104a15761033c61143d565b60ff60055460101c16610492578115610483576002546001600160a01b03168214610474576004546104655761037190611968565b60405163313ce56760e01b8152602081600481855afa90811561045a57839161042b575b5060ff80600754169116908082036104155750506203f48042018042116104015760207f5a69383a24550178a9a18c76710c2f71d7baf0cc61c9b20a3e49c951327a4c5d91836bffffffffffffffffffffffff60a01b600354161760035580600455604051908152a280f35b634e487b7160e01b83526011600452602483fd5b631e43476360e11b845260045260245250604490fd5b61044d915060203d602011610453575b61044581836111c8565b810190611424565b5f610395565b503d61043b565b6040513d85823e3d90fd5b632403388560e11b8352600483fd5b631ebfcfbd60e11b8352600483fd5b63d92e233d60e01b8352600483fd5b637649e6b760e01b8352600483fd5b8280fd5b50346102595780600319360112610259576001546040516001600160a01b039091168152602090f35b5034610259578060031936011261025957602060ff600554166040519015158152f35b503461025957806003193601126102595761050a61143d565b60ff60055460101c16610575576004541561056657600380546001600160a01b0319811690915560048290556001600160a01b03167f9818970a7912e99d8f95b160b9479e7db4f1b83441d56e946aaa5b0e1e0dd4c28280a280f35b63147fde5f60e31b8152600490fd5b637649e6b760e01b8152600490fd5b503461025957806003193601126102595761059d61143d565b60055460ff8160101c1661060b5760ff8160081c166105fc5760ff8116156105ed5760ff19166005557f63c9b8d272e1317f43384de7da9afba557773aebb12f4d297be26ee533aaf4728180a180f35b630a08b88560e41b8252600482fd5b630f4db1d760e21b8252600482fd5b637649e6b760e01b8252600482fd5b503461025957806003193601126102595760405163387bc7d960e01b8152602090f35b50346102595780600319360112610259576020600954604051908152f35b5034610259578060031936011261025957600254602090610684906001600160a01b0316611ac5565b6040516001600160a01b039091168152f35b5034610259578060031936011261025957546040516001600160a01b039091168152602090f35b5034610259578060031936011261025957600154336001600160a01b0382160361072a576001600160a01b0319908116600155815433918116821783556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b63118cdaa760e01b825233600452602482fd5b503461025957806003193601126102595761075661143d565b60055460ff8160101c1661082157600654801561081257804210610800575062ff00001916620100001760055560068190556004546107b7575b7f5add18f81bbe00f28cb20b6ed9b7dea7e36c5a4bc2cfe5645578d29e7ade2e868180a180f35b600380546001600160a01b0319811690915560048290556001600160a01b03167f9818970a7912e99d8f95b160b9479e7db4f1b83441d56e946aaa5b0e1e0dd4c28280a2610790565b634086279560e11b8352600452602482fd5b63147fde5f60e31b8352600483fd5b639c60170560e01b8252600482fd5b5034610259578060031936011261025957600254604051633942720b60e11b8152908290829060049082906001600160a01b03165afa80156109485782906108a4575b604091506020825193849282845280519283918282870152018585015e828201840152601f01601f19168101030190f35b503d8083833e6108b481836111c8565b8101906020818303126104a15780519067ffffffffffffffff821161094457019080601f830112156104a15781519167ffffffffffffffff83116109305783906040519261090c6020601f19601f88011601856111c8565b84845260208583010111610309578360409460208093018386015e83010152610873565b634e487b7160e01b84526041600452602484fd5b8380fd5b6040513d84823e3d90fd5b50346102595780600319360112610259576001623f026d60e01b03198152600490fd5b503461025957806003193601126102595761098f61143d565b60055460ff8160101c1661060b5760ff81166109d65760ff19166001176005557ffe5a4ecca75a676ab550c9aac5326748164ac8168a7ce4dc6f64cd7ade4df5d18180a180f35b63a25b4b8f60e01b8252600482fd5b50346102595780600319360112610259576109fe61143d565b60055460ff8160101c1661060b5760ff8116156105ed5760ff8160081c166105fc5761ff001916610100176005557f944e72f12f49d0cea2cec4c5a5f6850013869c4502d985ad95e999727e060e568180a180f35b5034610259578060031936011261025957610a6f60085461188d565b60408051928352901515602083015290f35b5034610259578060031936011261025957610a9a61143d565b60ff60055460101c16610575576004548015610bc057804210610bae57506003546001600160a01b03811690610acf82611968565b60405163313ce56760e01b815290602082600481865afa918215610ba3578492610b82575b506007549160ff808416911690808203610b6d5750610b128461149c565b600280546001600160a01b0319808216871790925560ff19909416919091176007551660035560048390556001600160a01b03167f78c0fddb1909ae45b09adb36a97aa61ad72e7c118570e3c4661ea4ea6379f5ee8380a380f35b631e43476360e11b8652600452602452604484fd5b610b9c91925060203d6020116104535761044581836111c8565b905f610af4565b6040513d86823e3d90fd5b634086279560e11b8252600452602490fd5b63147fde5f60e31b8252600482fd5b50346102595780600319360112610259576040517f00000000000000000000000000000000000000000000000000000000000000006003811015610c1557602092508152f35b634e487b7160e01b83526021600452602483fd5b5034610259578060031936011261025957602060ff60075416604051908152f35b50346102595780600319360112610259576020600654604051908152f35b5034610259578060031936011261025957610c8161143d565b60ff60055460101c1661024a576006541561056657806006557f31e316644800d833f6a333aa189cbf35e46698f2f9edd55090be23a0a696b88a8180a180f35b50346102595780600319360112610259576002546040516001600160a01b039091168152602090f35b503461025957602036600319011261025957610a6f60043561188d565b503461025957806003193601126102595760206040517f000000000000000000000000000000000000000000000000000000000000000015158152f35b50346102595780600319360112610259576020600454604051908152f35b5034610259578060031936011261025957602060ff60055460101c166040519015158152f35b5034610df8575f366003190112610df857610da161181c565b15610dfc576002546001600160a01b0316803b15610df8575f8091600460405180948193630302f06b60e31b83525af18015610ded57610ddf575080f35b610deb91505f906111c8565b005b6040513d5f823e3d90fd5b5f80fd5b6317555eef60e21b5f5260045ffd5b34610df8575f366003190112610df85760206040516203f4808152f35b34610df8575f366003190112610df8576020600854604051908152f35b34610df857610e5c610e563661111f565b906112fb565b9060405190604082019260408352815180945260206060840192015f945b808610610e91575050829350151560208301520390f35b90926020806001928651815201940195019490610e7a565b34610df8575f366003190112610df857602060ff60055460081c166040519015158152f35b34610df8575f366003190112610df8576003546040516001600160a01b039091168152602090f35b34610df857610f043661111f565b90610f0d61143d565b60ff60055460101c1661105b575f5b82811015610f47578060051b82013515610f3857600101610f1c565b6382d4642560e01b5f5260045ffd5b509067ffffffffffffffff811161104757680100000000000000008111611047578060095481600955808210611006575b50508160095f525f5b828110610fd2577f5e3e85b6574142623667853f39285fc1316316891aaab192c2c0089f8fc812a28383610fbe60018060a01b036002541661149c565b610fcd6040519283928361119f565b0390a1005b60019060208535950194817f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af015501610f81565b035f5b81811061101857829150610f78565b5f8382017f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af0155600101611009565b634e487b7160e01b5f52604160045260245ffd5b637649e6b760e01b5f5260045ffd5b34610df8576020366003190112610df85760043563ffffffff60e01b8116809103610df85760209063387bc7d960e01b811490811561110e575b81156110b6575b506040519015158152f35b6343b8017160e01b8114915081156110e8575b81156110d7575b50826110ab565b6301ffc9a760e01b149050826110d0565b9050630302f06b60e31b811480611100575b906110c9565b5061110961181c565b6110fa565b6333cd77e760e11b811491506110a4565b906020600319830112610df85760043567ffffffffffffffff8111610df85782602382011215610df85780600401359267ffffffffffffffff8411610df85760248460051b83010111610df8576024019190565b60095481101561118b5760095f5260205f2001905f90565b634e487b7160e01b5f52603260045260245ffd5b602080825281018390526001600160fb1b038311610df85760409260051b809284830137010190565b90601f8019910116810190811067ffffffffffffffff82111761104757604052565b67ffffffffffffffff81116110475760051b60200190565b9061120c826111ea565b61121960405191826111c8565b828152809261122a601f19916111ea565b0190602036910137565b51908115158203610df857565b9190604083820312610df857825167ffffffffffffffff8111610df85783019080601f83011215610df8578151611277816111ea565b9261128560405194856111c8565b81845260208085019260051b820101928311610df857602001905b8282106112ba5750505060206112b7919301611234565b90565b81518152602091820191016112a0565b80511561118b5760200190565b80516001101561118b5760400190565b805182101561118b5760209160051b010190565b60ff6005541661141a57915f826113349460018060a01b0360025416906040518097819482936301aa6db760e31b84526004840161119f565b03915afa918215610ded575f935f936113f0575b5082818551036113e1578061139c575b61135f5750565b90925f5b8151811015611396575f61137782846112e7565b511261138557600101611363565b50506113919150611202565b905f90565b50929050565b507f000000000000000000000000000000000000000000000000000000000000000060038110156113cd5715611358565b634e487b7160e01b5f52602160045260245ffd5b6305f8ded760e21b5f5260045ffd5b9092506114109193503d805f833e61140881836111c8565b810190611241565b929092915f611348565b5061139190611202565b90816020910312610df8575160ff81168103610df85790565b5f546001600160a01b0316330361145057565b63118cdaa760e01b5f523360045260245ffd5b60206040818301928281528451809452019201905f5b8181106114865750505090565b8251845260209384019390920191600101611479565b6009546001600160a01b038216929091907f000000000000000000000000000000000000000000000000000000000000000060038110156113cd571593600184018085116117ba576114ed90611202565b9160085494856114fc856112ca565b525f5b8181106117ed5750506115128351611202565b935f5b845181101561158f5761153261152b82876112e7565b5185611b3e565b15611580578880611577575b611557579060019161155082896112e7565b5201611515565b61156182876112e7565b51638ae8db5f60e01b5f5260045260245260445ffd5b505f811261153e565b632fd547dd60e21b5f5260045ffd5b50919092959394604051946301aa6db760e31b86525f86806115b48b60048301611463565b0381865afa805f975f926117ce575b506115d757632fd547dd60e21b5f5260045ffd5b15611580578551885103611580575f5b8851811015611613576115fa81886112e7565b51611605828a6112e7565b5103611580576001016115e7565b509295919450929550600183115f146117ad578260011c5b6116358186611b3e565b9390936116a3575b505050505060018060a01b03600254161415908161166c575b5061165d57565b6321da715f60e11b5f5260045ffd5b6116769150611ba9565b15157f0000000000000000000000000000000000000000000000000000000000000000151514155f611656565b806117a4575b61178d57604051936116bc6060866111c8565b6002855260403660208701376116d1856112ca565b526116db846112d7565b526040516301aa6db760e31b8152925f84806116fa8460048301611463565b0381885afa805f955f9261176e575b5061171d57632fd547dd60e21b5f5260045ffd5b156115805783519051036115805761173e611737846112ca565b51916112ca565b511491821592611759575b5050611580575f8080808061163d565b6117649192506112d7565b5114155f80611749565b90955061178591503d805f833e61140881836111c8565b90945f611709565b9050638ae8db5f60e01b5f5260045260245260445ffd5b505f83126116a9565b600183018084111561162b575b634e487b7160e01b5f52601160045260245ffd5b9097506117e591503d805f833e61140881836111c8565b90965f6115c3565b6117f681611173565b905460018301929160031b1c8282116117ba57611815600193886112e7565b52016114ff565b5f9060205f60018060a01b0360025416604051838101906301ffc9a760e01b8252630302f06b60e31b6024820152602481526118596044826111c8565b5191617530fa60203d141661186a57565b5f516001149150565b9190826040910312610df8576112b7602083519301611234565b9060ff600554166119615760025460408051633528aa6160e01b8152600481019490945290839060249082906001600160a01b03165afa908115610ded575f925f9261192d575b50818381611923575b50806118f2575b6118ea57565b5f9250829150565b507f000000000000000000000000000000000000000000000000000000000000000060038110156113cd57156118e4565b5f9150125f6118dd565b909250611952915060403d60401161195a575b61194a81836111c8565b810190611873565b90915f6118d4565b503d611940565b5f91508190565b6001600160a01b0316308114611ab6576040516301ffc9a760e01b81526343b8017160e01b6004820152602081602481855afa5f9181611a7a575b506119b757632fd547dd60e21b5f5260045ffd5b15611a5e576040516301ffc9a760e01b815263387bc7d960e01b600482015290602090829060249082905afa5f9181611a22575b506119ff57632fd547dd60e21b5f5260045ffd5b15611a0657565b63e12142a160e01b5f90815263387bc7d960e01b600452602490fd5b9091506020813d602011611a56575b81611a3e602093836111c8565b81010312610df857611a4f90611234565b905f6119eb565b3d9150611a31565b63e12142a160e01b5f9081526343b8017160e01b600452602490fd5b9091506020813d602011611aae575b81611a96602093836111c8565b81010312610df857611aa790611234565b905f6119a3565b3d9150611a89565b631ebfcfbd60e11b5f5260045ffd5b604051630c080b3960e41b815290602090829060049082906001600160a01b03165afa5f9181611afa575b506112b757505f90565b9091506020813d602011611b36575b81611b16602093836111c8565b81010312610df857516001600160a01b0381168103610df857905f611af0565b3d9150611b09565b60408051633528aa6160e01b8152600481019390935291929190839060249082906001600160a01b03165afa91825f915f94611b86575b50611b8257505f91508190565b9190565b909350611ba2915060403d60401161195a5761194a81836111c8565b925f611b75565b6040516314fcf19560e11b815290602090829060049082906001600160a01b03165afa5f9181611bdd57506112b757505f90565b9091506020813d602011611c11575b81611bf9602093836111c8565b81010312610df857611c0a90611234565b905f611af0565b3d9150611bec56fea2646970667358221220eaceb193782f309183f4d2654cb7ead7a68bd4077e51cbd7ecca2320f57dc85d64736f6c63430008220033",
+  "devdoc": {
+    "errors": {
+      "BatchLengthMismatch()": [
+        {
+          "details": "Downstream `getRates` returned an array whose length differs from the      requested tenor list. Positional consumers (`Utils.getBaseRateOracleBatch`)      rely on `rates[i]` being the rate for `tenors[i]`."
+        }
+      ],
+      "CompoundedQuoteMismatch()": [
+        {
+          "details": "A queued downstream advertises a different compounded-quote type than the active one.      The quote type must stay constant while the wrapper backs live swaps (see check (C) in      `_validateDownstreamHealth`)."
+        }
+      ],
+      "NegativeDownstreamRate(uint256,int256)": [
+        {
+          "details": "A downstream probe (at construction/activation) or forwarded read returned a negative      rate that the wrapper's numeric-domain profile forbids — e.g. a Cumulative-profile base      wrapper or a risk-premium wrapper, whose consumers reject negative values outright      (E512 / E612). Catching the sign at activation keeps a 3-day-timelocked downstream      swap from wedging every projected-rate consumer of a live market.      `tenorSeconds` is the probed tenor, or 0 for tenor-less `getRate()` wrappers."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "engageEmergencyCutoff()": {
+        "details": "Reverts if cutoff is already engaged so off-chain monitors don't see a      no-op `EmergencyCutoffEngaged` event.      Subclass read functions check `emergencyCutoff` *before* calling the      downstream and short-circuit to a zeroed invalid response. This makes the      cutoff a true emergency lever: it produces a stable `(…, false)` regardless      of downstream state, including a downstream that has started reverting —      the exact failure mode an operator engages the cutoff to contain.      On a SpotRate/SpotCompoundRate reference slot, once the index has been cached      at timestamp `T`, the cutoff does not block further operations at `T` (they      reuse the cached index without reading `getRate()`); it takes effect once      `block.timestamp` advances."
+      },
+      "getRates(uint256[])": {
+        "details": "When the emergency cutoff is engaged, returns a zero-filled array matching      the requested tenor count with `isValid = false`, without touching the      downstream — a stable invalid response even if the downstream is reverting."
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "poke()": {
+        "details": "Pure passthrough: the wrapper advertises `IPokeable` exactly when the active      downstream does (see `supportsInterface`), and callers probe that live. The      guard here is the last line of defence for a caller that decided to poke before      a downstream swap landed: it reverts `DownstreamNotPokeable` (which      `OraclePokeLib.poke` treats as a completed no-op) rather than letting the      selector blindly reach an unrelated function on a non-pokeable downstream. Not      gated by `emergencyCutoff`: a poke only refreshes the downstream's own internal      state."
+      },
+      "setRequiredTenors(uint256[])": {
+        "details": "Owner-only; frozen once upgradability is renounced. Each tenor must be non-zero, and the      proposed set must pass the SAME full `_validateDownstreamHealth` invariant enforced on      every construction/queue/activate — not merely per-tenor single reads, but      the combined `getRates([default, ...requiredTenors])` batch: right length, isValid=true,      and positionally consistent with the single reads. Validating only single reads here      could record a set the live downstream serves individually yet mis-orders or      whole-batch-invalidates, leaving the wrapper in a state `_validateDownstreamHealth`      would reject and batch consumers (`Utils.getBaseRateOracleBatch` MtM) could break. The      set is written first so the health probe reads it; any revert rolls the write back, so a      rejected set never persists. Duplicates are harmless (redundant checks)."
+      },
+      "supportsInterface(bytes4)": {
+        "details": "Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section] to learn more about how these ids are created. This function call must use less than 30 000 gas."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "stateVariables": {
+      "_isCompoundedQuote": {
+        "details": "Compounded-quote type, frozen at construction from the initial downstream. The wrapper      advertises this for its entire life; `_validateDownstreamHealth` check (C) rejects any      downstream whose quote type differs, so the value a market reads can never change once      swaps are priced against it — and it never depends on a live (possibly dead) downstream      read. See `ICompoundedTenorQuote`."
+      },
+      "defaultTenorSeconds": {
+        "details": "Representative tenor used for risk premium reads via `getRate()` and for      the downstream health check on the base rate path."
+      }
+    },
+    "title": "UpgradableTenorRateOracle",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "activateDownstream()": {
+        "notice": "Activate a queued downstream after the timelock has elapsed. Re-validates the         downstream's read view via `_validateDownstreamHealth` (subclass-specific) to         catch a downstream that bricked between queue and activate."
+      },
+      "activateRenounceUpgradability()": {
+        "notice": "Activate a queued renouncement after the timelock has elapsed. Sets         `upgradabilityRenounced = true` permanently and clears any pending         downstream change (which can never be activated post-renouncement).         The current `downstream` and `emergencyCutoff` values are now permanent."
+      },
+      "baseRateRing()": {
+        "notice": "The base-rate observation-ring identity of the CURRENT downstream (`address(0)` when         it advertises none). Forwarded live, not frozen: a downstream retarget moves this         wrapper onto the new ring, and `createMarket`'s shared-ring gate (E615) therefore         checks the topology as it actually is. Ring continuity across a retarget is an         operational rule, not a wrapper invariant — see `_validateDownstreamHealth`.         See `ISharedRingBaseRate`."
+      },
+      "cachedDownstreamDecimals()": {
+        "notice": "Downstream `decimals()` snapshotted at construction and refreshed on each         activation. Candidate downstreams are matched against THIS cached value rather         than a live call to the current downstream, so a metadata-broken current         downstream cannot block governance from queueing/activating a healthy         replacement. The decimals-consistency invariant is preserved: a         candidate whose decimals differ from this value is always rejected."
+      },
+      "cancelPendingDownstream()": {
+        "notice": "Cancel a queued downstream. Instant; mirrors `BaseTimelockedOracle.cancel*` patterns."
+      },
+      "cancelRenounceUpgradability()": {
+        "notice": "Cancel a queued renouncement. Instant."
+      },
+      "cutoffPermanent()": {
+        "notice": "One-way lock. When set, `releaseEmergencyCutoff` reverts. Used to retire a wrapper."
+      },
+      "decimals()": {
+        "notice": "Returns the decimals snapshotted at construction / last activation, so external         reads (and SwapCore's WAD normalization) never revert if the current downstream's         metadata breaks. The cache always equals the active downstream's decimals because         every activation enforces a decimals match."
+      },
+      "description()": {
+        "notice": "Forwards to the active downstream. Wrapper does not snapshot."
+      },
+      "downstream()": {
+        "notice": "Currently active downstream oracle. SwapCore reads ultimately resolve here."
+      },
+      "emergencyCutoff()": {
+        "notice": "When true, every read returned by subclasses surfaces `isValid = false`."
+      },
+      "engageEmergencyCutoff()": {
+        "notice": "Force every read to surface `isValid = false`. Instant by design."
+      },
+      "getRates(uint256[])": {
+        "notice": "Batch variant — returns interpolated rates for multiple tenors in a single call.         Used by SwapCore on the LP MtM critical path to amortise external-call overhead."
+      },
+      "isCompoundedTenorQuote()": {
+        "notice": "The compounded-quote type this wrapper advertises, frozen at construction from the         initial downstream (see `_isCompoundedQuote`). A downstream upgrade cannot change it —         `_validateDownstreamHealth` check (C) rejects a candidate whose quote type differs — so         the answer is stable for the life of any swap this wrapper backs, never depends on a         live (possibly unhealthy) downstream read, and costs a single non-external read."
+      },
+      "lockEmergencyCutoffPermanent()": {
+        "notice": "Lock the emergency cutoff one-way. Effectively retires the wrapper while         keeping SwapCore's revert path live (E606/E610/E611). Requires the cutoff         to already be engaged and not yet locked so retirement is an explicit         two-step action that can't emit duplicate lock events."
+      },
+      "pendingDownstream()": {
+        "notice": "Queued upgrade target. Becomes active after `pendingDownstreamActivation`."
+      },
+      "pendingDownstreamActivation()": {
+        "notice": "Unix timestamp at which the queued downstream becomes activatable. 0 = no pending change."
+      },
+      "pendingRenouncementActivation()": {
+        "notice": "Unix timestamp at which renouncement becomes activatable. 0 = no pending renouncement."
+      },
+      "poke()": {
+        "notice": "Forwards a permissionless keeper poke to the active downstream oracle."
+      },
+      "queueDownstream(address)": {
+        "notice": "Queue a downstream replacement. Fails fast at queue time on three         distinct grounds: the candidate doesn't advertise the required ERC-165         interface; its `decimals()` doesn't match the cached downstream decimals         (which would silently shift SwapCore's WAD normalization); or its         metadata call reverts."
+      },
+      "queueRenounceUpgradability()": {
+        "notice": "Queue permanent renouncement of all upgrade and cutoff levers. After the         3-day timelock and `activateRenounceUpgradability`, the wrapper is frozen at         its current downstream and cutoff state forever. Use this to prove to         depositors that a market's oracle pointer cannot be redirected."
+      },
+      "rateConvention()": {
+        "notice": "Numeric-domain profile: the `RateConvention` of the markets this wrapper serves,         declared by the deployer and frozen for the wrapper's life. Consumers of a         Cumulative market reject negative projected base rates outright         (`Utils.requireNonNegativeCumulativeRate`, E512), so a Cumulative-profile wrapper         rejects any negative downstream probe at construction/activation (check (E) in         `_validateDownstreamHealth`) and invalidates negative forwarded reads at runtime.         Spot/SpotCompound profiles legitimately permit signed quotes (e.g.         `FixedRatePricingOracle` downstreams) and are not sign-gated. Immutable so an owner         cannot re-profile the wrapper to smuggle a signed downstream under a Cumulative         market."
+      },
+      "releaseEmergencyCutoff()": {
+        "notice": "Clear the emergency cutoff. Instant. Reverts if `cutoffPermanent`,         renounced, or already released (no no-op `EmergencyCutoffReleased`         events for off-chain monitors)."
+      },
+      "renounceOwnership()": {
+        "notice": "Disabled. OpenZeppelin's `Ownable.renounceOwnership` is a single-tx,         no-timelock path to `owner() == address(0)` — it would instantly orphan         every `onlyOwner` lever (downstream updates, emergency cutoff, the         renouncement flow itself), bypassing the 3-day timelock and leaving         `upgradabilityRenounced` false with no `UpgradabilityRenounced` event.         To permanently freeze the wrapper, use `queueRenounceUpgradability` →         `activateRenounceUpgradability` instead. Ownership remains transferable         via the `Ownable2Step` two-step handshake."
+      },
+      "requiredDownstreamInterface()": {
+        "notice": "ERC-165 interfaceId of the downstream read interface this wrapper requires.         Public so indexers and governance UIs can self-discover what a wrapper         expects from its downstream."
+      },
+      "requiredTenors(uint256)": {
+        "notice": "Governance-maintained set of market tenors the downstream MUST serve, beyond the         default. SwapCore reads each live market's swapTerm (and bucket tenors) through         this wrapper, so recording them here makes the downstream health check reject any         candidate that drops or mis-orders a live market term."
+      },
+      "requiredTenorsCount()": {
+        "notice": "Count of configured required tenors (read entries via `requiredTenors(i)`)."
+      },
+      "setRequiredTenors(uint256[])": {
+        "notice": "Set the required-tenor coverage set, validated against the CURRENT downstream."
+      },
+      "upgradabilityRenounced()": {
+        "notice": "Once true, all upgrade and cutoff levers are permanently disabled. Set via         the timelocked `queueRenounceUpgradability` → `activateRenounceUpgradability`         flow. Freezes the wrapper at the current downstream and cutoff state."
+      }
+    },
+    "notice": "Upgradable wrapper around an `ITenorRateOracle`. Suitable for SwapCore's         `baseSwapRateOracle` slot, which is read both as `getRateByTenor`         (entry / early-exit) and `getRates` (per-bucket LP MtM in         `Utils.getBaseRateOracleBatch`).         Required downstream interface: `ITenorRateOracle` (= `IOracleMetadata` +         `getRateByTenor` + `getRates`). The downstream must advertise         `ITenorRateOracle` and `IOracleMetadata` via ERC-165 `supportsInterface`;         the wrapper enforces this at construction, queue, and activate.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 54,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 202,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 66129,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "downstream",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      },
+      {
+        "astId": 66132,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "pendingDownstream",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_address"
+      },
+      {
+        "astId": 66135,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "pendingDownstreamActivation",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 66138,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "emergencyCutoff",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_bool"
+      },
+      {
+        "astId": 66141,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "cutoffPermanent",
+        "offset": 1,
+        "slot": "5",
+        "type": "t_bool"
+      },
+      {
+        "astId": 66144,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "upgradabilityRenounced",
+        "offset": 2,
+        "slot": "5",
+        "type": "t_bool"
+      },
+      {
+        "astId": 66147,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "pendingRenouncementActivation",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 66150,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "cachedDownstreamDecimals",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_uint8"
+      },
+      {
+        "astId": 67254,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "defaultTenorSeconds",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 67265,
+        "contract": "contracts/oracles/wrappers/UpgradableTenorRateOracle.sol:UpgradableTenorRateOracle",
+        "label": "requiredTenors",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_array(t_uint256)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_uint256)dyn_storage": {
+        "base": "t_uint256",
+        "encoding": "dynamic_array",
+        "label": "uint256[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint8": {
+        "encoding": "inplace",
+        "label": "uint8",
+        "numberOfBytes": "1"
+      }
+    }
+  }
+}

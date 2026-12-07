@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Kairos Reddit banner, Aurora theme (matches packages/nextjs/public/thumbnail.png + styles/globals.aurora.css).
+     Design source for packages/nextjs/public/brand/reddit/*.png; open locally and screenshot.
+     Kept out of public/ so the site never serves a page that loads Google Fonts. -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=block" rel="stylesheet">
+<style>
+:root{--bg:#08090E;--accent:#00ffc8;--grad-to:#00A3E0;--t2:rgba(255,255,255,.85);--t3:rgba(255,255,255,.55);--t4:rgba(255,255,255,.38)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:var(--w);height:128px;overflow:hidden;background:var(--bg)}
+body{position:relative;font-family:"DM Sans",sans-serif;color:#fff}
+.orb{position:absolute;border-radius:50%;filter:blur(10px)}
+.o1{width:520px;height:420px;left:-140px;top:-180px;background:radial-gradient(circle,rgba(0,255,200,.22),transparent 70%)}
+.o2{width:520px;height:420px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(0,163,224,.22),transparent 70%)}
+.o3{width:600px;height:300px;left:50%;margin-left:-300px;top:40px;background:radial-gradient(ellipse,rgba(0,255,200,.10),transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:40px 40px}
+svg.waves{position:absolute;left:0;top:0;width:100%;height:128px}
+.center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.brand span{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:#fff}
+.sep{width:1px;height:52px;background:rgba(255,255,255,.12)}
+.copy{display:flex;flex-direction:column;gap:6px}
+.h{font-family:"Instrument Serif",serif;font-size:34px;line-height:1;color:rgba(255,255,255,.95);white-space:nowrap}
+.h em{background:linear-gradient(90deg,var(--accent),var(--grad-to));-webkit-background-clip:text;color:transparent;padding-right:4px}
+.sub{font-size:13px;color:var(--t3);white-space:nowrap}
+.chip{position:absolute;top:14px;right:22px;display:flex;align-items:center;gap:7px;padding:4px 11px;border:1px solid rgba(0,255,200,.22);background:rgba(0,255,200,.07);border-radius:999px;font-size:11px;color:var(--t2)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.url{position:absolute;bottom:12px;right:24px;font-family:"Space Mono",monospace;font-size:10.5px;color:var(--t4)}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
+<svg class="waves" viewBox="0 0 1080 128" preserveAspectRatio="none">
+ <defs><linearGradient id="fx" x1="0" x2="1"><stop offset="0" stop-color="#00ffc8" stop-opacity="0"/><stop offset=".25" stop-color="#00ffc8" stop-opacity=".45"/><stop offset=".75" stop-color="#00A3E0" stop-opacity=".45"/><stop offset="1" stop-color="#00A3E0" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 104 L1080 104" stroke="url(#fx)" stroke-width="1.5"/>
+ <path d="M0 104 C45 88 90 88 135 104 S225 120 270 104 S360 88 405 104 S495 120 540 104 S630 88 675 104 S765 120 810 104 S900 88 945 104 S1035 120 1080 104" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2" stroke-dasharray="4 5"/>
+</svg>
+<div class="center">
+ <div class="brand">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00ffc8"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+  <path d="M30 15L70 15L50 50L70 85L30 85L50 50Z" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M35 20L65 20L50 35Z" fill="url(#g)" opacity=".7"/><line x1="50" y1="35" x2="50" y2="65" stroke="url(#g)" stroke-width="4"/><path d="M50 65L40 80L60 80Z" fill="url(#g)" opacity=".9"/></svg>
+  <span>Kairos</span>
+ </div>
+ <div class="sep"></div>
+ <div class="copy">
+  <div class="h">Convert variable rates <em>to fixed.</em></div>
+  <div class="sub">On-chain interest rate swaps. Hedge, trade, lock in yield.</div>
+ </div>
+</div>
+<div class="chip"><i></i>Live on Ethereum Mainnet</div>
+<div class="url">kairosswap.com</div>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "dataset": "panel_1h",
+  "market": "morpho_mainnet_cbbtc_usdc",
+  "layer": "derived",
+  "generated_at": "2026-10-22T18:38:16+00:00",
+  "code_version": "4cc582b5",
+  "rows": 18566,
+  "block_range": [
+    20679600,
+    26249100
+  ],
+  "head_block": null,
+  "sha256": "94294ab5d48ffe9c85d94cf5324236679b7a5f899570aeb4f745c88bbf713c1e",
+  "invariants_passed": true,
+  "derivation_version": "morpho-accrue-v1"
+}

@@ -1,0 +1,132 @@
+{
+  "format": "kairos-quest-prizes-v1",
+  "quest": "horizon",
+  "chainId": 1,
+  "contract": "0x454CD58EE96dcdfe00C6c7507e859A3fa0592632",
+  "claimDeadline": 1798761600,
+  "root": "0x4b77545106294aba797e21100bfb20fe70d9cc9cc0c46a01cc4f94910ecc1192",
+  "total": "925000000",
+  "claims": {
+    "0x25cc275cfe3cce1700e816e00d4cd1f60872038a": {
+      "cumulative": "25000000",
+      "proof": [
+        "0x88ae2f0eeec9a3bfb9a975bfb36716f7ec0b8cdef23b3fdc9734f0054b438eb5",
+        "0xed4dd25be34638e3bbd68cfe99bdde37d9349fa807c8cb27435d560665320ba8",
+        "0xc70d8ccb571e1c198365a476676ff42a8ce6a675ecb5d6aded039b37d2e0b918"
+      ]
+    },
+    "0x40e3c492f25fe101678ba54e5f1d31ca679a400a": {
+      "cumulative": "50000000",
+      "proof": [
+        "0x84a6a926189121a97867e9d7f8863579015a83a824181dd195e81d097390b6bc",
+        "0xed4dd25be34638e3bbd68cfe99bdde37d9349fa807c8cb27435d560665320ba8",
+        "0xc70d8ccb571e1c198365a476676ff42a8ce6a675ecb5d6aded039b37d2e0b918"
+      ]
+    },
+    "0x5bef45489a03462d199612c5cd992f114f398ea8": {
+      "cumulative": "25000000",
+      "proof": [
+        "0xb43668bf7060a20644fe5b151a3b42e82330c3b4aebe1c1f444a406765ee06e6",
+        "0x6e6ee6a7aa8caa7424207f67fe88a26da0ff8e14b602591815272a4c9b687526",
+        "0xc70d8ccb571e1c198365a476676ff42a8ce6a675ecb5d6aded039b37d2e0b918"
+      ]
+    },
+    "0x9a50a078d80f36e38edfae85affa2b8ab458e2c9": {
+      "cumulative": "325000000",
+      "proof": [
+        "0x96154054d12c37d08b71162d0fd140c4937b7bf33dffd2bb8ed63c8db3252a71",
+        "0x6e6ee6a7aa8caa7424207f67fe88a26da0ff8e14b602591815272a4c9b687526",
+        "0xc70d8ccb571e1c198365a476676ff42a8ce6a675ecb5d6aded039b37d2e0b918"
+      ]
+    },
+    "0xc85186bcfe145b95fc3f3b27436d74b168fea463": {
+      "cumulative": "150000000",
+      "proof": [
+        "0xcff74a15f9af5afea45b23d78db8de452d1a30d26be33a48a64c4cfcd8df60c8",
+        "0xe5a3952ce345a7af78e01d47ce2c87f8ba89b227c0b8952b541f8e76e11301cb",
+        "0xa0333780c68d8ae79a02e271e89ebf2e501707b480059893f5c2903876a02ce9"
+      ]
+    },
+    "0x499a0752e66930f9d53cdd0f6a0d220436348039": {
+      "cumulative": "25000000",
+      "proof": [
+        "0xc147f2c079b3bf12ed75acb0177e2c4e53ce815e3ef74f6a333153252fa7213c",
+        "0xe5a3952ce345a7af78e01d47ce2c87f8ba89b227c0b8952b541f8e76e11301cb",
+        "0xa0333780c68d8ae79a02e271e89ebf2e501707b480059893f5c2903876a02ce9"
+      ]
+    },
+    "0x9862fd5b8dbfbe4e887d244d28e53d792ded66eb": {
+      "cumulative": "325000000",
+      "proof": [
+        "0x8706e084534d8a86e6b94d8d3e2a120fccb706edafc9646148242d26ec902a1e",
+        "0xa0333780c68d8ae79a02e271e89ebf2e501707b480059893f5c2903876a02ce9"
+      ]
+    }
+  },
+  "prizes": {
+    "0x9a50a078d80f36e38edfae85affa2b8ab458e2c9": [
+      {
+        "category": "pnl",
+        "rank": 1,
+        "usd": 300
+      },
+      {
+        "category": "holders",
+        "rank": 2,
+        "usd": 25
+      }
+    ],
+    "0xc85186bcfe145b95fc3f3b27436d74b168fea463": [
+      {
+        "category": "pnl",
+        "rank": 2,
+        "usd": 150
+      }
+    ],
+    "0x40e3c492f25fe101678ba54e5f1d31ca679a400a": [
+      {
+        "category": "pnl",
+        "rank": 3,
+        "usd": 50
+      }
+    ],
+    "0x9862fd5b8dbfbe4e887d244d28e53d792ded66eb": [
+      {
+        "category": "committed",
+        "rank": 1,
+        "usd": 250
+      },
+      {
+        "category": "loser",
+        "rank": 1,
+        "usd": 50
+      },
+      {
+        "category": "holders",
+        "rank": 1,
+        "usd": 25
+      }
+    ],
+    "0x499a0752e66930f9d53cdd0f6a0d220436348039": [
+      {
+        "category": "holders",
+        "rank": 3,
+        "usd": 25
+      }
+    ],
+    "0x25cc275cfe3cce1700e816e00d4cd1f60872038a": [
+      {
+        "category": "raffle",
+        "rank": 1,
+        "usd": 25
+      }
+    ],
+    "0x5bef45489a03462d199612c5cd992f114f398ea8": [
+      {
+        "category": "raffle",
+        "rank": 2,
+        "usd": 25
+      }
+    ]
+  }
+}

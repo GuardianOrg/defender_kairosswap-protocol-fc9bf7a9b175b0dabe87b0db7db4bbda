@@ -1,0 +1,7 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the Compound book only
+collateralBudget,40,
+sigma.6,65,Compound sigma (bp/yr) by hours left
+sigma.12,76.6,
+sigma.18,80.9,
+sigma.24,78.2,

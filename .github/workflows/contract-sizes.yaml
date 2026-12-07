@@ -1,0 +1,73 @@
+name: Contract Sizes
+
+# Independent size-verification check, intentionally split out of the required
+# `ci` job in lint.yaml. It runs `hardhat size-contracts` in strict mode
+# (CONTRACT_SIZER_STRICT=true), so the "contracts exceed the size limit for
+# mainnet deployment" message that `pnpm compile` only prints as a warning
+# fails this job instead — EIP-170 (24 KiB deployed) / EIP-3860 (48 KiB init).
+#
+# Because it reports as its own status check, branch protection decides how
+# blocking it is:
+#   - leave it OFF the required-checks list → an oversized contract shows a
+#     red X on the PR but merging is still allowed (force merge);
+#   - add "Contract Sizes / contract-sizes" to required checks → merging an
+#     oversized contract needs the admin "bypass branch protections" override.
+
+# Contract-change filter. This job compiles with HARDHAT (`hardhat compile &&
+# CONTRACT_SIZER_STRICT=true hardhat size-contracts`), so its list is
+# deliberately NARROWER than the Foundry one in foundry-tests.yaml: no
+# foundry.toml, no lib/forge-std, no test-foundry — Hardhat compiles
+# `contracts/` (no `sources` override in hardhat.config.ts) and never sees any
+# of those. What it DOES see, besides the contracts themselves:
+#   - hardhat.config.ts — carries the solc optimizer/viaIR settings that
+#     directly move deployed bytecode size, and the contractSizer strict flag
+#   - the two package.json files — @openzeppelin / solady versions change the
+#     compiled output, and the `size-check` / `hardhat:size-check` scripts this
+#     job invokes live in them (package, then root passthrough)
+#   - pnpm-lock.yaml — the versions those ranges actually resolve to
+#
+# To run it on every PR again, replace the anchored list's entries with a
+# single `- "**"` (do NOT comment the blocks out — `push` aliases the same
+# anchor, and an undefined alias is a YAML error that disables the workflow
+# silently).
+on:
+  pull_request:
+    branches: [main, dev]
+    paths: &size-paths
+      - "packages/hardhat/contracts/**"
+      - "packages/hardhat/hardhat.config.ts"
+      - "packages/hardhat/package.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/contract-sizes.yaml"
+  push:
+    branches: [main, dev]
+    paths: *size-paths
+
+permissions:
+  contents: read
+
+jobs:
+  contract-sizes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check contract sizes (strict)
+        run: pnpm hardhat:size-check

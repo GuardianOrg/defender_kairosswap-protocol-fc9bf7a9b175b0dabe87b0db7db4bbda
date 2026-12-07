@@ -1,0 +1,136 @@
+name: Indexer — standby idle
+
+# A merge into dev while a standby deploy is in flight queues a second deploy behind the deploy
+# lock (and can time it out), and a merge into main while one is in flight makes the promotion
+# wait. This workflow keeps a commit status `indexer-standby-idle` on the head of every open PR
+# into dev or main. Only a PR whose files would trigger a standby deploy (the standby workflow's
+# `paths`) is ever held:
+#   pending  — the PR touches the indexer AND an "Indexer — deploy to standby" run is queued or in
+#              progress (with its link)
+#   success  — the PR touches the indexer and no run is in flight, OR the PR does not touch the
+#              indexer at all (merging it deploys nothing, so it is never held)
+# Branch protection on dev requires that status, so the merge button is blocked, with the reason
+# shown inline, until the deploy has finished. It deploys nothing itself.
+#
+# Every run is a COMPLETE refresh of every open PR from freshly computed state, whatever event
+# triggered it, and runs are serialised in one concurrency group: two writers can never race, a
+# superseded queued run loses nothing (the run that replaces it does the same full refresh), and
+# the last write always reflects the latest deploy state.
+
+on:
+  # pull_request_target, not pull_request: the status is REQUIRED, and a fork PR's pull_request
+  # token is read-only (posting the status would 403 and leave the PR blocked). This workflow is
+  # metadata-only — it never checks out or executes PR code — which is the one safe use of
+  # pull_request_target. `edited` covers a base-branch change (retarget into dev/main).
+  # NOTE: pull_request_target runs the BASE branch's copy of this file, so PR events on PRs into
+  # main use main's copy (until the first release merge carries it there, main PRs are refreshed
+  # only by workflow_run, schedule and dispatch). Keep this file identical on dev and main.
+  pull_request_target:
+    branches: [dev, main]
+    types: [opened, reopened, synchronize, edited]
+  workflow_run:
+    workflows: ["Indexer — deploy to standby"]
+    # `requested` is not emitted for reruns; `in_progress` is, so a retried deploy re-arms the gate.
+    types: [requested, in_progress, completed]
+  workflow_dispatch:
+  # Backstop: a lost workflow_run delivery or a failed refresh would otherwise leave a stale
+  # pending until some unrelated PR event. The run is idempotent and skips unchanged statuses.
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  statuses: write
+  pull-requests: read
+  actions: read
+
+# One group for every trigger: writers are serialised. Not cancelled: a run in flight finishes its
+# refresh; GitHub keeps at most one further run queued, which is enough because every run is a full
+# refresh from fresh state.
+concurrency:
+  group: indexer-standby-idle
+  cancel-in-progress: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh the standby-idle status on every open PR into dev/main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          WF_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/indexer-standby.yml
+        run: |
+          set -euo pipefail
+          # Any standby run queued or in progress? Queried BY STATUS (a rerun keeps its original
+          # creation time, so a recency window would miss an older run that was retried).
+          # api = gh api with 3 attempts (transient 5xx / secondary rate limits must not abort a
+          # refresh). Output is buffered PER ATTEMPT and emitted only on success: gh prints the error
+          # body to stdout even with --jq, so streaming would hand a caller "error JSON + real data".
+          api() { local i out; for i in 1 2 3; do
+            if out=$(gh api "$@"); then printf '%s\n' "$out"; return 0; fi
+            [ "$i" -lt 3 ] && sleep $((i * 5)); done; return 1; }
+          active=""
+          for st in in_progress queued waiting pending requested; do
+            active=$(api "repos/$R/actions/workflows/indexer-standby.yml/runs?status=$st&per_page=5" \
+              --jq '.workflow_runs | first // empty | "\(.id) \(.html_url) \(.head_sha[0:8])"') || { echo "::error::could not list standby runs"; exit 1; }
+            [ -n "$active" ] && break
+          done
+          if [ -n "$active" ]; then
+            read -r id url sha <<<"$active"
+            state=pending; desc="standby deploy in progress (dev@$sha, run $id) — merging now would queue behind it; wait for it to finish"
+          else
+            state=success; url="$WF_URL"; desc="no standby deploy in flight"
+          fi
+          # Every open PR into dev or main (paginated), whatever event triggered this run.
+          prs=$(api "repos/$R/pulls?state=open&per_page=100" --paginate --jq '.[] | select(.base.ref=="dev" or .base.ref=="main") | "\(.number) \(.head.sha)"') || { echo "::error::could not list open PRs"; exit 1; }
+          # A PR is gated only if its files match the standby workflow's trigger paths
+          # (packages/indexer/** or the standby workflow itself). Anything else deploys nothing.
+          # The file list is captured completely first and counted with grep -c (which consumes
+          # its whole input, so no broken pipe under pipefail); an API failure fails this job
+          # rather than being read as "no indexer changes".
+          # triggers_deploy PR -> 0 yes, 1 no, 2 could not tell (API failure; caller skips the PR).
+          triggers_deploy() {
+            local files n
+            # previous_filename too: a file moved OUT of packages/indexer still triggers the deploy.
+            files=$(api "repos/$R/pulls/$1/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)') || return 2
+            n=$(printf '%s\n' "$files" | grep -Ec '^(packages/indexer/|\.github/workflows/indexer-standby\.yml$)' || true)
+            [ "${n:-0}" -gt 0 ]
+          }
+          # A commit status is keyed by SHA + context, not by PR, and one head SHA can be open as a
+          # PR into dev AND a PR into main with different diffs. So the decision is aggregated PER
+          # SHA first: gated if ANY of its PRs would trigger a deploy (pending is the safe
+          # direction), and a SHA whose file lookup failed is left untouched unless another of its
+          # PRs already says gated. Each SHA is then written once. One PR's failure never starves
+          # the rest: failures are collected and the job fails at the end so the gap is visible.
+          # Unchanged statuses are NOT rewritten: GitHub caps statuses at 1000 per commit per
+          # context, and a long-lived head refreshed on every event in the repo would reach that in
+          # weeks, after which every write to it fails. The combined-status endpoint returns the
+          # latest status per context.
+          failed=0
+          declare -A gated=() unknown=() prs_of=()
+          while read -r n h; do
+            [ -n "$n" ] || continue
+            prs_of[$h]+="#$n "
+            # (`cmd && rc=0 || rc=$?` keeps errexit from aborting the loop on a non-zero answer.)
+            triggers_deploy "$n" && rc=0 || rc=$?
+            case $rc in
+              0) gated[$h]=1 ;;
+              1) : "${gated[$h]:=0}" ;;
+              *) echo "::error::could not list files of PR #$n"; unknown[$h]=1; failed=1 ;;
+            esac
+          done <<<"$prs"
+          for h in "${!prs_of[@]}"; do
+            if [ "${gated[$h]:-0}" = 1 ]; then st=$state; d=$desc; u=$url
+            elif [ -n "${unknown[$h]:-}" ]; then echo "${prs_of[$h]}($h): file lookup failed and no PR of this head is known to be gated; leaving its status as is"; continue
+            else st=success; d="no indexer changes — merging this PR triggers no standby deploy"; u="$WF_URL"; fi
+            d=${d:0:139}
+            cur=$(api "repos/$R/commits/$h/status" --jq '.statuses[] | select(.context=="indexer-standby-idle") | "\(.state)\t\(.description)"' 2>/dev/null || true)
+            if [ "$cur" = "$(printf '%s\t%s' "$st" "$d")" ]; then echo "${prs_of[$h]}($h) unchanged: $st"; continue; fi
+            if api -X POST "repos/$R/statuses/$h" -f state="$st" -f context=indexer-standby-idle -f description="$d" -f target_url="$u" --silent; then
+              echo "${prs_of[$h]}($h) -> $st"
+            else
+              echo "::error::could not post the status on ${prs_of[$h]}($h)"; failed=1
+            fi
+          done
+          echo "standby: $desc"
+          exit "$failed"

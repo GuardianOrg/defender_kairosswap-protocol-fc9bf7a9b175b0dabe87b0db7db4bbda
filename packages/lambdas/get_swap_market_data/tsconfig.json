@@ -1,0 +1,29 @@
+{
+    "compilerOptions": {
+      "outDir": "./dist",
+      "rootDir": "../",
+      "target": "es2020",
+      "strict": true,
+      "preserveConstEnums": true,
+      "noEmit": false,
+      "sourceMap": false,
+      "module":"commonjs",
+      "moduleResolution":"node",
+      "esModuleInterop": true, 
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true, 
+      "isolatedModules": true, 
+      "types": ["jest", "node"],
+      "resolveJsonModule": true,  
+    },
+    "include": [
+    "**/*",
+    "../shared/**/*"
+  ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "**/*.test.ts",
+        "**/*.draft.ts"
+    ]
+  }

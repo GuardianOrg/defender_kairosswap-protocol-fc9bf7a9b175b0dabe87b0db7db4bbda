@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <!-- Blueprint grid pattern - thicker strokes for small scale -->
+    <pattern id="gridSmall" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1a3a5c" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <pattern id="gridLarge" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridSmall)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1e4a6e" stroke-width="1" opacity="0.6"/>
+    </pattern>
+
+    <!-- Glow filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glowStrong" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Radial gradient for center piece -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.15"/>
+      <stop offset="70%" stop-color="#00e5ff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <style>
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -40; }
+      }
+      @keyframes dashFlowReverse {
+        to { stroke-dashoffset: 40; }
+      }
+      @keyframes rotate {
+        from { transform-origin: 600px 400px; transform: rotate(0deg); }
+        to { transform-origin: 600px 400px; transform: rotate(360deg); }
+      }
+      @keyframes rotateReverse {
+        from { transform-origin: 600px 400px; transform: rotate(360deg); }
+        to { transform-origin: 600px 400px; transform: rotate(0deg); }
+      }
+      @keyframes rotateSlow {
+        from { transform-origin: 600px 400px; transform: rotate(0deg); }
+        to { transform-origin: 600px 400px; transform: rotate(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      @keyframes particleOrbit {
+        from { transform-origin: 600px 400px; transform: rotate(0deg); }
+        to { transform-origin: 600px 400px; transform: rotate(360deg); }
+      }
+      .flow-line {
+        stroke-dasharray: 12 28;
+        animation: dashFlow 2s linear infinite;
+      }
+      .flow-line-reverse {
+        stroke-dasharray: 12 28;
+        animation: dashFlowReverse 2s linear infinite;
+      }
+      .outer-ring { animation: rotate 60s linear infinite; }
+      .inner-ring { animation: rotateReverse 45s linear infinite; }
+      .mid-ring { animation: rotateSlow 90s linear infinite; }
+      .pulse-node { animation: pulse 3s ease-in-out infinite; }
+      .pulse-node-2 { animation: pulse 3s ease-in-out infinite; animation-delay: 1s; }
+      .pulse-node-3 { animation: pulse 3s ease-in-out infinite; animation-delay: 2s; }
+      .particle-orbit-1 { animation: particleOrbit 8s linear infinite; }
+      .particle-orbit-2 { animation: particleOrbit 12s linear infinite; animation-direction: reverse; }
+      .particle-orbit-3 { animation: particleOrbit 6s linear infinite; }
+
+      .blueprint-text {
+        font-family: 'Courier New', monospace;
+        fill: #4a9aba;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .blueprint-text-bright {
+        font-family: 'Courier New', monospace;
+        fill: #7ec8e3;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .dimension-text {
+        font-family: 'Courier New', monospace;
+        fill: #3a7a9a;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .title-text {
+        font-family: 'Courier New', monospace;
+        fill: #8ed8f8;
+        font-size: 16px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#0a1929"/>
+  <rect width="1200" height="800" fill="url(#gridLarge)"/>
+
+  <!-- Subtle vignette -->
+  <rect width="1200" height="800" fill="url(#centerGlow)" opacity="0.5"/>
+
+  <!-- Border frame -->
+  <rect x="30" y="30" width="1140" height="740" fill="none" stroke="#1e4a6e" stroke-width="2" rx="2"/>
+  <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#1e4a6e" stroke-width="0.8" rx="2"/>
+
+  <!-- Title block bottom right -->
+  <rect x="880" y="698" width="280" height="58" fill="none" stroke="#1e4a6e" stroke-width="1.2"/>
+  <line x1="880" y1="722" x2="1160" y2="722" stroke="#1e4a6e" stroke-width="0.6"/>
+  <line x1="1020" y1="698" x2="1020" y2="756" stroke="#1e4a6e" stroke-width="0.6"/>
+  <text x="895" y="715" class="blueprint-text" font-size="10">PERPETUAL YIELD ENGINE</text>
+  <text x="895" y="740" class="dimension-text">DWG NO: KL-PME-001</text>
+  <text x="895" y="752" class="dimension-text">SCALE: 1:∞</text>
+  <text x="1035" y="715" class="dimension-text">REV: 4.0</text>
+  <text x="1035" y="735" class="blueprint-text-bright" font-size="10">KAIROS LABS</text>
+  <text x="1035" y="750" class="dimension-text">SHEET 1 OF 1</text>
+
+  <!-- ============ MAIN MECHANISM ============ -->
+
+  <!-- Outer orbital ring -->
+  <g class="outer-ring" filter="url(#softGlow)">
+    <circle cx="600" cy="400" r="280" fill="none" stroke="#1a4a6e" stroke-width="1.2" stroke-dasharray="5 10"/>
+    <!-- Orbital nodes -->
+    <circle cx="600" cy="120" r="6" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="600" cy="680" r="6" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="320" cy="400" r="6" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="880" cy="400" r="6" fill="none" stroke="#00e5ff" stroke-width="1.2" opacity="0.7"/>
+  </g>
+
+  <!-- Secondary orbital -->
+  <g class="mid-ring">
+    <circle cx="600" cy="400" r="240" fill="none" stroke="#15405e" stroke-width="0.8" stroke-dasharray="3 14"/>
+    <circle cx="600" cy="160" r="4" fill="#00e5ff" opacity="0.5"/>
+    <circle cx="770" cy="293" r="4" fill="#00e5ff" opacity="0.5"/>
+    <circle cx="770" cy="507" r="4" fill="#00e5ff" opacity="0.5"/>
+    <circle cx="600" cy="640" r="4" fill="#00e5ff" opacity="0.5"/>
+    <circle cx="430" cy="507" r="4" fill="#00e5ff" opacity="0.5"/>
+    <circle cx="430" cy="293" r="4" fill="#00e5ff" opacity="0.5"/>
+  </g>
+
+  <!-- Main gear outer ring -->
+  <circle cx="600" cy="400" r="200" fill="none" stroke="#2a6a8e" stroke-width="1.8"/>
+  <circle cx="600" cy="400" r="196" fill="none" stroke="#1e5a7e" stroke-width="0.6"/>
+
+  <!-- Gear teeth on outer ring -->
+  <g stroke="#2a6a8e" stroke-width="1.5" fill="none">
+    <!-- Top -->
+    <line x1="589" y1="200" x2="589" y2="182"/><line x1="611" y1="200" x2="611" y2="182"/>
+    <line x1="589" y1="182" x2="611" y2="182"/>
+    <!-- Top-right -->
+    <line x1="696" y1="228" x2="705" y2="212"/><line x1="715" y1="241" x2="724" y2="225"/>
+    <line x1="705" y1="212" x2="724" y2="225"/>
+    <!-- Right -->
+    <line x1="800" y1="389" x2="818" y2="389"/><line x1="800" y1="411" x2="818" y2="411"/>
+    <line x1="818" y1="389" x2="818" y2="411"/>
+    <!-- Bottom-right -->
+    <line x1="715" y1="559" x2="724" y2="575"/><line x1="696" y1="572" x2="705" y2="588"/>
+    <line x1="724" y1="575" x2="705" y2="588"/>
+    <!-- Bottom -->
+    <line x1="589" y1="600" x2="589" y2="618"/><line x1="611" y1="600" x2="611" y2="618"/>
+    <line x1="589" y1="618" x2="611" y2="618"/>
+    <!-- Bottom-left -->
+    <line x1="485" y1="572" x2="476" y2="588"/><line x1="504" y1="559" x2="495" y2="575"/>
+    <line x1="476" y1="588" x2="495" y2="575"/>
+    <!-- Left -->
+    <line x1="400" y1="389" x2="382" y2="389"/><line x1="400" y1="411" x2="382" y2="411"/>
+    <line x1="382" y1="389" x2="382" y2="411"/>
+    <!-- Top-left -->
+    <line x1="504" y1="241" x2="495" y2="225"/><line x1="485" y1="228" x2="476" y2="212"/>
+    <line x1="495" y1="225" x2="476" y2="212"/>
+  </g>
+
+  <!-- Inner mechanism ring -->
+  <g class="inner-ring">
+    <circle cx="600" cy="400" r="140" fill="none" stroke="#2a6a8e" stroke-width="1.2"/>
+    <!-- Spokes -->
+    <line x1="600" y1="260" x2="600" y2="300" stroke="#2a6a8e" stroke-width="1"/>
+    <line x1="600" y1="500" x2="600" y2="540" stroke="#2a6a8e" stroke-width="1"/>
+    <line x1="460" y1="400" x2="500" y2="400" stroke="#2a6a8e" stroke-width="1"/>
+    <line x1="700" y1="400" x2="740" y2="400" stroke="#2a6a8e" stroke-width="1"/>
+    <!-- Diagonal spokes -->
+    <line x1="501" y1="301" x2="530" y2="330" stroke="#2a6a8e" stroke-width="0.8"/>
+    <line x1="699" y1="301" x2="670" y2="330" stroke="#2a6a8e" stroke-width="0.8"/>
+    <line x1="501" y1="499" x2="530" y2="470" stroke="#2a6a8e" stroke-width="0.8"/>
+    <line x1="699" y1="499" x2="670" y2="470" stroke="#2a6a8e" stroke-width="0.8"/>
+    <!-- Small circles at spoke ends -->
+    <circle cx="600" cy="260" r="5" fill="none" stroke="#3a8aae" stroke-width="1"/>
+    <circle cx="600" cy="540" r="5" fill="none" stroke="#3a8aae" stroke-width="1"/>
+    <circle cx="460" cy="400" r="5" fill="none" stroke="#3a8aae" stroke-width="1"/>
+    <circle cx="740" cy="400" r="5" fill="none" stroke="#3a8aae" stroke-width="1"/>
+  </g>
+
+  <!-- Center hub -->
+  <circle cx="600" cy="400" r="80" fill="none" stroke="#3a8aae" stroke-width="2" filter="url(#softGlow)"/>
+  <circle cx="600" cy="400" r="76" fill="none" stroke="#2a6a8e" stroke-width="0.7"/>
+  <circle cx="600" cy="400" r="50" fill="none" stroke="#3a8aae" stroke-width="1.2"/>
+  <circle cx="600" cy="400" r="30" fill="none" stroke="#4aaace" stroke-width="1"/>
+  <circle cx="600" cy="400" r="10" fill="#00e5ff" opacity="0.15" filter="url(#glowStrong)"/>
+  <circle cx="600" cy="400" r="4" fill="#00e5ff" opacity="0.8"/>
+
+  <!-- Hexagonal core -->
+  <polygon points="600,370 626,385 626,415 600,430 574,415 574,385" fill="none" stroke="#4aaace" stroke-width="1" opacity="0.7"/>
+  <polygon points="600,380 616,389 616,411 600,420 584,411 584,389" fill="none" stroke="#5abadd" stroke-width="0.7" opacity="0.5"/>
+
+  <!-- ============ ENERGY FLOW PATHS ============ -->
+
+  <!-- Flow paths from corners to center -->
+  <path d="M 120,100 L 250,180 Q 350,240 450,320 L 520,370" fill="none" stroke="#00e5ff" stroke-width="1.2" class="flow-line" opacity="0.7"/>
+  <path d="M 1080,100 L 950,180 Q 850,240 750,320 L 680,370" fill="none" stroke="#00e5ff" stroke-width="1.2" class="flow-line" opacity="0.7"/>
+  <path d="M 520,430 L 450,480 Q 350,560 250,620 L 120,700" fill="none" stroke="#00e5ff" stroke-width="1.2" class="flow-line-reverse" opacity="0.7"/>
+  <path d="M 680,430 L 750,480 Q 850,560 950,620 L 1080,700" fill="none" stroke="#00e5ff" stroke-width="1.2" class="flow-line-reverse" opacity="0.7"/>
+
+  <!-- Recirculation paths -->
+  <path d="M 120,700 Q 60,400 120,100" fill="none" stroke="#00e5ff" stroke-width="0.8" class="flow-line" opacity="0.5"/>
+  <path d="M 1080,700 Q 1140,400 1080,100" fill="none" stroke="#00e5ff" stroke-width="0.8" class="flow-line" opacity="0.5"/>
+
+  <!-- ============ SECONDARY MECHANISMS ============ -->
+
+  <!-- Left sub-mechanism (pump) -->
+  <g>
+    <rect x="155" y="340" width="90" height="120" rx="3" fill="none" stroke="#2a6a8e" stroke-width="1.2"/>
+    <!-- Piston lines -->
+    <g stroke="#3a8aae" stroke-width="0.8">
+      <line x1="175" y1="370" x2="225" y2="370"/>
+      <line x1="175" y1="385" x2="225" y2="385"/>
+      <line x1="175" y1="400" x2="225" y2="400"/>
+      <line x1="175" y1="415" x2="225" y2="415"/>
+      <line x1="175" y1="430" x2="225" y2="430"/>
+    </g>
+    <!-- Connector to main -->
+    <line x1="245" y1="400" x2="385" y2="400" stroke="#2a6a8e" stroke-width="1" stroke-dasharray="6 4"/>
+    <!-- Valve indicators -->
+    <circle cx="200" cy="358" r="7" fill="none" stroke="#4aaace" stroke-width="0.8" class="pulse-node"/>
+    <circle cx="200" cy="442" r="7" fill="none" stroke="#4aaace" stroke-width="0.8" class="pulse-node-2"/>
+  </g>
+
+  <!-- Right sub-mechanism (accumulator) -->
+  <g>
+    <rect x="955" y="340" width="90" height="120" rx="3" fill="none" stroke="#2a6a8e" stroke-width="1.2"/>
+    <!-- Coil symbol -->
+    <g stroke="#3a8aae" stroke-width="0.8">
+      <path d="M 978,368 Q 990,362 1002,368 Q 1014,374 1026,368" fill="none"/>
+      <path d="M 978,385 Q 990,379 1002,385 Q 1014,391 1026,385" fill="none"/>
+      <path d="M 978,402 Q 990,396 1002,402 Q 1014,408 1026,402" fill="none"/>
+      <path d="M 978,419 Q 990,413 1002,419 Q 1014,425 1026,419" fill="none"/>
+      <path d="M 978,436 Q 990,430 1002,436 Q 1014,442 1026,436" fill="none"/>
+    </g>
+    <!-- Connector to main -->
+    <line x1="955" y1="400" x2="815" y2="400" stroke="#2a6a8e" stroke-width="1" stroke-dasharray="6 4"/>
+    <!-- Status indicators -->
+    <circle cx="1000" cy="355" r="7" fill="none" stroke="#4aaace" stroke-width="0.8" class="pulse-node-3"/>
+    <circle cx="1000" cy="445" r="7" fill="none" stroke="#4aaace" stroke-width="0.8" class="pulse-node"/>
+  </g>
+
+  <!-- Top sub-mechanism (condenser) -->
+  <g>
+    <circle cx="600" cy="140" r="45" fill="none" stroke="#2a6a8e" stroke-width="1.2"/>
+    <circle cx="600" cy="140" r="25" fill="none" stroke="#3a8aae" stroke-width="0.8"/>
+    <circle cx="600" cy="140" r="12" fill="none" stroke="#4aaace" stroke-width="0.7"/>
+    <circle cx="600" cy="140" r="4" fill="#00e5ff" opacity="0.6" class="pulse-node-2"/>
+    <!-- Connector to main -->
+    <line x1="600" y1="185" x2="600" y2="200" stroke="#2a6a8e" stroke-width="1"/>
+    <!-- Cross-hairs -->
+    <line x1="573" y1="140" x2="553" y2="140" stroke="#3a8aae" stroke-width="0.6"/>
+    <line x1="627" y1="140" x2="647" y2="140" stroke="#3a8aae" stroke-width="0.6"/>
+    <line x1="600" y1="113" x2="600" y2="93" stroke="#3a8aae" stroke-width="0.6"/>
+  </g>
+
+  <!-- Bottom sub-mechanism (reservoir) -->
+  <g>
+    <rect x="555" y="645" width="90" height="50" rx="25" fill="none" stroke="#2a6a8e" stroke-width="1.2"/>
+    <!-- Liquid level lines -->
+    <line x1="575" y1="665" x2="625" y2="665" stroke="#3a8aae" stroke-width="0.7" opacity="0.6"/>
+    <line x1="572" y1="672" x2="628" y2="672" stroke="#3a8aae" stroke-width="0.7" opacity="0.8"/>
+    <line x1="572" y1="679" x2="628" y2="679" stroke="#3a8aae" stroke-width="0.7" opacity="1"/>
+    <!-- Connector to main -->
+    <line x1="600" y1="645" x2="600" y2="615" stroke="#2a6a8e" stroke-width="1"/>
+  </g>
+
+  <!-- ============ PARTICLE ORBITS ============ -->
+
+  <g class="particle-orbit-1">
+    <circle cx="720" cy="280" r="3.5" fill="#00e5ff" opacity="0.8" filter="url(#softGlow)"/>
+  </g>
+  <g class="particle-orbit-2">
+    <circle cx="480" cy="520" r="3" fill="#00e5ff" opacity="0.6" filter="url(#softGlow)"/>
+  </g>
+  <g class="particle-orbit-3">
+    <circle cx="500" cy="280" r="3" fill="#00e5ff" opacity="0.7" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- ============ ANNOTATIONS ============ -->
+
+  <!-- Top annotation -->
+  <g>
+    <line x1="650" y1="140" x2="780" y2="90" stroke="#3a7a9a" stroke-width="0.8"/>
+    <circle cx="780" cy="90" r="3" fill="#3a7a9a"/>
+    <line x1="780" y1="90" x2="880" y2="90" stroke="#3a7a9a" stroke-width="0.8"/>
+    <text x="785" y="84" class="blueprint-text">YIELD CONDENSER</text>
+    <text x="785" y="100" class="dimension-text">ΔP = ∞ | η = 1.00</text>
+  </g>
+
+  <!-- Left annotation -->
+  <g>
+    <line x1="155" y1="370" x2="85" y2="310" stroke="#3a7a9a" stroke-width="0.8"/>
+    <circle cx="85" cy="310" r="3" fill="#3a7a9a"/>
+    <line x1="85" y1="310" x2="85" y2="278" stroke="#3a7a9a" stroke-width="0.8"/>
+    <text x="50" y="272" class="blueprint-text">LIQUIDITY</text>
+    <text x="50" y="286" class="blueprint-text">PUMP [LP-01]</text>
+    <text x="50" y="303" class="dimension-text">Q = ∞ m³/s</text>
+  </g>
+
+  <!-- Right annotation -->
+  <g>
+    <line x1="1045" y1="370" x2="1100" y2="300" stroke="#3a7a9a" stroke-width="0.8"/>
+    <circle cx="1100" cy="300" r="3" fill="#3a7a9a"/>
+    <line x1="1100" y1="300" x2="1100" y2="268" stroke="#3a7a9a" stroke-width="0.8"/>
+    <text x="1030" y="262" class="blueprint-text">RATE ACCUMULATOR</text>
+    <text x="1030" y="278" class="dimension-text">IR = f(t) | APY → ∞</text>
+  </g>
+
+  <!-- Bottom annotation -->
+  <g>
+    <line x1="645" y1="670" x2="780" y2="670" stroke="#3a7a9a" stroke-width="0.8"/>
+    <circle cx="780" cy="670" r="3" fill="#3a7a9a"/>
+    <text x="790" y="664" class="blueprint-text">COLLATERAL RESERVOIR</text>
+    <text x="790" y="680" class="dimension-text">TVL = ∫ f(x)dx</text>
+  </g>
+
+  <!-- Center infinity symbol -->
+  <g>
+    <text x="600" y="396" class="title-text" text-anchor="middle" filter="url(#glowStrong)" opacity="0.9" font-size="20">∞</text>
+  </g>
+
+  <!-- Main gear annotation -->
+  <g>
+    <line x1="740" y1="260" x2="830" y2="210" stroke="#3a7a9a" stroke-width="0.8"/>
+    <circle cx="830" cy="210" r="3" fill="#3a7a9a"/>
+    <line x1="830" y1="210" x2="960" y2="210" stroke="#3a7a9a" stroke-width="0.8"/>
+    <text x="835" y="204" class="blueprint-text">SWAP ENGINE CORE</text>
+    <text x="835" y="220" class="dimension-text">∅ 400 | FIXED↔FLOAT</text>
+  </g>
+
+  <!-- Flow direction labels -->
+  <g opacity="0.6">
+    <text x="250" y="165" class="dimension-text" transform="rotate(-35 250 165)">FIXED RATE IN →</text>
+    <text x="910" y="175" class="dimension-text" transform="rotate(35 910 175)">← FLOAT RATE IN</text>
+    <text x="240" y="640" class="dimension-text" transform="rotate(35 240 640)">← YIELD OUT</text>
+    <text x="920" y="630" class="dimension-text" transform="rotate(-35 920 630)">YIELD OUT →</text>
+  </g>
+
+  <!-- ============ DIMENSION LINES ============ -->
+
+  <g opacity="0.5">
+    <line x1="400" y1="640" x2="800" y2="640" stroke="#3a7a9a" stroke-width="0.6"/>
+    <line x1="400" y1="634" x2="400" y2="646" stroke="#3a7a9a" stroke-width="0.6"/>
+    <line x1="800" y1="634" x2="800" y2="646" stroke="#3a7a9a" stroke-width="0.6"/>
+    <text x="585" y="638" class="dimension-text">∅ = 400</text>
+  </g>
+
+  <!-- ============ STATUS INDICATORS ============ -->
+
+  <!-- Top left status panel -->
+  <g>
+    <rect x="48" y="58" width="180" height="86" fill="none" stroke="#1e4a6e" stroke-width="0.8"/>
+    <text x="60" y="77" class="blueprint-text">SYSTEM STATUS</text>
+    <line x1="48" y1="82" x2="228" y2="82" stroke="#1e4a6e" stroke-width="0.4"/>
+    <circle cx="65" cy="98" r="4" fill="#00e5ff" opacity="0.8" class="pulse-node"/>
+    <text x="77" y="102" class="dimension-text">ENERGY: PERPETUAL</text>
+    <circle cx="65" cy="116" r="4" fill="#00e5ff" opacity="0.8" class="pulse-node-2"/>
+    <text x="77" y="120" class="dimension-text">ENTROPY: REVERSED</text>
+    <circle cx="65" cy="134" r="4" fill="#00e5ff" opacity="0.8" class="pulse-node-3"/>
+    <text x="77" y="138" class="dimension-text">YIELD: COMPOUNDING</text>
+  </g>
+
+  <!-- Top right info -->
+  <g>
+    <rect x="975" y="58" width="180" height="66" fill="none" stroke="#1e4a6e" stroke-width="0.8"/>
+    <text x="988" y="77" class="blueprint-text">SPECIFICATIONS</text>
+    <line x1="975" y1="82" x2="1155" y2="82" stroke="#1e4a6e" stroke-width="0.4"/>
+    <text x="988" y="100" class="dimension-text">EFFICIENCY: 100.00%</text>
+    <text x="988" y="116" class="dimension-text">THERMODYNAMIC LAW: N/A</text>
+  </g>
+
+  <!-- Decorative corner marks -->
+  <g stroke="#2a6a8e" stroke-width="1.2" opacity="0.5">
+    <path d="M 44,48 L 44,42 L 50,42"/>
+    <path d="M 1156,48 L 1156,42 L 1150,42"/>
+    <path d="M 44,756 L 44,762 L 50,762"/>
+    <path d="M 1156,756 L 1156,762 L 1150,762"/>
+  </g>
+
+  <!-- Confidential watermark -->
+  <text x="600" y="770" class="dimension-text" text-anchor="middle" opacity="0.35" letter-spacing="8px">CONFIDENTIAL — KAIROS LABS INC</text>
+</svg>

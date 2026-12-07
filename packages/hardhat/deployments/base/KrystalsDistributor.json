@@ -1,0 +1,895 @@
+{
+  "address": "0x0799623192370354cBC6648Ea1cd92a0E5c992F5",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "krystals_",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "initialOwner",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "initialRootPoster",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "maxTotalCumulative_",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "totalClaimedAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "totalCumulative",
+          "type": "uint256"
+        }
+      ],
+      "name": "ExceedsTotal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "NotRootPoster",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NothingToClaim",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RenounceDisabled",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposed",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max",
+          "type": "uint256"
+        }
+      ],
+      "name": "TotalAboveMax",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "current",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "proposed",
+          "type": "uint256"
+        }
+      ],
+      "name": "TotalDecreased",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroMax",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroRoot",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "cumulative",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "epoch",
+          "type": "uint256"
+        }
+      ],
+      "name": "Claimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousPoster",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newPoster",
+          "type": "address"
+        }
+      ],
+      "name": "RootPosterSet",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "epoch",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalCumulative",
+          "type": "uint256"
+        }
+      ],
+      "name": "RootUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MINT_REASON",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "cumulative",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "proof",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "claim",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "cumulative",
+          "type": "uint256"
+        }
+      ],
+      "name": "claimable",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "claimed",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "epoch",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "krystals",
+      "outputs": [
+        {
+          "internalType": "contract IKairosTimeKrystals",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "cumulative",
+          "type": "uint256"
+        }
+      ],
+      "name": "leaf",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxTotalCumulative",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "merkleRoot",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rootPoster",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "newRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "newTotalCumulative",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRoot",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newPoster",
+          "type": "address"
+        }
+      ],
+      "name": "setRootPoster",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalClaimed",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalCumulative",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xde2c54f689a9eb6f3a31eb8228112ef69f746686b39939a6b0e7ba7942c88d9a",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x0799623192370354cBC6648Ea1cd92a0E5c992F5",
+    "transactionIndex": 44,
+    "gasUsed": "728501",
+    "logsBloom": "0x00000000000000000000000000000000000000400000000000800000000000000000000000000000000000000000000000000020000000000000000000000101000000000000100000000000000000000001000000000400000000000000000000000000020000000000000000040800000000010000000000000000000000400000000000800000000008000000000000000000000000000000000000000000000000010040000000000000000000000000000000000000000000000000000000000000000000000000010000000000000010000000000000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0xde2c54f689a9eb6f3a31eb8228112ef69f746686b39939a6b0e7ba7942c88d9a",
+    "logs": [
+      {
+        "transactionIndex": 44,
+        "blockNumber": 52827796,
+        "transactionHash": "0xde2c54f689a9eb6f3a31eb8228112ef69f746686b39939a6b0e7ba7942c88d9a",
+        "address": "0x0799623192370354cBC6648Ea1cd92a0E5c992F5",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 187,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "transactionIndex": 44,
+        "blockNumber": 52827796,
+        "transactionHash": "0xde2c54f689a9eb6f3a31eb8228112ef69f746686b39939a6b0e7ba7942c88d9a",
+        "address": "0x0799623192370354cBC6648Ea1cd92a0E5c992F5",
+        "topics": [
+          "0x8f9ebdc8c7363ec3e10731253936a349b46adb0773743990feeb6f77f68c7eb1",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000b3484fdd788e034397c87f52b85bfd8f199ec4fc"
+        ],
+        "data": "0x",
+        "logIndex": 188,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "transactionIndex": 44,
+        "blockNumber": 52827796,
+        "transactionHash": "0xde2c54f689a9eb6f3a31eb8228112ef69f746686b39939a6b0e7ba7942c88d9a",
+        "address": "0x0799623192370354cBC6648Ea1cd92a0E5c992F5",
+        "topics": [
+          "0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258"
+        ],
+        "data": "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a",
+        "logIndex": 189,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "blockNumber": 52827796,
+    "cumulativeGasUsed": "7669605",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xdC583a3834347ff61A0B347d7Af8D6542e01F03C",
+    "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "0xB3484fDD788E034397C87F52B85bFd8F199ec4FC",
+    "20995008305400080999994101760"
+  ],
+  "numDeployments": 2,
+  "solcInputHash": "ad1c14f14726ecf2da23dd02c3ccb4c6",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"krystals_\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"initialOwner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"initialRootPoster\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"maxTotalCumulative_\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"EnforcedPause\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"totalClaimedAfter\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalCumulative\",\"type\":\"uint256\"}],\"name\":\"ExceedsTotal\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExpectedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidProof\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"}],\"name\":\"NotRootPoster\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NothingToClaim\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RenounceDisabled\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proposed\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"max\",\"type\":\"uint256\"}],\"name\":\"TotalAboveMax\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"current\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"proposed\",\"type\":\"uint256\"}],\"name\":\"TotalDecreased\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroMax\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroRoot\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"cumulative\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"}],\"name\":\"Claimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousPoster\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newPoster\",\"type\":\"address\"}],\"name\":\"RootPosterSet\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"epoch\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"root\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalCumulative\",\"type\":\"uint256\"}],\"name\":\"RootUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"MINT_REASON\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cumulative\",\"type\":\"uint256\"},{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"}],\"name\":\"claim\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cumulative\",\"type\":\"uint256\"}],\"name\":\"claimable\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"claimed\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"epoch\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"krystals\",\"outputs\":[{\"internalType\":\"contract IKairosTimeKrystals\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"cumulative\",\"type\":\"uint256\"}],\"name\":\"leaf\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxTotalCumulative\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"merkleRoot\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rootPoster\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"newRoot\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"newTotalCumulative\",\"type\":\"uint256\"}],\"name\":\"setRoot\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newPoster\",\"type\":\"address\"}],\"name\":\"setRootPoster\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalClaimed\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalCumulative\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"unpause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"EnforcedPause()\":[{\"details\":\"The operation failed because the contract is paused.\"}],\"ExpectedPause()\":[{\"details\":\"The operation failed because the contract is not paused.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"events\":{\"Paused(address)\":{\"details\":\"Emitted when the pause is triggered by `account`.\"},\"Unpaused(address)\":{\"details\":\"Emitted when the pause is lifted by `account`.\"}},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"claim(address,uint256,bytes32[])\":{\"params\":{\"account\":\"The leaf's account, which receives the mint.\",\"cumulative\":\"The account's lifetime total in the current root (18 decimals).\",\"proof\":\"Merkle proof of `(account, cumulative)` against `merkleRoot`.\"},\"returns\":{\"amount\":\"The amount minted.\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"paused()\":{\"details\":\"Returns true if the contract is paused, and false otherwise.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"setRoot(bytes32,uint256)\":{\"params\":{\"newRoot\":\"Merkle root over every account's lifetime `(account, cumulative)` leaf.\",\"newTotalCumulative\":\"Sum of every leaf's `cumulative`; may not decrease or exceed `maxTotalCumulative`.\"}},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"title\":\"KrystalsDistributor\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"MINT_REASON()\":{\"notice\":\"Reason string passed to `KTK.mint`, visible in its `TokensMinted` event.\"},\"claim(address,uint256,bytes32[])\":{\"notice\":\"Mint `account`'s unclaimed Krystals. Anyone may call; Krystals always go to `account`.\"},\"claimable(address,uint256)\":{\"notice\":\"Amount `account` could claim now with a valid proof of `cumulative`.\"},\"claimed(address)\":{\"notice\":\"Lifetime amount minted to each account; only ever increases.\"},\"epoch()\":{\"notice\":\"Number of roots published; the first root is epoch 1.\"},\"leaf(address,uint256)\":{\"notice\":\"The leaf for `(account, cumulative)` under this chain and contract.\"},\"maxTotalCumulative()\":{\"notice\":\"Hard ceiling on `totalCumulative`, fixed at deploy (the season's cap less KTK minted elsewhere).\"},\"merkleRoot()\":{\"notice\":\"Current merkle root over `(account, cumulative)` leaves.\"},\"pause()\":{\"notice\":\"Stop claims. Roots can still be published while paused.\"},\"renounceOwnership()\":{\"notice\":\"Disabled: without an owner nobody could pause claims or replace the root poster.\"},\"rootPoster()\":{\"notice\":\"The only account that can publish roots.\"},\"setRoot(bytes32,uint256)\":{\"notice\":\"Publish a new cumulative root.\"},\"setRootPoster(address)\":{\"notice\":\"Replace the root poster, e.g. to rotate its key.\"},\"totalClaimed()\":{\"notice\":\"Lifetime amount minted through this contract (18 decimals).\"},\"totalCumulative()\":{\"notice\":\"Sum of every leaf's `cumulative` in the current root (18 decimals).\"}},\"notice\":\"Mints Krystals (KTK) against a cumulative merkle root of every account's lifetime points. Each root commits to `(account, cumulative)` for every account, where `cumulative` is the account's lifetime total since Season 0, never a weekly delta. `claim` mints `cumulative - claimed[account]` and records the new high-water mark, so:   - claiming the same proof twice mints nothing (it reverts with `NothingToClaim`);   - a newer root only ever pays the difference;   - a missed week costs nothing, since the next root still carries the full total. Leaves are bound to this chain and this contract, and double-hashed against second-preimage attacks (the OpenZeppelin StandardMerkleTree leaf format):   keccak256(bytes.concat(keccak256(abi.encode(block.chainid, address(this), account, cumulative)))) Two roles:   - `rootPoster` (an automated key) can only publish roots.   - The owner (a human key) pauses and unpauses claims and replaces the root poster. Ownership     moves in two steps and cannot be renounced, so someone can always pause. `totalCumulative`, the sum over every leaf, may never decrease or exceed the immutable `maxTotalCumulative`, and lifetime minting through this contract can never exceed `totalCumulative`. So whoever holds either key, nothing can ever be minted through this contract beyond `maxTotalCumulative`. The contract deploys paused: the owner unpauses once the first root has been checked. This contract must be an approved minter on KTK.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/krystals/KrystalsDistributor.sol\":\"KrystalsDistributor\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Pausable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/Pausable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which allows children to implement an emergency stop\\n * mechanism that can be triggered by an authorized account.\\n *\\n * This module is used through inheritance. It will make available the\\n * modifiers `whenNotPaused` and `whenPaused`, which can be applied to\\n * the functions of your contract. Note that they will not be pausable by\\n * simply including this module, only once the modifiers are put in place.\\n */\\nabstract contract Pausable is Context {\\n    bool private _paused;\\n\\n    /**\\n     * @dev Emitted when the pause is triggered by `account`.\\n     */\\n    event Paused(address account);\\n\\n    /**\\n     * @dev Emitted when the pause is lifted by `account`.\\n     */\\n    event Unpaused(address account);\\n\\n    /**\\n     * @dev The operation failed because the contract is paused.\\n     */\\n    error EnforcedPause();\\n\\n    /**\\n     * @dev The operation failed because the contract is not paused.\\n     */\\n    error ExpectedPause();\\n\\n    /**\\n     * @dev Initializes the contract in unpaused state.\\n     */\\n    constructor() {\\n        _paused = false;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is not paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    modifier whenNotPaused() {\\n        _requireNotPaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    modifier whenPaused() {\\n        _requirePaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns true if the contract is paused, and false otherwise.\\n     */\\n    function paused() public view virtual returns (bool) {\\n        return _paused;\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is paused.\\n     */\\n    function _requireNotPaused() internal view virtual {\\n        if (paused()) {\\n            revert EnforcedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is not paused.\\n     */\\n    function _requirePaused() internal view virtual {\\n        if (!paused()) {\\n            revert ExpectedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Triggers stopped state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    function _pause() internal virtual whenNotPaused {\\n        _paused = true;\\n        emit Paused(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Returns to normal state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    function _unpause() internal virtual whenPaused {\\n        _paused = false;\\n        emit Unpaused(_msgSender());\\n    }\\n}\\n\",\"keccak256\":\"0xb2e5f50762c27fb4b123e3619c3c02bdcba5e515309382e5bfb6f7d6486510bd\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/cryptography/MerkleProof.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/cryptography/MerkleProof.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev These functions deal with verification of Merkle Tree proofs.\\n *\\n * The tree and the proofs can be generated using our\\n * https://github.com/OpenZeppelin/merkle-tree[JavaScript library].\\n * You will find a quickstart guide in the readme.\\n *\\n * WARNING: You should avoid using leaf values that are 64 bytes long prior to\\n * hashing, or use a hash function other than keccak256 for hashing leaves.\\n * This is because the concatenation of a sorted pair of internal nodes in\\n * the Merkle tree could be reinterpreted as a leaf value.\\n * OpenZeppelin's JavaScript library generates Merkle trees that are safe\\n * against this attack out of the box.\\n */\\nlibrary MerkleProof {\\n    /**\\n     *@dev The multiproof provided is not valid.\\n     */\\n    error MerkleProofInvalidMultiproof();\\n\\n    /**\\n     * @dev Returns true if a `leaf` can be proved to be a part of a Merkle tree\\n     * defined by `root`. For this, a `proof` must be provided, containing\\n     * sibling hashes on the branch from the leaf to the root of the tree. Each\\n     * pair of leaves and each pair of pre-images are assumed to be sorted.\\n     */\\n    function verify(bytes32[] memory proof, bytes32 root, bytes32 leaf) internal pure returns (bool) {\\n        return processProof(proof, leaf) == root;\\n    }\\n\\n    /**\\n     * @dev Calldata version of {verify}\\n     */\\n    function verifyCalldata(bytes32[] calldata proof, bytes32 root, bytes32 leaf) internal pure returns (bool) {\\n        return processProofCalldata(proof, leaf) == root;\\n    }\\n\\n    /**\\n     * @dev Returns the rebuilt hash obtained by traversing a Merkle tree up\\n     * from `leaf` using `proof`. A `proof` is valid if and only if the rebuilt\\n     * hash matches the root of the tree. When processing the proof, the pairs\\n     * of leafs & pre-images are assumed to be sorted.\\n     */\\n    function processProof(bytes32[] memory proof, bytes32 leaf) internal pure returns (bytes32) {\\n        bytes32 computedHash = leaf;\\n        for (uint256 i = 0; i < proof.length; i++) {\\n            computedHash = _hashPair(computedHash, proof[i]);\\n        }\\n        return computedHash;\\n    }\\n\\n    /**\\n     * @dev Calldata version of {processProof}\\n     */\\n    function processProofCalldata(bytes32[] calldata proof, bytes32 leaf) internal pure returns (bytes32) {\\n        bytes32 computedHash = leaf;\\n        for (uint256 i = 0; i < proof.length; i++) {\\n            computedHash = _hashPair(computedHash, proof[i]);\\n        }\\n        return computedHash;\\n    }\\n\\n    /**\\n     * @dev Returns true if the `leaves` can be simultaneously proven to be a part of a Merkle tree defined by\\n     * `root`, according to `proof` and `proofFlags` as described in {processMultiProof}.\\n     *\\n     * CAUTION: Not all Merkle trees admit multiproofs. See {processMultiProof} for details.\\n     */\\n    function multiProofVerify(\\n        bytes32[] memory proof,\\n        bool[] memory proofFlags,\\n        bytes32 root,\\n        bytes32[] memory leaves\\n    ) internal pure returns (bool) {\\n        return processMultiProof(proof, proofFlags, leaves) == root;\\n    }\\n\\n    /**\\n     * @dev Calldata version of {multiProofVerify}\\n     *\\n     * CAUTION: Not all Merkle trees admit multiproofs. See {processMultiProof} for details.\\n     */\\n    function multiProofVerifyCalldata(\\n        bytes32[] calldata proof,\\n        bool[] calldata proofFlags,\\n        bytes32 root,\\n        bytes32[] memory leaves\\n    ) internal pure returns (bool) {\\n        return processMultiProofCalldata(proof, proofFlags, leaves) == root;\\n    }\\n\\n    /**\\n     * @dev Returns the root of a tree reconstructed from `leaves` and sibling nodes in `proof`. The reconstruction\\n     * proceeds by incrementally reconstructing all inner nodes by combining a leaf/inner node with either another\\n     * leaf/inner node or a proof sibling node, depending on whether each `proofFlags` item is true or false\\n     * respectively.\\n     *\\n     * CAUTION: Not all Merkle trees admit multiproofs. To use multiproofs, it is sufficient to ensure that: 1) the tree\\n     * is complete (but not necessarily perfect), 2) the leaves to be proven are in the opposite order they are in the\\n     * tree (i.e., as seen from right to left starting at the deepest layer and continuing at the next layer).\\n     */\\n    function processMultiProof(\\n        bytes32[] memory proof,\\n        bool[] memory proofFlags,\\n        bytes32[] memory leaves\\n    ) internal pure returns (bytes32 merkleRoot) {\\n        // This function rebuilds the root hash by traversing the tree up from the leaves. The root is rebuilt by\\n        // consuming and producing values on a queue. The queue starts with the `leaves` array, then goes onto the\\n        // `hashes` array. At the end of the process, the last hash in the `hashes` array should contain the root of\\n        // the Merkle tree.\\n        uint256 leavesLen = leaves.length;\\n        uint256 proofLen = proof.length;\\n        uint256 totalHashes = proofFlags.length;\\n\\n        // Check proof validity.\\n        if (leavesLen + proofLen != totalHashes + 1) {\\n            revert MerkleProofInvalidMultiproof();\\n        }\\n\\n        // The xxxPos values are \\\"pointers\\\" to the next value to consume in each array. All accesses are done using\\n        // `xxx[xxxPos++]`, which return the current value and increment the pointer, thus mimicking a queue's \\\"pop\\\".\\n        bytes32[] memory hashes = new bytes32[](totalHashes);\\n        uint256 leafPos = 0;\\n        uint256 hashPos = 0;\\n        uint256 proofPos = 0;\\n        // At each step, we compute the next hash using two values:\\n        // - a value from the \\\"main queue\\\". If not all leaves have been consumed, we get the next leaf, otherwise we\\n        //   get the next hash.\\n        // - depending on the flag, either another value from the \\\"main queue\\\" (merging branches) or an element from the\\n        //   `proof` array.\\n        for (uint256 i = 0; i < totalHashes; i++) {\\n            bytes32 a = leafPos < leavesLen ? leaves[leafPos++] : hashes[hashPos++];\\n            bytes32 b = proofFlags[i]\\n                ? (leafPos < leavesLen ? leaves[leafPos++] : hashes[hashPos++])\\n                : proof[proofPos++];\\n            hashes[i] = _hashPair(a, b);\\n        }\\n\\n        if (totalHashes > 0) {\\n            if (proofPos != proofLen) {\\n                revert MerkleProofInvalidMultiproof();\\n            }\\n            unchecked {\\n                return hashes[totalHashes - 1];\\n            }\\n        } else if (leavesLen > 0) {\\n            return leaves[0];\\n        } else {\\n            return proof[0];\\n        }\\n    }\\n\\n    /**\\n     * @dev Calldata version of {processMultiProof}.\\n     *\\n     * CAUTION: Not all Merkle trees admit multiproofs. See {processMultiProof} for details.\\n     */\\n    function processMultiProofCalldata(\\n        bytes32[] calldata proof,\\n        bool[] calldata proofFlags,\\n        bytes32[] memory leaves\\n    ) internal pure returns (bytes32 merkleRoot) {\\n        // This function rebuilds the root hash by traversing the tree up from the leaves. The root is rebuilt by\\n        // consuming and producing values on a queue. The queue starts with the `leaves` array, then goes onto the\\n        // `hashes` array. At the end of the process, the last hash in the `hashes` array should contain the root of\\n        // the Merkle tree.\\n        uint256 leavesLen = leaves.length;\\n        uint256 proofLen = proof.length;\\n        uint256 totalHashes = proofFlags.length;\\n\\n        // Check proof validity.\\n        if (leavesLen + proofLen != totalHashes + 1) {\\n            revert MerkleProofInvalidMultiproof();\\n        }\\n\\n        // The xxxPos values are \\\"pointers\\\" to the next value to consume in each array. All accesses are done using\\n        // `xxx[xxxPos++]`, which return the current value and increment the pointer, thus mimicking a queue's \\\"pop\\\".\\n        bytes32[] memory hashes = new bytes32[](totalHashes);\\n        uint256 leafPos = 0;\\n        uint256 hashPos = 0;\\n        uint256 proofPos = 0;\\n        // At each step, we compute the next hash using two values:\\n        // - a value from the \\\"main queue\\\". If not all leaves have been consumed, we get the next leaf, otherwise we\\n        //   get the next hash.\\n        // - depending on the flag, either another value from the \\\"main queue\\\" (merging branches) or an element from the\\n        //   `proof` array.\\n        for (uint256 i = 0; i < totalHashes; i++) {\\n            bytes32 a = leafPos < leavesLen ? leaves[leafPos++] : hashes[hashPos++];\\n            bytes32 b = proofFlags[i]\\n                ? (leafPos < leavesLen ? leaves[leafPos++] : hashes[hashPos++])\\n                : proof[proofPos++];\\n            hashes[i] = _hashPair(a, b);\\n        }\\n\\n        if (totalHashes > 0) {\\n            if (proofPos != proofLen) {\\n                revert MerkleProofInvalidMultiproof();\\n            }\\n            unchecked {\\n                return hashes[totalHashes - 1];\\n            }\\n        } else if (leavesLen > 0) {\\n            return leaves[0];\\n        } else {\\n            return proof[0];\\n        }\\n    }\\n\\n    /**\\n     * @dev Sorts the pair (a, b) and hashes the result.\\n     */\\n    function _hashPair(bytes32 a, bytes32 b) private pure returns (bytes32) {\\n        return a < b ? _efficientHash(a, b) : _efficientHash(b, a);\\n    }\\n\\n    /**\\n     * @dev Implementation of keccak256(abi.encode(a, b)) that doesn't allocate or expand memory.\\n     */\\n    function _efficientHash(bytes32 a, bytes32 b) private pure returns (bytes32 value) {\\n        /// @solidity memory-safe-assembly\\n        assembly {\\n            mstore(0x00, a)\\n            mstore(0x20, b)\\n            value := keccak256(0x00, 0x40)\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x6400c4bee15052e043e5d10315135972529bd1c8012f43da494dc6b4f4661058\",\"license\":\"MIT\"},\"contracts/krystals/KrystalsDistributor.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport { Ownable2Step } from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport { Pausable } from \\\"@openzeppelin/contracts/utils/Pausable.sol\\\";\\nimport { MerkleProof } from \\\"@openzeppelin/contracts/utils/cryptography/MerkleProof.sol\\\";\\n\\ninterface IKairosTimeKrystals {\\n    function mint(address to, uint256 amount, string memory reason) external;\\n}\\n\\n/**\\n * @title KrystalsDistributor\\n * @notice Mints Krystals (KTK) against a cumulative merkle root of every account's lifetime points.\\n *\\n * Each root commits to `(account, cumulative)` for every account, where `cumulative` is the\\n * account's lifetime total since Season 0, never a weekly delta. `claim` mints\\n * `cumulative - claimed[account]` and records the new high-water mark, so:\\n *   - claiming the same proof twice mints nothing (it reverts with `NothingToClaim`);\\n *   - a newer root only ever pays the difference;\\n *   - a missed week costs nothing, since the next root still carries the full total.\\n *\\n * Leaves are bound to this chain and this contract, and double-hashed against second-preimage\\n * attacks (the OpenZeppelin StandardMerkleTree leaf format):\\n *   keccak256(bytes.concat(keccak256(abi.encode(block.chainid, address(this), account, cumulative))))\\n *\\n * Two roles:\\n *   - `rootPoster` (an automated key) can only publish roots.\\n *   - The owner (a human key) pauses and unpauses claims and replaces the root poster. Ownership\\n *     moves in two steps and cannot be renounced, so someone can always pause.\\n * `totalCumulative`, the sum over every leaf, may never decrease or exceed the immutable\\n * `maxTotalCumulative`, and lifetime minting through this contract can never exceed\\n * `totalCumulative`. So whoever holds either key, nothing can ever be minted through this contract\\n * beyond `maxTotalCumulative`.\\n *\\n * The contract deploys paused: the owner unpauses once the first root has been checked.\\n *\\n * This contract must be an approved minter on KTK.\\n */\\ncontract KrystalsDistributor is Ownable2Step, Pausable {\\n    /// @notice Reason string passed to `KTK.mint`, visible in its `TokensMinted` event.\\n    string public constant MINT_REASON = \\\"points\\\";\\n\\n    IKairosTimeKrystals public immutable krystals;\\n    /// @notice Hard ceiling on `totalCumulative`, fixed at deploy (the season's cap less KTK minted elsewhere).\\n    uint256 public immutable maxTotalCumulative;\\n\\n    /// @notice Current merkle root over `(account, cumulative)` leaves.\\n    bytes32 public merkleRoot;\\n    /// @notice Sum of every leaf's `cumulative` in the current root (18 decimals).\\n    uint256 public totalCumulative;\\n    /// @notice Number of roots published; the first root is epoch 1.\\n    uint256 public epoch;\\n    /// @notice Lifetime amount minted through this contract (18 decimals).\\n    uint256 public totalClaimed;\\n    /// @notice Lifetime amount minted to each account; only ever increases.\\n    mapping(address account => uint256 amount) public claimed;\\n    /// @notice The only account that can publish roots.\\n    address public rootPoster;\\n\\n    event RootUpdated(uint256 indexed epoch, bytes32 root, uint256 totalCumulative);\\n    event Claimed(address indexed account, uint256 amount, uint256 cumulative, uint256 indexed epoch);\\n    event RootPosterSet(address indexed previousPoster, address indexed newPoster);\\n\\n    error ZeroAddress();\\n    error ZeroRoot();\\n    error TotalDecreased(uint256 current, uint256 proposed);\\n    error TotalAboveMax(uint256 proposed, uint256 max);\\n    error ZeroMax();\\n    error InvalidProof();\\n    error NothingToClaim();\\n    error ExceedsTotal(uint256 totalClaimedAfter, uint256 totalCumulative);\\n    error NotRootPoster(address caller);\\n    error RenounceDisabled();\\n\\n    constructor(\\n        address krystals_,\\n        address initialOwner,\\n        address initialRootPoster,\\n        uint256 maxTotalCumulative_\\n    ) Ownable(initialOwner) {\\n        if (krystals_ == address(0)) revert ZeroAddress();\\n        if (maxTotalCumulative_ == 0) revert ZeroMax();\\n        krystals = IKairosTimeKrystals(krystals_);\\n        maxTotalCumulative = maxTotalCumulative_;\\n        _setRootPoster(initialRootPoster);\\n        _pause();\\n    }\\n\\n    /**\\n     * @notice Publish a new cumulative root.\\n     * @param newRoot Merkle root over every account's lifetime `(account, cumulative)` leaf.\\n     * @param newTotalCumulative Sum of every leaf's `cumulative`; may not decrease or exceed `maxTotalCumulative`.\\n     */\\n    function setRoot(bytes32 newRoot, uint256 newTotalCumulative) external {\\n        if (msg.sender != rootPoster) revert NotRootPoster(msg.sender);\\n        if (newRoot == bytes32(0)) revert ZeroRoot();\\n        // `claim` keeps totalClaimed <= totalCumulative, so a non-decreasing total stays above it too.\\n        if (newTotalCumulative < totalCumulative) revert TotalDecreased(totalCumulative, newTotalCumulative);\\n        if (newTotalCumulative > maxTotalCumulative) revert TotalAboveMax(newTotalCumulative, maxTotalCumulative);\\n\\n        merkleRoot = newRoot;\\n        totalCumulative = newTotalCumulative;\\n        uint256 newEpoch = ++epoch;\\n        emit RootUpdated(newEpoch, newRoot, newTotalCumulative);\\n    }\\n\\n    /**\\n     * @notice Mint `account`'s unclaimed Krystals. Anyone may call; Krystals always go to `account`.\\n     * @param account The leaf's account, which receives the mint.\\n     * @param cumulative The account's lifetime total in the current root (18 decimals).\\n     * @param proof Merkle proof of `(account, cumulative)` against `merkleRoot`.\\n     * @return amount The amount minted.\\n     */\\n    function claim(\\n        address account,\\n        uint256 cumulative,\\n        bytes32[] calldata proof\\n    ) external whenNotPaused returns (uint256 amount) {\\n        if (!MerkleProof.verifyCalldata(proof, merkleRoot, leaf(account, cumulative))) revert InvalidProof();\\n\\n        uint256 already = claimed[account];\\n        if (cumulative <= already) revert NothingToClaim();\\n        amount = cumulative - already;\\n\\n        uint256 newTotalClaimed = totalClaimed + amount;\\n        if (newTotalClaimed > totalCumulative) revert ExceedsTotal(newTotalClaimed, totalCumulative);\\n\\n        claimed[account] = cumulative;\\n        totalClaimed = newTotalClaimed;\\n        emit Claimed(account, amount, cumulative, epoch);\\n\\n        krystals.mint(account, amount, MINT_REASON);\\n    }\\n\\n    /// @notice Amount `account` could claim now with a valid proof of `cumulative`.\\n    function claimable(address account, uint256 cumulative) external view returns (uint256) {\\n        uint256 already = claimed[account];\\n        return cumulative > already ? cumulative - already : 0;\\n    }\\n\\n    /// @notice The leaf for `(account, cumulative)` under this chain and contract.\\n    function leaf(address account, uint256 cumulative) public view returns (bytes32) {\\n        return keccak256(bytes.concat(keccak256(abi.encode(block.chainid, address(this), account, cumulative))));\\n    }\\n\\n    /// @notice Stop claims. Roots can still be published while paused.\\n    function pause() external onlyOwner {\\n        _pause();\\n    }\\n\\n    function unpause() external onlyOwner {\\n        _unpause();\\n    }\\n\\n    /// @notice Replace the root poster, e.g. to rotate its key.\\n    function setRootPoster(address newPoster) external onlyOwner {\\n        _setRootPoster(newPoster);\\n    }\\n\\n    /// @notice Disabled: without an owner nobody could pause claims or replace the root poster.\\n    function renounceOwnership() public view override onlyOwner {\\n        revert RenounceDisabled();\\n    }\\n\\n    function _setRootPoster(address newPoster) private {\\n        if (newPoster == address(0)) revert ZeroAddress();\\n        emit RootPosterSet(rootPoster, newPoster);\\n        rootPoster = newPoster;\\n    }\\n}\\n\",\"keccak256\":\"0x7c57f167c8f3f2b71c90f25ce83b72ed74a3159764bd50e3fe20a3029538728e\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c0346101ce57601f610cc138819003918201601f19168301916001600160401b038311848410176101d2578084926080946040528339810103126101ce57610047816101e6565b90610054602082016101e6565b906060610063604083016101e6565b9101516001600160a01b039092169182156101bb576001545f80546001600160a01b031981168617825560405192969295916001600160a01b03909116907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a36001600160a01b0316801561019d5781156101ac5760805260a0526001600160a01b031690811561019d576007547f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258936020939091816001600160a01b0382167f8f9ebdc8c7363ec3e10731253936a349b46adb0773743990feeb6f77f68c7eb15f80a36001600160a01b031916176007556001600160a81b031916600160a01b17600155338152a1604051610ac690816101fb82396080518181816107110152610896015260a0518181816101d8015261085e0152f35b63d92e233d60e01b5f5260045ffd5b631661626f60e01b5f5260045ffd5b631e4fbdf760e01b5f525f60045260245ffd5b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b03821682036101ce5756fe60806040526004361015610011575f80fd5b5f5f3560e01c806326bb60c4146108c55780632869c325146108815780632b1bddfe146108475780632eb4a7ab1461082a5780633a7ad71e146108025780633d13f874146105c85780633f4ba83a146105585780635a4100d9146105245780635c975abb146104fe57806360efe334146104b1578063715018a61461048957806379ba5097146104095780638456cb59146103a65780638da5cb5b1461037f578063900cf0cf14610361578063c884ef8314610328578063d54ad2a11461030a578063d83b2bf8146102da578063e30c3978146102b1578063edbe2a2114610199578063f2fde38b1461012c5763f68d5e721461010c575f80fd5b346101295780600319360112610129576020600354604051908152f35b80fd5b503461012957602036600319011261012957610146610946565b61014e610a4c565b600180546001600160a01b0319166001600160a01b0392831690811790915582549091167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008380a380f35b50346101295760403660031901126101295760075460243590600435906001600160a01b0316330361029e57801561028f5760035480831061027857507f0000000000000000000000000000000000000000000000000000000000000000808311610261575080600255816003556004545f19811461024d577fcda10c2a00cc25ad387e884b13932a9a90b103682ab380c00c5e9455b7a333fd91600160409201938460045582519182526020820152a280f35b634e487b7160e01b84526011600452602484fd5b6328969efb60e01b84526004839052602452604483fd5b6370c7508d60e01b84526004526024829052604483fd5b63b263ae7360e01b8352600483fd5b6324cafddd60e01b835233600452602483fd5b50346101295780600319360112610129576001546040516001600160a01b039091168152602090f35b50346101295760403660031901126101295760206103026102f9610946565b602435906109f6565b604051908152f35b50346101295780600319360112610129576020600554604051908152f35b5034610129576020366003190112610129576020906040906001600160a01b03610350610946565b168152600683522054604051908152f35b50346101295780600319360112610129576020600454604051908152f35b5034610129578060031936011261012957546040516001600160a01b039091168152602090f35b50346101295780600319360112610129576103bf610a4c565b6103c7610a72565b6001805460ff60a01b1916600160a01b1790556040513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25890602090a180f35b5034610129578060031936011261012957600154336001600160a01b03821603610476576001600160a01b0319908116600155815433918116821783556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b63118cdaa760e01b825233600452602482fd5b50346101295780600319360112610129576004906104a5610a4c565b638905116560e01b8152fd5b5034610129576040366003190112610129576020906104ce610946565b6001600160a01b03168152600682526040812054602435818111156104f75761030292506109e9565b5050610302565b5034610129578060031936011261012957602060ff60015460a01c166040519015158152f35b5034610129578060031936011261012957610554610540610992565b6040519182916020835260208301906109c5565b0390f35b5034610129578060031936011261012957610571610a4c565b60015460ff8160a01c16156105b95760ff60a01b19166001556040513381527f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa90602090a180f35b638dfc202b60e01b8252600482fd5b346107b65760603660031901126107b6576105e1610946565b60243560443567ffffffffffffffff81116107b657366023820112156107b65780600401359167ffffffffffffffff83116107b6573660248460051b840101116107b65761062d610a72565b6002549361063b82826109f6565b945f955b858710156106805760248760051b86010135908181105f1461066f575f52602052600160405f205b96019561063f565b905f52602052600160405f20610667565b036107f3576001600160a01b03165f81815260066020526040902054909190808211156107e4576106b190826109e9565b906005548281018091116107d0576003548082116107ba5750835f5260066020528160405f2055600555827f9cdcf2f7714cca3508c7f0110b04a90a80a3a8dd0e35de99689db74d28c5383e6040600454938151908682526020820152a37f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691610742610992565b833b156107b65761077f935f92836040518097819582946334ff261960e21b845260048401528860248401526060604484015260648301906109c5565b03925af19182156107ab5760209261079b575b50604051908152f35b5f6107a59161095c565b5f610792565b6040513d5f823e3d90fd5b5f80fd5b9063bf9cad9960e01b5f5260045260245260445ffd5b634e487b7160e01b5f52601160045260245ffd5b6312d37ee560e31b5f5260045ffd5b6309bde33960e01b5f5260045ffd5b346107b6575f3660031901126107b6576007546040516001600160a01b039091168152602090f35b346107b6575f3660031901126107b6576020600254604051908152f35b346107b6575f3660031901126107b65760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b346107b6575f3660031901126107b6576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b346107b65760203660031901126107b6576108de610946565b6108e6610a4c565b6001600160a01b0316801561093757600754816001600160a01b0382167f8f9ebdc8c7363ec3e10731253936a349b46adb0773743990feeb6f77f68c7eb15f80a36001600160a01b03191617600755005b63d92e233d60e01b5f5260045ffd5b600435906001600160a01b03821682036107b657565b90601f8019910116810190811067ffffffffffffffff82111761097e57604052565b634e487b7160e01b5f52604160045260245ffd5b604051906040820182811067ffffffffffffffff82111761097e576040526006825265706f696e747360d01b6020830152565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b919082039182116107d057565b9060405190602082019246845230604084015260018060a01b03166060830152608082015260808152610a2a60a08261095c565b5190206040516020810191825260208152610a4660408261095c565b51902090565b5f546001600160a01b03163303610a5f57565b63118cdaa760e01b5f523360045260245ffd5b60ff60015460a01c16610a8157565b63d93c066560e01b5f5260045ffdfea26469706673582212207b34366757750a909cd43c73921cc2767809b62826bf09fad82930c72e21608e64736f6c63430008220033",
+  "deployedBytecode": "0x60806040526004361015610011575f80fd5b5f5f3560e01c806326bb60c4146108c55780632869c325146108815780632b1bddfe146108475780632eb4a7ab1461082a5780633a7ad71e146108025780633d13f874146105c85780633f4ba83a146105585780635a4100d9146105245780635c975abb146104fe57806360efe334146104b1578063715018a61461048957806379ba5097146104095780638456cb59146103a65780638da5cb5b1461037f578063900cf0cf14610361578063c884ef8314610328578063d54ad2a11461030a578063d83b2bf8146102da578063e30c3978146102b1578063edbe2a2114610199578063f2fde38b1461012c5763f68d5e721461010c575f80fd5b346101295780600319360112610129576020600354604051908152f35b80fd5b503461012957602036600319011261012957610146610946565b61014e610a4c565b600180546001600160a01b0319166001600160a01b0392831690811790915582549091167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227008380a380f35b50346101295760403660031901126101295760075460243590600435906001600160a01b0316330361029e57801561028f5760035480831061027857507f0000000000000000000000000000000000000000000000000000000000000000808311610261575080600255816003556004545f19811461024d577fcda10c2a00cc25ad387e884b13932a9a90b103682ab380c00c5e9455b7a333fd91600160409201938460045582519182526020820152a280f35b634e487b7160e01b84526011600452602484fd5b6328969efb60e01b84526004839052602452604483fd5b6370c7508d60e01b84526004526024829052604483fd5b63b263ae7360e01b8352600483fd5b6324cafddd60e01b835233600452602483fd5b50346101295780600319360112610129576001546040516001600160a01b039091168152602090f35b50346101295760403660031901126101295760206103026102f9610946565b602435906109f6565b604051908152f35b50346101295780600319360112610129576020600554604051908152f35b5034610129576020366003190112610129576020906040906001600160a01b03610350610946565b168152600683522054604051908152f35b50346101295780600319360112610129576020600454604051908152f35b5034610129578060031936011261012957546040516001600160a01b039091168152602090f35b50346101295780600319360112610129576103bf610a4c565b6103c7610a72565b6001805460ff60a01b1916600160a01b1790556040513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25890602090a180f35b5034610129578060031936011261012957600154336001600160a01b03821603610476576001600160a01b0319908116600155815433918116821783556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b63118cdaa760e01b825233600452602482fd5b50346101295780600319360112610129576004906104a5610a4c565b638905116560e01b8152fd5b5034610129576040366003190112610129576020906104ce610946565b6001600160a01b03168152600682526040812054602435818111156104f75761030292506109e9565b5050610302565b5034610129578060031936011261012957602060ff60015460a01c166040519015158152f35b5034610129578060031936011261012957610554610540610992565b6040519182916020835260208301906109c5565b0390f35b5034610129578060031936011261012957610571610a4c565b60015460ff8160a01c16156105b95760ff60a01b19166001556040513381527f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa90602090a180f35b638dfc202b60e01b8252600482fd5b346107b65760603660031901126107b6576105e1610946565b60243560443567ffffffffffffffff81116107b657366023820112156107b65780600401359167ffffffffffffffff83116107b6573660248460051b840101116107b65761062d610a72565b6002549361063b82826109f6565b945f955b858710156106805760248760051b86010135908181105f1461066f575f52602052600160405f205b96019561063f565b905f52602052600160405f20610667565b036107f3576001600160a01b03165f81815260066020526040902054909190808211156107e4576106b190826109e9565b906005548281018091116107d0576003548082116107ba5750835f5260066020528160405f2055600555827f9cdcf2f7714cca3508c7f0110b04a90a80a3a8dd0e35de99689db74d28c5383e6040600454938151908682526020820152a37f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691610742610992565b833b156107b65761077f935f92836040518097819582946334ff261960e21b845260048401528860248401526060604484015260648301906109c5565b03925af19182156107ab5760209261079b575b50604051908152f35b5f6107a59161095c565b5f610792565b6040513d5f823e3d90fd5b5f80fd5b9063bf9cad9960e01b5f5260045260245260445ffd5b634e487b7160e01b5f52601160045260245ffd5b6312d37ee560e31b5f5260045ffd5b6309bde33960e01b5f5260045ffd5b346107b6575f3660031901126107b6576007546040516001600160a01b039091168152602090f35b346107b6575f3660031901126107b6576020600254604051908152f35b346107b6575f3660031901126107b65760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b346107b6575f3660031901126107b6576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b346107b65760203660031901126107b6576108de610946565b6108e6610a4c565b6001600160a01b0316801561093757600754816001600160a01b0382167f8f9ebdc8c7363ec3e10731253936a349b46adb0773743990feeb6f77f68c7eb15f80a36001600160a01b03191617600755005b63d92e233d60e01b5f5260045ffd5b600435906001600160a01b03821682036107b657565b90601f8019910116810190811067ffffffffffffffff82111761097e57604052565b634e487b7160e01b5f52604160045260245ffd5b604051906040820182811067ffffffffffffffff82111761097e576040526006825265706f696e747360d01b6020830152565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b919082039182116107d057565b9060405190602082019246845230604084015260018060a01b03166060830152608082015260808152610a2a60a08261095c565b5190206040516020810191825260208152610a4660408261095c565b51902090565b5f546001600160a01b03163303610a5f57565b63118cdaa760e01b5f523360045260245ffd5b60ff60015460a01c16610a8157565b63d93c066560e01b5f5260045ffdfea26469706673582212207b34366757750a909cd43c73921cc2767809b62826bf09fad82930c72e21608e64736f6c63430008220033",
+  "devdoc": {
+    "errors": {
+      "EnforcedPause()": [
+        {
+          "details": "The operation failed because the contract is paused."
+        }
+      ],
+      "ExpectedPause()": [
+        {
+          "details": "The operation failed because the contract is not paused."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "events": {
+      "Paused(address)": {
+        "details": "Emitted when the pause is triggered by `account`."
+      },
+      "Unpaused(address)": {
+        "details": "Emitted when the pause is lifted by `account`."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "claim(address,uint256,bytes32[])": {
+        "params": {
+          "account": "The leaf's account, which receives the mint.",
+          "cumulative": "The account's lifetime total in the current root (18 decimals).",
+          "proof": "Merkle proof of `(account, cumulative)` against `merkleRoot`."
+        },
+        "returns": {
+          "amount": "The amount minted."
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "paused()": {
+        "details": "Returns true if the contract is paused, and false otherwise."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "setRoot(bytes32,uint256)": {
+        "params": {
+          "newRoot": "Merkle root over every account's lifetime `(account, cumulative)` leaf.",
+          "newTotalCumulative": "Sum of every leaf's `cumulative`; may not decrease or exceed `maxTotalCumulative`."
+        }
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "title": "KrystalsDistributor",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "MINT_REASON()": {
+        "notice": "Reason string passed to `KTK.mint`, visible in its `TokensMinted` event."
+      },
+      "claim(address,uint256,bytes32[])": {
+        "notice": "Mint `account`'s unclaimed Krystals. Anyone may call; Krystals always go to `account`."
+      },
+      "claimable(address,uint256)": {
+        "notice": "Amount `account` could claim now with a valid proof of `cumulative`."
+      },
+      "claimed(address)": {
+        "notice": "Lifetime amount minted to each account; only ever increases."
+      },
+      "epoch()": {
+        "notice": "Number of roots published; the first root is epoch 1."
+      },
+      "leaf(address,uint256)": {
+        "notice": "The leaf for `(account, cumulative)` under this chain and contract."
+      },
+      "maxTotalCumulative()": {
+        "notice": "Hard ceiling on `totalCumulative`, fixed at deploy (the season's cap less KTK minted elsewhere)."
+      },
+      "merkleRoot()": {
+        "notice": "Current merkle root over `(account, cumulative)` leaves."
+      },
+      "pause()": {
+        "notice": "Stop claims. Roots can still be published while paused."
+      },
+      "renounceOwnership()": {
+        "notice": "Disabled: without an owner nobody could pause claims or replace the root poster."
+      },
+      "rootPoster()": {
+        "notice": "The only account that can publish roots."
+      },
+      "setRoot(bytes32,uint256)": {
+        "notice": "Publish a new cumulative root."
+      },
+      "setRootPoster(address)": {
+        "notice": "Replace the root poster, e.g. to rotate its key."
+      },
+      "totalClaimed()": {
+        "notice": "Lifetime amount minted through this contract (18 decimals)."
+      },
+      "totalCumulative()": {
+        "notice": "Sum of every leaf's `cumulative` in the current root (18 decimals)."
+      }
+    },
+    "notice": "Mints Krystals (KTK) against a cumulative merkle root of every account's lifetime points. Each root commits to `(account, cumulative)` for every account, where `cumulative` is the account's lifetime total since Season 0, never a weekly delta. `claim` mints `cumulative - claimed[account]` and records the new high-water mark, so:   - claiming the same proof twice mints nothing (it reverts with `NothingToClaim`);   - a newer root only ever pays the difference;   - a missed week costs nothing, since the next root still carries the full total. Leaves are bound to this chain and this contract, and double-hashed against second-preimage attacks (the OpenZeppelin StandardMerkleTree leaf format):   keccak256(bytes.concat(keccak256(abi.encode(block.chainid, address(this), account, cumulative)))) Two roles:   - `rootPoster` (an automated key) can only publish roots.   - The owner (a human key) pauses and unpauses claims and replaces the root poster. Ownership     moves in two steps and cannot be renounced, so someone can always pause. `totalCumulative`, the sum over every leaf, may never decrease or exceed the immutable `maxTotalCumulative`, and lifetime minting through this contract can never exceed `totalCumulative`. So whoever holds either key, nothing can ever be minted through this contract beyond `maxTotalCumulative`. The contract deploys paused: the owner unpauses once the first root has been checked. This contract must be an approved minter on KTK.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 156,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 954,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "_paused",
+        "offset": 20,
+        "slot": "1",
+        "type": "t_bool"
+      },
+      {
+        "astId": 12323,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "merkleRoot",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_bytes32"
+      },
+      {
+        "astId": 12326,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "totalCumulative",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 12329,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "epoch",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 12332,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "totalClaimed",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 12337,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "claimed",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "astId": 12340,
+        "contract": "contracts/krystals/KrystalsDistributor.sol:KrystalsDistributor",
+        "label": "rootPoster",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_address"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "address": "0xCa099c1066383A766EE0f38Ed12de445CbF66725",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_dataProvider",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_asset",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "asset",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dataProvider",
+      "outputs": [
+        {
+          "internalType": "contract IAaveProtocolDataProvider",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getMinimumWad",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "minWad",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "ok",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x8d830fd4ac2882f9222addced4b3aa6c977c369c5d83166731a40793f326b61b",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xCa099c1066383A766EE0f38Ed12de445CbF66725",
+    "transactionIndex": 142,
+    "gasUsed": "208916",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x2d96babbbfb5f439924c86aaf8f896ffbc870144b948e04823101986d06394f4",
+    "transactionHash": "0x8d830fd4ac2882f9222addced4b3aa6c977c369c5d83166731a40793f326b61b",
+    "logs": [],
+    "blockNumber": 45912210,
+    "cumulativeGasUsed": "20830126",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x0F43731EB8d45A581f4a36DD74F5f358bc90C73A",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "7b1d03f418170b50099bdc87b6a64656",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_dataProvider\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_asset\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"asset\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dataProvider\",\"outputs\":[{\"internalType\":\"contract IAaveProtocolDataProvider\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getMinimumWad\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"minWad\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ok\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Failure modes are returned as `(0, false)` \\u2014 never revert \\u2014 so a misbehaving Aave      data provider does not DoS oracle reads:        - Strategy address resolves to `address(0)` \\u2192 `(0, false)`        - `getInterestRateStrategyAddress` reverts \\u2192 `(0, false)`        - `getBaseVariableBorrowRate` reverts \\u2192 `(0, false)`\",\"kind\":\"dev\",\"methods\":{\"getMinimumWad()\":{\"returns\":{\"minWad\":\"The lower-bound APR. The oracle clamps its realized TWAR up to                this value when the TWAR is below it.\",\"ok\":\"    `true` if the read succeeded; `false` propagates oracle invalidity.\"}}},\"title\":\"AaveBaseBorrowRateMinimum\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"getMinimumWad()\":{\"notice\":\"Read the current minimum APR in WAD (1e18-scaled).\"}},\"notice\":\"`IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow         rate (the IRM intercept \\u2014 the rate the asset would pay at zero utilization, often         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM         strategy propagate automatically.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/BaseRateAverageIndex/AaveBaseBorrowRateMinimum.sol\":\"AaveBaseBorrowRateMinimum\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/oracles/BaseRateAverageIndex/AaveBaseBorrowRateMinimum.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { IBaseRateMinimum } from \\\"./IBaseRateMinimum.sol\\\";\\n\\n/// @notice Minimal Aave V3 interfaces for reading the per-asset base variable borrow rate.\\ninterface IAaveProtocolDataProvider {\\n    function getInterestRateStrategyAddress(address asset) external view returns (address);\\n}\\ninterface IAaveRateStrategy {\\n    function getBaseVariableBorrowRate(address asset) external view returns (uint256); // RAY (1e27)\\n}\\n\\n/**\\n * @title AaveBaseBorrowRateMinimum\\n * @notice `IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow\\n *         rate (the IRM intercept \\u2014 the rate the asset would pay at zero utilization, often\\n *         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through\\n *         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM\\n *         strategy propagate automatically.\\n *\\n * @dev Failure modes are returned as `(0, false)` \\u2014 never revert \\u2014 so a misbehaving Aave\\n *      data provider does not DoS oracle reads:\\n *        - Strategy address resolves to `address(0)` \\u2192 `(0, false)`\\n *        - `getInterestRateStrategyAddress` reverts \\u2192 `(0, false)`\\n *        - `getBaseVariableBorrowRate` reverts \\u2192 `(0, false)`\\n */\\ncontract AaveBaseBorrowRateMinimum is IBaseRateMinimum {\\n    IAaveProtocolDataProvider public immutable dataProvider;\\n    address public immutable asset;\\n\\n    error ZeroAddress();\\n\\n    constructor(address _dataProvider, address _asset) {\\n        if (_dataProvider == address(0)) revert ZeroAddress();\\n        if (_asset == address(0)) revert ZeroAddress();\\n        dataProvider = IAaveProtocolDataProvider(_dataProvider);\\n        asset = _asset;\\n    }\\n\\n    /// @inheritdoc IBaseRateMinimum\\n    function getMinimumWad() external view returns (uint256 minWad, bool ok) {\\n        try dataProvider.getInterestRateStrategyAddress(asset) returns (address strategy) {\\n            if (strategy == address(0)) return (0, false);\\n            try IAaveRateStrategy(strategy).getBaseVariableBorrowRate(asset) returns (uint256 baseRay) {\\n                return (baseRay / 1e9, true); // RAY \\u2192 WAD\\n            } catch {\\n                return (0, false);\\n            }\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x43047e17ea6342a318f7a117ef82272f6332b2cf46116a9cb01d9003527f178a\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/BaseRateAverageIndex/IBaseRateMinimum.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\n/**\\n * @title IBaseRateMinimum\\n * @notice Pluggable minimum-rate source for `IndexBaseRateV1`. Returns a WAD-scaled APR\\n *         that the realized TWAR is clamped UP to. Implementations are protocol-specific\\n *         (e.g. `AaveBaseBorrowRateMinimum` reads Aave's IRM base borrow rate); the\\n *         generic oracle has no protocol knowledge.\\n *\\n * @dev Implementations MUST return `(0, false)` rather than reverting on failure \\u2014 the\\n *      oracle propagates `isValid=false` upward when the read fails. Returning\\n *      `(0, true)` is a valid \\\"no minimum constrains the rate today\\\" answer; reverting\\n *      is not.\\n */\\ninterface IBaseRateMinimum {\\n    /// @notice Read the current minimum APR in WAD (1e18-scaled).\\n    /// @return minWad The lower-bound APR. The oracle clamps its realized TWAR up to\\n    ///                this value when the TWAR is below it.\\n    /// @return ok     `true` if the read succeeded; `false` propagates oracle invalidity.\\n    function getMinimumWad() external view returns (uint256 minWad, bool ok);\\n}\\n\",\"keccak256\":\"0x5e7088324ba04775b854809888a84b879a0b71c59069b1e8614f5bea03d28b46\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c0346100b557601f6103a938819003918201601f19168301916001600160401b038311848410176100ba5780849260409485528339810103126100b557610052602061004b836100d0565b92016100d0565b906001600160a01b031680156100a4576001600160a01b038216156100a45760805260a0526040516102c490816100e582396080518181816056015261017a015260a05181818160c601526101440152f35b63d92e233d60e01b60005260046000fd5b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b03821682036100b55756fe608080604052600436101561001357600080fd5b60003560e01c90816338d52e0f146100b357508063459089171461008a5763b334ed861461004057600080fd5b34610085576000366003190112610085576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b600080fd5b346100855760003660031901126100855760406100a561012d565b825191825215156020820152f35b34610085576000366003190112610085577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761011757604052565b634e487b7160e01b600052604160045260246000fd5b6040516333a21b1560e11b81526001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116600483018190529190602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa8091600091610245575b50906101b6575050600090600090565b6001600160a01b031690811561023b5760209060246040518094819363cca22ea160e01b835260048301525afa60009181610207575b506101fa5750600090600090565b633b9aca00900490600190565b9091506020813d602011610233575b81610223602093836100f5565b81010312610085575190386101ec565b3d9150610216565b5050600090600090565b6020813d602011610286575b8161025e602093836100f5565b810103126102825751906001600160a01b038216820361027f5750386101a6565b80fd5b5080fd5b3d915061025156fea2646970667358221220c27d98f6d5912789b40335f5ce67ad5162d3835c51d92cc46eadd07095cefef864736f6c63430008220033",
+  "deployedBytecode": "0x608080604052600436101561001357600080fd5b60003560e01c90816338d52e0f146100b357508063459089171461008a5763b334ed861461004057600080fd5b34610085576000366003190112610085576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b600080fd5b346100855760003660031901126100855760406100a561012d565b825191825215156020820152f35b34610085576000366003190112610085577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761011757604052565b634e487b7160e01b600052604160045260246000fd5b6040516333a21b1560e11b81526001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116600483018190529190602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa8091600091610245575b50906101b6575050600090600090565b6001600160a01b031690811561023b5760209060246040518094819363cca22ea160e01b835260048301525afa60009181610207575b506101fa5750600090600090565b633b9aca00900490600190565b9091506020813d602011610233575b81610223602093836100f5565b81010312610085575190386101ec565b3d9150610216565b5050600090600090565b6020813d602011610286575b8161025e602093836100f5565b810103126102825751906001600160a01b038216820361027f5750386101a6565b80fd5b5080fd5b3d915061025156fea2646970667358221220c27d98f6d5912789b40335f5ce67ad5162d3835c51d92cc46eadd07095cefef864736f6c63430008220033",
+  "devdoc": {
+    "details": "Failure modes are returned as `(0, false)` — never revert — so a misbehaving Aave      data provider does not DoS oracle reads:        - Strategy address resolves to `address(0)` → `(0, false)`        - `getInterestRateStrategyAddress` reverts → `(0, false)`        - `getBaseVariableBorrowRate` reverts → `(0, false)`",
+    "kind": "dev",
+    "methods": {
+      "getMinimumWad()": {
+        "returns": {
+          "minWad": "The lower-bound APR. The oracle clamps its realized TWAR up to                this value when the TWAR is below it.",
+          "ok": "    `true` if the read succeeded; `false` propagates oracle invalidity."
+        }
+      }
+    },
+    "title": "AaveBaseBorrowRateMinimum",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "getMinimumWad()": {
+        "notice": "Read the current minimum APR in WAD (1e18-scaled)."
+      }
+    },
+    "notice": "`IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow         rate (the IRM intercept — the rate the asset would pay at zero utilization, often         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM         strategy propagate automatically.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

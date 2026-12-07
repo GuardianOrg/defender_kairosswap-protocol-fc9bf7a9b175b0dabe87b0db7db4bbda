@@ -1,0 +1,231 @@
+name: Foundry Tests
+
+# Split out of lint.yaml so it can path-filter independently of the required
+# `ci` check (a trigger-level `paths:` gates the whole workflow, and `ci` must
+# always run). Runs only when Solidity / Foundry config changes. To run it on
+# every PR again, replace the anchored list's entries with a single `- "**"`
+# (do NOT comment the blocks out — the `push` trigger aliases the same anchor
+# and an undefined alias is a YAML error that disables the workflow silently).
+#
+# The filter must list everything that can change what this job MEASURES, not
+# just the .sol files: the two sympy verifier scripts are executed here, the
+# submodule pin and the hardhat dependency set feed the via-IR compile
+# (@openzeppelin / solady are remapped out of node_modules, so a bump there
+# changes bytecode with no .sol edit), and halmos.toml carries the solver
+# ceilings. A path that can turn this suite red but is missing below means the
+# breaking PR merges green and dev goes red instead.
+on:
+  pull_request:
+    branches: [main, dev]
+    paths: &foundry-paths
+      - "packages/hardhat/contracts/**"
+      - "packages/hardhat/test-foundry/**"
+      - "packages/hardhat/scripts/verify_entry_time_monotonicity.py"
+      - "packages/hardhat/scripts/verify_rate_axis_coupling.py"
+      - "packages/hardhat/foundry.toml"
+      - "packages/hardhat/foundry.lock"
+      - "packages/hardhat/halmos.toml"
+      - "packages/hardhat/package.json"
+      - "pnpm-lock.yaml"
+      # The forge-std pin. Git records a submodule bump as a change to the
+      # GITLINK PATH ITSELF — not .gitmodules (which only carries path + URL,
+      # so it moves when a submodule is added, never when one is bumped) and
+      # not necessarily foundry.lock (which only moves when the bump goes
+      # through `forge update`). Verified against 0ddd62e, a real pin bump
+      # whose only path in this list would have been the gitlink. Both
+      # spellings are kept: the literal path is what a bump touches today, the
+      # glob covers anything else vendored under lib/ later.
+      - "packages/hardhat/lib/forge-std"
+      - "packages/hardhat/lib/**"
+      - ".gitmodules"
+      - ".github/workflows/foundry-tests.yaml"
+  push:
+    branches: [main, dev]
+    paths: *foundry-paths
+
+permissions:
+  contents: read
+
+jobs:
+  foundry-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # Pull the forge-std submodule at its pinned revision instead of
+          # cloning HEAD at build time. Keeps the symbolic-test environment
+          # deterministic (see fix for the 2.5h halmos hang).
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          # Pinned to an exact release, not `stable`: nightly drifts daily (it
+          # was the bytecode/tooling source of the halmos solver hang) and
+          # `stable` drifts every release. A `stable` that moved 1.5 -> 1.8
+          # silently flipped the dynamic_test_linking and isolate defaults under
+          # CI; foundry.toml now pins those, but keep the toolchain itself
+          # deterministic too. Bump deliberately, not by rerunning an old job.
+          version: v1.8.3
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify forge-std submodule
+        working-directory: packages/hardhat
+        run: |
+          echo "forge-std at pinned revision:"
+          git -C lib/forge-std rev-parse HEAD
+          ls -la lib/forge-std/src/ | head -5
+
+      - name: Add swap for the via-IR compile
+        # The ~390-file via-IR compile peaks above the runner's 16 GB with forge's
+        # 4-way parallel solc; the runner OOMs and dies mid-compile with exit 143 /
+        # "runner has received a shutdown signal" (first hit when the SwapStore and
+        # vest-bucket test suites landed together on dev). Swap absorbs the peak and
+        # is untouched when the compile fits, so passing runs are not slowed.
+        run: |
+          sudo fallocate -l 8G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+
+      - name: Run Foundry tests
+        working-directory: packages/hardhat
+        # Dbg* are LOCAL-ONLY measurement probes (they pass under plain `forge test` — run them
+        # locally): console-driven gas/behaviour characterization whose findings are recorded in
+        # docs/ and re-staged with assertions in the CI-enforced suite (e.g. DbgStaleBox* ->
+        # BucketCertifiedTighten; occupancy gas gates -> MaxOccupancyGasBudget/SpotOccupancyGasBudget,
+        # which are non-Dbg ON PURPOSE). Probes whose asserts ARE the regression coverage carry
+        # non-Dbg names so this filter keeps them: M15Reachability,
+        # BucketConvexityDirect. Excluded here to keep CI runtime on the enforcing suite.
+        run: forge test -vvv --no-match-contract "Dbg"
+
+      - name: Run Foundry tests with gas report
+        working-directory: packages/hardhat
+        # Same Dbg exclusion as above; additionally their synthetic setup gas would exceed block_gas_limit
+        # under --gas-report (which enforces it, unlike plain `forge test`) and pollute the report.
+        run: forge test --gas-report --no-match-contract "Dbg"
+
+      - name: Run occupancy gas gates ISOLATED (EIP-7825 funds-safety enforcement)
+        working-directory: packages/hardhat
+        # --isolate makes each top-level call its own transaction (intrinsic gas + COLD storage), which
+        # is how these paths actually execute on-chain. The steps above do NOT do this: --gas-report
+        # only changes reporting, so both of them pre-warm the book during the fill and measure the
+        # LP ops ~25% LOW. That understatement is not cosmetic here — these two suites assert against
+        # EIP-7825's 16,777,216 per-tx cap, and the binding book sits ~3.5M under it isolated. Enforced
+        # warm, a ~3-4M regression would pass CI and still leave an LP unable to withdraw on-chain.
+        # Kept as its own step (rather than adding --isolate above) so the rest of the suite keeps its
+        # cheaper warm run; these suites are the only ones whose numbers are cap-bearing.
+        # AuditOccupancyGasCapWithdrawDoS_Resolved is the reported finding's own reproduction (its
+        # published configuration, its capped-call mechanism) and is cap-bearing for the same reason,
+        # so it belongs in the isolated step rather than the warm ones. MarketAdapterOccupancyGasBudget
+        # gates the vault-adapter path on the same books, one adapter per vault: the allocator's
+        # deallocate at the cap on each of its ceiling books, forced exits at the ceiling refusing
+        # with E421 rather than out-of-gas, a completing forceDeallocate fitting the cap at 45
+        # sub-buckets and allocate at 54, neither at the ceiling.
+        run: forge test --isolate -vvv --match-contract "MaxOccupancyGasBudget|SpotOccupancyGasBudget|AuditOccupancyGasCapWithdrawDoS|MarketAdapterOccupancyGasBudget"
+
+      - name: Setup Python (for halmos)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install halmos (pinned for reproducibility)
+        run: pip install halmos==0.3.3
+
+      - name: Install bitwuzla (BucketBoundsBitwuzlaHalmos SMT backend)
+        # The composeBounds containment queries are wide-but-linear 256-bit
+        # bitvector problems: z3 (halmos's built-in default) cannot decide them
+        # within any practical ceiling, while bitwuzla closes each in seconds.
+        # The converse holds for mulDiv-carrying queries (the liqExt lemma) —
+        # so the checks are split by solver below rather than switched
+        # wholesale; the split lives in the harness contract names.
+        # Via Homebrew (preinstalled on ubuntu-latest, prebuilt linux bottle):
+        # the runner's apt archive does not carry bitwuzla (E: Unable to locate
+        # package), and the PyPI `bitwuzla` package is Python bindings only —
+        # no CLI executable for halmos's --solver-command to spawn.
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install bitwuzla
+          echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+          # PINNED by assertion (brew cannot install old versions): a solver
+          # bump can silently move the BitwuzlaHalmos queries from seconds to
+          # hours — the failure mode that motivated the solver split. Bumping
+          # requires re-validating those wall-times, then updating this value.
+          bitwuzla --version
+          [ "$(bitwuzla --version)" = "0.9.1" ]
+
+      # The two solver legs run as SEPARATE steps (see the bitwuzla step above for why they are
+      # split by solver at all). They were one step under a single 45-minute ceiling, which made
+      # an intermittent timeout undiagnosable: the ceiling covered both legs, so a failure did not
+      # say which leg exhausted it or how long the other took. As separate steps each carries its
+      # own ceiling and Actions records a per-leg duration on EVERY run, including green ones —
+      # which is the series needed to size these ceilings from data instead of from guesswork.
+      #
+      # Reference wall/CPU times, measured locally on 10 cores (halmos 0.3.3, the pinned bitwuzla):
+      #   z3 leg:       49 properties, ~90k paths,   ~1,070s wall  (993s of it is the single
+      #                 check_composeMassCapBounds_wellFormed property, 89,615 paths)
+      #   bitwuzla leg:  3 properties, ~3,700 paths,  ~435s wall   (mass-cap arms 211s + 46s)
+      # halmos defaults --solver-threads to the CPU count, so a 4-vCPU runner already runs 4-wide;
+      # the gap to CI wall-time is per-core speed and the assertion ceiling below, NOT thread
+      # oversubscription (do not "fix" this by pinning --solver-threads — it only removes threads).
+      - name: Run halmos symbolic property tests (z3 leg)
+        working-directory: packages/hardhat
+        # Solver config (per-assertion 120s query ceiling, loop bound) lives in
+        # packages/hardhat/halmos.toml, auto-discovered from this working
+        # directory — so local `pnpm halmos` and CI run identically.
+        # Call halmos directly (mirrors the `halmos` package.json script) to
+        # avoid pnpm passing the `--` separator through as a literal arg.
+        # 60, not the previous 20: check_composeMassCapBounds_wellFormed alone is ~17 min wall on
+        # 10 fast local cores (89,615 cheap paths — it parallelizes, so CI wall scales with the
+        # 4-vCPU runner's core count and speed). 60 keeps ~1.5x headroom over the expected ~40
+        # min; size from recorded per-leg durations once a few runs have landed.
+        timeout-minutes: 60
+        run: halmos --match-contract '(SwapFormulas|RateIndexLib|BucketBounds)Halmos'
+
+      - name: Run halmos symbolic property tests (bitwuzla leg)
+        working-directory: packages/hardhat
+        # The dominant leg, and the one to suspect first on an intermittent timeout. Each mass-cap
+        # arm fans out to ~1,500 solver queries, and --solver-timeout-assertion is a WALL-CLOCK
+        # ceiling per query, raised here to 600s: at 300s the lower arm's hardest queries tipped
+        # over intermittently on slow runners (a leg otherwise landing ~50 min reported [TIMEOUT]).
+        # That ceiling is why slow runs degrade non-linearly rather than just proportionally: on
+        # slower cores a query that never approached the limit locally can hit it, and each one
+        # that does burns the full 600s of a solver thread. Lowering the ceiling is NOT the fix —
+        # it converts those into reported timeouts (red CI), not faster runs.
+        # Keep in sync with the `halmos` script in packages/hardhat/package.json and
+        # test-foundry/halmos/README.md.
+        #
+        # 90, not the previous 60: the leg alone has been observed at ~50 min wall on a slow
+        # runner, and the doubled per-query ceiling can add wall time when queries do hit it.
+        # Once a few runs have recorded a per-leg duration here, size this from that series.
+        timeout-minutes: 90
+        run: halmos --match-contract BitwuzlaHalmos --solver-command bitwuzla --solver-timeout-assertion 600000
+
+      - name: Verify sympy derivations (entry-time monotonicity + rate-axis coupling)
+        # Machine-checks the real-arithmetic layers of the SwapFormulas lemmas:
+        # _entryTimeCorners (47 checks) and the _foldOvershoot rate-axis
+        # coupling (leg linearity, cap kink structure, compound concavity,
+        # chord-pad bound, bail-regime justification). Exits non-zero on any
+        # failure. This gates edits to the scripts themselves staying green —
+        # transcription drift against the Solidity legs is caught by the
+        # BucketCornerPremise / BucketCapCouplingPremise fuzzes in the forge
+        # run above, not here.
+        run: |
+          pip install sympy
+          python packages/hardhat/scripts/verify_entry_time_monotonicity.py
+          python packages/hardhat/scripts/verify_rate_axis_coupling.py

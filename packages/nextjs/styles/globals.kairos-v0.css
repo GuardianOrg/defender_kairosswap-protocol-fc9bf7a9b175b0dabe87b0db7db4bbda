@@ -1,0 +1,530 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@plugin "daisyui" {
+  themes:
+    light,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+
+  /* Primary palette */
+  --color-primary: #00b4d8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f8f9fa;
+  --color-secondary-content: #212638;
+  --color-accent: #00b4d8;
+  --color-accent-content: #ffffff;
+  --color-neutral: #212638;
+  --color-neutral-content: #ffffff;
+
+  /* Base (background shades) */
+  --color-base-100: #ffffff;
+  --color-base-200: #fafafa;
+  --color-base-300: #f5f5f5;
+  --color-base-content: #212638;
+  --color-base-content-rgb: 33, 38, 56;
+
+  /* Status colors */
+  --color-info: #00b4d8;
+  --color-success: #34eeb6;
+  --color-warning: #ffcf72;
+  --color-error: #ff8863;
+
+  /* Border radius tokens (0 = sharp edges) */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-default: 0;
+  --radius-field: 9999rem;
+  --radius-box: 1rem;
+
+  /* Chart/visualization colors */
+  --color-chart-1: #00b4d8;
+  --color-chart-2: #34eeb6;
+  --color-chart-3: #838bed;
+
+  /* Semantic aliases for P/L displays */
+  --color-positive: #34eeb6;
+  --color-negative: #ff8863;
+
+  /* Skeleton colors */
+  --color-skeleton-base: #f0f0f0;
+  --color-skeleton-highlight: #e0e0e0;
+
+  /* Tooltip/misc */
+  --tt-tailw: 6px;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  /* Primary palette */
+  --color-primary: #5decf0;
+  --color-primary-content: #000000;
+  --color-secondary: #374151;
+  --color-secondary-content: #f8f9fa;
+  --color-accent: #5decf0;
+  --color-accent-content: #000000;
+  --color-neutral: #f8f9fa;
+  --color-neutral-content: #000000;
+
+  /* Base (background shades) */
+  --color-base-100: #000000;
+  --color-base-200: #0a0a0a;
+  --color-base-300: #141414;
+  --color-base-content: #f8f9fa;
+  --color-base-content-rgb: 248, 249, 250;
+
+  /* Status colors */
+  --color-info: #5decf0;
+  --color-success: #34eeb6;
+  --color-warning: #ffcf72;
+  --color-error: #ff8863;
+
+  /* Border radius tokens (0 = sharp edges) */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-default: 0;
+  --radius-field: 9999rem;
+  --radius-box: 1rem;
+
+  /* Chart/visualization colors */
+  --color-chart-1: #5decf0;
+  --color-chart-2: #34eeb6;
+  --color-chart-3: #838bed;
+
+  /* Semantic aliases for P/L displays */
+  --color-positive: #34eeb6;
+  --color-negative: #ff8863;
+
+  /* Skeleton colors */
+  --color-skeleton-base: #2a2a2a;
+  --color-skeleton-highlight: #3a3a3a;
+
+  /* Tooltip/misc */
+  --tt-tailw: 6px;
+  --tt-bg: var(--color-primary);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+}
+
+@layer utilities {
+  .font-audiowide {
+    font-family: "Audiowide", "Courier New", monospace;
+  }
+
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+
+  .glitch-title {
+    color: white;
+    font-weight: 800;
+    position: relative;
+    font-size: 60px;
+    padding: 30px;
+    text-align: center;
+    text-shadow: 3px 3px 1px var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .glitch-title {
+      font-size: 40px;
+      padding: 20px;
+    }
+  }
+
+  /* Alliance glow effect for hero */
+  .alliance-glow {
+    filter: drop-shadow(0 0 10px var(--color-primary)) drop-shadow(0 0 20px var(--color-primary));
+  }
+
+  /* Long/Short button active states */
+  .btn-long-active {
+    background-color: var(--color-success) !important;
+    color: white !important;
+    opacity: 1 !important;
+  }
+
+  .btn-short-active {
+    background-color: var(--color-error) !important;
+    color: white !important;
+    opacity: 1 !important;
+  }
+
+  /* Force dark override for leaderboard top-3 rows */
+  [data-theme="dark"] .leaderboard-top3 {
+    background: var(--color-base-300) !important;
+    color: var(--color-base-content) !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 td:not(.pl-column),
+  [data-theme="dark"] .leaderboard-top3 th {
+    background: var(--color-base-300) !important;
+    color: var(--color-base-content) !important;
+  }
+
+  /* Allow P/L colors to show through in top 3 rows */
+  [data-theme="dark"] .leaderboard-top3 td.text-success,
+  [data-theme="dark"] .leaderboard-top3 td[class*="text-success"] {
+    color: var(--color-success) !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 td.text-error,
+  [data-theme="dark"] .leaderboard-top3 td[class*="text-error"] {
+    color: var(--color-error) !important;
+  }
+
+  [data-theme="dark"] .leaderboard-top3 tr td:nth-child(6),
+  [data-theme="dark"] .leaderboard-top3 tr td:nth-child(7) {
+    color: inherit !important;
+  }
+}
+
+/* uvcanvas styles for proper shader display */
+@layer components {
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .shader-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* ============================================
+   BRUTALIST DESIGN: Square corners everywhere
+   ============================================ */
+.btn,
+.input,
+.select,
+.textarea,
+.input-group .input,
+.input-group .select,
+.input-group .textarea,
+.form-control .input,
+.form-control .select,
+.form-control .textarea,
+.input.input-bordered,
+.select.select-bordered,
+.textarea.textarea-bordered,
+.range,
+.tab,
+.tabs.tabs-boxed .tab,
+.card,
+.modal-box,
+.dropdown-content,
+.menu,
+.menu li > *,
+.badge,
+.btn.rounded-full,
+[data-testid="connect-wallet-button"] {
+  border-radius: 0 !important;
+}
+
+.range::-webkit-slider-thumb,
+.range::-moz-range-thumb {
+  border-radius: 0 !important;
+}
+
+/* ============================================
+   ROOT BACKGROUND
+   ============================================ */
+:root,
+[data-theme] {
+  background: var(--color-base-200);
+}
+
+/* ============================================
+   BUTTON BASE STYLES
+   ============================================ */
+.btn {
+  @apply shadow-md;
+  border: 2px solid transparent !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Button variants */
+.btn.btn-primary {
+  background: var(--color-primary) !important;
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.3),
+    0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid var(--color-primary) !important;
+}
+
+.btn.btn-primary:hover {
+  box-shadow:
+    0 6px 0 rgba(255, 255, 255, 0.4),
+    0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+.btn.btn-secondary {
+  background: var(--color-secondary) !important;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.1),
+    0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  border: 2px solid var(--color-secondary) !important;
+}
+
+.btn.btn-secondary:hover {
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.15),
+    0 12px 35px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="dark"] .btn.btn-secondary {
+  background: var(--color-base-300) !important;
+  box-shadow:
+    0 4px 0 var(--color-primary),
+    0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid var(--color-base-300) !important;
+  color: var(--color-base-content) !important;
+}
+
+[data-theme="dark"] .btn.btn-secondary:hover {
+  background: var(--color-base-300) !important;
+  box-shadow:
+    0 6px 0 var(--color-primary),
+    0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+.btn.btn-ghost {
+  @apply shadow-none;
+  background: transparent !important;
+  border: 2px solid var(--color-base-content) !important;
+  color: var(--color-base-content) !important;
+}
+
+.btn.btn-ghost:hover {
+  background: var(--color-base-content) !important;
+  color: var(--color-base-100) !important;
+}
+
+.btn.btn-accent {
+  background: var(--color-accent) !important;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid var(--color-accent) !important;
+}
+
+/* Button sizes */
+.btn.btn-sm {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.75rem !important;
+  min-height: 2rem !important;
+}
+
+.btn.btn-lg {
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  min-height: 3rem !important;
+}
+
+/* ============================================
+   LINK STYLES
+   ============================================ */
+.link {
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  opacity: 80%;
+}
+
+/* ============================================
+   NAVBAR STYLES (consolidated)
+   ============================================ */
+.navbar {
+  align-items: center !important;
+}
+
+.navbar-start,
+.navbar-end {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+/* Navbar buttons and links - sizing */
+.navbar .btn,
+.navbar .menu li a,
+.navbar .dropdown .btn,
+.navbar [data-testid="connect-wallet-button"] {
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* Navigation menu links */
+.navbar .menu-horizontal li a,
+.navbar .dropdown-content li a,
+.navbar .menu li a {
+  border: 2px solid transparent !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.navbar .menu-horizontal li a:hover,
+.navbar .dropdown-content li a:hover,
+.navbar .menu li a:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Menu dropdown buttons */
+.navbar .menu .btn,
+.navbar .dropdown-content .btn {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* Balance display alignment */
+.navbar .flex.flex-col.items-center {
+  height: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* RainbowKit connect button */
+[data-testid="connect-wallet-button"] {
+  border: 2px solid var(--color-primary) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-testid="connect-wallet-button"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ============================================
+   BADGE STYLES
+   ============================================ */
+.badge {
+  @apply shadow-sm;
+  border: 1px solid transparent !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.badge.badge-primary {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-content) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 2px 8px oklch(from var(--color-primary) l c h / 0.3) !important;
+}
+
+.badge.badge-secondary {
+  background: var(--color-success) !important;
+  color: #ffffff !important;
+  border-color: var(--color-success) !important;
+  box-shadow: 0 2px 8px oklch(from var(--color-success) l c h / 0.3) !important;
+}
+
+[data-theme="dark"] .badge.badge-secondary {
+  color: #000000 !important;
+}
+
+/* ============================================
+   SKELETON LOADING ANIMATION
+   ============================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

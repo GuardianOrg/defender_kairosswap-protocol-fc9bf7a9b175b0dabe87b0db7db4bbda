@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect width="640" height="470" fill="#ffffff"/>
+
+  <!-- rate axis -->
+  <line x1="120" y1="415" x2="120" y2="55" stroke="#b0b0b0" stroke-width="1"/>
+  <path d="M 116 62 L 120 52 L 124 62" fill="none" stroke="#b0b0b0" stroke-width="1"/>
+  <text x="108" y="50" font-size="12" fill="#777777" text-anchor="start">rate</text>
+
+  <!-- base rate anchor -->
+  <line x1="120" y1="235" x2="440" y2="235" stroke="#333333" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="150" y="253" font-size="13" fill="#333333">base rate</text>
+
+  <!-- upward stack: util fee then premium -->
+  <rect x="250" y="192" width="110" height="41" rx="2" fill="#C0873B"/>
+  <rect x="250" y="122" width="110" height="67" rx="2" fill="#3D6FA8"/>
+  <!-- downward stack -->
+  <rect x="250" y="237" width="110" height="41" rx="2" fill="#C0873B"/>
+  <rect x="250" y="281" width="110" height="67" rx="2" fill="#3D6FA8"/>
+
+  <!-- offer / bid lines -->
+  <line x1="200" y1="120" x2="440" y2="120" stroke="#333333" stroke-width="1.5"/>
+  <text x="194" y="124" font-size="13" fill="#333333" text-anchor="end">offer</text>
+  <line x1="200" y1="350" x2="440" y2="350" stroke="#333333" stroke-width="1.5"/>
+  <text x="194" y="354" font-size="13" fill="#333333" text-anchor="end">bid</text>
+
+  <!-- segment labels -->
+  <text x="372" y="216" font-size="12.5" fill="#333333">utilization fee</text>
+  <text x="372" y="159" font-size="12.5" fill="#333333">risk premium</text>
+  <text x="372" y="261" font-size="12.5" fill="#333333">utilization fee</text>
+  <text x="372" y="318" font-size="12.5" fill="#333333">risk premium</text>
+
+  <!-- spread bracket -->
+  <path d="M 480 120 h 8 v 230 h -8" fill="none" stroke="#777777" stroke-width="1"/>
+  <text x="498" y="239" font-size="13" fill="#333333">spread</text>
+
+  <!-- caption lines -->
+  <text x="320" y="443" font-size="12" fill="#777777" text-anchor="middle">Each direction pays its own side&#8217;s charges; the gap between offer and bid is the spread.</text>
+</svg>

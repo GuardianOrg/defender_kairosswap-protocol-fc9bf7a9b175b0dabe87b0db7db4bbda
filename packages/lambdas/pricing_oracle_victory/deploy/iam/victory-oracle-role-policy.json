@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SignWithOracleKeyOnly",
+      "Effect": "Allow",
+      "Action": ["kms:Sign", "kms:GetPublicKey", "kms:DescribeKey"],
+      "Resource": ["arn:aws:kms:us-east-1:453229563488:key/d3df82b0-a6a5-4d51-a4cd-cabca82afd7f"]
+    },
+    {
+      "Sid": "CrankOracleSecretsOnly",
+      "Effect": "Allow",
+      "Action": ["secretsmanager:GetSecretValue"],
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-1:453229563488:secret:kairos/lambda/crank-oracles/dev-*",
+        "arn:aws:secretsmanager:us-east-1:453229563488:secret:kairos/lambda/crank-oracles/prod-*"
+      ]
+    },
+    {
+      "Sid": "VictoryRunArchiveWrite",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject"],
+      "Resource": ["arn:aws:s3:::kairos-victory-runs/victory_runs/*"]
+    },
+    {
+      "Sid": "VictoryRunArchiveRead",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": ["arn:aws:s3:::kairos-victory-runs/victory_runs/*"]
+    },
+    {
+      "Sid": "VictoryAlertStateList",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::kairos-victory-runs"],
+      "Condition": { "StringLike": { "s3:prefix": "victory_runs/*" } }
+    }
+  ]
+}

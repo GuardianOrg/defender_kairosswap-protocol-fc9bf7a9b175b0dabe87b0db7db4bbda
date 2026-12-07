@@ -1,0 +1,12 @@
+{
+  "mode": "production",
+  "schedule": "30 0-10,15,20,30,45 * * * *",
+  "infoUrl": "https://api.hyperliquid.xyz/info",
+  "coin": "BTC",
+  "lookbackHours": 24,
+  "skipAfterHours": 6,
+  "maxAbsHourlyRate": "0.04",
+  "chainSelectorName": "ethereum-testnet-sepolia",
+  "receiver": "0xbE5872d21363Ef1e9a17f7Dc18f0705A35D2E7d8",
+  "gasLimit": "8000000"
+}

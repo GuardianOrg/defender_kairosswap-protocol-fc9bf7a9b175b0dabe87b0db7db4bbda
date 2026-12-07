@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+.yarn/
+
+# Build outputs
+packages/*/artifacts/
+packages/*/cache/
+packages/*/typechain-types/
+packages/*/deployments/
+
+# Generated files
+*.json
+*.md
+
+# Environment files
+.env*

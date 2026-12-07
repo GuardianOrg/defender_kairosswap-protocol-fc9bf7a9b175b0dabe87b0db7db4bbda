@@ -1,0 +1,703 @@
+/* ================================================================
+   /get-started: review and success (the summary, the wallet track, the acknowledgement, the timeline) and the
+   flow's one disclosure, Details (ui/Details.tsx), which every step uses
+   ----------------------------------------------------------------
+   Owned by WP-C (tasks/plan-get-started.md §10.5). Imported by app/get-started/layout.tsx after styles/trade.css, which
+   holds the tokens. Every selector is scoped under `.trade-scene` and uses only the --ts-* tokens: raw colours live
+   only in styles/trade.css.
+
+   Unlayered, like trade.css, so it can beat Aurora's unlayered rules and trade.css's primitives (same specificity,
+   later in the cascade). The review's and the success's sticky bar is trade.css's `.ts-review-bar`.
+   ================================================================ */
+
+/* Same order as Tailwind's own statement (globals.css), repeated so this file can never be first to name a layer. */
+@layer theme, base, components, utilities;
+
+/* ---------- Shared ---------- */
+.trade-scene .tr-review,
+.trade-scene .tr-success {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Figures inside a sentence: Space Mono, a touch smaller than the DM Sans around them. */
+.trade-scene .tr-num {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ts-ink);
+}
+.trade-scene .tr-num--gain {
+  color: var(--ts-fixed);
+}
+/* The success's one line under the h1: what was locked. */
+.trade-scene .tr-lead {
+  margin-top: 14px;
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ts-ink-2);
+  text-wrap: pretty;
+}
+/* The step's own glass card below 1024px (§6.2): mounted in its slot by the flow, never hidden with CSS. */
+.trade-scene .tr-slot {
+  margin-top: 14px;
+  min-width: 0;
+}
+/* What only one width shows: the success's eyebrow links and its inline quiet link (desktop), and the quiet link
+   above the sticky bar (phones). Plain text and links only; a control twin is never hidden this way. */
+@media (max-width: 760px) {
+  .trade-scene .tr-desk-only {
+    display: none !important;
+  }
+}
+@media (min-width: 761px) {
+  .trade-scene .tr-phone-only {
+    display: none !important;
+  }
+}
+
+/* ---------- Review: the summary (§10.4) ---------- */
+/* The facts a newcomer must see before signing, as labelled figures: a DM Sans label, a Space Mono figure, a hairline
+   between rows, no card. Each row wraps its figure under its label when the two can't share a line. */
+.trade-scene .tr-sum {
+  margin: 16px 0 0;
+  max-width: 540px;
+}
+.trade-scene .tr-sum__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ts-hair);
+}
+.trade-scene .tr-sum__row:last-child {
+  border-bottom: 0;
+}
+.trade-scene .tr-sum__row dt {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-sum__row dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-ink);
+}
+.trade-scene .tr-sum__row dd[data-tone="gain"] {
+  color: var(--ts-fixed);
+}
+/* A value in words ("At its loss or gain limit", "Yes, for a fee"): regular weight, so the figures lead. */
+.trade-scene .tr-sum__row dd[data-tone="words"] {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ts-ink-2);
+}
+/* "· max $100.51": the ceiling beside what it takes, a step quieter. */
+.trade-scene .tr-sum__aside {
+  font-weight: 400;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-sum__pending {
+  display: inline-block;
+  width: 72px;
+  height: 15px;
+  vertical-align: middle;
+}
+
+/* ---------- Review: the not-connected line ---------- */
+.trade-scene .tr-next {
+  margin-top: 20px;
+  max-width: 540px;
+  padding-left: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--ts-fixed) 40%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-ink-3);
+}
+
+/* ---------- Review: the wallet track (ui/WalletTrack.tsx) ---------- */
+/* A vertical dotted track on the page: never boxed in an inset card. Its heading is for screen readers only. */
+.trade-scene .tr-wtrack {
+  margin-top: 20px;
+}
+@media (min-width: 1024px) {
+  .trade-scene .tr-wtrack {
+    margin-top: 16px;
+  }
+}
+.trade-scene .tr-wtrack__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .tr-wstep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 18px;
+}
+.trade-scene .tr-wstep::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 38px;
+  bottom: 4px;
+  width: 1px;
+  background-image: linear-gradient(var(--ts-ink-5) 50%, transparent 50%);
+  background-size: 1px 6px;
+}
+.trade-scene .tr-wstep:last-child::before {
+  display: none;
+}
+.trade-scene .tr-wstep__n {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ts-line);
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tr-wstep[data-state="now"] .tr-wstep__n {
+  border-color: var(--ts-fixed);
+  color: var(--ts-fixed);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-fixed) 8%, transparent);
+}
+.trade-scene .tr-wstep[data-state="done"] .tr-wstep__n {
+  border-color: var(--ts-fixed);
+  background: var(--ts-fixed);
+  color: var(--color-base-100);
+}
+.trade-scene .tr-wstep__body {
+  min-width: 0;
+}
+.trade-scene .tr-wstep__t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 7px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ts-ink);
+}
+.trade-scene .tr-wstep[data-state="next"] .tr-wstep__t {
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-wstep__tag.ts-chip {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+.trade-scene .tr-wstep__d {
+  margin-top: 5px;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-ink-3);
+}
+/* "CONFIRM IN YOUR WALLET · THEN USUALLY UNDER A MINUTE", with DaisyUI's spinner: the only motion while it opens. */
+.trade-scene .tr-wstep__busy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ts-fixed);
+}
+.trade-scene .tr-wstep__busy .loading {
+  flex: none;
+  width: 11px;
+}
+/* From 1024 px (round 4): the not-connected line and the wallet steps closer together (after their own rules, which
+   they override). */
+@media (min-width: 1024px) {
+  .trade-scene .tr-next {
+    margin-top: 14px;
+  }
+  .trade-scene .tr-wstep {
+    padding-bottom: 10px;
+  }
+  .trade-scene .tr-wstep::before {
+    bottom: 2px;
+  }
+  .trade-scene .tr-wstep__d {
+    margin-top: 3px;
+  }
+}
+
+/* ---------- Review: the acknowledgement ---------- */
+.trade-scene .tr-ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-ink-2);
+  cursor: pointer;
+}
+.trade-scene .tr-ack:has(.tr-ack__box:focus-visible) {
+  border-color: color-mix(in srgb, var(--ts-fixed) 45%, transparent);
+}
+/* Lit for a moment when "Tick the box to continue" brings it into view (ReviewStep's showAck). data-nudge alternates
+   1 / 0 so a second press restarts the pulse; under reduced motion it only lights. */
+.trade-scene .tr-ack[data-nudge] {
+  border-color: color-mix(in srgb, var(--ts-fixed) 65%, transparent);
+  background: color-mix(in srgb, var(--ts-fixed) 7%, var(--ts-card));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trade-scene .tr-ack {
+    transition:
+      border-color 0.3s var(--ts-ease),
+      background-color 0.3s var(--ts-ease);
+  }
+  .trade-scene .tr-ack[data-nudge="1"] {
+    animation: tr-ack-nudge-a 0.7s var(--ts-ease) 2;
+  }
+  .trade-scene .tr-ack[data-nudge="0"] {
+    animation: tr-ack-nudge-b 0.7s var(--ts-ease) 2;
+  }
+}
+@keyframes tr-ack-nudge-a {
+  50% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-fixed) 28%, transparent);
+  }
+}
+@keyframes tr-ack-nudge-b {
+  50% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-fixed) 28%, transparent);
+  }
+}
+.trade-scene .tr-ack__box {
+  flex: none;
+  margin-top: 1px;
+}
+.trade-scene .tr-ack__box:not(:checked) {
+  border-color: var(--ts-ink-5);
+}
+.trade-scene .tr-ack__box:disabled {
+  cursor: not-allowed;
+}
+.trade-scene .tr-ack__text {
+  min-width: 0;
+}
+
+/* ---------- Details (ui/Details.tsx): the flow's one disclosure, closed by default ---------- */
+/* The review's is steps/TicketFinePrint.tsx; the amount, side, term and success steps put a list or lines in theirs. */
+.trade-scene .tr-fine {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-fine__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--ts-ink-3);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+.trade-scene .tr-fine__summary::-webkit-details-marker {
+  display: none;
+}
+.trade-scene .tr-fine__summary:hover {
+  color: var(--ts-ink);
+}
+.trade-scene .tr-fine__summary:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.trade-scene .tr-fine__chevron {
+  flex: none;
+  transition: transform 0.2s var(--ts-ease);
+}
+.trade-scene .tr-fine[open] .tr-fine__chevron {
+  transform: rotate(180deg);
+}
+.trade-scene .tr-fine__body {
+  max-width: 560px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ts-hair);
+}
+/* A default gap between whatever a step puts inside (zero specificity: any step's own rule wins). */
+:where(.trade-scene .tr-fine__body > * + *) {
+  margin-top: 10px;
+}
+/* Figures inside the fine print: the mono at the text's own size. */
+.trade-scene .tr-fine .tr-num {
+  font-size: 12.5px;
+}
+.trade-scene .tr-fine__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .tr-fine__list li {
+  position: relative;
+  padding-left: 14px;
+}
+.trade-scene .tr-fine__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ts-ink-4);
+}
+.trade-scene .tr-fine__rows {
+  margin: 12px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--ts-hair);
+}
+.trade-scene .tr-fine__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ts-hair);
+}
+.trade-scene .tr-fine__row:last-child {
+  border-bottom: 0;
+}
+.trade-scene .tr-fine__row dt {
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-fine__value {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-ink);
+}
+.trade-scene .tr-fine__sub {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tr-fine__pending {
+  display: inline-block;
+  width: 64px;
+  height: 14px;
+  vertical-align: middle;
+}
+
+/* ---------- Review: the bar's fault line and helper ---------- */
+.trade-scene .tr-bar-fault:not(:empty) {
+  margin-bottom: 10px;
+}
+.trade-scene .tr-helper {
+  margin-top: 8px;
+  max-width: 540px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ts-ink-3);
+}
+
+/* ---------- Success: eyebrow links, the timeline, the quiet link ---------- */
+.trade-scene .tr-eyebrow-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+/* "COPY ID", "VIEW TRANSACTION ↗": the eyebrow's own mono caps. Aurora colours every <a> teal with a long :not()
+   chain, so the colour needs !important here. */
+.trade-scene .tr-eyebrow-link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ts-ink-4) !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.trade-scene .tr-eyebrow-link::after {
+  content: "";
+  position: absolute;
+  inset: -14px -6px;
+}
+.trade-scene .tr-eyebrow-link:hover {
+  color: var(--ts-ink) !important;
+  opacity: 1;
+}
+.trade-scene .tr-eyebrow-link:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* What happens next (ui/NextTimeline.tsx): dated beats on a dotted teal track. Dates only, never a countdown. */
+.trade-scene .tr-tl {
+  position: relative;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .tr-tl__i {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 20px;
+}
+.trade-scene .tr-tl__i::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 2px;
+  width: 2px;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ts-fixed) 60%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 2px 7px;
+}
+.trade-scene .tr-tl__i:last-child::before {
+  display: none;
+}
+.trade-scene .tr-tl__n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--ts-line);
+  background: var(--color-base-100);
+  color: var(--color-base-100);
+}
+.trade-scene .tr-tl__i[data-state="done"] .tr-tl__n {
+  border-color: var(--ts-fixed);
+  background: var(--ts-fixed);
+}
+.trade-scene .tr-tl__i[data-state="now"] .tr-tl__n {
+  border-color: var(--ts-fixed);
+}
+.trade-scene .tr-tl__i[data-state="now"] .tr-tl__n::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ts-fixed);
+}
+.trade-scene .tr-tl__body {
+  min-width: 0;
+}
+.trade-scene .tr-tl__d {
+  padding-top: 8px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-fixed);
+}
+.trade-scene .tr-tl__i[data-state="later"] .tr-tl__d {
+  color: var(--ts-ink-4);
+}
+.trade-scene .tr-tl__t {
+  margin-top: 7px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ts-ink);
+}
+.trade-scene .tr-tl__x {
+  margin-top: 4px;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tr-note {
+  max-width: 540px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tr-another {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13.5px;
+}
+.trade-scene .tr-success .ts-review-bar {
+  margin-top: 6px;
+}
+.trade-scene .tr-success .ts-cta-row__after .ts-link {
+  font-size: 14.5px;
+}
+/* From 1024 px (round 4): the timeline's beats closer together, so "See it in Portfolio" ends above the site's fixed
+   bottom strip at 1440 x 900 (868 px) even when the Opened line splits out a protocol fee (§3.10, final-4). */
+@media (min-width: 1024px) {
+  .trade-scene .tr-tl {
+    margin-top: 20px;
+  }
+  .trade-scene .tr-tl__i {
+    padding-bottom: 12px;
+  }
+  .trade-scene .tr-tl__d {
+    padding-top: 6px;
+  }
+  .trade-scene .tr-tl__t {
+    margin-top: 4px;
+  }
+  .trade-scene .tr-tl__x {
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+}
+
+/* ---------- Phones (≤ 760px) ---------- */
+@media (max-width: 760px) {
+  .trade-scene .tr-lead {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .trade-scene .tr-num {
+    font-size: 14px;
+  }
+  .trade-scene .tr-sum {
+    margin-top: 12px;
+  }
+  .trade-scene .tr-sum__row {
+    padding: 8px 0;
+  }
+  .trade-scene .tr-next {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .trade-scene .tr-wtrack {
+    margin-top: 16px;
+  }
+  .trade-scene .tr-wstep {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .trade-scene .tr-wstep::before {
+    left: 13px;
+    top: 32px;
+  }
+  .trade-scene .tr-wstep__n {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .trade-scene .tr-wstep__t {
+    padding-top: 4px;
+    font-size: 15px;
+  }
+  .trade-scene .tr-wstep__d {
+    margin-top: 3px;
+    font-size: 13px;
+  }
+  .trade-scene .tr-wstep__busy {
+    font-size: 10px;
+  }
+  .trade-scene .tr-ack {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .trade-scene .tr-fine__summary {
+    font-size: 13px;
+  }
+  .trade-scene .tr-helper {
+    text-align: center;
+  }
+  .trade-scene .tr-tl {
+    margin-top: 16px;
+  }
+  .trade-scene .tr-tl__i {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .trade-scene .tr-tl__i::before {
+    left: 11px;
+    top: 24px;
+  }
+  .trade-scene .tr-tl__n {
+    width: 24px;
+    height: 24px;
+  }
+  .trade-scene .tr-tl__d {
+    padding-top: 7px;
+    font-size: 10px;
+  }
+  .trade-scene .tr-tl__t {
+    margin-top: 5px;
+    font-size: 15px;
+  }
+  .trade-scene .tr-tl__x {
+    font-size: 13px;
+  }
+}
+
+/* Under 380 px: the success's line a touch tighter, and the glass slot closer. */
+@media (max-width: 379px) {
+  .trade-scene .tr-lead {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .trade-scene .tr-lead .tr-num {
+    font-size: 13.5px;
+  }
+  .trade-scene .tr-slot {
+    margin-top: 10px;
+  }
+}
+
+/* Reduced motion: nothing here moves but the Details chevron, which then just flips. */
+@media (prefers-reduced-motion: reduce) {
+  .trade-scene .tr-fine__chevron,
+  .trade-scene .tr-fine__summary,
+  .trade-scene .tr-eyebrow-link {
+    transition: none;
+  }
+}

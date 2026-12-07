@@ -1,0 +1,13 @@
+# Linting
+
+pnpm lint-staged --verbose
+
+# Foundry Stats
+
+# pnpm forge:gas-snapshot
+
+# pnpm forge:sizes
+
+# git add packages/hardhat/.gas-report
+
+# git add packages/hardhat/.contract-sizes

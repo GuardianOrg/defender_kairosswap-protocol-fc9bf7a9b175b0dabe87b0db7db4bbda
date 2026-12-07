@@ -1,0 +1,581 @@
+{
+  "address": "0x153FfDE8d33e9A758497260aC152D7e7fDa95bDd",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "addToCreatorWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "canLP",
+          "type": "bool"
+        }
+      ],
+      "name": "addToWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address[]",
+          "name": "accounts",
+          "type": "address[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "canLP",
+          "type": "bool"
+        }
+      ],
+      "name": "batchAddToWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "buyerWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "buyerWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "buyerWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "creatorWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "creatorWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "creatorWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getBuyerWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCreatorWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getLPWhitelist",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "enum Types.MarketRole",
+          "name": "role",
+          "type": "uint8"
+        }
+      ],
+      "name": "isWhitelisted",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "lpWhitelist",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "lpWhitelistAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lpWhitelistEnabled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "removeFromWhitelist",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setBuyerWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setCreatorWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "name": "setLpWhitelistEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xbe0a1ec609e7c1a972b295ccfed065257a6199614ebcd891b7e81b69ca5eea6f",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x153FfDE8d33e9A758497260aC152D7e7fDa95bDd",
+    "transactionIndex": 253,
+    "gasUsed": "1146366",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000020000000000000000000000100000000000000000000000000000000000001000000001000000000000000000000000000020000000000000000000800000000000000000000000000001000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xc026a04a8eab0fb43f22fa713de3687f14c5003c78f301772e44b4780639c4ec",
+    "transactionHash": "0xbe0a1ec609e7c1a972b295ccfed065257a6199614ebcd891b7e81b69ca5eea6f",
+    "logs": [
+      {
+        "transactionIndex": 253,
+        "blockNumber": 36794518,
+        "transactionHash": "0xbe0a1ec609e7c1a972b295ccfed065257a6199614ebcd891b7e81b69ca5eea6f",
+        "address": "0x153FfDE8d33e9A758497260aC152D7e7fDa95bDd",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 1174,
+        "blockHash": "0xc026a04a8eab0fb43f22fa713de3687f14c5003c78f301772e44b4780639c4ec"
+      }
+    ],
+    "blockNumber": 36794518,
+    "cumulativeGasUsed": "69933442",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 2,
+  "solcInputHash": "01f727d786fd46643719483d9a87fc0e",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"addToCreatorWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"canLP\",\"type\":\"bool\"}],\"name\":\"addToWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[]\",\"name\":\"accounts\",\"type\":\"address[]\"},{\"internalType\":\"bool\",\"name\":\"canLP\",\"type\":\"bool\"}],\"name\":\"batchAddToWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"buyerWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"buyerWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"buyerWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"creatorWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"creatorWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"creatorWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getBuyerWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCreatorWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getLPWhitelist\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"enum Types.MarketRole\",\"name\":\"role\",\"type\":\"uint8\"}],\"name\":\"isWhitelisted\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"lpWhitelist\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"lpWhitelistAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lpWhitelistEnabled\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"removeFromWhitelist\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setBuyerWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setCreatorWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"setLpWhitelistEnabled\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"title\":\"Whitelist\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Whitelist for buyers and LPs\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/lib/Whitelist.sol\":\"Whitelist\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/interfaces/Types.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity >=0.8.0 <0.9.0;\\n\\n/**\\n * @title Types\\n * @notice Common types and structs used across the protocol\\n */\\nlibrary Types {\\n    // Market role enumeration\\n    enum MarketRole {\\n        LP,\\n        Buyer,\\n        Creator\\n    }\\n\\n    // Rate type enumeration\\n    enum RateType {\\n        BUY_FIXED, // sell floating / buy fixed\\n        BUY_FLOATING // sell fixed / buy floating\\n    }\\n\\n    // Market struct with all tracking fields\\n    // NOTE: All static fields must come first, and all dynamic arrays must be last, for the getter to return all static fields.\\n    struct Market {\\n        // Original market parameters\\n        address baseSwapRateOracle; // 0\\n        address collateralPriceOracle; // 1\\n        address referenceRateOracle; // 2\\n        address swapToken; // 3\\n        uint64 liquidationThreshold; // 4\\n        uint32 swapTerm; // 5 Duration of swaps in seconds\\n        uint32 paymentTerm; // 6 Payment frequency in seconds\\n        RateType rateType; // 7,  0 = sell floating/buy fixed, 1 = sell fixed/buy floating\\n        uint256 feeSpread; // 8\\n        // Market rate information\\n        uint256 weightedAverageFixedRate; // 9\\n        // Market size tracking\\n        uint256 totalNotionalAmount; // 10\\n        // Payment pool\\n        uint256 totalPaymentsMade; // 11\\n        // Indices for payment tracking\\n        uint256 cumulativeFloatingIndex; // 12\\n        uint256 cumulativeBaseRateIndex; // 13 - time-weighted base rate index (manipulation resistant)\\n        uint256 lastUpdate; // 14\\n        // track total liquidity supplied for dynamic pool fee calcs\\n        uint256 totalLiquiditySupplied; // 15\\n        // Market existence tracking\\n        bool exists; // 16\\n        bool isPaused; // 17\\n        bytes32 correspondingMarketId; // 18\\n        Pool pool; // 19\\n        uint256 maxAdjustmentImpliedBaseRate; // 21\\n        uint256 minUtilFeeWad; // 22\\n        uint256 maxUtilFeeWad; // 23\\n        bool feesAdjustable; // 24\\n        bool earlyExitAllowed; // 25\\n        uint256 earlyExitDiscountFactor; // 26\\n        uint256 earlyExitFee; // 27\\n        uint256 liquidationIncentive; // 28 - Percentage of collateral paid to liquidator (in WAD, e.g., 0.05e18 = 5%)\\n        // admin controls\\n        // isPaused ==> 17 ^^\\n        bool pauseBuySwaps; // 29\\n        bool pauseSupplyCollateralLP; // 30\\n        bool pauseWithdrawCollateralLP; // 31\\n        address marketOwner; // 32\\n    }\\n\\n    // LP position struct\\n    struct LpPosition {\\n        uint256 shares; // Pool shares owned by this LP\\n    }\\n\\n    // Add new Pool struct\\n    struct Pool {\\n        uint256 totalShares; // Total pool shares outstanding\\n        uint256 totalCollateral; // Total collateral in the pool\\n        uint256 totalValue; // Current pool value (collateral + unrealized P&L)\\n        uint256 lockedCollateral; // Collateral backing active swaps\\n    }\\n\\n    // TODO: add status for swap position in lifecycle (i.e. open, settled, expired, liquidated)\\n    // Swap position struct\\n    struct SwapPosition {\\n        // ID\\n        bytes32 swapId; // 0\\n        bytes32 marketId; // 1\\n        address userAddress; // 2\\n        // Balances\\n        uint256 collateralBalance; // 3\\n        // Swap parameters\\n        uint256 notionalAmount; // 4\\n        uint256 baseRate; // 5\\n        uint256 swapRate; // 6\\n        // Position tracking\\n        uint256 entryTimestamp; // 7\\n        uint256 lastSettlementTimestamp; // 8\\n        // Indices at entry\\n        uint256 entryFloatingIndex; // 9\\n        // Payment tracking\\n        uint256 totalPaymentsMade; // 10\\n        uint256 poolCollateralBacking; // 11\\n        // LP collateral tracking\\n        bool lpClaimed; // 12\\n        // Settlement\\n        bool settled; // 13\\n        uint8 netRecipient; // 14\\n        bool buyerClaimed; // 15\\n        uint256 earlyExitTimestamp; // 16\\n        uint256 floatingPayment; // 17\\n        uint256 fixedPayment; // 18\\n        uint256 updatedIndex; // 19\\n        uint256 timeElapsedSinceSwapOpened; // 20\\n        uint256 derivedFloatingPaymentRate; // 21\\n        uint256 utilFee; // 22\\n        bool underPayment; // 23\\n        bool liquidated; //24\\n    }\\n\\n    // Market creation parameters struct\\n    struct CreateMarketParams {\\n        address priceOracle;\\n        address referenceRateOracle;\\n        address swapToken;\\n        uint64 liquidationThreshold;\\n        uint32 swapTerm;\\n        uint32 paymentTerm;\\n        RateType rateType;\\n        uint256 feeSpread;\\n        address baseSwapRateOracle;\\n        bytes32 correspondingMarketId;\\n        uint256 maxAdjustmentImpliedBaseRate;\\n        uint256 minUtilFeeWad;\\n        uint256 maxUtilFeeWad;\\n        uint256 earlyExitDiscountFactor;\\n        uint256 earlyExitFee;\\n        uint256 liquidationIncentive;\\n    }\\n\\n    // User positions struct for tracking all positions\\n    struct UserPositions {\\n        LpPosition lpPosition;\\n        uint256 swapTokenBalance;\\n    }\\n\\n    // Struct for payment settlement result (for makePayment)\\n    struct PaymentSettlementResult {\\n        uint256 buyerCollateralReleased;\\n        uint256 lpCollateralReleased;\\n        uint256 claimedAmount;\\n        uint256 amountSettled;\\n        uint256 collateralReleased;\\n    }\\n\\n    // Constants\\n    uint256 public constant SCALE_FACTOR = 1e18; // 18 decimal precision\\n}\\n\",\"keccak256\":\"0x19c1152ad5dd481c82f7910b7e7cab41426e55de975f5c68073e8b66889ac155\",\"license\":\"LicenseRef-Proprietary\"},\"contracts/lib/Whitelist.sol\":{\"content\":\"pragma solidity >=0.8.0 <0.9.0;\\n\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport { Types } from \\\"../interfaces/Types.sol\\\";\\n\\n/**\\n * @title Whitelist\\n * @notice Whitelist for buyers and LPs\\n */\\ncontract Whitelist is Ownable {\\n    mapping(address => bool) public buyerWhitelist;\\n    mapping(address => bool) public lpWhitelist;\\n    mapping(address => bool) public creatorWhitelist;\\n\\n    // Arrays to track all whitelisted addresses\\n    address[] public buyerWhitelistAddresses;\\n    address[] public lpWhitelistAddresses;\\n    address[] public creatorWhitelistAddresses;\\n\\n    bool public buyerWhitelistEnabled;\\n    bool public lpWhitelistEnabled;\\n    bool public creatorWhitelistEnabled;\\n\\n    constructor() Ownable(msg.sender) {\\n        buyerWhitelist[msg.sender] = true;\\n        lpWhitelist[msg.sender] = true;\\n        creatorWhitelist[msg.sender] = true;\\n\\n        // Add owner to all address arrays\\n        buyerWhitelistAddresses.push(msg.sender);\\n        lpWhitelistAddresses.push(msg.sender);\\n        creatorWhitelistAddresses.push(msg.sender);\\n\\n        buyerWhitelistEnabled = false;\\n        lpWhitelistEnabled = false;\\n        creatorWhitelistEnabled = true;\\n    }\\n\\n    function getLPWhitelist() external view returns (address[] memory) {\\n        return lpWhitelistAddresses;\\n    }\\n\\n    function getBuyerWhitelist() external view returns (address[] memory) {\\n        return buyerWhitelistAddresses;\\n    }\\n\\n    function getCreatorWhitelist() external view returns (address[] memory) {\\n        return creatorWhitelistAddresses;\\n    }\\n\\n    function setCreatorWhitelistEnabled(bool enabled) external onlyOwner {\\n        creatorWhitelistEnabled = enabled;\\n    }\\n\\n    function setBuyerWhitelistEnabled(bool enabled) external onlyOwner {\\n        buyerWhitelistEnabled = enabled;\\n    }\\n\\n    function setLpWhitelistEnabled(bool enabled) external onlyOwner {\\n        lpWhitelistEnabled = enabled;\\n    }\\n\\n    function addToWhitelist(address account, bool canLP) external onlyOwner {\\n        if (!buyerWhitelist[account]) {\\n            buyerWhitelist[account] = true;\\n            buyerWhitelistAddresses.push(account);\\n        }\\n        if (canLP && !lpWhitelist[account]) {\\n            lpWhitelist[account] = true;\\n            lpWhitelistAddresses.push(account);\\n        }\\n    }\\n\\n    function addToCreatorWhitelist(address account) external onlyOwner {\\n        if (!creatorWhitelist[account]) {\\n            creatorWhitelist[account] = true;\\n            creatorWhitelistAddresses.push(account);\\n        }\\n    }\\n\\n    function batchAddToWhitelist(address[] calldata accounts, bool canLP) external onlyOwner {\\n        for (uint256 i = 0; i < accounts.length; i++) {\\n            if (!buyerWhitelist[accounts[i]]) {\\n                buyerWhitelist[accounts[i]] = true;\\n                buyerWhitelistAddresses.push(accounts[i]);\\n            }\\n            if (canLP && !lpWhitelist[accounts[i]]) {\\n                lpWhitelist[accounts[i]] = true;\\n                lpWhitelistAddresses.push(accounts[i]);\\n            }\\n        }\\n    }\\n\\n    function removeFromWhitelist(address account) external onlyOwner {\\n        buyerWhitelist[account] = false;\\n        lpWhitelist[account] = false;\\n\\n        // Remove from buyer whitelist array\\n        _removeFromArray(buyerWhitelistAddresses, account);\\n        // Remove from LP whitelist array\\n        _removeFromArray(lpWhitelistAddresses, account);\\n    }\\n\\n    function _removeFromArray(address[] storage array, address account) internal {\\n        for (uint256 i = 0; i < array.length; i++) {\\n            if (array[i] == account) {\\n                // Move the last element to the current position\\n                array[i] = array[array.length - 1];\\n                // Remove the last element\\n                array.pop();\\n                break;\\n            }\\n        }\\n    }\\n\\n    function isWhitelisted(address account, Types.MarketRole role) external view returns (bool) {\\n        if (role == Types.MarketRole.LP) {\\n            if (lpWhitelistEnabled) {\\n                return lpWhitelist[account];\\n            }\\n            return true;\\n        }\\n        if (role == Types.MarketRole.Buyer) {\\n            if (buyerWhitelistEnabled) {\\n                return buyerWhitelist[account];\\n            }\\n            return true;\\n        }\\n        if (role == Types.MarketRole.Creator) {\\n            if (creatorWhitelistEnabled) {\\n                return creatorWhitelist[account];\\n            }\\n            return true;\\n        }\\n        return false;\\n    }\\n}\\n\",\"keccak256\":\"0xc7def7fc48574865ab4ef5e4265fb5b37b68d7d7dd6c65c915e4dfd2621af511\"}},\"version\":1}",
+  "bytecode": "0x608080604052346101975733156101815760008054336001600160a01b03198083168217845592916001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a33381526001906020908282526040812060ff199084828254161790556002835260408220848282541617905560038352836040832091825416179055600480549368010000000000000000948581101561016e5781810180845581101561015b578284528484200133878254161790556005548581101561016e578181018060055581101561015b5760058452848420013387825416179055600654948510156101485784018060065584101561013557506006815220019033908254161790556201000062ffffff196007541617600755604051610f35908161019d8239f35b634e487b7160e01b825260329052602490fd5b634e487b7160e01b835260418252602483fd5b634e487b7160e01b845260328352602484fd5b634e487b7160e01b845260418352602484fd5b631e4fbdf760e01b815260006004820152602490fd5b600080fdfe60806040908082526004918236101561001757600080fd5b600092833560e01c9283631806a6e614610bbc57508263307e954e14610b7e5782633ccbb25e14610b265782634a8b8e2b14610b025782634dc08bd714610ac65782635479739214610a895782635e67259414610a4b57826360db25f014610a24578263715018a6146109ca5782637afd338e1461085657826385c6f3de146107b057826389bfd0f0146107555782638ab1d6811461054c5782638da5cb5b1461052457826391964e8c146104695782639ba4fd8c1461042b5782639c2b440e146103d3578263a19c6bb914610302578263bc93233f14610250578263cb5b64e814610229578263f0f8fde3146101e7578263f2fde38b1461015b57505063fdd2bae51461012457600080fd5b346101585760203660031901126101585761013d610ca2565b610145610d5f565b60ff801960075416911515161760075580f35b80fd5b909150346101e35760203660031901126101e357610177610d49565b90610180610d5f565b6001600160a01b039182169283156101cd57505082546001600160a01b0319811683178455167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8280fd5b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610212610d49565b1681526001855220541690519015158152f35b5080fd5b83823461022557816003193601126102255760209060ff60075460101c1690519015158152f35b83823461022557806003193601126102255761026a610d49565b610272610cb6565b9161027b610d5f565b6001600160a01b0382168085526001602052818520805491949160ff8116156102e9575b5050806102d3575b6102af578380f35b6102cc92845260026020528320600160ff19825416179055610dc6565b8180808380f35b50828452600260205260ff8185205416156102a7565b60ff191660011790556102fb83610d8b565b858061029f565b909150346101e35760203660031901126101e35761031e610d49565b610326610d5f565b6001600160a01b03168084526003602052918320805460ff811615610349578480f35b60ff1916600117905560065490600160401b8210156103c05760018201806006558210156103ad57507ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0180546001600160a01b0319169091179055388080808480f35b634e487b7160e01b845260329052602483fd5b634e487b7160e01b845260419052602483fd5b909150346101e35760203660031901126101e357356005548110156101e35760056020935260018060a01b03907f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00154169051908152f35b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610456610d49565b1681526003855220541690519015158152f35b838234610225578160031936011261022557805190818454908181526020809101918686527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b9186905b8282106105045750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b0390f35b634e487b7160e01b815260418552602490fd5b83546001600160a01b0316855293840193600193840193909101906104b3565b838234610225578160031936011261022557905490516001600160a01b039091168152602090f35b909150346101e35760203660031901126101e357610568610d49565b90610571610d5f565b6001600160a01b0391821680855260016020818152858720805460ff1990811690915560029091529486208054909516909455908385815b6106a8575b5085905b6105ba578580f35b60058054808310156106a25785856105d185610d12565b929054600393841b1c16146105f2575050506105ec90610de9565b846105b2565b91965094919293506000199485810190811161068f57916106269161061a6106459594610d12565b9054911b1c1691610d12565b90919082549060031b9160018060a01b03809116831b921b1916179055565b825490811561067c5750019061067261065d83610d12565b81549060018060a01b039060031b1b19169055565b5538808080808580f35b634e487b7160e01b855260319052602484fd5b634e487b7160e01b885260118552602488fd5b50508580f35b82548082101561074f5785856106bd84610cc5565b929054600393841b1c16146106dd5750506106d790610de9565b816105a9565b60001993509083810190811161073c578661070b93926106ff61062693610cc5565b9054911b1c1691610cc5565b81548015610729570161072061065d82610cc5565b815583386105ae565b634e487b7160e01b875260318352602487fd5b634e487b7160e01b895260118552602489fd5b506105ae565b909150346101e35760203660031901126101e35780359080548210156107ac576020935260018060a01b03907f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b0154169051908152f35b8380fd5b8382346102255781600319360112610225578051908160055490818152602080910191600586527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db09186905b8282106108365750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b83546001600160a01b0316855293840193600193840193909101906107fc565b9150346101e357806003193601126101e35781359167ffffffffffffffff908184116109c657366023850112156109c6578301359081116107ac576024830192602436918360051b0101116107ac576108ad610cb6565b906108b6610d5f565b845b8181106108c3578580f35b61091c906001600160a01b03806108e36108de84878b610e0e565b610e1e565b16885260019060208281528887898c60ff91829120541615610989575b84878a84610961575b505050509050610921575b505050610de9565b6108b8565b6002916109326108de86898d610e0e565b168a52528588209060ff198254161790556109596109546108de83868a610e0e565b610dc6565b388080610914565b6108de9294506109719395610e0e565b168b5260028252888b2054161589903884878a610909565b846109986108de898c87610e0e565b168d528584528a8d20805460ff1916871790556109c16109bc6108de898c87610e0e565b610d8b565b610900565b8480fd5b83346101585780600319360112610158576109e3610d5f565b80546001600160a01b03198116825581906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b83823461022557816003193601126102255760209060ff60075460081c1690519015158152f35b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610a76610d49565b1681526002855220541690519015158152f35b838234610225578060031936011261022557610aa3610d49565b6024359260038410156101585750602092610abd91610e32565b90519015158152f35b833461015857602036600319011261015857610ae0610ca2565b610ae8610d5f565b61ff0060075491151560081b169061ff0019161760075580f35b83823461022557816003193601126102255760209060ff6007541690519015158152f35b909150346101e35760203660031901126101e357356006548110156101e35760066020935260018060a01b03907ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0154169051908152f35b833461015857602036600319011261015857610b98610ca2565b610ba0610d5f565b62ff000060075491151560101b169062ff000019161760075580f35b849192346101e357826003193601126101e357600654808352602080840191600686527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f9186905b828210610c3e5750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b83546001600160a01b031685529384019360019384019390910190610c04565b6020908160408183019282815285518094520193019160005b828110610c85575050505090565b83516001600160a01b031685529381019392810192600101610c77565b600435908115158203610cb157565b600080fd5b602435908115158203610cb157565b600454811015610cfc5760046000527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b0190600090565b634e487b7160e01b600052603260045260246000fd5b600554811015610cfc5760056000527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00190600090565b600435906001600160a01b0382168203610cb157565b6000546001600160a01b03163303610d7357565b60405163118cdaa760e01b8152336004820152602490fd5b60045490600160401b821015610db057610626826001610dae9401600455610cc5565b565b634e487b7160e01b600052604160045260246000fd5b60055490600160401b821015610db057610626826001610dae9401600555610d12565b6000198114610df85760010190565b634e487b7160e01b600052601160045260246000fd5b9190811015610cfc5760051b0190565b356001600160a01b0381168103610cb15790565b906003811015610ee9578015610eb75760018114610e8857600214610e575750600090565b60ff60075460101c16610e6a5750600190565b6001600160a01b031660009081526003602052604090205460ff1690565b5060ff60075416610e995750600190565b6001600160a01b031660009081526001602052604090205460ff1690565b5060ff60075460081c16610ecb5750600190565b6001600160a01b031660009081526002602052604090205460ff1690565b634e487b7160e01b600052602160045260246000fdfea264697066735822122024f4909db36682fc71fbbab9db22d22268699ad6a367dd0447082e228dfbf03864736f6c63430008140033",
+  "deployedBytecode": "0x60806040908082526004918236101561001757600080fd5b600092833560e01c9283631806a6e614610bbc57508263307e954e14610b7e5782633ccbb25e14610b265782634a8b8e2b14610b025782634dc08bd714610ac65782635479739214610a895782635e67259414610a4b57826360db25f014610a24578263715018a6146109ca5782637afd338e1461085657826385c6f3de146107b057826389bfd0f0146107555782638ab1d6811461054c5782638da5cb5b1461052457826391964e8c146104695782639ba4fd8c1461042b5782639c2b440e146103d3578263a19c6bb914610302578263bc93233f14610250578263cb5b64e814610229578263f0f8fde3146101e7578263f2fde38b1461015b57505063fdd2bae51461012457600080fd5b346101585760203660031901126101585761013d610ca2565b610145610d5f565b60ff801960075416911515161760075580f35b80fd5b909150346101e35760203660031901126101e357610177610d49565b90610180610d5f565b6001600160a01b039182169283156101cd57505082546001600160a01b0319811683178455167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8280fd5b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610212610d49565b1681526001855220541690519015158152f35b5080fd5b83823461022557816003193601126102255760209060ff60075460101c1690519015158152f35b83823461022557806003193601126102255761026a610d49565b610272610cb6565b9161027b610d5f565b6001600160a01b0382168085526001602052818520805491949160ff8116156102e9575b5050806102d3575b6102af578380f35b6102cc92845260026020528320600160ff19825416179055610dc6565b8180808380f35b50828452600260205260ff8185205416156102a7565b60ff191660011790556102fb83610d8b565b858061029f565b909150346101e35760203660031901126101e35761031e610d49565b610326610d5f565b6001600160a01b03168084526003602052918320805460ff811615610349578480f35b60ff1916600117905560065490600160401b8210156103c05760018201806006558210156103ad57507ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0180546001600160a01b0319169091179055388080808480f35b634e487b7160e01b845260329052602483fd5b634e487b7160e01b845260419052602483fd5b909150346101e35760203660031901126101e357356005548110156101e35760056020935260018060a01b03907f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00154169051908152f35b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610456610d49565b1681526003855220541690519015158152f35b838234610225578160031936011261022557805190818454908181526020809101918686527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b9186905b8282106105045750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b0390f35b634e487b7160e01b815260418552602490fd5b83546001600160a01b0316855293840193600193840193909101906104b3565b838234610225578160031936011261022557905490516001600160a01b039091168152602090f35b909150346101e35760203660031901126101e357610568610d49565b90610571610d5f565b6001600160a01b0391821680855260016020818152858720805460ff1990811690915560029091529486208054909516909455908385815b6106a8575b5085905b6105ba578580f35b60058054808310156106a25785856105d185610d12565b929054600393841b1c16146105f2575050506105ec90610de9565b846105b2565b91965094919293506000199485810190811161068f57916106269161061a6106459594610d12565b9054911b1c1691610d12565b90919082549060031b9160018060a01b03809116831b921b1916179055565b825490811561067c5750019061067261065d83610d12565b81549060018060a01b039060031b1b19169055565b5538808080808580f35b634e487b7160e01b855260319052602484fd5b634e487b7160e01b885260118552602488fd5b50508580f35b82548082101561074f5785856106bd84610cc5565b929054600393841b1c16146106dd5750506106d790610de9565b816105a9565b60001993509083810190811161073c578661070b93926106ff61062693610cc5565b9054911b1c1691610cc5565b81548015610729570161072061065d82610cc5565b815583386105ae565b634e487b7160e01b875260318352602487fd5b634e487b7160e01b895260118552602489fd5b506105ae565b909150346101e35760203660031901126101e35780359080548210156107ac576020935260018060a01b03907f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b0154169051908152f35b8380fd5b8382346102255781600319360112610225578051908160055490818152602080910191600586527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db09186905b8282106108365750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b83546001600160a01b0316855293840193600193840193909101906107fc565b9150346101e357806003193601126101e35781359167ffffffffffffffff908184116109c657366023850112156109c6578301359081116107ac576024830192602436918360051b0101116107ac576108ad610cb6565b906108b6610d5f565b845b8181106108c3578580f35b61091c906001600160a01b03806108e36108de84878b610e0e565b610e1e565b16885260019060208281528887898c60ff91829120541615610989575b84878a84610961575b505050509050610921575b505050610de9565b6108b8565b6002916109326108de86898d610e0e565b168a52528588209060ff198254161790556109596109546108de83868a610e0e565b610dc6565b388080610914565b6108de9294506109719395610e0e565b168b5260028252888b2054161589903884878a610909565b846109986108de898c87610e0e565b168d528584528a8d20805460ff1916871790556109c16109bc6108de898c87610e0e565b610d8b565b610900565b8480fd5b83346101585780600319360112610158576109e3610d5f565b80546001600160a01b03198116825581906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b83823461022557816003193601126102255760209060ff60075460081c1690519015158152f35b8382346102255760203660031901126102255760209160ff9082906001600160a01b03610a76610d49565b1681526002855220541690519015158152f35b838234610225578060031936011261022557610aa3610d49565b6024359260038410156101585750602092610abd91610e32565b90519015158152f35b833461015857602036600319011261015857610ae0610ca2565b610ae8610d5f565b61ff0060075491151560081b169061ff0019161760075580f35b83823461022557816003193601126102255760209060ff6007541690519015158152f35b909150346101e35760203660031901126101e357356006548110156101e35760066020935260018060a01b03907ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0154169051908152f35b833461015857602036600319011261015857610b98610ca2565b610ba0610d5f565b62ff000060075491151560101b169062ff000019161760075580f35b849192346101e357826003193601126101e357600654808352602080840191600686527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f9186905b828210610c3e5750505050829003601f01601f191682019267ffffffffffffffff8411838510176104f157508291826104ed925282610c5e565b83546001600160a01b031685529384019360019384019390910190610c04565b6020908160408183019282815285518094520193019160005b828110610c85575050505090565b83516001600160a01b031685529381019392810192600101610c77565b600435908115158203610cb157565b600080fd5b602435908115158203610cb157565b600454811015610cfc5760046000527f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b0190600090565b634e487b7160e01b600052603260045260246000fd5b600554811015610cfc5760056000527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00190600090565b600435906001600160a01b0382168203610cb157565b6000546001600160a01b03163303610d7357565b60405163118cdaa760e01b8152336004820152602490fd5b60045490600160401b821015610db057610626826001610dae9401600455610cc5565b565b634e487b7160e01b600052604160045260246000fd5b60055490600160401b821015610db057610626826001610dae9401600555610d12565b6000198114610df85760010190565b634e487b7160e01b600052601160045260246000fd5b9190811015610cfc5760051b0190565b356001600160a01b0381168103610cb15790565b906003811015610ee9578015610eb75760018114610e8857600214610e575750600090565b60ff60075460101c16610e6a5750600190565b6001600160a01b031660009081526003602052604090205460ff1690565b5060ff60075416610e995750600190565b6001600160a01b031660009081526001602052604090205460ff1690565b5060ff60075460081c16610ecb5750600190565b6001600160a01b031660009081526002602052604090205460ff1690565b634e487b7160e01b600052602160045260246000fdfea264697066735822122024f4909db36682fc71fbbab9db22d22268699ad6a367dd0447082e228dfbf03864736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "title": "Whitelist",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Whitelist for buyers and LPs",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 9840,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelist",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 9844,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelist",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 9848,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelist",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "astId": 9851,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelistAddresses",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 9854,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelistAddresses",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 9857,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelistAddresses",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 9859,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "buyerWhitelistEnabled",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_bool"
+      },
+      {
+        "astId": 9861,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "lpWhitelistEnabled",
+        "offset": 1,
+        "slot": "7",
+        "type": "t_bool"
+      },
+      {
+        "astId": 9863,
+        "contract": "contracts/lib/Whitelist.sol:Whitelist",
+        "label": "creatorWhitelistEnabled",
+        "offset": 2,
+        "slot": "7",
+        "type": "t_bool"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      }
+    }
+  }
+}

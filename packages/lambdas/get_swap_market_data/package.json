@@ -1,0 +1,30 @@
+{
+  "name": "@se-2/lambdas-get-swap-market-data",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "dist/get_swap_market_data.js",
+  "scripts": {
+    "start": "node dist/get_swap_market_data.js",
+    "test": "bun run get_swap_market_data.ts",
+    "jest": "jest",
+    "build": "npx tsc -p tsconfig.json"
+  },
+  "author": "",
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.500.0",
+    "axios": "^1.8.2",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.2",
+    "mysql2": "^3.11.0",
+    "viem": "2.21.3"
+  }
+}

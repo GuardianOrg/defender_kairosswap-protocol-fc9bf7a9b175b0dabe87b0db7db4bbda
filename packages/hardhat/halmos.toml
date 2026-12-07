@@ -1,0 +1,26 @@
+# Halmos symbolic-testing configuration (halmos 0.3.3 — keep in sync with the
+# pip pin in .github/workflows/foundry-tests.yaml).
+#
+# Auto-discovered from the project root (packages/hardhat), so both the local
+# `pnpm halmos` script and the CI job pick this up without extra flags.
+# Keys mirror the CLI flag names (see `halmos --help`); CLI flags still win if
+# passed explicitly.
+#
+# NOTE solver choice is deliberately NOT set here: the suites are split by
+# solver at the invocation layer (package.json `halmos` script + the CI steps)
+# — z3-default for SwapFormulas/RateIndexLib, `--solver-command bitwuzla` for
+# BucketBoundsHalmos — because the two backends' strengths are complementary
+# (see test-foundry/halmos/README.md "How to run").
+
+[global]
+# Per-assertion SMT query ceiling (ms). Matches the 120s ceiling CI has always
+# used, so halmos reports a clean per-property timeout instead of spinning
+# until the job-level timeout-minutes kills it.
+solver-timeout-assertion = 120000
+
+# Loop unrolling bound. Default is 2; we raise it to 4 so bounded loops are
+# provably fully explored for the snapshot-array properties: the halmos suites
+# seed at most 2 snapshots, and RateIndexLib.getIndexAt's binary search needs
+# ceil(log2(len)) iterations (1 for len == 2) — 4 leaves comfortable headroom
+# without opening the path-explosion door of a large bound.
+loop = 4

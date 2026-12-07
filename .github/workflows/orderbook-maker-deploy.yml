@@ -1,0 +1,64 @@
+name: Order book market maker — deploy
+
+# Rebuilds the market maker's image and redeploys its Fargate service (packages/orderbook-maker) when a
+# merge to main touches the service, its books' deployment records or the lockfile. The service runs one
+# task at a time, so a deploy stops the old bot before starting the new one; the new one finds the quotes
+# it left resting.
+# Pausing is done in the bot's Google Sheet (halt), not here. The deploy skips until
+# packages/orderbook-maker/05-ci.sh has set ORDERBOOK_MAKER_DEPLOY_ROLE_ARN.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/orderbook-maker/**"
+      - "packages/hardhat/deployments/base/*RateOrderBook*.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/orderbook-maker-deploy.yml"
+  # PRs build the image only, so a broken one fails the PR rather than the deploy.
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "packages/orderbook-maker/**"
+      - "packages/hardhat/deployments/base/*RateOrderBook*.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/orderbook-maker-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# Deploys queue one at a time; a PR's image build only races its own newer pushes.
+concurrency:
+  group: orderbook-maker-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build --platform linux/amd64 -f packages/orderbook-maker/Dockerfile -t orderbook-maker:ci .
+
+  deploy:
+    if: github.event_name != 'pull_request' && vars.ORDERBOOK_MAKER_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    # Restricted to main; the deploy role trusts only this environment.
+    environment: orderbook-maker
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.ORDERBOOK_MAKER_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Build, push and deploy
+        run: packages/orderbook-maker/deploy.sh prod

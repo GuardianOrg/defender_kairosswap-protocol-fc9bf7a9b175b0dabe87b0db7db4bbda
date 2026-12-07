@@ -1,0 +1,549 @@
+{
+  "address": "0x7A429D05Dd08471C364C4532F3FA15d4696Ad740",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_views",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_kairosKrystals",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newBonusMultiplier",
+          "type": "uint256"
+        }
+      ],
+      "name": "BonusMultiplierUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "ClaimingPaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "ClaimingUnpaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32[]",
+          "name": "swapIds",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "TokensClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "BONUS_MULTIPLIER",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "SIX_TO_18_MULTIPLIER",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "kairosKrystals",
+      "outputs": [
+        {
+          "internalType": "contract IKairosKrystals",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "klaim",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "claimedAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "claimedSwapIds",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        }
+      ],
+      "name": "klaimable",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "claimableAmount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pauseClaiming",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newBonusMultiplier",
+          "type": "uint256"
+        }
+      ],
+      "name": "setBonusMultiplier",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "swapHasBeenClaimed",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalClaimed",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpauseClaiming",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "views",
+      "outputs": [
+        {
+          "internalType": "contract Views",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x6e8fd4d796212c34b9a5f67044029bab917ddb22d4056ea9a9ccbfc2568d63c9",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x7A429D05Dd08471C364C4532F3FA15d4696Ad740",
+    "transactionIndex": 40,
+    "gasUsed": "919458",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000020000000000000000000000100000000000000000000000000000000000001000000000000000000000000000000000000020800000000000000000800000000000000100000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x2ec0deaf50c10b574b2a5a52989f0efc756f9543ccaa78c07a23f7ff8b1748c2",
+    "transactionHash": "0x6e8fd4d796212c34b9a5f67044029bab917ddb22d4056ea9a9ccbfc2568d63c9",
+    "logs": [
+      {
+        "transactionIndex": 40,
+        "blockNumber": 37102529,
+        "transactionHash": "0x6e8fd4d796212c34b9a5f67044029bab917ddb22d4056ea9a9ccbfc2568d63c9",
+        "address": "0x7A429D05Dd08471C364C4532F3FA15d4696Ad740",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 216,
+        "blockHash": "0x2ec0deaf50c10b574b2a5a52989f0efc756f9543ccaa78c07a23f7ff8b1748c2"
+      }
+    ],
+    "blockNumber": 37102529,
+    "cumulativeGasUsed": "13862280",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xBe769113174b1768263673d166c5C68BA9Cf18A8",
+    "0xdC583a3834347ff61A0B347d7Af8D6542e01F03C"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "917fa77c20b6ae649c32717f46a452da",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_views\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_kairosKrystals\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"EnforcedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExpectedPause\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newBonusMultiplier\",\"type\":\"uint256\"}],\"name\":\"BonusMultiplierUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"ClaimingPaused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"ClaimingUnpaused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32[]\",\"name\":\"swapIds\",\"type\":\"bytes32[]\"}],\"name\":\"TokensClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"BONUS_MULTIPLIER\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"SIX_TO_18_MULTIPLIER\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"kairosKrystals\",\"outputs\":[{\"internalType\":\"contract IKairosKrystals\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"klaim\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"claimedAmount\",\"type\":\"uint256\"},{\"internalType\":\"bytes32[]\",\"name\":\"claimedSwapIds\",\"type\":\"bytes32[]\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"}],\"name\":\"klaimable\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"claimableAmount\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pauseClaiming\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newBonusMultiplier\",\"type\":\"uint256\"}],\"name\":\"setBonusMultiplier\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"swapHasBeenClaimed\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalClaimed\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"unpauseClaiming\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"views\",\"outputs\":[{\"internalType\":\"contract Views\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"EnforcedPause()\":[{\"details\":\"The operation failed because the contract is paused.\"}],\"ExpectedPause()\":[{\"details\":\"The operation failed because the contract is not paused.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"events\":{\"Paused(address)\":{\"details\":\"Emitted when the pause is triggered by `account`.\"},\"Unpaused(address)\":{\"details\":\"Emitted when the pause is lifted by `account`.\"}},\"kind\":\"dev\",\"methods\":{\"klaim()\":{\"returns\":{\"claimedAmount\":\"The total amount of Krystals claimed\",\"claimedSwapIds\":\"Array of swap IDs that were claimed\"}},\"klaimable(address)\":{\"params\":{\"user\":\"The address to check claimable amount for\"},\"returns\":{\"claimableAmount\":\"The total amount of Krystals that can be claimed\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"paused()\":{\"details\":\"Returns true if the contract is paused, and false otherwise.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"klaim()\":{\"notice\":\"Claim Krystals for all eligible swaps\"},\"klaimable(address)\":{\"notice\":\"Calculate how many Krystals a user can claim based on their completed swaps\"},\"pauseClaiming()\":{\"notice\":\"Pause claiming functionality (owner only)\"},\"unpauseClaiming()\":{\"notice\":\"Unpause claiming functionality (owner only)\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/lib/KlaimKrystals.sol\":\"KlaimKrystals\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Pausable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/Pausable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which allows children to implement an emergency stop\\n * mechanism that can be triggered by an authorized account.\\n *\\n * This module is used through inheritance. It will make available the\\n * modifiers `whenNotPaused` and `whenPaused`, which can be applied to\\n * the functions of your contract. Note that they will not be pausable by\\n * simply including this module, only once the modifiers are put in place.\\n */\\nabstract contract Pausable is Context {\\n    bool private _paused;\\n\\n    /**\\n     * @dev Emitted when the pause is triggered by `account`.\\n     */\\n    event Paused(address account);\\n\\n    /**\\n     * @dev Emitted when the pause is lifted by `account`.\\n     */\\n    event Unpaused(address account);\\n\\n    /**\\n     * @dev The operation failed because the contract is paused.\\n     */\\n    error EnforcedPause();\\n\\n    /**\\n     * @dev The operation failed because the contract is not paused.\\n     */\\n    error ExpectedPause();\\n\\n    /**\\n     * @dev Initializes the contract in unpaused state.\\n     */\\n    constructor() {\\n        _paused = false;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is not paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    modifier whenNotPaused() {\\n        _requireNotPaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    modifier whenPaused() {\\n        _requirePaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns true if the contract is paused, and false otherwise.\\n     */\\n    function paused() public view virtual returns (bool) {\\n        return _paused;\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is paused.\\n     */\\n    function _requireNotPaused() internal view virtual {\\n        if (paused()) {\\n            revert EnforcedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is not paused.\\n     */\\n    function _requirePaused() internal view virtual {\\n        if (!paused()) {\\n            revert ExpectedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Triggers stopped state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    function _pause() internal virtual whenNotPaused {\\n        _paused = true;\\n        emit Paused(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Returns to normal state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    function _unpause() internal virtual whenPaused {\\n        _paused = false;\\n        emit Unpaused(_msgSender());\\n    }\\n}\\n\",\"keccak256\":\"0xb2e5f50762c27fb4b123e3619c3c02bdcba5e515309382e5bfb6f7d6486510bd\",\"license\":\"MIT\"},\"contracts/interfaces/Types.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity >=0.8.0 <0.9.0;\\n\\n/**\\n * @title Types\\n * @notice Common types and structs used across the protocol\\n */\\nlibrary Types {\\n    // Market role enumeration\\n    enum MarketRole {\\n        LP,\\n        Buyer,\\n        Creator\\n    }\\n\\n    // Rate type enumeration\\n    enum RateType {\\n        BUY_FIXED, // sell floating / buy fixed\\n        BUY_FLOATING // sell fixed / buy floating\\n    }\\n\\n    // Market struct with all tracking fields\\n    // NOTE: All static fields must come first, and all dynamic arrays must be last, for the getter to return all static fields.\\n    struct Market {\\n        // Original market parameters\\n        address baseSwapRateOracle; // 0\\n        address collateralPriceOracle; // 1\\n        address referenceRateOracle; // 2\\n        address swapToken; // 3\\n        uint64 liquidationThreshold; // 4\\n        uint32 swapTerm; // 5 Duration of swaps in seconds\\n        uint32 paymentTerm; // 6 Payment frequency in seconds\\n        RateType rateType; // 7,  0 = sell floating/buy fixed, 1 = sell fixed/buy floating\\n        uint256 feeSpread; // 8\\n        // Market rate information\\n        uint256 weightedAverageFixedRate; // 9\\n        // Market size tracking\\n        uint256 totalNotionalAmount; // 10\\n        // Payment pool\\n        uint256 totalPaymentsMade; // 11\\n        // Indices for payment tracking\\n        uint256 cumulativeFloatingIndex; // 12\\n        uint256 cumulativeBaseRateIndex; // 13 - time-weighted base rate index (manipulation resistant)\\n        uint256 lastUpdate; // 14\\n        // track total liquidity supplied for dynamic pool fee calcs\\n        uint256 totalLiquiditySupplied; // 15\\n        // Market existence tracking\\n        bool exists; // 16\\n        bool isPaused; // 17\\n        bytes32 correspondingMarketId; // 18\\n        Pool pool; // 19\\n        uint256 maxAdjustmentImpliedBaseRate; // 21\\n        uint256 minUtilFeeWad; // 22\\n        uint256 maxUtilFeeWad; // 23\\n        bool feesAdjustable; // 24\\n        bool earlyExitAllowed; // 25\\n        uint256 earlyExitDiscountFactor; // 26\\n        uint256 earlyExitFee; // 27\\n        uint256 liquidationIncentive; // 28 - Percentage of collateral paid to liquidator (in WAD, e.g., 0.05e18 = 5%)\\n        // admin controls\\n        // isPaused ==> 17 ^^\\n        bool pauseBuySwaps; // 29\\n        bool pauseSupplyCollateralLP; // 30\\n        bool pauseWithdrawCollateralLP; // 31\\n        address marketOwner; // 32\\n    }\\n\\n    // LP position struct\\n    struct LpPosition {\\n        uint256 shares; // Pool shares owned by this LP\\n    }\\n\\n    // Add new Pool struct\\n    struct Pool {\\n        uint256 totalShares; // Total pool shares outstanding\\n        uint256 totalCollateral; // Total collateral in the pool\\n        uint256 totalValue; // Current pool value (collateral + unrealized P&L)\\n        uint256 lockedCollateral; // Collateral backing active swaps\\n    }\\n\\n    // TODO: add status for swap position in lifecycle (i.e. open, settled, expired, liquidated)\\n    // Swap position struct\\n    struct SwapPosition {\\n        // ID\\n        bytes32 swapId; // 0\\n        bytes32 marketId; // 1\\n        address userAddress; // 2\\n        // Balances\\n        uint256 collateralBalance; // 3\\n        // Swap parameters\\n        uint256 notionalAmount; // 4\\n        uint256 baseRate; // 5\\n        uint256 swapRate; // 6\\n        // Position tracking\\n        uint256 entryTimestamp; // 7\\n        uint256 lastSettlementTimestamp; // 8\\n        // Indices at entry\\n        uint256 entryFloatingIndex; // 9\\n        // Payment tracking\\n        uint256 totalPaymentsMade; // 10\\n        uint256 poolCollateralBacking; // 11\\n        // LP collateral tracking\\n        bool lpClaimed; // 12\\n        // Settlement\\n        bool settled; // 13\\n        uint8 netRecipient; // 14\\n        bool buyerClaimed; // 15\\n        uint256 earlyExitTimestamp; // 16\\n        uint256 floatingPayment; // 17\\n        uint256 fixedPayment; // 18\\n        uint256 updatedIndex; // 19\\n        uint256 timeElapsedSinceSwapOpened; // 20\\n        uint256 derivedFloatingPaymentRate; // 21\\n        uint256 utilFee; // 22\\n        bool underPayment; // 23\\n        bool liquidated; //24\\n    }\\n\\n    // Market creation parameters struct\\n    struct CreateMarketParams {\\n        address priceOracle;\\n        address referenceRateOracle;\\n        address swapToken;\\n        uint64 liquidationThreshold;\\n        uint32 swapTerm;\\n        uint32 paymentTerm;\\n        RateType rateType;\\n        uint256 feeSpread;\\n        address baseSwapRateOracle;\\n        bytes32 correspondingMarketId;\\n        uint256 maxAdjustmentImpliedBaseRate;\\n        uint256 minUtilFeeWad;\\n        uint256 maxUtilFeeWad;\\n        uint256 earlyExitDiscountFactor;\\n        uint256 earlyExitFee;\\n        uint256 liquidationIncentive;\\n    }\\n\\n    // User positions struct for tracking all positions\\n    struct UserPositions {\\n        LpPosition lpPosition;\\n        uint256 swapTokenBalance;\\n    }\\n\\n    // Struct for payment settlement result (for makePayment)\\n    struct PaymentSettlementResult {\\n        uint256 buyerCollateralReleased;\\n        uint256 lpCollateralReleased;\\n        uint256 claimedAmount;\\n        uint256 amountSettled;\\n        uint256 collateralReleased;\\n    }\\n\\n    // Constants\\n    uint256 public constant SCALE_FACTOR = 1e18; // 18 decimal precision\\n}\\n\",\"keccak256\":\"0x19c1152ad5dd481c82f7910b7e7cab41426e55de975f5c68073e8b66889ac155\",\"license\":\"LicenseRef-Proprietary\"},\"contracts/lib/KlaimKrystals.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity >=0.8.0 <0.9.0;\\n\\nimport { Types } from \\\"../interfaces/Types.sol\\\";\\nimport \\\"../lib/Views.sol\\\";\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport \\\"@openzeppelin/contracts/utils/Pausable.sol\\\";\\n\\ninterface IKairosKrystals {\\n    function mint(address to, uint256 amount, string memory reason) external;\\n}\\n\\n// No longer needed - using Views.getSwapTerm() instead\\n\\ncontract KlaimKrystals is Ownable, Pausable {\\n    Views public immutable views;\\n    IKairosKrystals public immutable kairosKrystals;\\n\\n    // Track which swaps have been claimed\\n    mapping(bytes32 => bool) public swapHasBeenClaimed;\\n\\n    // Track total claimed across all users\\n    uint256 public totalClaimed;\\n\\n    // Events\\n    event TokensClaimed(address indexed user, uint256 amount, bytes32[] swapIds);\\n    event ClaimingPaused(address account);\\n    event ClaimingUnpaused(address account);\\n    event BonusMultiplierUpdated(uint256 newBonusMultiplier);\\n\\n    constructor(address _views, address _kairosKrystals) Ownable(msg.sender) {\\n        views = Views(_views);\\n        kairosKrystals = IKairosKrystals(_kairosKrystals);\\n    }\\n    uint256 public constant SIX_TO_18_MULTIPLIER = 10 ** (18 - 6);\\n    uint256 public BONUS_MULTIPLIER = 1;\\n\\n    /**\\n     * @notice Calculate how many Krystals a user can claim based on their completed swaps\\n     * @param user The address to check claimable amount for\\n     * @return claimableAmount The total amount of Krystals that can be claimed\\n     */\\n    function klaimable(address user) external view returns (uint256 claimableAmount) {\\n        Types.SwapPosition[] memory swaps = views.viewSwapsByAddress(user);\\n\\n        for (uint256 i = 0; i < swaps.length; i++) {\\n            Types.SwapPosition memory swap = swaps[i];\\n\\n            // Check if swap meets claimable criteria\\n            if (\\n                !swapHasBeenClaimed[swap.swapId] &&\\n                swap.settled &&\\n                !swap.underPayment &&\\n                !swap.liquidated &&\\n                swap.earlyExitTimestamp == 0\\n            ) {\\n                // Get swapTerm from market data (gas optimized)\\n                uint32 swapTerm = views.getSwapTerm(swap.marketId);\\n\\n                // Calculate claimable amount: collateralBalance * swapTerm (min 1)\\n                uint256 termMultiplier = swapTerm / 60 / 60;\\n                claimableAmount +=\\n                    swap.collateralBalance *\\n                    (termMultiplier > 0 ? termMultiplier : 1) *\\n                    SIX_TO_18_MULTIPLIER *\\n                    BONUS_MULTIPLIER;\\n            }\\n        }\\n    }\\n\\n    /**\\n     * @notice Claim Krystals for all eligible swaps\\n     * @return claimedAmount The total amount of Krystals claimed\\n     * @return claimedSwapIds Array of swap IDs that were claimed\\n     */\\n    function klaim() external whenNotPaused returns (uint256 claimedAmount, bytes32[] memory claimedSwapIds) {\\n        Types.SwapPosition[] memory swaps = views.viewSwapsByAddress(msg.sender);\\n\\n        // First pass: count eligible swaps and calculate total\\n        uint256 eligibleCount = 0;\\n        uint256 totalAmount = 0;\\n\\n        for (uint256 i = 0; i < swaps.length; i++) {\\n            Types.SwapPosition memory swap = swaps[i];\\n\\n            if (\\n                !swapHasBeenClaimed[swap.swapId] &&\\n                swap.settled &&\\n                !swap.underPayment &&\\n                !swap.liquidated &&\\n                swap.earlyExitTimestamp == 0\\n            ) {\\n                eligibleCount++;\\n                // Get swapTerm from market data (gas optimized)\\n                uint32 swapTerm = views.getSwapTerm(swap.marketId);\\n                uint256 termMultiplier = swapTerm / 60 / 60;\\n\\n                totalAmount +=\\n                    swap.collateralBalance *\\n                    (termMultiplier > 0 ? termMultiplier : 1) *\\n                    SIX_TO_18_MULTIPLIER *\\n                    BONUS_MULTIPLIER;\\n            }\\n        }\\n\\n        require(eligibleCount > 0, \\\"No eligible swaps to claim\\\");\\n\\n        // Second pass: mark as claimed and collect swap IDs\\n        claimedSwapIds = new bytes32[](eligibleCount);\\n        uint256 claimedIndex = 0;\\n\\n        for (uint256 i = 0; i < swaps.length; i++) {\\n            Types.SwapPosition memory swap = swaps[i];\\n\\n            if (\\n                !swapHasBeenClaimed[swap.swapId] &&\\n                swap.settled &&\\n                !swap.underPayment &&\\n                !swap.liquidated &&\\n                swap.earlyExitTimestamp == 0\\n            ) {\\n                swapHasBeenClaimed[swap.swapId] = true;\\n                claimedSwapIds[claimedIndex++] = swap.swapId;\\n            }\\n        }\\n\\n        require(totalAmount > 0, \\\"No eligible swaps to claim\\\");\\n\\n        // Mint tokens\\n        kairosKrystals.mint(msg.sender, totalAmount, \\\"Swap completion reward\\\");\\n\\n        // Update total claimed\\n        totalClaimed += totalAmount;\\n\\n        emit TokensClaimed(msg.sender, totalAmount, claimedSwapIds);\\n\\n        return (totalAmount, claimedSwapIds);\\n    }\\n\\n    /**\\n     * @notice Pause claiming functionality (owner only)\\n     */\\n    function pauseClaiming() external onlyOwner {\\n        _pause();\\n        emit ClaimingPaused(msg.sender);\\n    }\\n\\n    /**\\n     * @notice Unpause claiming functionality (owner only)\\n     */\\n    function unpauseClaiming() external onlyOwner {\\n        _unpause();\\n        emit ClaimingUnpaused(msg.sender);\\n    }\\n\\n    function setBonusMultiplier(uint256 newBonusMultiplier) external onlyOwner {\\n        BONUS_MULTIPLIER = newBonusMultiplier;\\n        emit BonusMultiplierUpdated(newBonusMultiplier);\\n    }\\n}\\n\",\"keccak256\":\"0x82007393961ed021f2f3cede672481678da872579ca55179ecb821311db66b3c\",\"license\":\"LicenseRef-Proprietary\"},\"contracts/lib/Views.sol\":{\"content\":\"// SPDX-License-Identifier: LicenseRef-Proprietary\\npragma solidity >=0.8.0 <0.9.0;\\n\\nimport { Types } from \\\"../interfaces/Types.sol\\\";\\n\\ninterface ISwapCore {\\n    function getAllMarketIds() external view returns (bytes32[] memory);\\n    function getUserSwapIds(bytes32 marketId, address user) external view returns (bytes32[] memory);\\n    function getAllSwapIds() external view returns (bytes32[] memory);\\n    function getLpShares(bytes32 marketId, address lpAddress) external view returns (uint256);\\n    function getPoolSharePrice(bytes32 marketId) external view returns (uint256);\\n    function getPosition(bytes32 marketId, address account, uint8 role) external view returns (Types.LpPosition memory);\\n    function getLpValue(bytes32 marketId, address lpAddress) external view returns (uint256);\\n    function markets(\\n        bytes32 marketId\\n    )\\n        external\\n        view\\n        returns (\\n            address,\\n            address,\\n            address,\\n            address,\\n            uint64,\\n            uint32,\\n            uint32,\\n            uint8,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            bool,\\n            bool,\\n            bytes32,\\n            Types.Pool memory,\\n            uint256,\\n            uint256,\\n            uint256,\\n            bool,\\n            bool,\\n            uint256,\\n            uint256,\\n            uint256,\\n            bool,\\n            bool,\\n            bool,\\n            address\\n        );\\n\\n    // Auto-generated getter for public mapping(bytes32 => Types.SwapPosition) swapPositions\\n    function swapPositions(\\n        bytes32 swapId\\n    )\\n        external\\n        view\\n        returns (\\n            bytes32,\\n            bytes32,\\n            address,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            bool,\\n            bool,\\n            uint8,\\n            bool,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            uint256,\\n            bool,\\n            bool\\n        );\\n}\\n\\ninterface IReferenceRateOracle {\\n    function description() external view returns (string memory);\\n}\\n\\ncontract Views {\\n    ISwapCore public immutable core;\\n\\n    constructor(address swapCore) {\\n        core = ISwapCore(swapCore);\\n    }\\n\\n    function _fetchSwap(bytes32 id) private view returns (Types.SwapPosition memory pos) {\\n        (\\n            bytes32 swapId,\\n            bytes32 marketId,\\n            address userAddress,\\n            uint256 collateralBalance,\\n            uint256 notionalAmount,\\n            uint256 baseRate,\\n            uint256 swapRate,\\n            uint256 entryTimestamp,\\n            uint256 lastSettlementTimestamp,\\n            uint256 entryFloatingIndex,\\n            uint256 totalPaymentsMade,\\n            uint256 poolCollateralBacking,\\n            bool lpClaimed,\\n            bool settled,\\n            uint8 netRecipient,\\n            bool buyerClaimed,\\n            uint256 earlyExitTimestamp,\\n            uint256 floatingPayment,\\n            uint256 fixedPayment,\\n            uint256 updatedIndex,\\n            uint256 timeElapsedSinceSwapOpened,\\n            uint256 derivedFloatingPaymentRate,\\n            uint256 utilFee,\\n            bool underPayment,\\n            bool liquidated\\n        ) = core.swapPositions(id);\\n\\n        pos.swapId = swapId;\\n        pos.marketId = marketId;\\n        pos.userAddress = userAddress;\\n        pos.collateralBalance = collateralBalance;\\n        pos.notionalAmount = notionalAmount;\\n        pos.baseRate = baseRate;\\n        pos.swapRate = swapRate;\\n        pos.entryTimestamp = entryTimestamp;\\n        pos.lastSettlementTimestamp = lastSettlementTimestamp;\\n        pos.entryFloatingIndex = entryFloatingIndex;\\n        pos.totalPaymentsMade = totalPaymentsMade;\\n        pos.poolCollateralBacking = poolCollateralBacking;\\n        pos.lpClaimed = lpClaimed;\\n        pos.settled = settled;\\n        pos.netRecipient = netRecipient;\\n        pos.buyerClaimed = buyerClaimed;\\n        pos.earlyExitTimestamp = earlyExitTimestamp;\\n        pos.floatingPayment = floatingPayment;\\n        pos.fixedPayment = fixedPayment;\\n        pos.updatedIndex = updatedIndex;\\n        pos.timeElapsedSinceSwapOpened = timeElapsedSinceSwapOpened;\\n        pos.derivedFloatingPaymentRate = derivedFloatingPaymentRate;\\n        pos.utilFee = utilFee;\\n        pos.underPayment = underPayment;\\n        pos.liquidated = liquidated;\\n    }\\n\\n    function viewSwapsByAddress(address user) external view returns (Types.SwapPosition[] memory swaps) {\\n        bytes32[] memory marketIds = core.getAllMarketIds();\\n\\n        // First pass: count total swaps for sizing the array\\n        uint256 total;\\n        for (uint256 i = 0; i < marketIds.length; i++) {\\n            bytes32[] memory ids = core.getUserSwapIds(marketIds[i], user);\\n            total += ids.length;\\n        }\\n\\n        swaps = new Types.SwapPosition[](total);\\n\\n        // Second pass: populate\\n        uint256 k;\\n        for (uint256 i = 0; i < marketIds.length; i++) {\\n            bytes32[] memory ids = core.getUserSwapIds(marketIds[i], user);\\n            for (uint256 j = 0; j < ids.length; j++) {\\n                swaps[k++] = _fetchSwap(ids[j]);\\n            }\\n        }\\n    }\\n\\n    function viewLPPoolSharesByAddress(\\n        address user\\n    ) external view returns (bytes32[] memory marketIds, uint256[] memory shares, uint256[] memory sharePrices) {\\n        bytes32[] memory allMarketIds = core.getAllMarketIds();\\n\\n        // First pass: count markets where user has LP shares\\n        uint256 total;\\n        for (uint256 i = 0; i < allMarketIds.length; i++) {\\n            Types.Market memory market = _fetchMarket(allMarketIds[i]);\\n            if (market.exists) {\\n                uint256 userShares = core.getLpShares(allMarketIds[i], user);\\n                if (userShares > 0) {\\n                    total++;\\n                }\\n            }\\n        }\\n\\n        marketIds = new bytes32[](total);\\n        shares = new uint256[](total);\\n        sharePrices = new uint256[](total);\\n\\n        // Second pass: populate with actual data\\n        uint256 k;\\n        for (uint256 i = 0; i < allMarketIds.length; i++) {\\n            Types.Market memory market = _fetchMarket(allMarketIds[i]);\\n            if (market.exists) {\\n                uint256 userShares = core.getLpShares(allMarketIds[i], user);\\n                if (userShares > 0) {\\n                    marketIds[k] = allMarketIds[i];\\n                    shares[k] = userShares;\\n                    sharePrices[k] = core.getPoolSharePrice(allMarketIds[i]);\\n                    k++;\\n                }\\n            }\\n        }\\n    }\\n\\n    function viewLPPositions(\\n        address lpAddress\\n    )\\n        external\\n        view\\n        returns (\\n            bytes32[] memory marketIds,\\n            Types.LpPosition[] memory positions,\\n            uint256[] memory values,\\n            uint256[] memory sharePrices,\\n            Types.Market[] memory markets,\\n            string[] memory descriptions\\n        )\\n    {\\n        bytes32[] memory allMarketIds = core.getAllMarketIds();\\n\\n        // First pass: count markets where LP has shares\\n        uint256 total;\\n        for (uint256 i = 0; i < allMarketIds.length; i++) {\\n            Types.Market memory market = _fetchMarket(allMarketIds[i]);\\n            if (market.exists) {\\n                uint256 lpShares = core.getLpShares(allMarketIds[i], lpAddress);\\n                if (lpShares > 0) {\\n                    total++;\\n                }\\n            }\\n        }\\n\\n        marketIds = new bytes32[](total);\\n        positions = new Types.LpPosition[](total);\\n        values = new uint256[](total);\\n        sharePrices = new uint256[](total);\\n        markets = new Types.Market[](total);\\n        descriptions = new string[](total);\\n\\n        // Second pass: populate with actual data\\n        uint256 k;\\n        for (uint256 i = 0; i < allMarketIds.length; i++) {\\n            Types.Market memory market = _fetchMarket(allMarketIds[i]);\\n            if (market.exists) {\\n                uint256 lpShares = core.getLpShares(allMarketIds[i], lpAddress);\\n                if (lpShares > 0) {\\n                    marketIds[k] = allMarketIds[i];\\n                    positions[k] = core.getPosition(allMarketIds[i], lpAddress, 0); // 0 = LP role\\n                    values[k] = core.getLpValue(allMarketIds[i], lpAddress);\\n                    sharePrices[k] = core.getPoolSharePrice(allMarketIds[i]);\\n                    markets[k] = market;\\n                    descriptions[k] = IReferenceRateOracle(market.referenceRateOracle).description();\\n                    k++;\\n                }\\n            }\\n        }\\n    }\\n\\n    /**\\n     * @notice View all swaps ever created, paginated to avoid gas issues\\n     * @param offset Starting index into the global swap id list\\n     * @param limit Maximum number of swaps to return\\n     * @return swaps Page of swap positions\\n     * @return total Total number of swaps (useful for pagination)\\n     */\\n    function viewAllSwaps(\\n        uint256 offset,\\n        uint256 limit\\n    ) external view returns (Types.SwapPosition[] memory swaps, uint256 total) {\\n        bytes32[] memory ids = core.getAllSwapIds();\\n        total = ids.length;\\n        if (offset >= total) {\\n            return (new Types.SwapPosition[](0), total);\\n        }\\n        uint256 end = offset + limit;\\n        if (end > total) end = total;\\n        uint256 count = end - offset;\\n        swaps = new Types.SwapPosition[](count);\\n        for (uint256 i = 0; i < count; i++) {\\n            swaps[i] = _fetchSwap(ids[offset + i]);\\n        }\\n    }\\n\\n    /**\\n     * @notice Get swap term for a specific market (gas optimized)\\n     * @param marketId The market ID to get swap term for\\n     * @return swapTerm The swap term in seconds\\n     */\\n    function getSwapTerm(bytes32 marketId) external view returns (uint32 swapTerm) {\\n        (, , , , , uint32 term, , , , , , , , , , , , , , , , , , , , , , , , , , ) = core.markets(marketId);\\n        return term;\\n    }\\n\\n    function _fetchMarket(bytes32 marketId) private view returns (Types.Market memory market) {\\n        (\\n            address baseSwapRateOracle,\\n            address collateralPriceOracle,\\n            address referenceRateOracle,\\n            address swapToken,\\n            uint64 liquidationThreshold,\\n            uint32 swapTerm,\\n            uint32 paymentTerm,\\n            uint8 rateType,\\n            uint256 feeSpread,\\n            uint256 weightedAverageFixedRate,\\n            uint256 totalNotionalAmount,\\n            uint256 totalPaymentsMade,\\n            uint256 cumulativeFloatingIndex,\\n            uint256 cumulativeBaseRateIndex,\\n            uint256 lastUpdate,\\n            uint256 totalLiquiditySupplied,\\n            bool exists,\\n            bool isPaused,\\n            bytes32 correspondingMarketId,\\n            Types.Pool memory pool,\\n            uint256 maxAdjustmentImpliedBaseRate,\\n            uint256 minUtilFeeWad,\\n            uint256 maxUtilFeeWad,\\n            bool feesAdjustable,\\n            bool earlyExitAllowed,\\n            uint256 earlyExitDiscountFactor,\\n            uint256 earlyExitFee,\\n            uint256 liquidationIncentive,\\n            bool pauseBuySwaps,\\n            bool pauseSupplyCollateralLP,\\n            bool pauseWithdrawCollateralLP,\\n            address marketOwner\\n        ) = core.markets(marketId);\\n\\n        market.baseSwapRateOracle = baseSwapRateOracle;\\n        market.collateralPriceOracle = collateralPriceOracle;\\n        market.referenceRateOracle = referenceRateOracle;\\n        market.swapToken = swapToken;\\n        market.liquidationThreshold = liquidationThreshold;\\n        market.swapTerm = swapTerm;\\n        market.paymentTerm = paymentTerm;\\n        market.rateType = Types.RateType(rateType);\\n        market.feeSpread = feeSpread;\\n        market.weightedAverageFixedRate = weightedAverageFixedRate;\\n        market.totalNotionalAmount = totalNotionalAmount;\\n        market.totalPaymentsMade = totalPaymentsMade;\\n        market.cumulativeFloatingIndex = cumulativeFloatingIndex;\\n        market.cumulativeBaseRateIndex = cumulativeBaseRateIndex;\\n        market.lastUpdate = lastUpdate;\\n        market.totalLiquiditySupplied = totalLiquiditySupplied;\\n        market.exists = exists;\\n        market.isPaused = isPaused;\\n        market.correspondingMarketId = correspondingMarketId;\\n        market.pool = pool;\\n        market.maxAdjustmentImpliedBaseRate = maxAdjustmentImpliedBaseRate;\\n        market.minUtilFeeWad = minUtilFeeWad;\\n        market.maxUtilFeeWad = maxUtilFeeWad;\\n        market.feesAdjustable = feesAdjustable;\\n        market.earlyExitAllowed = earlyExitAllowed;\\n        market.earlyExitDiscountFactor = earlyExitDiscountFactor;\\n        market.earlyExitFee = earlyExitFee;\\n        market.liquidationIncentive = liquidationIncentive;\\n        market.pauseBuySwaps = pauseBuySwaps;\\n        market.pauseSupplyCollateralLP = pauseSupplyCollateralLP;\\n        market.pauseWithdrawCollateralLP = pauseWithdrawCollateralLP;\\n        market.marketOwner = marketOwner;\\n    }\\n\\n    /**\\n     * @notice View all markets with pagination and optional active filter\\n     * @param offset Starting index into the market id list\\n     * @param limit Maximum number of markets to return\\n     * @param onlyActive If true, only return markets where isPaused = false\\n     * @return markets Page of market data\\n     * @return marketIds Page of market IDs corresponding 1:1 with markets\\n     * @return total Total number of markets matching the filter (useful for pagination)\\n     */\\n    function viewAllMarkets(\\n        uint256 offset,\\n        uint256 limit,\\n        bool onlyActive\\n    ) external view returns (Types.Market[] memory markets, bytes32[] memory marketIds, uint256 total) {\\n        bytes32[] memory allMarketIds = core.getAllMarketIds();\\n\\n        // If filtering by active, first collect all active market IDs\\n        bytes32[] memory filteredIds;\\n        if (onlyActive) {\\n            // First pass: count active markets\\n            uint256 activeCount = 0;\\n            for (uint256 i = 0; i < allMarketIds.length; i++) {\\n                Types.Market memory m = _fetchMarket(allMarketIds[i]);\\n                if (!m.isPaused) {\\n                    activeCount++;\\n                }\\n            }\\n\\n            // Second pass: collect active market IDs\\n            filteredIds = new bytes32[](activeCount);\\n            uint256 idx = 0;\\n            for (uint256 i = 0; i < allMarketIds.length; i++) {\\n                Types.Market memory m = _fetchMarket(allMarketIds[i]);\\n                if (!m.isPaused) {\\n                    filteredIds[idx++] = allMarketIds[i];\\n                }\\n            }\\n        } else {\\n            filteredIds = allMarketIds;\\n        }\\n\\n        total = filteredIds.length;\\n        if (offset >= total) {\\n            return (new Types.Market[](0), new bytes32[](0), total);\\n        }\\n\\n        uint256 end = offset + limit;\\n        if (end > total) end = total;\\n        uint256 count = end - offset;\\n\\n        markets = new Types.Market[](count);\\n        marketIds = new bytes32[](count);\\n        for (uint256 i = 0; i < count; i++) {\\n            bytes32 id = filteredIds[offset + i];\\n            markets[i] = _fetchMarket(id);\\n            marketIds[i] = id;\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x1aa0d2ecbeecc532bcf523465f1b2de694123c55e632938b92b1b97c019a41b5\",\"license\":\"LicenseRef-Proprietary\"}},\"version\":1}",
+  "bytecode": "0x60c03461010357601f610ff538819003918201601f19168301916001600160401b0383118484101761010857808492604094855283398101031261010357610052602061004b8361011e565b920161011e565b9033156100ea57600054916040519260018060a01b03928391338382167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0600080a36001600160a81b0319163360ff60a01b1916176000556001600355166080521660a052610ec2908161013382396080518181816101e501528181610272015261086b015260a05181818161053e01526107410152f35b604051631e4fbdf760e01b815260006004820152602490fd5b600080fd5b634e487b7160e01b600052604160045260246000fd5b51906001600160a01b03821682036101035756fe6040608081526004908136101561001557600080fd5b600091823560e01c80633ff8035b14610a3657806353bb86d7146108395780635c975abb14610814578063715018a6146107b75780638aa28550146107985780638da5cb5b14610770578063a4f770631461072c578063a72e58171461070c578063aad2816e14610683578063b8a3404a14610237578063d54ad2a114610218578063d65e880d146101d0578063e4c1413c146101a4578063f2fde38b146101165763fd58e63a146100c657600080fd5b34610112576020366003190112610112577ff3d4fb4a9ca93dbe227dc214a58b283b8c19652c09e15eae6c04e54aa28fa2ae916020913590610106610b11565b8160035551908152a180f35b8280fd5b509034610112576020366003190112610112576001600160a01b038235818116939192908490036101a057610149610b11565b831561018a57505082546001600160a01b0319811683178455167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8480fd5b5034610112576020366003190112610112578160209360ff923581526001855220541690519015158152f35b505034610214578160031936011261021457517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5080fd5b5050346102145781600319360112610214576020906002549051908152f35b50829034610214578160031936011261021457610252610e6b565b82516322a49d6760e11b81523382820152926001600160a01b03926024917f0000000000000000000000000000000000000000000000000000000000000000851682878581845afa968715610677578397610653575b5082918397845b8151811015610430576102c28183610db9565b5180518752600160209181835260ff868a2054161580610422575b80610415575b80610408575b806103fb575b610305575b50505061030090610d94565b6102af565b909196610314909c939c610d94565b96808201518651906333de44e160e21b82528c82015281818c818b5afa9182156103f157916060916103709594938c926103c4575b505091015191603c63ffffffff9283168190048316049091169081156103bc575090610dff565b64e8d4a51000908181029181830414901517156103aa576103009161039b6103a19260035490610dff565b90610e12565b99908b806102f4565b634e487b7160e01b8752601189528787fd5b905090610dff565b6103e39250803d106103ea575b6103db8183610b3d565b810190610de3565b8f80610349565b503d6103d1565b87513d8c823e3d90fd5b50610200810151156102ef565b50610300810151156102e9565b506102e0810151156102e3565b506101a081015115156102dd565b5087848689858a8e610443861515610e1f565b61044c86610b75565b9561045984519788610b3d565b808752610468601f1991610b75565b019160209236848901378594865b8a5181101561052a578061048d6104c3928d610db9565b5180518a52600180885260ff898c205416158061051c575b8061050f575b80610502575b806104f5575b6104c8575b5050610d94565b610476565b81518b52888b209060ff19825416179055516104ed6104e68a610d94565b998c610db9565b528c806104bc565b50610200820151156104b7565b50610300820151156104b1565b506102e0820151156104ab565b506101a082015115156104a5565b8884878a86868f61053c861515610e1f565b7f000000000000000000000000000000000000000000000000000000000000000016803b1561064f579083809260a48751809781936334ff261960e21b835233878401528b8984015260606044840152601660648401527514ddd85c0818dbdb5c1b195d1a5bdb881c995dd85c9960521b60848401525af1801561064557610616575b8686610612876105d183600254610e12565b60025580517f5a0a12edcc056cf9442623bdf05607909d9ac2bac767b1975bc11aa4d3c6e898339180610605888883610acd565b0390a25192839283610acd565b0390f35b67ffffffffffffffff84116106355750505081526106128480806105bf565b634e487b7160e01b825260419052fd5b85513d84823e3d90fd5b8380fd5b6106709197503d8085833e6106688183610b3d565b810190610b9f565b95876102a8565b505051903d90823e3d90fd5b50503461021457816003193601126102145760207fb31630440968b7dddb7cc23da18bd24dd22b4026189df7e049cb825e41c094cb916106c1610b11565b6106c9610e6b565b835460ff60a01b1916600160a01b17845580513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258908390a151338152a180f35b5050346102145781600319360112610214576020905164e8d4a510008152f35b505034610214578160031936011261021457517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b505034610214578160031936011261021457905490516001600160a01b039091168152602090f35b5050346102145781600319360112610214576020906003549051908152f35b83346108115780600319360112610811576107d0610b11565b80546001600160a01b03198116825581906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b80fd5b50503461021457816003193601126102145760ff6020925460a01c1690519015158152f35b508290346102145760209283600319360112610112576001600160a01b039382358581169491908590036102145781957f0000000000000000000000000000000000000000000000000000000000000000168351956322a49d6760e11b87528587015260249383878681855afa968715610a2c578497610a10575b50835b8751811015610a07576108ca8189610db9565b518051865260019081865260ff848820541615806109f9575b806109ec575b806109df575b806109d2575b61090a575b505061090590610d94565b6108b7565b85819b939b01518451906333de44e160e21b82528a82015286818a81895afa9081156109c8576109669392916060918a916109ab575b5091015191603c63ffffffff9283168190048316049091169081156103bc575090610dff565b64e8d4a5100090818102918183041490151715610999576109059161039b6109919260035490610dff565b98908a6108fa565b634e487b7160e01b8652601188528686fd5b6109c29150893d8b116103ea576103db8183610b3d565b8e610940565b85513d8a823e3d90fd5b50610200810151156108f5565b50610300810151156108ef565b506102e0810151156108e9565b506101a081015115156108e3565b83898351908152f35b610a259197503d8086833e6106688183610b3d565b95886108b4565b81513d86823e3d90fd5b5034610112578260031936011261011257610a4f610b11565b82549060ff8260a01c1615610abf575060ff60a01b1916825580513381527f6643c592127cda3d82a51bb458e90c33fcf41b80c24e39053ee93dec13f1f75b916020917f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa908390a151338152a180f35b8251638dfc202b60e01b8152fd5b9060609160408101918152602092816040858094015285518094520193019160005b828110610afd575050505090565b835185529381019392810192600101610aef565b6000546001600160a01b03163303610b2557565b60405163118cdaa760e01b8152336004820152602490fd5b90601f8019910116810190811067ffffffffffffffff821117610b5f57604052565b634e487b7160e01b600052604160045260246000fd5b67ffffffffffffffff8111610b5f5760051b60200190565b51908115158203610b9a57565b600080fd5b9060208083830312610b9a57825167ffffffffffffffff93848211610b9a57019082601f83011215610b9a57815192610bd784610b75565b946040610be681519788610b3d565b858752838701928461032080980287010195818711610b9a578501935b868510610c1557505050505050505090565b8785830312610b9a5782519088820182811086821117610d7f578452855182528686015187830152858401516001600160a01b0381168103610b9a5784830152606080870151908301526080808701519083015260a0808701519083015260c0808701519083015260e080870151908301526101008087015190830152610120808701519083015261014080870151908301526101608087015190830152610180610cc1818801610b8d565b908301526101a0610cd3818801610b8d565b908301526101c090818701519260ff84168403610b9a578a9389938201526101e0610cff818a01610b8d565b90820152610200808901519082015261022080890151908201526102408089015190820152610260808901519082015261028080890151908201526102a080890151908201526102c080890151908201526102e0610d5e818a01610b8d565b90820152610300610d70818a01610b8d565b90820152815201940193610c03565b60246000634e487b7160e01b81526041600452fd5b6000198114610da35760010190565b634e487b7160e01b600052601160045260246000fd5b8051821015610dcd5760209160051b010190565b634e487b7160e01b600052603260045260246000fd5b90816020910312610b9a575163ffffffff81168103610b9a5790565b81810292918115918404141715610da357565b91908201809211610da357565b15610e2657565b60405162461bcd60e51b815260206004820152601a60248201527f4e6f20656c696769626c6520737761707320746f20636c61696d0000000000006044820152606490fd5b60ff60005460a01c16610e7a57565b60405163d93c066560e01b8152600490fdfea2646970667358221220cc769d3890c05651b91e781d37be25da6ef9f877910f00685d2c7cadfd77aeb464736f6c63430008140033",
+  "deployedBytecode": "0x6040608081526004908136101561001557600080fd5b600091823560e01c80633ff8035b14610a3657806353bb86d7146108395780635c975abb14610814578063715018a6146107b75780638aa28550146107985780638da5cb5b14610770578063a4f770631461072c578063a72e58171461070c578063aad2816e14610683578063b8a3404a14610237578063d54ad2a114610218578063d65e880d146101d0578063e4c1413c146101a4578063f2fde38b146101165763fd58e63a146100c657600080fd5b34610112576020366003190112610112577ff3d4fb4a9ca93dbe227dc214a58b283b8c19652c09e15eae6c04e54aa28fa2ae916020913590610106610b11565b8160035551908152a180f35b8280fd5b509034610112576020366003190112610112576001600160a01b038235818116939192908490036101a057610149610b11565b831561018a57505082546001600160a01b0319811683178455167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08380a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8480fd5b5034610112576020366003190112610112578160209360ff923581526001855220541690519015158152f35b505034610214578160031936011261021457517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5080fd5b5050346102145781600319360112610214576020906002549051908152f35b50829034610214578160031936011261021457610252610e6b565b82516322a49d6760e11b81523382820152926001600160a01b03926024917f0000000000000000000000000000000000000000000000000000000000000000851682878581845afa968715610677578397610653575b5082918397845b8151811015610430576102c28183610db9565b5180518752600160209181835260ff868a2054161580610422575b80610415575b80610408575b806103fb575b610305575b50505061030090610d94565b6102af565b909196610314909c939c610d94565b96808201518651906333de44e160e21b82528c82015281818c818b5afa9182156103f157916060916103709594938c926103c4575b505091015191603c63ffffffff9283168190048316049091169081156103bc575090610dff565b64e8d4a51000908181029181830414901517156103aa576103009161039b6103a19260035490610dff565b90610e12565b99908b806102f4565b634e487b7160e01b8752601189528787fd5b905090610dff565b6103e39250803d106103ea575b6103db8183610b3d565b810190610de3565b8f80610349565b503d6103d1565b87513d8c823e3d90fd5b50610200810151156102ef565b50610300810151156102e9565b506102e0810151156102e3565b506101a081015115156102dd565b5087848689858a8e610443861515610e1f565b61044c86610b75565b9561045984519788610b3d565b808752610468601f1991610b75565b019160209236848901378594865b8a5181101561052a578061048d6104c3928d610db9565b5180518a52600180885260ff898c205416158061051c575b8061050f575b80610502575b806104f5575b6104c8575b5050610d94565b610476565b81518b52888b209060ff19825416179055516104ed6104e68a610d94565b998c610db9565b528c806104bc565b50610200820151156104b7565b50610300820151156104b1565b506102e0820151156104ab565b506101a082015115156104a5565b8884878a86868f61053c861515610e1f565b7f000000000000000000000000000000000000000000000000000000000000000016803b1561064f579083809260a48751809781936334ff261960e21b835233878401528b8984015260606044840152601660648401527514ddd85c0818dbdb5c1b195d1a5bdb881c995dd85c9960521b60848401525af1801561064557610616575b8686610612876105d183600254610e12565b60025580517f5a0a12edcc056cf9442623bdf05607909d9ac2bac767b1975bc11aa4d3c6e898339180610605888883610acd565b0390a25192839283610acd565b0390f35b67ffffffffffffffff84116106355750505081526106128480806105bf565b634e487b7160e01b825260419052fd5b85513d84823e3d90fd5b8380fd5b6106709197503d8085833e6106688183610b3d565b810190610b9f565b95876102a8565b505051903d90823e3d90fd5b50503461021457816003193601126102145760207fb31630440968b7dddb7cc23da18bd24dd22b4026189df7e049cb825e41c094cb916106c1610b11565b6106c9610e6b565b835460ff60a01b1916600160a01b17845580513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258908390a151338152a180f35b5050346102145781600319360112610214576020905164e8d4a510008152f35b505034610214578160031936011261021457517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b505034610214578160031936011261021457905490516001600160a01b039091168152602090f35b5050346102145781600319360112610214576020906003549051908152f35b83346108115780600319360112610811576107d0610b11565b80546001600160a01b03198116825581906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b80fd5b50503461021457816003193601126102145760ff6020925460a01c1690519015158152f35b508290346102145760209283600319360112610112576001600160a01b039382358581169491908590036102145781957f0000000000000000000000000000000000000000000000000000000000000000168351956322a49d6760e11b87528587015260249383878681855afa968715610a2c578497610a10575b50835b8751811015610a07576108ca8189610db9565b518051865260019081865260ff848820541615806109f9575b806109ec575b806109df575b806109d2575b61090a575b505061090590610d94565b6108b7565b85819b939b01518451906333de44e160e21b82528a82015286818a81895afa9081156109c8576109669392916060918a916109ab575b5091015191603c63ffffffff9283168190048316049091169081156103bc575090610dff565b64e8d4a5100090818102918183041490151715610999576109059161039b6109919260035490610dff565b98908a6108fa565b634e487b7160e01b8652601188528686fd5b6109c29150893d8b116103ea576103db8183610b3d565b8e610940565b85513d8a823e3d90fd5b50610200810151156108f5565b50610300810151156108ef565b506102e0810151156108e9565b506101a081015115156108e3565b83898351908152f35b610a259197503d8086833e6106688183610b3d565b95886108b4565b81513d86823e3d90fd5b5034610112578260031936011261011257610a4f610b11565b82549060ff8260a01c1615610abf575060ff60a01b1916825580513381527f6643c592127cda3d82a51bb458e90c33fcf41b80c24e39053ee93dec13f1f75b916020917f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa908390a151338152a180f35b8251638dfc202b60e01b8152fd5b9060609160408101918152602092816040858094015285518094520193019160005b828110610afd575050505090565b835185529381019392810192600101610aef565b6000546001600160a01b03163303610b2557565b60405163118cdaa760e01b8152336004820152602490fd5b90601f8019910116810190811067ffffffffffffffff821117610b5f57604052565b634e487b7160e01b600052604160045260246000fd5b67ffffffffffffffff8111610b5f5760051b60200190565b51908115158203610b9a57565b600080fd5b9060208083830312610b9a57825167ffffffffffffffff93848211610b9a57019082601f83011215610b9a57815192610bd784610b75565b946040610be681519788610b3d565b858752838701928461032080980287010195818711610b9a578501935b868510610c1557505050505050505090565b8785830312610b9a5782519088820182811086821117610d7f578452855182528686015187830152858401516001600160a01b0381168103610b9a5784830152606080870151908301526080808701519083015260a0808701519083015260c0808701519083015260e080870151908301526101008087015190830152610120808701519083015261014080870151908301526101608087015190830152610180610cc1818801610b8d565b908301526101a0610cd3818801610b8d565b908301526101c090818701519260ff84168403610b9a578a9389938201526101e0610cff818a01610b8d565b90820152610200808901519082015261022080890151908201526102408089015190820152610260808901519082015261028080890151908201526102a080890151908201526102c080890151908201526102e0610d5e818a01610b8d565b90820152610300610d70818a01610b8d565b90820152815201940193610c03565b60246000634e487b7160e01b81526041600452fd5b6000198114610da35760010190565b634e487b7160e01b600052601160045260246000fd5b8051821015610dcd5760209160051b010190565b634e487b7160e01b600052603260045260246000fd5b90816020910312610b9a575163ffffffff81168103610b9a5790565b81810292918115918404141715610da357565b91908201809211610da357565b15610e2657565b60405162461bcd60e51b815260206004820152601a60248201527f4e6f20656c696769626c6520737761707320746f20636c61696d0000000000006044820152606490fd5b60ff60005460a01c16610e7a57565b60405163d93c066560e01b8152600490fdfea2646970667358221220cc769d3890c05651b91e781d37be25da6ef9f877910f00685d2c7cadfd77aeb464736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "EnforcedPause()": [
+        {
+          "details": "The operation failed because the contract is paused."
+        }
+      ],
+      "ExpectedPause()": [
+        {
+          "details": "The operation failed because the contract is not paused."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "events": {
+      "Paused(address)": {
+        "details": "Emitted when the pause is triggered by `account`."
+      },
+      "Unpaused(address)": {
+        "details": "Emitted when the pause is lifted by `account`."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "klaim()": {
+        "returns": {
+          "claimedAmount": "The total amount of Krystals claimed",
+          "claimedSwapIds": "Array of swap IDs that were claimed"
+        }
+      },
+      "klaimable(address)": {
+        "params": {
+          "user": "The address to check claimable amount for"
+        },
+        "returns": {
+          "claimableAmount": "The total amount of Krystals that can be claimed"
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "paused()": {
+        "details": "Returns true if the contract is paused, and false otherwise."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "klaim()": {
+        "notice": "Claim Krystals for all eligible swaps"
+      },
+      "klaimable(address)": {
+        "notice": "Calculate how many Krystals a user can claim based on their completed swaps"
+      },
+      "pauseClaiming()": {
+        "notice": "Pause claiming functionality (owner only)"
+      },
+      "unpauseClaiming()": {
+        "notice": "Unpause claiming functionality (owner only)"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/lib/KlaimKrystals.sol:KlaimKrystals",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 186,
+        "contract": "contracts/lib/KlaimKrystals.sol:KlaimKrystals",
+        "label": "_paused",
+        "offset": 20,
+        "slot": "0",
+        "type": "t_bool"
+      },
+      {
+        "astId": 520,
+        "contract": "contracts/lib/KlaimKrystals.sol:KlaimKrystals",
+        "label": "swapHasBeenClaimed",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 522,
+        "contract": "contracts/lib/KlaimKrystals.sol:KlaimKrystals",
+        "label": "totalClaimed",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 578,
+        "contract": "contracts/lib/KlaimKrystals.sol:KlaimKrystals",
+        "label": "BONUS_MULTIPLIER",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_bytes32,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

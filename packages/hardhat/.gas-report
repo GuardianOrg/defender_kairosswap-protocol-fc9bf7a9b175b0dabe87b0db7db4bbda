@@ -1,0 +1,496 @@
+[
+  {
+    "contract": "contracts/Admin.sol:Admin",
+    "deployment": {
+      "gas": 744445,
+      "size": 2915
+    },
+    "functions": {
+      "getMaxCollateralBalance()": {
+        "calls": 14577,
+        "min": 2807,
+        "mean": 2807,
+        "median": 2807,
+        "max": 2807
+      },
+      "getMaxTradeSize()": {
+        "calls": 15828,
+        "min": 2763,
+        "mean": 2763,
+        "median": 2763,
+        "max": 2763
+      },
+      "getMinTradeSize()": {
+        "calls": 31656,
+        "min": 873,
+        "mean": 1873,
+        "median": 1873,
+        "max": 2873
+      },
+      "getProtocolFeeEnabled()": {
+        "calls": 15828,
+        "min": 2693,
+        "mean": 2693,
+        "median": 2693,
+        "max": 2693
+      },
+      "isGlobalBuySwapsPaused()": {
+        "calls": 16693,
+        "min": 407,
+        "mean": 407,
+        "median": 407,
+        "max": 407
+      },
+      "isGlobalPaused()": {
+        "calls": 54878,
+        "min": 759,
+        "mean": 2691,
+        "median": 2759,
+        "max": 2759
+      }
+    }
+  },
+  {
+    "contract": "contracts/SwapCore.sol:SwapCore",
+    "deployment": {
+      "gas": 4192687,
+      "size": 19095
+    },
+    "functions": {
+      "admin()": {
+        "calls": 1,
+        "min": 3156,
+        "mean": 3156,
+        "median": 3156,
+        "max": 3156
+      },
+      "buySwap(bytes32,uint256,address)": {
+        "calls": 16693,
+        "min": 72391,
+        "mean": 564786,
+        "median": 635520,
+        "max": 679296
+      },
+      "createMarket(address,address,address,uint64,uint32,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,address,address,bool)": {
+        "calls": 53,
+        "min": 912892,
+        "mean": 912892,
+        "median": 912892,
+        "max": 912892
+      },
+      "exitSwapEarly(bytes32[],address)": {
+        "calls": 9163,
+        "min": 30232,
+        "mean": 142159,
+        "median": 32404,
+        "max": 416116
+      },
+      "getLpShares(bytes32,address)": {
+        "calls": 2,
+        "min": 3394,
+        "mean": 3394,
+        "median": 3394,
+        "max": 3394
+      },
+      "getLpValue(bytes32,address)": {
+        "calls": 512,
+        "min": 75271,
+        "mean": 75271,
+        "median": 75271,
+        "max": 75271
+      },
+      "getPoolMetrics(bytes32)": {
+        "calls": 1037,
+        "min": 7082,
+        "mean": 7082,
+        "median": 7082,
+        "max": 7082
+      },
+      "getPoolSharePrice(bytes32)": {
+        "calls": 1291,
+        "min": 73026,
+        "mean": 73581,
+        "median": 73026,
+        "max": 529461
+      },
+      "isAuthorized(address,address)": {
+        "calls": 2,
+        "min": 2866,
+        "mean": 2866,
+        "median": 2866,
+        "max": 2866
+      },
+      "liquidateSwap(bytes32)": {
+        "calls": 10389,
+        "min": 46231,
+        "mean": 86481,
+        "median": 56067,
+        "max": 278143
+      },
+      "makePayment(bytes32[])": {
+        "calls": 12967,
+        "min": 32527,
+        "mean": 96951,
+        "median": 51126,
+        "max": 114489953
+      },
+      "owner()": {
+        "calls": 1,
+        "min": 2713,
+        "mean": 2713,
+        "median": 2713,
+        "max": 2713
+      },
+      "setAuthorization(address,bool)": {
+        "calls": 2,
+        "min": 24569,
+        "mean": 35525,
+        "median": 35525,
+        "max": 46481
+      },
+      "supplyCollateral(bytes32,uint8,uint256,address)": {
+        "calls": 14577,
+        "min": 120635,
+        "mean": 175790,
+        "median": 165855,
+        "max": 274382
+      },
+      "swapPositions(bytes32)": {
+        "calls": 9685,
+        "min": 47490,
+        "mean": 47490,
+        "median": 47490,
+        "max": 47490
+      },
+      "transferOwnership(address)": {
+        "calls": 1,
+        "min": 24442,
+        "mean": 24442,
+        "median": 24442,
+        "max": 24442
+      },
+      "updateMarketRateIndex(bytes32)": {
+        "calls": 1280,
+        "min": 48019,
+        "mean": 48019,
+        "median": 48019,
+        "max": 48019
+      },
+      "withdrawCollateral(bytes32,uint8,uint256,bool,address)": {
+        "calls": 11499,
+        "min": 45575,
+        "mean": 156471,
+        "median": 160968,
+        "max": 264695
+      }
+    }
+  },
+  {
+    "contract": "contracts/lib/SwapFormulas.sol:SwapFormulas",
+    "deployment": {
+      "gas": 443096,
+      "size": 2244
+    },
+    "functions": {
+      "calculateAvailableLiquidity(uint256,int256,uint256,uint256)": {
+        "calls": 17973,
+        "min": 912,
+        "mean": 912,
+        "median": 912,
+        "max": 912
+      },
+      "calculateBuyerCollateral(uint256,int256,uint256,uint256,uint256,uint256)": {
+        "calls": 17364,
+        "min": 750,
+        "mean": 750,
+        "median": 750,
+        "max": 780
+      },
+      "calculateLPCollateral(uint256,int256,uint256,uint256)": {
+        "calls": 16852,
+        "min": 752,
+        "mean": 756,
+        "median": 756,
+        "max": 786
+      },
+      "calculateNetObligation(int256,int256)": {
+        "calls": 10633,
+        "min": 356,
+        "mean": 366,
+        "median": 356,
+        "max": 386
+      },
+      "calculateNewRateIndex(uint256,int256,uint256)": {
+        "calls": 12637,
+        "min": 552,
+        "mean": 628,
+        "median": 630,
+        "max": 630
+      },
+      "calculateSwapPayment(uint256,int256,uint256,uint256,uint256)": {
+        "calls": 96464,
+        "min": 1306,
+        "mean": 1307,
+        "median": 1306,
+        "max": 1337
+      },
+      "deriveRateFromIndex(uint256,uint256,uint256)": {
+        "calls": 23756,
+        "min": 701,
+        "mean": 739,
+        "median": 745,
+        "max": 745
+      }
+    }
+  },
+  {
+    "contract": "contracts/lib/Utils.sol:Utils",
+    "deployment": {
+      "gas": 2691549,
+      "size": 13476
+    },
+    "functions": {
+      "generateSwapId(bytes32,address,uint256,uint256)": {
+        "calls": 15828,
+        "min": 844,
+        "mean": 844,
+        "median": 844,
+        "max": 844
+      },
+      "getOracleRate(address)": {
+        "calls": 51491,
+        "min": 2187,
+        "mean": 6330,
+        "median": 6687,
+        "max": 6687
+      },
+      "getRiskPremiumOracleRate(address)": {
+        "calls": 15828,
+        "min": 6435,
+        "mean": 6435,
+        "median": 6435,
+        "max": 6435
+      },
+      "validatePositionParams(uint8,uint256)": {
+        "calls": 14577,
+        "min": 269,
+        "mean": 269,
+        "median": 269,
+        "max": 269
+      }
+    }
+  },
+  {
+    "contract": "contracts/mocks/MockOracle.sol:MockOracle",
+    "deployment": {
+      "gas": 518804,
+      "size": 2121
+    },
+    "functions": {
+      "decimals()": {
+        "calls": 67319,
+        "min": 170,
+        "mean": 170,
+        "median": 170,
+        "max": 170
+      },
+      "getBaseRate(uint256)": {
+        "calls": 15381,
+        "min": 670,
+        "mean": 3759,
+        "median": 4670,
+        "max": 4670
+      },
+      "getRate()": {
+        "calls": 67319,
+        "min": 356,
+        "mean": 2234,
+        "median": 2356,
+        "max": 2356
+      },
+      "setValue(int256)": {
+        "calls": 12435,
+        "min": 21601,
+        "mean": 26640,
+        "median": 26497,
+        "max": 43885
+      }
+    }
+  },
+  {
+    "contract": "test-foundry/SwapCore.t.sol:MockERC20",
+    "deployment": {
+      "gas": 565111,
+      "size": 3116
+    },
+    "functions": {
+      "balanceOf(address)": {
+        "calls": 2,
+        "min": 2562,
+        "mean": 2562,
+        "median": 2562,
+        "max": 2562
+      },
+      "mint(address,uint256)": {
+        "calls": 16,
+        "min": 50831,
+        "mean": 50831,
+        "median": 50831,
+        "max": 50831
+      }
+    }
+  },
+  {
+    "contract": "test-foundry/base/BaseTest.sol:TestERC20",
+    "deployment": {
+      "gas": 541040,
+      "size": 3052
+    },
+    "functions": {
+      "approve(address,uint256)": {
+        "calls": 31270,
+        "min": 26068,
+        "mean": 42403,
+        "median": 45968,
+        "max": 45968
+      },
+      "balanceOf(address)": {
+        "calls": 15602,
+        "min": 2562,
+        "mean": 2562,
+        "median": 2562,
+        "max": 2562
+      },
+      "mint(address,uint256)": {
+        "calls": 31270,
+        "min": 33887,
+        "mean": 46641,
+        "median": 51011,
+        "max": 68123
+      }
+    }
+  },
+  {
+    "contract": "test-foundry/fuzz/UtilizationFeeFuzz.t.sol:UtilFeeExposer",
+    "deployment": {
+      "gas": 210420,
+      "size": 754
+    },
+    "functions": {
+      "calculateUtilizationFee(uint256,uint256,uint256,uint256,uint256)": {
+        "calls": 1792,
+        "min": 460,
+        "mean": 690,
+        "median": 460,
+        "max": 1044
+      }
+    }
+  },
+  {
+    "contract": "test-foundry/handlers/SwapHandler.sol:SwapHandler",
+    "deployment": {
+      "gas": 2600069,
+      "size": 11497
+    },
+    "functions": {
+      "getActiveSwapCount()": {
+        "calls": 3,
+        "min": 2270,
+        "mean": 2270,
+        "median": 2270,
+        "max": 2270
+      },
+      "getActiveSwapId(uint256)": {
+        "calls": 16,
+        "min": 5111,
+        "mean": 5111,
+        "median": 5111,
+        "max": 5111
+      },
+      "getAllSwapCount()": {
+        "calls": 1,
+        "min": 2479,
+        "mean": 2479,
+        "median": 2479,
+        "max": 2479
+      },
+      "getAllSwapId(uint256)": {
+        "calls": 6,
+        "min": 4754,
+        "mean": 4754,
+        "median": 4754,
+        "max": 4754
+      },
+      "ghost_swapMarketId(bytes32)": {
+        "calls": 14,
+        "min": 2563,
+        "mean": 2563,
+        "median": 2563,
+        "max": 2563
+      },
+      "ghost_swapSettled(bytes32)": {
+        "calls": 6,
+        "min": 2377,
+        "mean": 2377,
+        "median": 2377,
+        "max": 2377
+      },
+      "handler_advanceTime(uint256)": {
+        "calls": 11225,
+        "min": 8901,
+        "mean": 11805,
+        "median": 9150,
+        "max": 26250
+      },
+      "handler_buySwap(uint256,uint256,uint256)": {
+        "calls": 11289,
+        "min": 161815,
+        "mean": 744995,
+        "median": 811683,
+        "max": 931737
+      },
+      "handler_changeRate(int256)": {
+        "calls": 11252,
+        "min": 32855,
+        "mean": 40806,
+        "median": 38080,
+        "max": 55487
+      },
+      "handler_exitSwapEarly(uint256)": {
+        "calls": 11411,
+        "min": 7898,
+        "mean": 185197,
+        "median": 104245,
+        "max": 538567
+      },
+      "handler_liquidateSwap(uint256)": {
+        "calls": 10956,
+        "min": 7956,
+        "mean": 87843,
+        "median": 71640,
+        "max": 367259
+      },
+      "handler_makePayment(uint256)": {
+        "calls": 11248,
+        "min": 8203,
+        "mean": 61442,
+        "median": 67315,
+        "max": 449724
+      },
+      "handler_supplyCollateral(uint256,uint256,uint256)": {
+        "calls": 11329,
+        "min": 237320,
+        "mean": 310274,
+        "median": 312069,
+        "max": 410802
+      },
+      "handler_withdrawCollateral(uint256,uint256)": {
+        "calls": 11240,
+        "min": 66241,
+        "mean": 185961,
+        "median": 191324,
+        "max": 304941
+      }
+    }
+  }
+]

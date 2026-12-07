@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# Runtime state: model registry + finding store (regenerated from seeds).
+.viper/
+# NB: the sandbox writes ephemeral Viper_*.t.sol into packages/hardhat/test-foundry
+# and removes them in a finally block; if one survives a crash, delete it there.
+*.log
+
+# Findings snapshot: served from private S3 at build time, never committed (vulns out of git)
+data/published/

@@ -1,0 +1,8 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the HL BTC funding book only
+collateralBudget,50,
+forecast.twar24h,1,HL BTC funding: its own forecast and sigma (required: default's are Aave's)
+sigma.6,468.2,
+sigma.12,412.7,
+sigma.18,354.6,
+sigma.24,326.8,

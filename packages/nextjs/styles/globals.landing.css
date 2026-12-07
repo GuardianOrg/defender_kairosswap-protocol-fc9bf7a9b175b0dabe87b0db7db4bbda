@@ -1,0 +1,1015 @@
+/* ================================================================
+   LANDING PAGE STYLES
+   Aurora-themed marketing page. Every rule here expects a
+   .landing-root ancestor, which defines the --l-* tokens below.
+   Only the hero also carries .kairos-hero (globals.aurora.css),
+   so --kh-* tokens and kh-* classes exist inside the hero only.
+   ================================================================ */
+
+/* ===== TOKENS — LIGHT ===== */
+.landing-root {
+  --l-bg: #F7F7FA;
+  --l-bg-alt: #EDEDF2;
+  --l-text-1: #0F1117;
+  --l-text-2: #2D3039;
+  --l-text-3: #6B7084;
+  --l-text-4: #9CA3B8;
+  --l-accent: #00C9A7;
+  --l-accent-2: #00A3E0;
+  /* Third use-case tint (Predict). Aurora's success and accent both equal primary, so they can't serve. */
+  --l-accent-3: #6E56CF;
+  --l-grad-from: #00C9A7;
+  --l-grad-to: #00A3E0;
+  --l-glass: rgba(255,255,255,0.55);
+  --l-glass-border: rgba(0,0,0,0.06);
+  --l-glass-hover: rgba(255,255,255,0.8);
+  --l-glass-border-hover: rgba(0,0,0,0.1);
+  --l-grid: rgba(0,0,0,0.025);
+  --l-noise-opacity: 0.018;
+  --l-orb-opacity: 0.18;
+  --l-card-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  --l-card-shadow-hover: 0 16px 48px rgba(0,0,0,0.08);
+  /* Ambient hero orbs (svg/OrbCluster.tsx) */
+  --l-orb-1: rgba(0,255,200,0.2);
+  --l-orb-2: rgba(0,163,224,0.18);
+  --l-orb-3: rgba(0,255,200,0.1);
+  /* Hero pointer glow; the same in both themes, as before the rework. */
+  --l-hero-glow-1: rgba(0,255,200,0.06);
+  --l-hero-glow-2: rgba(0,163,224,0.045);
+  /* Accent-coloured TEXT ("ink"). The light accents are too pale for small text on a light
+     background, so ink mixes them toward --l-text-1; dark mode uses the accents as they are.
+     Example: teal ink on --l-bg is about 4.6:1. */
+  --l-ink-mix: 60%;
+  --l-accent-ink: color-mix(in srgb, var(--l-accent) var(--l-ink-mix), var(--l-text-1));
+  /* Gradient TEXT (hero "interest rate.", .landing-h2 em, stat callouts) takes the same ink mix.
+     The raw light stops are about 2.0:1 and 2.7:1 on --l-bg; inked, about 4.6:1 and 5.8:1. */
+  --l-grad-ink-from: color-mix(in srgb, var(--l-grad-from) var(--l-ink-mix), var(--l-text-1));
+  --l-grad-ink-to: color-mix(in srgb, var(--l-grad-to) var(--l-ink-mix), var(--l-text-1));
+}
+
+/* ===== TOKENS — DARK ===== */
+[data-theme="dark"] .landing-root {
+  --l-bg: #08090E;
+  --l-bg-alt: #0E1018;
+  --l-text-1: rgba(255,255,255,0.95);
+  --l-text-2: rgba(255,255,255,0.85);
+  --l-text-3: rgba(255,255,255,0.55);
+  --l-text-4: rgba(255,255,255,0.38);
+  --l-accent: #00ffc8;
+  --l-accent-2: #00d4ff;
+  --l-accent-3: #B4A2FF;
+  --l-grad-from: #00ffc8;
+  --l-grad-to: #00A3E0;
+  --l-glass: rgba(255,255,255,0.03);
+  --l-glass-border: rgba(255,255,255,0.06);
+  --l-glass-hover: rgba(255,255,255,0.06);
+  --l-glass-border-hover: rgba(255,255,255,0.12);
+  --l-grid: rgba(255,255,255,0.015);
+  --l-noise-opacity: 0.025;
+  --l-orb-opacity: 0.4;
+  --l-card-shadow: none;
+  --l-card-shadow-hover: 0 16px 48px rgba(0,0,0,0.35);
+  --l-orb-1: rgba(0,255,200,0.2);
+  --l-orb-2: rgba(0,163,224,0.18);
+  --l-orb-3: rgba(0,255,200,0.1);
+  --l-ink-mix: 100%;
+}
+
+/* ===== ROOT ===== */
+.landing-root {
+  background: var(--l-bg);
+  color: var(--l-text-2);
+  font-family: var(--font-dm-sans, 'DM Sans'), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== SHARED NOISE TEXTURE ===== */
+.landing-hero__noise,
+.landing-banner__noise {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: var(--l-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Buttons: .kh-btn / .kh-btn--primary / .kh-btn--secondary (globals.aurora.css) only work
+   inside a .kairos-hero ancestor. Homepage sections below the hero use DaisyUI btn instead. */
+
+/* ===== HERO ===== */
+.landing-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--l-bg);
+}
+/* Pointer glow. LandingHero sets --hero-mx / --hero-my on this layer as the mouse moves;
+   registering them lets the glow ease after the pointer instead of jumping. A page that
+   still sets an inline background (the old pattern) overrides this one. */
+@property --hero-mx { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --hero-my { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
+.landing-hero__mouse-gradient {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at var(--hero-mx) var(--hero-my), var(--l-hero-glow-1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 20%, var(--l-hero-glow-2) 0%, transparent 50%);
+  transition: background 0.8s ease, --hero-mx 0.8s ease, --hero-my 0.8s ease;
+}
+.landing-hero__orbs {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+}
+.landing-hero__grid-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background-image:
+    linear-gradient(var(--l-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--l-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 70%);
+}
+.landing-hero__noise { z-index: 3; }
+.landing-hero__content {
+  position: relative; z-index: 5;
+  text-align: center;
+  max-width: 800px;
+  padding: 40px 24px;
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1; justify-content: center;
+}
+
+/* Trust / investor badges (inside hero, original treatment) */
+.landing-hero__trust {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  margin-top: 32px;
+}
+.landing-hero__trust-logos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+/* Proof row (LandingTrustSection): the protocol's volume on the left, Backed by on the right, split by a
+   hairline. When the volume fails to load its column is left out and Backed by centres alone. */
+.landing-hero__proof {
+  display: flex; align-items: stretch; justify-content: center;
+  gap: 48px;
+  width: 100%; max-width: 960px;
+  margin-top: 40px;
+}
+/* Equal halves, so the divider sits on the centre line under the headline. */
+.landing-hero__proof > * { flex: 1 1 0; min-width: 0; }
+.landing-hero__proof .landing-hero__trust { margin-top: 0; }
+/* The backer cards stretch to the volume card's height. */
+.landing-hero__proof .landing-hero__trust-logos { flex: 1; }
+.landing-hero__metric + .landing-hero__trust { position: relative; padding-left: 48px; }
+.landing-hero__metric + .landing-hero__trust::before {
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--l-glass-border-hover), transparent);
+}
+.landing-hero__metric {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.landing-hero__metric-card {
+  position: relative; overflow: hidden;
+  flex: 1; width: 100%; max-width: 360px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 20px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--l-glass-border);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--l-accent) 11%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--l-accent-2) 9%, transparent) 0%, transparent 55%),
+    var(--l-glass);
+  box-shadow: var(--l-card-shadow);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+/* The backer cards' hover accent, always on here, so the live figure reads first in the row. */
+.landing-hero__metric-card::before {
+  content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--l-accent), transparent);
+  opacity: 0.7;
+}
+.landing-hero__metric-value {
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: 52px; line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--l-grad-ink-from) 0%, var(--l-grad-ink-to) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: landing-metric-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.landing-hero__metric-skeleton {
+  display: block; width: 168px; max-width: 100%; height: 52px; border-radius: 10px;
+  background: linear-gradient(90deg, var(--l-glass-border), var(--l-glass-border-hover), var(--l-glass-border));
+  background-size: 200% 100%;
+  animation: landing-shimmer 1.4s ease-in-out infinite;
+}
+.landing-hero__metric-note {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--l-text-3);
+}
+.landing-hero__metric-dot {
+  position: relative; flex: none;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--l-accent);
+  box-shadow: 0 0 8px var(--l-accent);
+}
+.landing-hero__metric-dot::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 1px solid var(--l-accent);
+  animation: landing-live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes landing-metric-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes landing-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@keyframes landing-live-ping {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Badge rows come first, then the Backed by logos. They wrap only when the row is wider than the screen. */
+.landing-hero__badges {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 48px;
+  padding: 0 16px;
+  width: 100vw;
+  max-width: 100vw;
+  white-space: nowrap;
+}
+
+/* Alliance badge (above the pill); dark is default, swap on light theme */
+.landing-hero__alliance { display: inline-block; max-width: 100%; margin-bottom: 32px; line-height: 0; }
+.landing-hero__alliance-img { width: 192px; max-width: 100%; height: auto; aspect-ratio: auto 192 / 24; }
+.landing-hero__alliance-img--light { display: none; }
+[data-theme="light"] .landing-hero__alliance-img--dark { display: none; }
+[data-theme="light"] .landing-hero__alliance-img--light { display: inline-block; }
+
+/* Linked badge tag (e.g. Member: Circle Alliance) — looks like a plain tag, accent on hover */
+.kairos-hero .kh-backed__tag-link { display: inline-flex; text-decoration: none; }
+.kairos-hero .kh-backed__tag-link .kh-backed__tag { transition: color 0.2s ease, border-color 0.2s ease; }
+.kairos-hero .kh-backed__tag-link:hover .kh-backed__tag { color: var(--kh-accent); border-color: var(--kh-accent); }
+
+/* Pill */
+.landing-hero__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 100px; margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(0,255,200,0.1), rgba(0,163,224,0.1));
+  border: 1px solid var(--l-glass-border);
+  font-size: 14px; font-weight: 600; color: var(--l-accent);
+  letter-spacing: -0.01em;
+}
+[data-theme="light"] .landing-hero__pill,
+:not([data-theme="dark"]) .landing-hero__pill {
+  background: rgba(0,201,167,0.08);
+}
+/* Headlines */
+.landing-hero__h1 {
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--l-text-1);
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+.landing-hero__gradient-text {
+  background: linear-gradient(135deg, var(--l-grad-ink-from) 0%, var(--l-grad-ink-to) 100%);
+  background-size: 200% 200%;
+  animation: kh-gradientShift 6s ease infinite;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+}
+.landing-hero__subhead {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+  color: var(--l-text-3);
+  max-width: 620px;
+  margin: 0 auto 40px;
+}
+
+/* ===== HERO DOORS (homepage hero: headline, three use-case tiles, links) =====
+   The section is also .kairos-hero, whose unlayered "* { margin: 0; padding: 0 }" reset
+   beats Tailwind and DaisyUI spacing, so everything in here is spaced by these rules
+   (scoped under .landing-hero--doors to outrank the reset and the base hero rules). */
+.landing-hero.landing-hero--doors {
+  /* Fill the first screen under the sticky header; taller content simply grows the section,
+     so the tiles are never clipped by .kairos-hero's overflow: hidden. */
+  min-height: calc(100dvh - 64px);
+}
+/* Wider than the base 800px for the three tiles. Padding stays the base hero's (40px 24px,
+   40px 20px at 768px and below), so the pill and trust block sit where they do on the live site. */
+.landing-hero--doors .landing-hero__content {
+  width: 100%;
+  max-width: 1120px;
+}
+.landing-hero--doors .landing-hero__h1 {
+  font-size: clamp(38px, 5.8vw, 72px);
+  max-width: 11.5em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.landing-hero--doors .landing-hero__subhead {
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto;
+  text-wrap: pretty;
+}
+
+/* Main CTA (Swap Now → /get-started) and the short divider before the tiles. The row carries the entrance
+   animation, so the button keeps its hover/press transforms and the divider its opacity. */
+.landing-hero--doors .landing-hero__cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+.landing-hero--doors .landing-hero__divider {
+  width: 80px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--l-grad-from), var(--l-grad-to));
+  opacity: 0.6;
+}
+
+/* Tiles: three columns from md, rows below (see RESPONSIVE) */
+.landing-doors {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 36px;
+}
+.landing-doors__item { display: flex; min-width: 0; }
+
+/* One tile: eyebrow and title, with an arrow (a chevron below md). --uc (the use case's
+   accent) is set inline from useCases.ts accentVar. */
+.landing-door {
+  --uc: var(--l-accent);
+  --uc-ink: color-mix(in srgb, var(--uc) var(--l-ink-mix), var(--l-text-1));
+  --door-radius: 20px;
+  position: relative;
+  flex: 1;
+  display: flex; align-items: center; gap: 12px;
+  text-align: left;
+  border-radius: var(--door-radius);
+  background: var(--l-glass);
+  /* A faint tint of the use case's accent at rest; stronger on hover */
+  border: 1px solid color-mix(in srgb, var(--uc) 18%, var(--l-glass-border));
+  box-shadow: var(--l-card-shadow);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease,
+              box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.landing-hero--doors .landing-door { padding: 20px 20px 20px 24px; }
+/* Accent hairline along the top edge (a left bar in the row layout) */
+.landing-door::before {
+  content: "";
+  position: absolute; top: -1px; left: 24px; right: 24px; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--uc), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.landing-door:hover {
+  transform: translateY(-3px);
+  background: var(--l-glass-hover);
+  border-color: color-mix(in srgb, var(--uc) 55%, transparent);
+  box-shadow: var(--l-card-shadow-hover), 0 12px 40px -16px color-mix(in srgb, var(--uc) 45%, transparent);
+}
+.landing-door__body {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+}
+.landing-door__eyebrow {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 11px; font-weight: 700; line-height: 1.4;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--uc-ink);
+}
+.landing-hero--doors .landing-door__title {
+  margin-top: 6px;
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: clamp(20px, 2vw, 24px); font-weight: 400; line-height: 1.15;
+  color: var(--l-text-1);
+  text-wrap: balance;
+}
+.landing-door__arrow {
+  width: 20px; height: 20px; flex-shrink: 0;
+  color: var(--uc-ink);
+  transition: transform 0.25s ease;
+}
+.landing-door:hover .landing-door__arrow { transform: translateX(3px); }
+.landing-door__chevron {
+  display: none;
+  width: 20px; height: 20px; flex-shrink: 0; align-self: center;
+  color: var(--uc-ink);
+}
+
+/* Stretched link: the title's ::after covers the whole tile, so the tile is one click
+   target with no nested anchors. Its focus ring is drawn on the ::after (the tile). */
+.landing-door .landing-door__link { text-decoration: none; outline: none; }
+.landing-door .landing-door__link::after {
+  content: "";
+  position: absolute; inset: -1px; z-index: 1;
+  border-radius: var(--door-radius);
+}
+.landing-door .landing-door__link:focus-visible { box-shadow: none; }
+.landing-door .landing-door__link:focus-visible::after {
+  outline: 2px solid var(--uc-ink);
+  outline-offset: 3px;
+}
+
+/* Secondary links under the tiles */
+.landing-hero--doors .landing-hero__more {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  column-gap: 32px;
+  margin-top: 16px;
+}
+.landing-hero--doors .landing-hero__textlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px;
+  font-size: 15px; font-weight: 600; line-height: 1.4;
+  text-decoration: none;
+}
+.landing-hero__textlink svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.25s ease; }
+.landing-hero__textlink:hover svg { transform: translateX(3px); }
+.landing-hero__textlink-lead { font-weight: 400; color: var(--l-text-3); }
+
+/* Globals.aurora.css styles every <a> through one (0,8,4) selector: accent colour, no
+   underline, fade on hover. That accent is too pale for text on the light theme, and the
+   fade dims a whole tile, so these links set their own ink. */
+.landing-root .landing-door__link { color: inherit !important; opacity: 1 !important; }
+.landing-root .landing-hero__textlink { color: var(--l-text-2) !important; opacity: 1 !important; }
+.landing-root .landing-hero__textlink:hover { color: var(--l-accent-ink) !important; }
+
+/* ===== HERO PREDICT CARD =====
+   The main CTA: components/predict/PredictHeroCard, styled with DaisyUI and Tailwind like the /predict cards.
+   The hero's unlayered "* { margin: 0; padding: 0 }" reset would strip that spacing, so it is undone inside the
+   card: revert-layer hands margin and padding back to the layered utilities. */
+.landing-hero--doors .landing-hero__predict {
+  display: flex; justify-content: center;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 36px;
+}
+.kairos-hero .landing-hero__predict *,
+.kairos-hero .landing-hero__predict *::before,
+.kairos-hero .landing-hero__predict *::after {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+/* ===== ORB CLUSTER ===== */
+.landing-orb-cluster {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.landing-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--l-orb-opacity);
+  will-change: transform; pointer-events: none;
+  animation: kh-orbFloat 8s ease-in-out infinite alternate;
+}
+
+/* ===== SECTIONS ===== */
+.landing-section {
+  position: relative;
+  padding: 100px 0;
+}
+.landing-section__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.landing-section__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.landing-section__header--left {
+  text-align: left;
+  margin-bottom: 48px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.landing-h2 {
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--l-text-1);
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+.landing-h2--center { text-align: center; }
+/* Italic emphasis inside headlines: same family, brand gradient treatment */
+.landing-h2 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--l-grad-ink-from) 0%, var(--l-grad-ink-to) 100%);
+  background-size: 200% 200%;
+  animation: kh-gradientShift 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.landing-body {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--l-text-3);
+  margin-bottom: 20px;
+  max-width: 560px;
+}
+.landing-body--center {
+  text-align: center;
+  margin-left: auto; margin-right: auto;
+}
+
+/* ===== TWO-COLUMN LAYOUT ===== */
+.landing-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.landing-two-col--reverse .landing-two-col__visual { order: -1; }
+/* Asymmetric variant: copy carries the section, visual supports (7/5) */
+.landing-two-col--wide-copy {
+  grid-template-columns: 7fr 5fr;
+}
+.landing-illustration {
+  width: 100%;
+  height: auto;
+  color: var(--l-text-4);
+}
+
+/* ===== STAT CALLOUT ===== */
+.landing-stat-callout {
+  display: inline-flex; flex-direction: column;
+  padding: 24px 32px; border-radius: 16px;
+  background: var(--l-glass);
+  border: 1px solid var(--l-glass-border);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  margin-top: 12px;
+}
+.landing-stat-callout--glow {
+  box-shadow: 0 0 40px rgba(0,255,200,0.08);
+}
+.landing-stat-callout__value {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 40px; font-weight: 700;
+  background: linear-gradient(135deg, var(--l-grad-ink-from), var(--l-grad-ink-to));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.landing-stat-callout__label {
+  font-size: 13px; font-weight: 500;
+  color: var(--l-text-4);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+/* ===== TRUST STRIP (below hero) ===== */
+.landing-trust {
+  position: relative;
+  border-top: 1px solid var(--l-glass-border);
+  border-bottom: 1px solid var(--l-glass-border);
+  background: var(--l-bg-alt);
+  padding: 28px 32px;
+}
+.landing-trust__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.landing-trust__group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.landing-trust__label {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--l-text-4);
+  white-space: nowrap;
+}
+.landing-trust__items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.landing-trust__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.landing-trust__link:hover { opacity: 1; }
+.landing-trust__logo {
+  height: 22px;
+  width: auto;
+}
+[data-theme="dark"] .landing-trust__logo--dark { filter: invert(1); }
+.landing-trust__logo--light { filter: invert(1); }
+[data-theme="dark"] .landing-trust__logo--light { filter: none; }
+.landing-trust__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--l-text-3);
+}
+.landing-trust__tag {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 12px;
+  color: var(--l-text-3);
+  padding: 4px 12px;
+  border: 1px solid var(--l-glass-border);
+  border-radius: 100px;
+}
+.landing-trust__divider {
+  width: 1px;
+  height: 24px;
+  background: var(--l-glass-border);
+}
+
+/* ===== FEATURES BENTO ===== */
+.landing-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "a a b"
+    "c d d";
+  gap: 24px;
+}
+.landing-bento__cell--a { grid-area: a; }
+.landing-bento__cell--b { grid-area: b; }
+.landing-bento__cell--c { grid-area: c; }
+.landing-bento__cell--d { grid-area: d; }
+.landing-bento__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.landing-bento__chip {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+  font-size: 12px;
+  color: var(--l-accent);
+  padding: 6px 14px;
+  border: 1px solid var(--l-glass-border);
+  border-radius: 100px;
+  background: var(--l-glass);
+}
+.landing-bento__cell-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.landing-bento__cell-row .landing-glass-card__icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.landing-bento__icon-lg,
+.landing-bento__icon-lg svg {
+  width: 64px;
+  height: 64px;
+}
+
+/* ===== GLASS CARD ===== */
+.landing-glass-card {
+  position: relative;
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: var(--l-glass);
+  border: 1px solid var(--l-glass-border);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+  overflow: hidden;
+  box-shadow: var(--l-card-shadow);
+}
+.landing-glass-card:hover {
+  background: var(--l-glass-hover);
+  border-color: var(--l-glass-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--l-card-shadow-hover);
+}
+.landing-glass-card__shimmer {
+  position: absolute; inset: -1px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0,255,200,0.25), transparent 40%, transparent 60%, rgba(0,163,224,0.25));
+  opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: 0;
+}
+.landing-glass-card:hover .landing-glass-card__shimmer { opacity: 1; }
+.landing-glass-card__inner { position: relative; z-index: 1; }
+.landing-glass-card__icon {
+  width: 48px; height: 48px;
+  margin-bottom: 20px;
+  color: var(--l-text-4);
+}
+.landing-glass-card__title {
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--l-text-1);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.landing-glass-card__desc {
+  font-size: 15px; line-height: 1.65;
+  color: var(--l-text-3);
+}
+
+/* ===== USE CASES — LEDGER ROWS ===== */
+.landing-usecase-rows {
+  border-top: 1px solid var(--l-glass-border);
+}
+.landing-usecase-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 36px 8px;
+  border-bottom: 1px solid var(--l-glass-border);
+  transition: border-color 0.3s ease;
+}
+.landing-usecase-row:hover {
+  border-bottom-color: var(--uc-accent, var(--l-accent));
+}
+.landing-usecase-row__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-left: 2px solid var(--uc-accent, var(--l-accent));
+  padding-left: 16px;
+  box-sizing: content-box;
+}
+.landing-usecase-row__title {
+  font-family: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  font-size: 24px; font-weight: 400;
+  color: var(--l-text-1);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.landing-usecase-row__desc {
+  font-size: 16px; line-height: 1.65;
+  color: var(--l-text-3);
+  max-width: 640px;
+}
+
+/* ===== WHITEPAPER BANNER ===== */
+.landing-banner {
+  position: relative;
+  padding: 64px 32px;
+  background: linear-gradient(135deg, var(--l-grad-from), var(--l-grad-to));
+  text-align: center;
+  overflow: hidden;
+}
+.landing-banner__content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.landing-banner__text {
+  font-size: 20px; font-weight: 500; line-height: 1.5;
+  color: rgba(0,0,0,0.7);
+  max-width: 560px;
+}
+[data-theme="dark"] .landing-banner__text { color: rgba(0,0,0,0.65); }
+.landing-banner__btn {
+  background: rgba(0,0,0,0.85) !important;
+  color: #fff !important;
+}
+/* Specificity guard: .kairos-hero .kh-btn--primary sets color !important with
+   (0,2,0); this (0,3,0) keeps the dark banner button's ink white in both modes. */
+.kairos-hero .kh-btn--primary.landing-banner__btn {
+  color: #fff !important;
+}
+[data-theme="dark"] .landing-banner__btn {
+  background: rgba(8,9,14,0.9) !important;
+  color: #fff !important;
+}
+.landing-banner__btn:hover {
+  background: rgba(0,0,0,0.95) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+}
+
+/* ===== FOOTER CTA — asymmetric close ===== */
+.landing-footer-cta {
+  padding-bottom: 120px;
+}
+.landing-footer-cta__divider {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--l-grad-from), var(--l-grad-to));
+  margin: 0 auto 64px; border-radius: 2px;
+}
+.landing-footer-cta__split {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 64px;
+  align-items: center;
+}
+.landing-footer-cta__copy .landing-h2 { margin-bottom: 24px; }
+.landing-footer-cta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.landing-footer-cta__links {
+  display: flex; flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+}
+.landing-footer-cta__links .kh-btn { text-align: center; }
+.landing-footer-cta__beta {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--l-text-4);
+}
+.landing-footer-cta__beta a {
+  color: var(--l-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.landing-footer-cta__beta a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+/* Below lg (phones, tablets): nothing may keep Safari repainting while scrolling. An 80px blur is
+   re-rendered in software on every repaint of the layer holding it, and the gradient-text shift
+   repaints every frame; together they run an iPhone out of memory and Safari kills the tab mid-scroll.
+   So the orbs hold still and trade the blur for a wider, fainter gradient that approximates it, the
+   headline gradients hold still, and glass over the flat page background (nothing to blur) goes. */
+@media (max-width: 1023px) {
+  .landing-orb {
+    animation: none; will-change: auto;
+    filter: none; transform: scale(1.6);
+    opacity: calc(var(--l-orb-opacity) * 0.4);
+  }
+  .landing-hero__gradient-text,
+  .landing-h2 em { animation: none; }
+  .landing-glass-card,
+  .landing-stat-callout,
+  .landing-door { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (max-width: 1024px) {
+  .landing-two-col,
+  .landing-two-col--wide-copy {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .landing-two-col--reverse .landing-two-col__visual { order: 0; }
+  /* Bento: A and D stay wide, B and C pair up */
+  .landing-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "a a"
+      "b c"
+      "d d";
+  }
+  .landing-footer-cta__split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .landing-section { padding: 64px 0; }
+  .landing-section__inner { padding: 0 20px; }
+  .landing-hero__content { padding: 40px 20px; }
+  .landing-bento {
+    grid-template-columns: 1fr;
+    grid-template-areas: "a" "b" "c" "d";
+  }
+  .landing-bento__cell-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .landing-usecase-row { flex-direction: column; gap: 20px; padding: 28px 0; }
+  .landing-h2 { margin-bottom: 24px; }
+  .landing-stat-callout__value { font-size: 32px; }
+  .landing-hero__trust { margin-top: 28px; }
+  .landing-hero__trust-logos { max-width: 100%; }
+  /* The proof row stacks: the volume above Backed by, with no divider. */
+  .landing-hero__proof { flex-direction: column; align-items: center; gap: 28px; margin-top: 28px; width: 100%; }
+  .landing-hero__proof > * { flex: none; width: 100%; }
+  .landing-hero__metric-card { max-width: 480px; }
+  .landing-hero__metric + .landing-hero__trust { padding-left: 0; }
+  .landing-hero__metric + .landing-hero__trust::before { display: none; }
+  .landing-hero__metric-value { font-size: 44px; }
+  .landing-hero__badges { flex-direction: column; gap: 16px; margin-top: 32px; padding: 0; width: 100%; max-width: 100%; white-space: normal; }
+  .landing-hero__badges .kh-backed__row { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .landing-hero__badges .kh-backed__divider { width: 60px; height: 1px; }
+  .landing-hero__badges .kh-backed__tags { flex-wrap: wrap; justify-content: center; }
+  .landing-trust { padding: 24px 20px; }
+  .landing-trust__inner { flex-direction: column; gap: 20px; }
+  .landing-trust__group { flex-direction: column; gap: 12px; text-align: center; }
+  .landing-trust__items { justify-content: center; }
+  .landing-trust__divider { width: 60px; height: 1px; }
+  .landing-footer-cta__actions { align-items: stretch; }
+  .landing-footer-cta__links { max-width: none; }
+  .landing-footer-cta__links .kh-btn { width: 100%; text-align: center; }
+  /* Inline text link: pad it to a 44px tap target without moving the line. */
+  .landing-footer-cta__beta a { display: inline-block; padding: 13px 4px; margin: -13px -4px; }
+}
+
+/* Hero doors: three columns from md; below md each tile is a full-width ~88px row with a chevron. */
+@media (min-width: 768px) {
+  .landing-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  /* The tiles share the tallest one's height; top-align the copy so the eyebrows line up
+     across them. The arrow stays centred. */
+  .landing-door__body { align-self: flex-start; }
+}
+@media (max-width: 767px) {
+  .landing-door { min-height: 88px; }
+  .landing-hero--doors .landing-door { padding: 16px 14px 16px 20px; }
+  .landing-door::before {
+    top: 18px; bottom: 18px; left: -1px; right: auto;
+    width: 3px; height: auto;
+    background: var(--uc);
+  }
+  .landing-door:hover { transform: none; }
+  .landing-door__arrow { display: none; }
+  .landing-door__chevron { display: block; }
+}
+/* Phones: tighter rows and spacing, so the ~88px rows (eyebrow, title, chevron) stay compact
+   at 375px. */
+@media (max-width: 639px) {
+  .landing-hero--doors .landing-hero__content { padding: 28px 20px 36px; }
+  .landing-hero--doors .landing-hero__h1 { margin-bottom: 14px; }
+  .landing-hero--doors .landing-hero__cta-row { width: 100%; max-width: 360px; gap: 24px; margin-top: 24px; }
+  .landing-hero--doors .landing-hero__cta { width: 100%; }
+  .landing-hero--doors .landing-hero__predict { margin-top: 28px; }
+  .landing-doors { margin-top: 28px; gap: 10px; }
+  .landing-door { --door-radius: 16px; }
+  .landing-hero--doors .landing-door { padding: 12px 14px 12px 20px; }
+  .landing-hero--doors .landing-door__title { margin-top: 4px; font-size: 20px; }
+  .landing-hero--doors .landing-hero__more { flex-direction: column; margin-top: 12px; }
+  .landing-hero--doors .landing-hero__textlink { font-size: 14px; text-align: center; }
+}
+
+/* ===== REDUCED MOTION =====
+   kh-anim-up entrances are switched off in globals.aurora.css (content shows in place). */
+@media (prefers-reduced-motion: reduce) {
+  .landing-orb,
+  .landing-hero__gradient-text,
+  .landing-h2 em,
+  .landing-hero__metric-value,
+  .landing-hero__metric-skeleton,
+  .landing-hero__metric-dot::after {
+    animation: none !important;
+  }
+  /* ParallaxLayer (motion's scroll-linked y) writes an inline transform on the orbs; an
+     important author rule outranks both inline styles and animations, so they stay put. */
+  .landing-hero__orbs {
+    transform: none !important;
+  }
+  .landing-glass-card,
+  .landing-usecase-row,
+  .landing-hero__mouse-gradient,
+  .landing-door,
+  .landing-door__arrow,
+  .landing-hero__textlink svg {
+    transition: none !important;
+  }
+  .landing-door:hover,
+  .landing-door:hover .landing-door__arrow,
+  .landing-hero__textlink:hover svg {
+    transform: none;
+  }
+}
+
+/* In-page anchors (#fixed-rates, #carry, /learn#risks...) land below the sticky header,
+   for native jumps and for SmoothScrollProvider, which reads scroll-margin-top. In the base
+   layer so a section's own Tailwind scroll-mt-* utility still wins. */
+@layer base {
+  .landing-root [id] { scroll-margin-top: 80px; }
+}
+
+/* SmoothScrollProvider focuses an in-page anchor target after scrolling to it, the way a
+   native jump would; a whole section needs no focus ring for that. */
+.landing-root [tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+/* SVG illustration text inherits the mono data font (replaces per-element fontFamily attrs) */
+.landing-illustration text {
+  font-family: var(--font-space-mono, 'Space Mono'), monospace;
+}

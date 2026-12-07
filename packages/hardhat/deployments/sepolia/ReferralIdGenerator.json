@@ -1,0 +1,107 @@
+{
+  "address": "0x9709c4BeeeD835c63AE122a330144e046416Ebe1",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "walletAddress",
+          "type": "address"
+        }
+      ],
+      "name": "generateReferralId",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "walletAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "referralId",
+          "type": "string"
+        }
+      ],
+      "name": "verifyReferralId",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x991f86326d703a643fa385185c8d0473d098e4e95bf897b07ddb07cff0703da9",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x9709c4BeeeD835c63AE122a330144e046416Ebe1",
+    "transactionIndex": 0,
+    "gasUsed": "297482",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xe83fb07bdc53d02a7f97ee55b9ee6d4bd0449e85d917a9a4bafcc59651e7fba0",
+    "transactionHash": "0x991f86326d703a643fa385185c8d0473d098e4e95bf897b07ddb07cff0703da9",
+    "logs": [],
+    "blockNumber": 10043227,
+    "cumulativeGasUsed": "297482",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "00e046f9865b6c729b8b3c5ab01b6aa1",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"walletAddress\",\"type\":\"address\"}],\"name\":\"generateReferralId\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"walletAddress\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"referralId\",\"type\":\"string\"}],\"name\":\"verifyReferralId\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"pure\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Matches the JavaScript implementation in ShareWithFriendsBanner.tsx for on-chain verification\",\"kind\":\"dev\",\"methods\":{\"generateReferralId(address)\":{\"details\":\"Generate referral ID from wallet address (matches JavaScript keccak256 + base62 implementation)\",\"params\":{\"walletAddress\":\"The wallet address to generate ID from\"},\"returns\":{\"_0\":\"referralId 8-character base62 encoded string\"}},\"verifyReferralId(address,string)\":{\"details\":\"Verify that a referral ID matches a wallet address\",\"params\":{\"referralId\":\"The referral ID to check\",\"walletAddress\":\"The wallet address to verify\"},\"returns\":{\"_0\":\"isValid True if the referral ID matches the wallet address\"}}},\"title\":\"ReferralIdGenerator\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Generates deterministic referral IDs from wallet addresses using keccak256 + base62 encoding\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/ReferralIdGenerator.sol\":\"ReferralIdGenerator\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/ReferralIdGenerator.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.0;\\n\\n/**\\n * @title ReferralIdGenerator\\n * @notice Generates deterministic referral IDs from wallet addresses using keccak256 + base62 encoding\\n * @dev Matches the JavaScript implementation in ShareWithFriendsBanner.tsx for on-chain verification\\n */\\ncontract ReferralIdGenerator {\\n    // Base62 character set (must match JavaScript: 0-9, a-z, A-Z)\\n    bytes constant BASE62_CHARS = \\\"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\\\";\\n\\n    /**\\n     * @dev Generate referral ID from wallet address (matches JavaScript keccak256 + base62 implementation)\\n     * @param walletAddress The wallet address to generate ID from\\n     * @return referralId 8-character base62 encoded string\\n     */\\n    function generateReferralId(address walletAddress) public pure returns (string memory) {\\n        // Convert address to lowercase hex string (with 0x prefix)\\n        string memory addrStr = _toLowerHexString(walletAddress);\\n\\n        // Hash the lowercase address string using keccak256\\n        bytes32 hash = keccak256(bytes(addrStr));\\n\\n        // Take first 8 bytes (64 bits) from the hash\\n        uint64 num = uint64(uint256(hash) >> 192);\\n\\n        // Convert to base62 (8 characters)\\n        return _toBase62(num, 8);\\n    }\\n\\n    /**\\n     * @dev Verify that a referral ID matches a wallet address\\n     * @param walletAddress The wallet address to verify\\n     * @param referralId The referral ID to check\\n     * @return isValid True if the referral ID matches the wallet address\\n     */\\n    function verifyReferralId(address walletAddress, string memory referralId) public pure returns (bool) {\\n        return keccak256(bytes(generateReferralId(walletAddress))) == keccak256(bytes(referralId));\\n    }\\n\\n    /**\\n     * @dev Convert a uint64 to base62 string with specified length\\n     * @param num The number to convert\\n     * @param length The desired string length (will pad with '0' if needed)\\n     * @return result Base62 encoded string\\n     */\\n    function _toBase62(uint64 num, uint8 length) internal pure returns (string memory) {\\n        bytes memory result = new bytes(length);\\n\\n        // Convert to base62 from right to left\\n        for (uint8 i = 0; i < length; i++) {\\n            uint8 index = length - 1 - i;\\n            result[index] = BASE62_CHARS[num % 62];\\n            num = num / 62;\\n        }\\n\\n        return string(result);\\n    }\\n\\n    /**\\n     * @dev Convert address to lowercase hex string (e.g., \\\"0xabcd...\\\")\\n     * @param addr The address to convert\\n     * @return Lowercase hex string with 0x prefix\\n     */\\n    function _toLowerHexString(address addr) internal pure returns (string memory) {\\n        bytes memory addrBytes = abi.encodePacked(addr);\\n        bytes memory result = new bytes(42); // \\\"0x\\\" + 40 hex chars\\n        result[0] = \\\"0\\\";\\n        result[1] = \\\"x\\\";\\n\\n        for (uint256 i = 0; i < 20; i++) {\\n            uint8 b = uint8(addrBytes[i]);\\n            result[2 + i * 2] = _toHexChar(b >> 4);\\n            result[3 + i * 2] = _toHexChar(b & 0x0f);\\n        }\\n\\n        return string(result);\\n    }\\n\\n    /**\\n     * @dev Convert a nibble (0-15) to lowercase hex character\\n     * @param nibble The nibble value (0-15)\\n     * @return Hex character ('0'-'9' or 'a'-'f')\\n     */\\n    function _toHexChar(uint8 nibble) internal pure returns (bytes1) {\\n        if (nibble < 10) {\\n            return bytes1(nibble + 48); // '0'-'9' (ASCII 48-57)\\n        }\\n        return bytes1(nibble + 87); // 'a'-'f' (ASCII 97-102)\\n    }\\n}\\n\",\"keccak256\":\"0xb0068e714d4d4e878b0900e7453de2c9ad504e346327a2482ae4671ec8fdeb98\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608080604052346100165761046a908161001c8239f35b600080fdfe60806040818152600436101561001457600080fd5b600091823560e01c9081639226b707146100a9575063ab8dbd941461003857600080fd5b346100a557602091826003193601126100a2579161005c61005761016b565b6101b8565b82519382859384528251928382860152825b84811061008c57505050828201840152601f01601f19168101030190f35b818101830151888201880152879550820161006e565b80fd5b5080fd5b9050346101675781600319360112610167576100c361016b565b6024359067ffffffffffffffff80831161016357366023840112156101635782600401359080821161014f57601f8201601f19908116603f011685019081118582101761014f5785528084526020840192366024838301011161014b579560208261013994936024839a018737860101526101b8565b84815191012091519020149051908152f35b8680fd5b634e487b7160e01b87526041600452602487fd5b8580fd5b8280fd5b600435906001600160a01b038216820361018157565b600080fd5b6060810190811067ffffffffffffffff8211176101a257604052565b634e487b7160e01b600052604160045260246000fd5b60408051906020926bffffffffffffffffffffffff199060601b16838301526014928383528183019367ffffffffffffffff94848110868211176101a25780845261020281610186565b602a81526060850191843684378151156103cc57603083538151956001968710156103cc576078606182015360005b82811061034d5750505051902060c01c9180519481860193868510828611176101a257859483526008908188528436818a01376000955b610277575b5050505050505090565b60ff80871683811015610346576007038181116103305761031686519261029d84610186565b603e8085527f303132333435363738396162636465666768696a6b6c6d6e6f707172737475768a8601527f7778797a4142434445464748494a4b4c4d4e4f505152535455565758595a000089860152948716936001600160f81b031990610309908787068a16906103e2565b511660001a92168b6103e2565b53049060ff80961695861461033057948601949086610268565b634e487b7160e01b600052601160045260246000fd5b505061026d565b61035781836103e2565b516103648160fc1c6103f3565b90828a1b9160029184840483148515171561033057838301809311610330576103a192610397600f9360001a918a6103e2565b5360f81c166103f3565b6003918201809211610330576103bb9060001a91866103e2565b536000198114610330578701610231565b634e487b7160e01b600052603260045260246000fd5b9081518110156103cc570160200190565b60ff16600a81106104195760570160ff81116103305760f81b6001600160f81b03191690565b60300160ff81116103305760f81b6001600160f81b0319169056fea2646970667358221220866b5c25d41da6e2bda56b8ff31b8f5a1529ef117ebec162e178267d3038b87f64736f6c63430008140033",
+  "deployedBytecode": "0x60806040818152600436101561001457600080fd5b600091823560e01c9081639226b707146100a9575063ab8dbd941461003857600080fd5b346100a557602091826003193601126100a2579161005c61005761016b565b6101b8565b82519382859384528251928382860152825b84811061008c57505050828201840152601f01601f19168101030190f35b818101830151888201880152879550820161006e565b80fd5b5080fd5b9050346101675781600319360112610167576100c361016b565b6024359067ffffffffffffffff80831161016357366023840112156101635782600401359080821161014f57601f8201601f19908116603f011685019081118582101761014f5785528084526020840192366024838301011161014b579560208261013994936024839a018737860101526101b8565b84815191012091519020149051908152f35b8680fd5b634e487b7160e01b87526041600452602487fd5b8580fd5b8280fd5b600435906001600160a01b038216820361018157565b600080fd5b6060810190811067ffffffffffffffff8211176101a257604052565b634e487b7160e01b600052604160045260246000fd5b60408051906020926bffffffffffffffffffffffff199060601b16838301526014928383528183019367ffffffffffffffff94848110868211176101a25780845261020281610186565b602a81526060850191843684378151156103cc57603083538151956001968710156103cc576078606182015360005b82811061034d5750505051902060c01c9180519481860193868510828611176101a257859483526008908188528436818a01376000955b610277575b5050505050505090565b60ff80871683811015610346576007038181116103305761031686519261029d84610186565b603e8085527f303132333435363738396162636465666768696a6b6c6d6e6f707172737475768a8601527f7778797a4142434445464748494a4b4c4d4e4f505152535455565758595a000089860152948716936001600160f81b031990610309908787068a16906103e2565b511660001a92168b6103e2565b53049060ff80961695861461033057948601949086610268565b634e487b7160e01b600052601160045260246000fd5b505061026d565b61035781836103e2565b516103648160fc1c6103f3565b90828a1b9160029184840483148515171561033057838301809311610330576103a192610397600f9360001a918a6103e2565b5360f81c166103f3565b6003918201809211610330576103bb9060001a91866103e2565b536000198114610330578701610231565b634e487b7160e01b600052603260045260246000fd5b9081518110156103cc570160200190565b60ff16600a81106104195760570160ff81116103305760f81b6001600160f81b03191690565b60300160ff81116103305760f81b6001600160f81b0319169056fea2646970667358221220866b5c25d41da6e2bda56b8ff31b8f5a1529ef117ebec162e178267d3038b87f64736f6c63430008140033",
+  "devdoc": {
+    "details": "Matches the JavaScript implementation in ShareWithFriendsBanner.tsx for on-chain verification",
+    "kind": "dev",
+    "methods": {
+      "generateReferralId(address)": {
+        "details": "Generate referral ID from wallet address (matches JavaScript keccak256 + base62 implementation)",
+        "params": {
+          "walletAddress": "The wallet address to generate ID from"
+        },
+        "returns": {
+          "_0": "referralId 8-character base62 encoded string"
+        }
+      },
+      "verifyReferralId(address,string)": {
+        "details": "Verify that a referral ID matches a wallet address",
+        "params": {
+          "referralId": "The referral ID to check",
+          "walletAddress": "The wallet address to verify"
+        },
+        "returns": {
+          "_0": "isValid True if the referral ID matches the wallet address"
+        }
+      }
+    },
+    "title": "ReferralIdGenerator",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Generates deterministic referral IDs from wallet addresses using keccak256 + base62 encoding",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

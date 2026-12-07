@@ -1,0 +1,9 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the HL ETH funding book only
+collateralBudget,50,
+forecast.twar1h,0.5,HL ETH funding: its own forecast and sigma (required: default's are Aave's)
+forecast.twar24h,0.5,
+sigma.6,449.2,
+sigma.12,473.3,
+sigma.18,433.2,
+sigma.24,432.7,

@@ -1,0 +1,15 @@
+{
+  "dataset": "indices_1h",
+  "market": "aave_mainnet_usdc",
+  "layer": "raw",
+  "generated_at": "2026-08-26T14:06:38+00:00",
+  "code_version": "cea0d105",
+  "rows": 31142,
+  "block_range": [
+    16497000,
+    25839300
+  ],
+  "head_block": 25839766,
+  "sha256": "08b73ed546cf1363e374edc60a26a47a450e45035447d0eaaf63b9c4c0da83b2",
+  "invariants_passed": true
+}

@@ -1,0 +1,51 @@
+# dependencies
+node_modules
+
+# yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# eslint
+.eslintcache
+
+# env
+.env
+.env.*
+!.env.example
+
+# RPC rotation input (real URLs) — keep the .example.json template tracked
+infra/rpc-urls.json
+
+# misc
+.DS_Store
+.metadata_never_index
+
+# IDE
+.vscode
+.idea
+
+# cli
+dist
+
+# deploy artifacts
+deploy.zip
+deploy-package/
+
+# claude local state
+.claude/scheduled_tasks.lock
+
+# Backtest results
+packages/hardhat/test-foundry/results
+
+# AI Audit report
+tasks/audit
+
+# Bug-bounty export (generated standalone repo; default output of `pnpm bounty:export`)
+packages/bounty/
+
+# git worktrees checked out inside the repo (never commit as gitlinks/submodules)
+.worktrees/

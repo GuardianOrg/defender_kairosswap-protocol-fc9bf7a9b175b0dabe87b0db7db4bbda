@@ -1,0 +1,312 @@
+/* ================================================================
+   CARRY GRAPHIC (components/landing/graphics/CarryGraphic.tsx)
+   Every class starts with .cyg- and sits under .landing-root, which
+   defines the --l-* tokens for light and dark.
+
+   Mobile performance (see the RESPONSIVE block in globals.landing.css):
+   only transform, opacity and stroke-dashoffset animate; no filters,
+   no backdrop-filter. The desktop loop lives in a display:none SVG
+   below lg, so it never runs on phones. The two mobile motions are
+   small. Everything pauses while the graphic is off-screen.
+
+   Resting styles are the finished frame, so prefers-reduced-motion
+   (animation: none) shows the whole story without motion.
+   ================================================================ */
+
+.cyg {
+  --cyg-teal: var(--l-accent);
+  --cyg-blue: var(--l-accent-2);
+  /* Accent text: the page's ink mix, pulled a further 15% toward
+     --l-text-1 so 12px labels stay readable on the alternate background
+     and on the tinted bands. */
+  --cyg-ink-teal: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--l-accent) var(--l-ink-mix), var(--l-text-1)) 85%,
+    var(--l-text-1)
+  );
+  --cyg-ink-blue: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--l-accent-2) var(--l-ink-mix), var(--l-text-1)) 85%,
+    var(--l-text-1)
+  );
+  --cyg-muted: color-mix(in srgb, var(--l-text-3) 80%, var(--l-text-1));
+  --cyg-hair: color-mix(in srgb, var(--l-text-1) 14%, transparent);
+}
+
+/* ===== TYPE ===== */
+.cyg-mono {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.cyg-serif {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 28px;
+  fill: var(--l-text-1);
+}
+.cyg-mob .cyg-serif { font-size: 26px; }
+.cyg-mob .cyg-serif-sm { font-size: 24px; }
+/* The carry is the point, so it leads: larger and in the blue ink.
+   These come after the .cyg-serif sizes above, which they override. */
+.cyg-serif-hero {
+  font-size: 34px;
+  fill: var(--cyg-ink-blue);
+}
+.cyg-mob .cyg-serif-hero { font-size: 28px; }
+.cyg-node-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  fill: var(--l-text-1);
+}
+.cyg-note {
+  font-size: 12.5px;
+  fill: var(--cyg-muted);
+}
+.cyg-muted { fill: var(--cyg-muted); }
+.cyg-ink-teal { fill: var(--cyg-ink-teal); }
+.cyg-ink-blue { fill: var(--cyg-ink-blue); }
+/* The phone drawing is 300 units across and can be as narrow as 246px
+   (a 320px screen: 16px gutters, 1px borders, 20px card padding), so
+   its small text is 13.5 units: 11px or more on screen. */
+.cyg-mob .cyg-mono,
+.cyg-mob .cyg-note { font-size: 13.5px; }
+
+/* ===== CARD =====
+   The section's card. Below lg it sits on the flat page background, so
+   its glass blur has nothing to blur; drop it, as the landing
+   RESPONSIVE block does for the other glass. */
+@media (max-width: 1023px) {
+  .landing-root .card.cyg-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* ===== SHAPES ===== */
+.cyg-tone-neutral { --cyg-c: var(--l-text-3); }
+.cyg-tone-teal { --cyg-c: var(--l-accent); }
+.cyg-tone-blue { --cyg-c: var(--l-accent-2); }
+
+.cyg-stop-blue { stop-color: var(--l-accent-2); }
+.cyg-stop-teal { stop-color: var(--l-accent); }
+
+.cyg-node {
+  fill: color-mix(in srgb, var(--l-text-1) 3%, transparent);
+  stroke: var(--cyg-hair);
+  stroke-width: 1;
+}
+.cyg-node-on {
+  fill: color-mix(in srgb, var(--cyg-c) 12%, transparent);
+  stroke: var(--cyg-c);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.cyg-node-dot { fill: var(--cyg-c); }
+.cyg-connector {
+  fill: none;
+  stroke: color-mix(in srgb, var(--l-text-1) 24%, transparent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cyg-dot {
+  fill: var(--cyg-c);
+  opacity: 0;
+}
+
+.cyg-axis {
+  stroke: color-mix(in srgb, var(--l-text-1) 16%, transparent);
+  stroke-width: 1;
+}
+
+/* Each dash is a little longer than its path (measured: variable 440,
+   yield 604, fixed 400), so a resting offset of 0 draws the path whole
+   and an offset equal to the dash hides it. */
+.cyg-variable {
+  fill: none;
+  stroke: var(--l-text-3);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 450;
+  opacity: 0;
+}
+.cyg-label-variable { opacity: 0; }
+.cyg-yield,
+.cyg-yield-m {
+  fill: none;
+  stroke: var(--cyg-blue);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.cyg-yield { stroke-dasharray: 620; }
+.cyg-guide {
+  stroke: var(--cyg-blue);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.cyg-fixed,
+.cyg-fixed-m {
+  stroke: var(--cyg-teal);
+  stroke-width: 2.5;
+}
+.cyg-fixed { stroke-dasharray: 400; }
+
+.cyg-lock { transform-box: fill-box; transform-origin: center; }
+.cyg-lock-badge {
+  fill: color-mix(in srgb, var(--cyg-teal) 18%, var(--l-bg));
+  stroke: var(--cyg-teal);
+  stroke-width: 1.5;
+}
+.cyg-lock-shackle {
+  fill: none;
+  stroke: var(--cyg-ink-teal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.cyg-lock-body { fill: var(--cyg-ink-teal); }
+
+.cyg-bracket {
+  fill: none;
+  stroke: var(--cyg-ink-blue);
+  stroke-width: 1.25;
+}
+
+/* ===== DESKTOP LOOP (10s) =====
+   0.2s  Aave lights; its variable rate draws, then its label
+   1.3s  a dot runs to Kairos, which lights; the lock pops in
+   1.9s  the fixed line draws flat, the cost fills, the variable rate fades
+   2.9s  a dot runs on to the yield asset, which lights
+   3.6s  the yield line draws (it keeps drifting), then its label
+   4.6s  the carry fills; 5.0s its bracket and figure
+   5.7s  hold; 9.2s fade; 9.7s empty chart; repeat */
+.cyg-desk .cyg-node-on-1 { animation: cyg-on-1 10s ease-in-out infinite; }
+.cyg-desk .cyg-node-on-2 { animation: cyg-on-2 10s ease-in-out infinite; }
+.cyg-desk .cyg-node-on-3 { animation: cyg-on-3 10s ease-in-out infinite; }
+.cyg-desk .cyg-dot-1 { animation: cyg-dot-1 10s ease-in-out infinite; }
+.cyg-desk .cyg-dot-2 { animation: cyg-dot-2 10s ease-in-out infinite; }
+.cyg-desk .cyg-variable { animation: cyg-variable 10s ease-in-out infinite; }
+.cyg-desk .cyg-label-variable { animation: cyg-label-variable 10s ease-in-out infinite; }
+.cyg-desk .cyg-lock { animation: cyg-lock 10s ease-out infinite; }
+.cyg-desk .cyg-fixed { animation: cyg-fixed 10s ease-in-out infinite; }
+.cyg-desk .cyg-cost { animation: cyg-cost 10s ease-in-out infinite; }
+.cyg-desk .cyg-label-borrow { animation: cyg-label-borrow 10s ease-out infinite; }
+.cyg-desk .cyg-yield { animation: cyg-yield 10s ease-in-out infinite; }
+.cyg-desk .cyg-guide { animation: cyg-guide 10s ease-in-out infinite; }
+.cyg-desk .cyg-label-yield { animation: cyg-label-yield 10s ease-out infinite; }
+.cyg-desk .cyg-carry { animation: cyg-carry 10s ease-in-out infinite; }
+.cyg-desk .cyg-label-carry { animation: cyg-label-carry 10s ease-out infinite; }
+/* One wave period per 20s: about 10 units a second. */
+.cyg-desk .cyg-drift { animation: cyg-drift 20s linear infinite; }
+
+@keyframes cyg-on-1 {
+  0%, 2% { opacity: 0; }
+  6%, 18% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+@keyframes cyg-on-2 {
+  0%, 16% { opacity: 0; }
+  20%, 34% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@keyframes cyg-on-3 {
+  0%, 32% { opacity: 0; }
+  36%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes cyg-dot-1 {
+  0%, 13% { opacity: 0; transform: translateX(0); }
+  14% { opacity: 1; transform: translateX(0); }
+  18% { opacity: 1; transform: translateX(20px); }
+  19%, 100% { opacity: 0; transform: translateX(20px); }
+}
+@keyframes cyg-dot-2 {
+  0%, 29% { opacity: 0; transform: translateX(0); }
+  30% { opacity: 1; transform: translateX(0); }
+  34% { opacity: 1; transform: translateX(20px); }
+  35%, 100% { opacity: 0; transform: translateX(20px); }
+}
+@keyframes cyg-variable {
+  0%, 3% { opacity: 0.85; stroke-dashoffset: 450; }
+  14%, 21% { opacity: 0.85; stroke-dashoffset: 0; }
+  30%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+/* Gone before the borrow label (2.5s) and the carry figure, which
+   later takes the same spot (5.0s). Hidden at rest, like the line. */
+@keyframes cyg-label-variable {
+  0%, 5% { opacity: 0; }
+  10%, 21% { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+@keyframes cyg-lock {
+  0%, 19% { opacity: 0; transform: scale(0.6); }
+  23%, 92% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes cyg-fixed {
+  0%, 19% { opacity: 1; stroke-dashoffset: 400; }
+  29%, 92% { opacity: 1; stroke-dashoffset: 0; }
+  97%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes cyg-cost {
+  0%, 21% { opacity: 0; }
+  30%, 92% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes cyg-label-borrow {
+  0%, 25% { opacity: 0; transform: translateY(4px); }
+  31%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes cyg-yield {
+  0%, 36% { opacity: 1; stroke-dashoffset: 620; }
+  48%, 92% { opacity: 1; stroke-dashoffset: 0; }
+  97%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes cyg-guide {
+  0%, 42% { opacity: 0; }
+  48%, 92% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes cyg-label-yield {
+  0%, 42% { opacity: 0; transform: translateY(4px); }
+  48%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes cyg-carry {
+  0%, 46% { opacity: 0; }
+  55%, 92% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes cyg-label-carry {
+  0%, 50% { opacity: 0; transform: translateY(4px); }
+  57%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes cyg-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-200px); }
+}
+
+/* ===== MOBILE (below lg) =====
+   The yield line rises and falls 2.5 units; the carry band scales from
+   the fixed line by the same 2.5 units (band 56 units tall), so its top
+   follows the line and the spread visibly widens and narrows. */
+.cyg-mob .cyg-m-bob { animation: cyg-m-bob 3.6s ease-in-out infinite alternate; }
+.cyg-mob .cyg-m-band {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cyg-m-band 3.6s ease-in-out infinite alternate;
+}
+@keyframes cyg-m-bob {
+  from { transform: translateY(-2.5px); }
+  to { transform: translateY(2.5px); }
+}
+@keyframes cyg-m-band {
+  from { opacity: 1; transform: scaleY(1.045); }
+  to { opacity: 0.72; transform: scaleY(0.955); }
+}
+
+/* ===== OFF-SCREEN AND REDUCED MOTION ===== */
+.cyg-stage[data-cyg-play="paused"] * { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cyg-stage * { animation: none !important; }
+}

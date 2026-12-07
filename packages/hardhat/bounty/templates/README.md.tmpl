@@ -1,0 +1,119 @@
+# {{repoName}}
+
+{{description}}
+
+> **Generated, read-only source snapshot.** Produced from the KairosSwap protocol monorepo by an
+> export script. `contracts/` holds the audit-scope Solidity (plus the interfaces/libraries it
+> imports so it compiles); the Foundry suite + its mocks live under `test-foundry/` so the
+> export is **runnable**. Do not open PRs here — changes land upstream and a fresh snapshot is regenerated.
+
+## About KairosSwap
+
+KairosSwap is a DeFi protocol for **on-chain interest-rate swaps** — trade interest-rate movements
+with leverage, hedge interest-rate risk, or lock in a fixed yield. Each market pairs a fixed-rate
+side against a floating-rate side that settles against a reference-rate index derived from a live
+lending market (Aave / Compound / Morpho). An oracle stack (base-rate → risk-premium) feeds the
+rates, while a bucketed pool tracks collateral, mark-to-market, and liquidations.
+
+**Deeper dive:** full protocol documentation at [docs.kairosswap.com](https://docs.kairosswap.com).
+
+## Documentation
+
+Shipped with this snapshot (copied verbatim from the source repo, hash-pinned in
+[`manifest.json`](./manifest.json) → `docFiles`):
+
+{{docsList}}
+
+New to the protocol? Start with `ARCHITECTURE.md`, then run the executable walkthrough:
+`forge test --match-contract AuditorIntroTest -vvvv` (`test-foundry/AuditorIntro.t.sol`).
+
+## Previous audits
+
+KairosSwap has undergone prior security reviews. The reports are published at
+[docs.kairosswap.com/dev-docs/audit-reports](https://docs.kairosswap.com/dev-docs/audit-reports).
+
+## Provenance
+
+| | |
+|---|---|
+| Source commit | `{{commit}}` |
+| Generated at | `{{generatedAt}}` |
+| Audit-scope files (listed / pulled in to compile) | {{listedCount}} / {{depCount}} |
+| Test-support files (tests + mocks, **not** audit scope) | {{testSupportCount}} |
+
+Every **audit-scope** file (`contracts/`) is hash-pinned in [`manifest.json`](./manifest.json)
+(`files[]`) and the table below — these are copied byte-for-byte, so their hashes pin back to the
+source commit. The `gitBlobSha` is the standard Git blob SHA-1 — reproduce it to confirm a match:
+
+```bash
+git hash-object contracts/SwapCore.sol     # == manifest.json -> files[].gitBlobSha
+sha256sum    contracts/SwapCore.sol         # == manifest.json -> files[].sha256
+```
+
+To verify the audit-scope files (and the shipped docs, which are also byte-for-byte copies) at
+once, run [`./verify.sh`](./verify.sh) — it recomputes each SHA-256 and checks it against
+[`manifest.sha256`](./manifest.sha256) (exit 0 = all match).
+
+The test-support files (`test-foundry/`) are **not** hashed: mocks are relocated and tests have
+their mock imports rewritten, so their bytes intentionally differ from the monorepo — a hash would
+be a false provenance signal. They are listed by path under `manifest.json` → `testSupportFiles`.
+
+`manifest.json.sourceRepoCommit` ties the whole set back to a single monorepo commit, so the
+reviewed source is provably the source that gets deployed.
+
+## Quick start
+
+Self-contained — `forge-std` ({{vendoredLibs}}) is vendored under `lib/`, so there is **no `forge
+install` step**. Prerequisites: Node/npm and [Foundry](https://book.getfoundry.sh/getting-started/installation).
+From a fresh clone:
+
+```bash
+npm run all        # one-shot: install deps → compile → run tests → verify hashes
+```
+
+…or run the steps individually. These npm scripts are defined in `package.json`:
+
+| Script | What it runs |
+|---|---|
+| `npm run build`   | `npm install && forge build` — install deps, then compile contracts + tests |
+| `npm run compile` | `forge build` — recompile (deps already installed) |
+| `npm run test`    | `forge test` — unit + fuzz + invariant + stress suites |
+| `npm run verify`  | `bash verify.sh` — recompute every audit-scope file's hash vs `manifest.sha256` |
+| `npm run all`     | all of the above, from a clean checkout |
+
+Compiler settings match the protocol exactly (solc 0.8.34, optimizer runs=200, viaIR, cancun).
+
+CI runs the same checks on every push/PR to `main` — see
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (verify hashes → `forge build` → `forge test`).
+
+The **halmos** symbolic-execution suite (`test-foundry/halmos/`) is run with the separate `halmos`
+tool, not `forge test` (its `check_`-prefixed functions are ignored by Foundry):
+
+```bash
+pip install halmos
+halmos --match-contract Halmos
+```
+
+## Deployed addresses
+
+To match source to on-chain bytecode. Core protocol contracts:
+
+{{addressTable}}
+
+### Oracle stacks
+
+The oracle stack is deployed as per-market named instances. Live stacks:
+
+{{oracleStacks}}
+
+## Files
+
+The **`contracts/` tree is 100% audit scope.** The table below lists it: `source` is `listed`
+(explicitly exported) or `dependency` (pulled in so the project compiles).
+
+The runnable test suite lives under **`test-foundry/`**, and the mocks it needs under
+**`test-foundry/mocks/`** (relocated out of `contracts/` so the audited tree stays pure). All of it
+ships as `test-support` — out of audit scope and **not** hash-pinned (it's rewritten, so it differs
+from source by design); it's listed by path in [`manifest.json`](./manifest.json) → `testSupportFiles`.
+
+{{fileTable}}

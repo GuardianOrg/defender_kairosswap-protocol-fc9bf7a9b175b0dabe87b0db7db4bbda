@@ -1,0 +1,5 @@
+{
+  "RPC_URL_BASE": "https://<host>.base-mainnet.quiknode.pro/<key>/",
+  "RPC_URL_MAINNET": "https://<host>.ethereum-mainnet.quiknode.pro/<key>/",
+  "RPC_URL_SEPOLIA": "https://<host>.ethereum-sepolia.quiknode.pro/<key>/"
+}

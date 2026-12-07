@@ -1,0 +1,27 @@
+{
+  "_comment": "Blue/green indexer stacks. The names are historical (the 'prod' service is blue, the 'dev' service is green) \u2014 they are two identical, long-lived stacks, each with its own database and Ponder sync cache. Which one is LIVE is the SSM parameter /kairos/indexer/live; idx.kairosswap.com always routes to the live color and idxdev.kairosswap.com to the standby. Never deploy to the live color: `indexer-standby.yml` deploys dev pushes to the standby, `indexer-promote.yml` swaps the ALB rules on a push to main. Each colour's ECS task definition is rendered from taskdef.template.json (render-taskdef.sh) and the promote workflow re-renders it from main and requires the running task definition to match exactly, so runtime configuration is release-controlled like the code. `env` is the historical label used for the log stream prefix, PONDER_ENV and the colour's Secrets Manager secret name.",
+  "hosts": {
+    "live": "idx.kairosswap.com",
+    "standby": "idxdev.kairosswap.com"
+  },
+  "cluster": "kairos-indexer",
+  "ssm": {
+    "live": "/kairos/indexer/live",
+    "shaPrefix": "/kairos/indexer",
+    "release": "/kairos/indexer/release"
+  },
+  "colors": {
+    "blue": {
+      "service": "kairos-indexer-prod",
+      "taskFamily": "kairos-indexer-prod",
+      "targetGroup": "kairos-idx-prod-fargate",
+      "env": "prod"
+    },
+    "green": {
+      "service": "kairos-indexer-dev",
+      "taskFamily": "kairos-indexer-dev",
+      "targetGroup": "kairos-idx-dev-fargate",
+      "env": "dev"
+    }
+  }
+}

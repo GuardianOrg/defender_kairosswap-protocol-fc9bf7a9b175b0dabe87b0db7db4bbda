@@ -1,0 +1,171 @@
+{
+  "address": "0xEca849ed340606512D5D168aa39CF863FC7F6Bd7",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_morpho",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_marketId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "description_",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCumulativeIndex",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "cumulativeIndex",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "marketId",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "morpho",
+      "outputs": [
+        {
+          "internalType": "contract IMorpho",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xc7c4cdd3814a00feb60624d0e9f6dce48ea7bac7cadac8cac7185c63f74c02c3",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xEca849ed340606512D5D168aa39CF863FC7F6Bd7",
+    "transactionIndex": 112,
+    "gasUsed": "608698",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x48a4e6b771e833c7d1c308f60302fb1dc02e1a51c9badedc59edf362a69448f2",
+    "transactionHash": "0xc7c4cdd3814a00feb60624d0e9f6dce48ea7bac7cadac8cac7185c63f74c02c3",
+    "logs": [],
+    "blockNumber": 45912795,
+    "cumulativeGasUsed": "22663322",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+    "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+    "Morpho Blue Base USDC/cbBTC supply index"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "7b1d03f418170b50099bdc87b6a64656",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_morpho\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_marketId\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"description_\",\"type\":\"string\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCumulativeIndex\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"cumulativeIndex\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"marketId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"morpho\",\"outputs\":[{\"internalType\":\"contract IMorpho\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Projects the index forward using Morpho's own interest formula (3-term Taylor series)      when stale, including fee-share dilution. Falls back to the stale share conversion      if the IRM call or fee computation fails.      Known limitation: Morpho rounds supply-share minting down and withdrawal-share burning up.      This asymmetric rounding can cause the share-price index to decrease by sub-wei amounts      per operation, even when the supply rate is non-negative. Over 1 year of hourly      deposit/withdraw churn, measured drift is ~0.000000094% \\u2014 negligible for swap settlement.      This approach is still more accurate than a SpotCompoundRate alternative, which      introduces sampling error that scales with update frequency and rate volatility.\",\"kind\":\"dev\",\"methods\":{\"decimals()\":{\"details\":\"Informational only \\u2014 RateIndexLib does not use decimals() for Cumulative convention.      The actual index starts at ~1e21 (due to Morpho's VIRTUAL_SHARES = 1e6) and grows      from there. 18 is the closest standard value; the exact scale is not a clean power of 10.\"}},\"title\":\"CumulativeIndexSupplyMorpho\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Adapter that exposes Morpho Blue's supply share exchange rate as a cumulative oracle.         The ratio totalSupplyAssets / totalSupplyShares naturally grows as interest accrues,         making it a cumulative supply index.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/cumulativeIndex/CumulativeIndexSupplyMorpho.sol\":\"CumulativeIndexSupplyMorpho\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x2c8b7d92afe729e4341cbbbec8e90ef0ffe846f35982e8471a6d31a054fba7dd\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/AbstractCumulativeIndex.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { ICumulativeRateOracle } from \\\"../../interfaces/External.sol\\\";\\n\\n/// @title AbstractCumulativeIndex\\n/// @notice Base contract for cumulative index oracle adapters.\\n///         Provides shared boilerplate: description storage and setReferenceRate no-op.\\n///         Children must implement getCumulativeIndex() and decimals().\\nabstract contract AbstractCumulativeIndex is ICumulativeRateOracle {\\n    string private _description;\\n\\n    constructor(string memory description_) {\\n        _description = description_;\\n    }\\n\\n    function description() external view returns (string memory) {\\n        return _description;\\n    }\\n\\n    function setReferenceRate(int256) external {\\n        // No-op \\u2014 cumulative index is read from an external protocol, not settable\\n    }\\n}\\n\",\"keccak256\":\"0x509f027ea5475aa66328ecd118618a46021336217ded2fbe5c95338a14dabc81\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/AbstractCumulativeIndexMorpho.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { AbstractCumulativeIndex } from \\\"./AbstractCumulativeIndex.sol\\\";\\n\\n/// @dev Morpho Blue market state \\u2014 matches Morpho's on-chain struct layout\\nstruct Market {\\n    uint128 totalSupplyAssets;\\n    uint128 totalSupplyShares;\\n    uint128 totalBorrowAssets;\\n    uint128 totalBorrowShares;\\n    uint128 lastUpdate;\\n    uint128 fee;\\n}\\n\\n/// @dev Morpho Blue market parameters \\u2014 needed for IRM calls\\nstruct MarketParams {\\n    address loanToken;\\n    address collateralToken;\\n    address oracle;\\n    address irm;\\n    uint256 lltv;\\n}\\n\\n/// @notice Minimal interface for the Morpho Blue core contract\\ninterface IMorpho {\\n    function market(bytes32 id) external view returns (Market memory);\\n    function idToMarketParams(bytes32 id) external view returns (MarketParams memory);\\n}\\n\\n/// @notice Minimal interface for Morpho Blue Interest Rate Model\\ninterface IIrm {\\n    function borrowRateView(MarketParams memory marketParams, Market memory market) external view returns (uint256);\\n}\\n\\n/// @title AbstractCumulativeIndexMorpho\\n/// @notice Base contract for Morpho Blue cumulative index adapters (borrow & supply).\\n///         Consolidates shared Morpho types, constants, state, and the Taylor series helper.\\n///         Children only need to implement getCumulativeIndex().\\nabstract contract AbstractCumulativeIndexMorpho is AbstractCumulativeIndex {\\n    IMorpho public immutable morpho;\\n    bytes32 public immutable marketId;\\n\\n    /// @dev Morpho Blue virtual offsets from SharesMathLib \\u2014 prevent division by zero\\n    ///      and first-depositor inflation attacks\\n    uint256 internal constant VIRTUAL_ASSETS = 1;\\n    uint256 internal constant VIRTUAL_SHARES = 1e6;\\n\\n    uint256 internal constant WAD = 1e18;\\n\\n    constructor(address _morpho, bytes32 _marketId, string memory description_)\\n        AbstractCumulativeIndex(description_)\\n    {\\n        require(_morpho != address(0), \\\"Invalid morpho\\\");\\n        morpho = IMorpho(_morpho);\\n        marketId = _marketId;\\n    }\\n\\n    /// @dev Informational only \\u2014 RateIndexLib does not use decimals() for Cumulative convention.\\n    ///      The actual index starts at ~1e21 (due to Morpho's VIRTUAL_SHARES = 1e6) and grows\\n    ///      from there. 18 is the closest standard value; the exact scale is not a clean power of 10.\\n    function decimals() external pure returns (uint8) {\\n        return 18;\\n    }\\n\\n    /// @dev 3-term Taylor series approximation of e^x - 1, matching Morpho's MathLib.\\n    ///      wTaylorCompounded(x) = x + x\\u00b2/2 + x\\u00b3/6\\n    function _wTaylorCompounded(uint256 x) internal pure returns (uint256) {\\n        uint256 firstTerm = x;\\n        uint256 secondTerm = x * x / 2 / WAD;\\n        uint256 thirdTerm = secondTerm * x / 3 / WAD;\\n        return firstTerm + secondTerm + thirdTerm;\\n    }\\n}\\n\",\"keccak256\":\"0x6a5bcbebb56c8a51141e82ee58f262c519f5eb214beb1443b788a66551c4bc29\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/CumulativeIndexSupplyMorpho.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { AbstractCumulativeIndexMorpho, Market, MarketParams, IMorpho, IIrm } from \\\"./AbstractCumulativeIndexMorpho.sol\\\";\\n\\n/// @title CumulativeIndexSupplyMorpho\\n/// @notice Adapter that exposes Morpho Blue's supply share exchange rate as a cumulative oracle.\\n///         The ratio totalSupplyAssets / totalSupplyShares naturally grows as interest accrues,\\n///         making it a cumulative supply index.\\n/// @dev Projects the index forward using Morpho's own interest formula (3-term Taylor series)\\n///      when stale, including fee-share dilution. Falls back to the stale share conversion\\n///      if the IRM call or fee computation fails.\\n///\\n///      Known limitation: Morpho rounds supply-share minting down and withdrawal-share burning up.\\n///      This asymmetric rounding can cause the share-price index to decrease by sub-wei amounts\\n///      per operation, even when the supply rate is non-negative. Over 1 year of hourly\\n///      deposit/withdraw churn, measured drift is ~0.000000094% \\u2014 negligible for swap settlement.\\n///      This approach is still more accurate than a SpotCompoundRate alternative, which\\n///      introduces sampling error that scales with update frequency and rate volatility.\\ncontract CumulativeIndexSupplyMorpho is AbstractCumulativeIndexMorpho {\\n    constructor(address _morpho, bytes32 _marketId, string memory description_)\\n        AbstractCumulativeIndexMorpho(_morpho, _marketId, description_)\\n    {}\\n\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid) {\\n        try morpho.market(marketId) returns (Market memory m) {\\n            if (m.lastUpdate == 0) return (0, false); // non-existent market\\n\\n            uint256 supplyAssets = uint256(m.totalSupplyAssets);\\n            uint256 supplyShares = uint256(m.totalSupplyShares);\\n\\n            // Project forward if stale \\u2014 interest derives from borrow assets\\n            uint256 elapsed = block.timestamp - uint256(m.lastUpdate);\\n            if (elapsed > 0 && uint256(m.totalBorrowAssets) > 0) {\\n                (supplyAssets, supplyShares) = _tryProject(supplyAssets, supplyShares, m, elapsed);\\n            }\\n\\n            // Supply exchange rate: value of one share in assets, scaled by 1e27.\\n            // Starts at ~1e21 due to Morpho's VIRTUAL_SHARES (1e6). This does not affect\\n            // RateIndexLib correctness \\u2014 rate derivation uses index ratios, so scale cancels.\\n            uint256 index = (supplyAssets + VIRTUAL_ASSETS) * 1e27\\n                / (supplyShares + VIRTUAL_SHARES);\\n            return (index, index > 0);\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n\\n    /// @dev Projects the supply index forward using Morpho's _accrueInterest logic:\\n    ///      1. Compute interest from borrow assets via Taylor series\\n    ///      2. Add all interest to supply assets\\n    ///      3. If fee > 0, compute protocol fee shares that dilute supply shareholders\\n    ///      Returns (projectedSupplyAssets, projectedSupplyShares) on success,\\n    ///      or original values on failure (graceful fallback).\\n    function _tryProject(\\n        uint256 supplyAssets,\\n        uint256 supplyShares,\\n        Market memory m,\\n        uint256 elapsed\\n    ) private view returns (uint256, uint256) {\\n        try morpho.idToMarketParams(marketId) returns (MarketParams memory params) {\\n            if (params.irm == address(0)) return (supplyAssets, supplyShares);\\n            try IIrm(params.irm).borrowRateView(params, m) returns (uint256 rate) {\\n                // Step 1: Compute interest (same formula as borrow adapter)\\n                uint256 interest = uint256(m.totalBorrowAssets) * _wTaylorCompounded(rate * elapsed) / WAD;\\n\\n                // Step 2: All interest accrues to supply assets\\n                supplyAssets += interest;\\n\\n                // Step 3: Fee dilution \\u2014 protocol mints fee shares, diluting supply shareholders\\n                uint256 fee = uint256(m.fee);\\n                if (fee > 0 && interest > 0) {\\n                    uint256 feeAmount = interest * fee / WAD;\\n                    // Morpho's toSharesDown: feeAmount * (totalShares + VIRTUAL_SHARES) / (totalAssets - feeAmount + VIRTUAL_ASSETS)\\n                    // supplyAssets already includes interest, so denominator = supplyAssets - feeAmount + VIRTUAL_ASSETS\\n                    uint256 feeShares = feeAmount * (supplyShares + VIRTUAL_SHARES)\\n                        / (supplyAssets - feeAmount + VIRTUAL_ASSETS);\\n                    supplyShares += feeShares;\\n                }\\n\\n                return (supplyAssets, supplyShares);\\n            } catch {\\n                return (supplyAssets, supplyShares); // IRM failed \\u2014 fall back to stale\\n            }\\n        } catch {\\n            return (supplyAssets, supplyShares); // idToMarketParams failed \\u2014 fall back to stale\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x6128e1e4f56a190a7a96de1ffd5739ad7dc03b77bf9d2b63a2cb002076332c53\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c0604052346102b957610b8480380380610019816102be565b9283398101906060818303126102b95780516001600160a01b038116908190036102b9576020820151604083015190926001600160401b0382116102b9570183601f820112156102b9578051906001600160401b03821161028e57610087601f8301601f19166020016102be565b94828652602083830101116102b95760005b8281106102a457505060009084016020015282516001600160401b03811161028e57600054600181811c91168015610284575b602082101461026e57601f81116101fd575b506020601f8211600114610197578192939460009261018c575b50508160011b916000199060031b1c1916176000555b80156101565760805260a0526040516108a090816102e482396080518181816077015281816103640152610591015260a05181818161023d01528181610338015261055e0152f35b60405162461bcd60e51b815260206004820152600e60248201526d496e76616c6964206d6f7270686f60901b6044820152606490fd5b0151905038806100f8565b601f1982169060008052806000209160005b8181106101e5575095836001959697106101cc575b505050811b0160005561010e565b015160001960f88460031b161c191690553880806101be565b9192602060018192868b0151815501940192016101a9565b818111156100de5760008052601f820160051c7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e56360208410610265575b81601f9101920160051c039060005b8281106102575750506100de565b600082820155600101610249565b6000915061023a565b634e487b7160e01b600052602260045260246000fd5b90607f16906100cc565b634e487b7160e01b600052604160045260246000fd5b80602080928401015182828901015201610099565b600080fd5b6040519190601f01601f191682016001600160401b0381118382101761028e5760405256fe608080604052600436101561001357600080fd5b60003560e01c908163313ce56714610260575080636ed71ede146102255780637284e416146100e75780637b9146ce146100d4578063cd6d4947146100ab5763d8fbc8331461006157600080fd5b346100a65760003660031901126100a6576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b600080fd5b346100a65760003660031901126100a65760406100c6610329565b825191825215156020820152f35b346100a65760203660031901126100a657005b346100a65760003660031901126100a65760405160008054908160011c9160018116801561021b575b6020841081146102075783855284929181156101e8575060011461018a575b61013b9250038261027a565b60405190602082528181519182602083015260005b8381106101725750508160006040809484010152601f80199101168101030190f35b60208282018101516040878401015285935001610150565b50600080805290917f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b8183106101cc57505090602061013b9282010161012f565b60209193508060019154838588010152019101909183926101b4565b6020925061013b94915060ff191682840152151560051b82010161012f565b634e487b7160e01b83526022600452602483fd5b92607f1692610110565b346100a65760003660031901126100a65760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b346100a65760003660031901126100a65780601260209252f35b90601f8019910116810190811067ffffffffffffffff82111761029c57604052565b634e487b7160e01b600052604160045260246000fd5b51906001600160801b03821682036100a657565b919082039182116102d357565b634e487b7160e01b600052601160045260246000fd5b919082018092116102d357565b818102929181159184041417156102d357565b8115610313570490565b634e487b7160e01b600052601260045260246000fd5b604051632e3071cd60e11b81527f0000000000000000000000000000000000000000000000000000000000000000600482015260c0816024817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa8091600091610473575b50906103a75750600090600090565b6001600160801b036080820151168015610469576001600160801b03825116916103df6001600160801b0360208301511692426102c6565b9081151580610453575b610441575b5050600182018092116102d3576b033b2e3c9fd0803ce80000008202918083046b033b2e3c9fd0803ce800000014901517156102d357620f424081018091116102d35761043a91610309565b9081151590565b909161044c9361054f565b38806103ee565b506001600160801b0360408201511615156103e9565b5050600090600090565b60c0813d60c011610533575b8161048c60c0938361027a565b8101031261052f576040519160c083019083821067ffffffffffffffff83111761051b57506105109160a0916040526104c4816102b2565b84526104d2602082016102b2565b60208501526104e3604082016102b2565b60408501526104f4606082016102b2565b6060850152610505608082016102b2565b6080850152016102b2565b60a082015238610398565b634e487b7160e01b81526041600452602490fd5b5080fd5b3d915061047f565b51906001600160a01b03821682036100a657565b604051632c3c915760e01b81527f000000000000000000000000000000000000000000000000000000000000000060048201529194939192909160a0846024817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa600094816107cf575b506105d157505090509190565b6060840180516001600160a01b03169490929085156107c55760408051638c00bf6b60e01b815282516001600160a01b0390811660048301526020808501518216602484015284840151821660448401529651166064820152608092830151608482015283516001600160801b0390811660a483015284870151811660c48301529184018051831660e48301526060850151831661010483015292840151821661012482015260a09093018051909116610144840152959193909184906101649082905afa60009381610791575b506106ad5750505090509190565b6107086001600160801b03936107026106d66107109587670de0b6b3a7640000965116936102f6565b6106fd856106e483806102f6565b60011c048660036106f585846102f6565b0404926102e9565b6102e9565b906102f6565b0480936102e9565b9251169081151580610788575b610728575b50509190565b670de0b6b3a76400009161073e919593956102f6565b0490620f424081018082116102d35761075a61076191846102f6565b92856102c6565b91600183018093116102d3576107809261077a91610309565b906102e9565b913880610722565b5080151561071d565b9093506020813d6020116107bd575b816107ad6020938361027a565b810103126100a65751923861069f565b3d91506107a0565b5050505090509190565b60a0959195813d60a011610862575b816107eb60a0938361027a565b8101031261052f576040519160a083019083821067ffffffffffffffff83111761051b575060405260809061081f8161053b565b835261082d6020820161053b565b602084015261083e6040820161053b565b604084015261084f6060820161053b565b60608401520151608082015293386105c4565b3d91506107de56fea2646970667358221220952a788c17711a2519b8ba1c89479d5e54de2ad6ab12d9ccd2a1c7079078226264736f6c63430008220033",
+  "deployedBytecode": "0x608080604052600436101561001357600080fd5b60003560e01c908163313ce56714610260575080636ed71ede146102255780637284e416146100e75780637b9146ce146100d4578063cd6d4947146100ab5763d8fbc8331461006157600080fd5b346100a65760003660031901126100a6576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b600080fd5b346100a65760003660031901126100a65760406100c6610329565b825191825215156020820152f35b346100a65760203660031901126100a657005b346100a65760003660031901126100a65760405160008054908160011c9160018116801561021b575b6020841081146102075783855284929181156101e8575060011461018a575b61013b9250038261027a565b60405190602082528181519182602083015260005b8381106101725750508160006040809484010152601f80199101168101030190f35b60208282018101516040878401015285935001610150565b50600080805290917f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b8183106101cc57505090602061013b9282010161012f565b60209193508060019154838588010152019101909183926101b4565b6020925061013b94915060ff191682840152151560051b82010161012f565b634e487b7160e01b83526022600452602483fd5b92607f1692610110565b346100a65760003660031901126100a65760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b346100a65760003660031901126100a65780601260209252f35b90601f8019910116810190811067ffffffffffffffff82111761029c57604052565b634e487b7160e01b600052604160045260246000fd5b51906001600160801b03821682036100a657565b919082039182116102d357565b634e487b7160e01b600052601160045260246000fd5b919082018092116102d357565b818102929181159184041417156102d357565b8115610313570490565b634e487b7160e01b600052601260045260246000fd5b604051632e3071cd60e11b81527f0000000000000000000000000000000000000000000000000000000000000000600482015260c0816024817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa8091600091610473575b50906103a75750600090600090565b6001600160801b036080820151168015610469576001600160801b03825116916103df6001600160801b0360208301511692426102c6565b9081151580610453575b610441575b5050600182018092116102d3576b033b2e3c9fd0803ce80000008202918083046b033b2e3c9fd0803ce800000014901517156102d357620f424081018091116102d35761043a91610309565b9081151590565b909161044c9361054f565b38806103ee565b506001600160801b0360408201511615156103e9565b5050600090600090565b60c0813d60c011610533575b8161048c60c0938361027a565b8101031261052f576040519160c083019083821067ffffffffffffffff83111761051b57506105109160a0916040526104c4816102b2565b84526104d2602082016102b2565b60208501526104e3604082016102b2565b60408501526104f4606082016102b2565b6060850152610505608082016102b2565b6080850152016102b2565b60a082015238610398565b634e487b7160e01b81526041600452602490fd5b5080fd5b3d915061047f565b51906001600160a01b03821682036100a657565b604051632c3c915760e01b81527f000000000000000000000000000000000000000000000000000000000000000060048201529194939192909160a0846024817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa600094816107cf575b506105d157505090509190565b6060840180516001600160a01b03169490929085156107c55760408051638c00bf6b60e01b815282516001600160a01b0390811660048301526020808501518216602484015284840151821660448401529651166064820152608092830151608482015283516001600160801b0390811660a483015284870151811660c48301529184018051831660e48301526060850151831661010483015292840151821661012482015260a09093018051909116610144840152959193909184906101649082905afa60009381610791575b506106ad5750505090509190565b6107086001600160801b03936107026106d66107109587670de0b6b3a7640000965116936102f6565b6106fd856106e483806102f6565b60011c048660036106f585846102f6565b0404926102e9565b6102e9565b906102f6565b0480936102e9565b9251169081151580610788575b610728575b50509190565b670de0b6b3a76400009161073e919593956102f6565b0490620f424081018082116102d35761075a61076191846102f6565b92856102c6565b91600183018093116102d3576107809261077a91610309565b906102e9565b913880610722565b5080151561071d565b9093506020813d6020116107bd575b816107ad6020938361027a565b810103126100a65751923861069f565b3d91506107a0565b5050505090509190565b60a0959195813d60a011610862575b816107eb60a0938361027a565b8101031261052f576040519160a083019083821067ffffffffffffffff83111761051b575060405260809061081f8161053b565b835261082d6020820161053b565b602084015261083e6040820161053b565b604084015261084f6060820161053b565b60608401520151608082015293386105c4565b3d91506107de56fea2646970667358221220952a788c17711a2519b8ba1c89479d5e54de2ad6ab12d9ccd2a1c7079078226264736f6c63430008220033",
+  "devdoc": {
+    "details": "Projects the index forward using Morpho's own interest formula (3-term Taylor series)      when stale, including fee-share dilution. Falls back to the stale share conversion      if the IRM call or fee computation fails.      Known limitation: Morpho rounds supply-share minting down and withdrawal-share burning up.      This asymmetric rounding can cause the share-price index to decrease by sub-wei amounts      per operation, even when the supply rate is non-negative. Over 1 year of hourly      deposit/withdraw churn, measured drift is ~0.000000094% — negligible for swap settlement.      This approach is still more accurate than a SpotCompoundRate alternative, which      introduces sampling error that scales with update frequency and rate volatility.",
+    "kind": "dev",
+    "methods": {
+      "decimals()": {
+        "details": "Informational only — RateIndexLib does not use decimals() for Cumulative convention.      The actual index starts at ~1e21 (due to Morpho's VIRTUAL_SHARES = 1e6) and grows      from there. 18 is the closest standard value; the exact scale is not a clean power of 10."
+      }
+    },
+    "title": "CumulativeIndexSupplyMorpho",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Adapter that exposes Morpho Blue's supply share exchange rate as a cumulative oracle.         The ratio totalSupplyAssets / totalSupplyShares naturally grows as interest accrues,         making it a cumulative supply index.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 40800,
+        "contract": "contracts/oracles/cumulativeIndex/CumulativeIndexSupplyMorpho.sol:CumulativeIndexSupplyMorpho",
+        "label": "_description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      }
+    ],
+    "types": {
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

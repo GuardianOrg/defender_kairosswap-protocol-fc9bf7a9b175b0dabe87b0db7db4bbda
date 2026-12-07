@@ -1,0 +1,100 @@
+# SSM Automation runbook: the ONLY way anything running on dev updates an indexer service.
+# The GitHub deploy role is denied ecs:UpdateService outright and may only start this runbook,
+# which forwards a task definition and nothing else: it never passes loadBalancers (so a standby
+# can never be attached to the live target group), networkConfiguration, or a role, and always
+# sets ECS Exec off, desired 1 and min-healthy 0 (the standby carries no traffic; replacing the
+# task in place avoids Ponder's same-schema heartbeat deadlock on reruns), and refuses a task
+# definition whose execution/task roles are not the service colour's own. The runbook's own role
+# is denied UpdateService on any service tagged live=true, exactly like the deploy role.
+# Rendered by bluegreen-setup.sh (${ACCOUNT}/${REGION} substituted), which is the only writer.
+description: Update a kairos indexer STANDBY service to a task definition (fixed load balancer, no exec, desired 1)
+schemaVersion: "0.3"
+assumeRole: "arn:aws:iam::${ACCOUNT}:role/kairos-indexer-standby-updater"
+parameters:
+  Service:
+    type: String
+    description: ECS service to update (must be the standby colour; live=true is denied by IAM)
+    allowedValues: ["kairos-indexer-prod", "kairos-indexer-dev"]
+  TaskDefinition:
+    type: String
+    description: Task definition revision ARN registered by the standby workflow
+    allowedPattern: "^arn:aws:ecs:${REGION}:${ACCOUNT}:task-definition/kairos-indexer-(prod|dev):[0-9]+$"
+  HealthCheckGracePeriodSeconds:
+    type: Integer
+    default: 10800
+mainSteps:
+  # Secrets are injected by the task definition's EXECUTION role, and each colour's execution role
+  # may read only that colour's secret (kairos/indexer/prod for blue, kairos/indexer/dev for green).
+  # The caller can register a task definition naming any kairos-ecs-task-* role, so before the
+  # service is touched the runbook asserts that the task definition carries exactly the roles of
+  # the service's colour: the other colour's execution role as executionRoleArn OR as taskRoleArn
+  # would hand a standby task the live colour's database credentials.
+  - name: BranchOnService
+    action: aws:branch
+    inputs:
+      Choices:
+        - NextStep: AssertBlueExecutionRole
+          Variable: "{{ Service }}"
+          StringEquals: kairos-indexer-prod
+        - NextStep: AssertGreenExecutionRole
+          Variable: "{{ Service }}"
+          StringEquals: kairos-indexer-dev
+  - name: AssertBlueExecutionRole
+    action: aws:assertAwsResourceProperty
+    inputs:
+      Service: ecs
+      Api: DescribeTaskDefinition
+      taskDefinition: "{{ TaskDefinition }}"
+      PropertySelector: "$.taskDefinition.executionRoleArn"
+      DesiredValues: ["arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-execution-blue"]
+    nextStep: AssertBlueTaskRole
+  - name: AssertBlueTaskRole
+    action: aws:assertAwsResourceProperty
+    inputs:
+      Service: ecs
+      Api: DescribeTaskDefinition
+      taskDefinition: "{{ TaskDefinition }}"
+      PropertySelector: "$.taskDefinition.taskRoleArn"
+      DesiredValues: ["arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-role"]
+    nextStep: UpdateStandbyService
+  - name: AssertGreenExecutionRole
+    action: aws:assertAwsResourceProperty
+    inputs:
+      Service: ecs
+      Api: DescribeTaskDefinition
+      taskDefinition: "{{ TaskDefinition }}"
+      PropertySelector: "$.taskDefinition.executionRoleArn"
+      DesiredValues: ["arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-execution-green"]
+    nextStep: AssertGreenTaskRole
+  - name: AssertGreenTaskRole
+    action: aws:assertAwsResourceProperty
+    inputs:
+      Service: ecs
+      Api: DescribeTaskDefinition
+      taskDefinition: "{{ TaskDefinition }}"
+      PropertySelector: "$.taskDefinition.taskRoleArn"
+      DesiredValues: ["arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-role"]
+    nextStep: UpdateStandbyService
+  - name: UpdateStandbyService
+    action: aws:executeAwsApi
+    isEnd: true
+    inputs:
+      Service: ecs
+      Api: UpdateService
+      cluster: kairos-indexer
+      service: "{{ Service }}"
+      taskDefinition: "{{ TaskDefinition }}"
+      desiredCount: 1
+      enableExecuteCommand: false
+      healthCheckGracePeriodSeconds: "{{ HealthCheckGracePeriodSeconds }}"
+      # Replace the single task in place (stop old, start new): a rerun on the same schema would
+      # otherwise deadlock on Ponder's heartbeat lock. ECS refuses maximumPercent <= 100 while
+      # Availability Zone rebalancing is on; with desiredCount 1 rebalancing has nothing to do.
+      deploymentConfiguration:
+        minimumHealthyPercent: 0
+        maximumPercent: 100
+      availabilityZoneRebalancing: DISABLED
+    outputs:
+      - Name: TaskDefinition
+        Selector: $.service.deployments[0].taskDefinition
+        Type: String

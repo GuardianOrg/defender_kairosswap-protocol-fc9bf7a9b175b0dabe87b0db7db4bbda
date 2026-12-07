@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+run_local.py
+# deploy/ is tooling, not runtime — except the schedule files: the daily digest
+# reads deploy/schedules.<env>.json to know which oracles should have ticked.
+deploy/*
+!deploy/schedules.*.json
+.dockerignore
+.env.local
+.env
+
+# Offline build tools and docs. The calibrators live beside the runtime ON
+# PURPOSE — they import B_EDGES / B_LABELS / N_MIN / AAVE_SCHEMA from
+# risk_premium.py, and a bucket-edge drift between the thing that FILES a
+# window and the thing that READS it would misprice every quote silently.
+# Co-located source, runtime-only image: the tables they produce still ship,
+# the code that produces them does not.
+models/calibrate_aave.py
+models/calibrate_morpho.py
+models/calibrate_morpho_panel.py
+tests/
+conftest.py
+scripts/
+review/

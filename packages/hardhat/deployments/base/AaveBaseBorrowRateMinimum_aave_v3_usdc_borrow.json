@@ -1,0 +1,123 @@
+{
+  "address": "0x5BeC6e50c4984e90B781d64b92e9EAf9193baE17",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_dataProvider",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_asset",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "asset",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dataProvider",
+      "outputs": [
+        {
+          "internalType": "contract IAaveProtocolDataProvider",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getMinimumWad",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "minWad",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "ok",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xbbdf96bb893d357607ab65a24dd8c1c717e78e23e98dc6bbf5f9a3462362c56a",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x5BeC6e50c4984e90B781d64b92e9EAf9193baE17",
+    "transactionIndex": 106,
+    "gasUsed": "203884",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0xbbdf96bb893d357607ab65a24dd8c1c717e78e23e98dc6bbf5f9a3462362c56a",
+    "logs": [],
+    "blockNumber": 50574526,
+    "cumulativeGasUsed": "23826099",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x0F43731EB8d45A581f4a36DD74F5f358bc90C73A",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "19f478b8395a4e336f2e9ed0b114ed24",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_dataProvider\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_asset\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"asset\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dataProvider\",\"outputs\":[{\"internalType\":\"contract IAaveProtocolDataProvider\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getMinimumWad\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"minWad\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ok\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Failure modes are returned as `(0, false)` \\u2014 this adapter itself never reverts \\u2014 so the      failure surfaces as a typed signal the caller can act on rather than an opaque bubbled      revert, keeping the adapter composable:        - Strategy address resolves to `address(0)` \\u2192 `(0, false)`        - `getInterestRateStrategyAddress` reverts \\u2192 `(0, false)`        - `getBaseVariableBorrowRate` reverts \\u2192 `(0, false)`      **Non-reverting here is NOT a protocol-level liveness guarantee.** The `(0, false)` is      propagated, not absorbed: `IndexBaseRateV1._readMinimum` \\u2192 `_realizedTwar` (returns      `(0, false)` when `minOk` is false) \\u2192 `getRateByTenor` / `getRates` / `realizedTwar`, and      `Utils.getBaseRateOracle` / `Utils.getBaseRateOracleBatch` convert `isValid == false` into      a hard `Errors.E611` revert. A misbehaving or unavailable Aave data provider therefore      still blocks every operation that requires a live base-rate quote \\u2014 `buySwap` (both the      own-side and twin-market quotes), early-exit settlement, and the fair-leg LP share price      reached from `withdrawCollateral` \\u2014 and `Utils.validateOracles` rejects the oracle at      `createMarket` with `Errors.E603`. Operators must treat a stalled minimum source as a      market outage, not a degraded read.      What the non-reverting contract does buy is that the paths designed to degrade gracefully      can: `Utils.tryBaseRateOracle` swallows the invalid quote and falls back to the stored      `swap.baseRate`, so permissionless liquidation is never bricked, and normal-expiry      settlement uses the stored `swap.baseRate` without touching the oracle at all.\",\"kind\":\"dev\",\"methods\":{\"getMinimumWad()\":{\"returns\":{\"minWad\":\"The lower-bound APR. The oracle clamps its realized TWAR up to                this value when the TWAR is below it.\",\"ok\":\"    `true` if the read succeeded; `false` propagates oracle invalidity.\"}}},\"title\":\"AaveBaseBorrowRateMinimum\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"getMinimumWad()\":{\"notice\":\"Read the current minimum APR in WAD (1e18-scaled).\"}},\"notice\":\"`IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow         rate (the IRM intercept \\u2014 the rate the asset would pay at zero utilization, often         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM         strategy propagate automatically.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/BaseRateAverageIndex/AaveBaseBorrowRateMinimum.sol\":\"AaveBaseBorrowRateMinimum\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/oracles/BaseRateAverageIndex/AaveBaseBorrowRateMinimum.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { IBaseRateMinimum } from \\\"./IBaseRateMinimum.sol\\\";\\n\\n/// @notice Minimal Aave V3 interfaces for reading the per-asset base variable borrow rate.\\ninterface IAaveProtocolDataProvider {\\n    function getInterestRateStrategyAddress(address asset) external view returns (address);\\n}\\ninterface IAaveRateStrategy {\\n    function getBaseVariableBorrowRate(address asset) external view returns (uint256); // RAY (1e27)\\n}\\n\\n/**\\n * @title AaveBaseBorrowRateMinimum\\n * @notice `IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow\\n *         rate (the IRM intercept \\u2014 the rate the asset would pay at zero utilization, often\\n *         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through\\n *         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM\\n *         strategy propagate automatically.\\n *\\n * @dev Failure modes are returned as `(0, false)` \\u2014 this adapter itself never reverts \\u2014 so the\\n *      failure surfaces as a typed signal the caller can act on rather than an opaque bubbled\\n *      revert, keeping the adapter composable:\\n *        - Strategy address resolves to `address(0)` \\u2192 `(0, false)`\\n *        - `getInterestRateStrategyAddress` reverts \\u2192 `(0, false)`\\n *        - `getBaseVariableBorrowRate` reverts \\u2192 `(0, false)`\\n *\\n *      **Non-reverting here is NOT a protocol-level liveness guarantee.** The `(0, false)` is\\n *      propagated, not absorbed: `IndexBaseRateV1._readMinimum` \\u2192 `_realizedTwar` (returns\\n *      `(0, false)` when `minOk` is false) \\u2192 `getRateByTenor` / `getRates` / `realizedTwar`, and\\n *      `Utils.getBaseRateOracle` / `Utils.getBaseRateOracleBatch` convert `isValid == false` into\\n *      a hard `Errors.E611` revert. A misbehaving or unavailable Aave data provider therefore\\n *      still blocks every operation that requires a live base-rate quote \\u2014 `buySwap` (both the\\n *      own-side and twin-market quotes), early-exit settlement, and the fair-leg LP share price\\n *      reached from `withdrawCollateral` \\u2014 and `Utils.validateOracles` rejects the oracle at\\n *      `createMarket` with `Errors.E603`. Operators must treat a stalled minimum source as a\\n *      market outage, not a degraded read.\\n *\\n *      What the non-reverting contract does buy is that the paths designed to degrade gracefully\\n *      can: `Utils.tryBaseRateOracle` swallows the invalid quote and falls back to the stored\\n *      `swap.baseRate`, so permissionless liquidation is never bricked, and normal-expiry\\n *      settlement uses the stored `swap.baseRate` without touching the oracle at all.\\n */\\ncontract AaveBaseBorrowRateMinimum is IBaseRateMinimum {\\n    IAaveProtocolDataProvider public immutable dataProvider;\\n    address public immutable asset;\\n\\n    error ZeroAddress();\\n\\n    constructor(address _dataProvider, address _asset) {\\n        if (_dataProvider == address(0)) revert ZeroAddress();\\n        if (_asset == address(0)) revert ZeroAddress();\\n        dataProvider = IAaveProtocolDataProvider(_dataProvider);\\n        asset = _asset;\\n    }\\n\\n    /// @inheritdoc IBaseRateMinimum\\n    function getMinimumWad() external view returns (uint256 minWad, bool ok) {\\n        try dataProvider.getInterestRateStrategyAddress(asset) returns (address strategy) {\\n            if (strategy == address(0)) return (0, false);\\n            try IAaveRateStrategy(strategy).getBaseVariableBorrowRate(asset) returns (uint256 baseRay) {\\n                return (baseRay / 1e9, true); // RAY \\u2192 WAD\\n            } catch {\\n                return (0, false);\\n            }\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x342b0f4c975866ebb8be270ef45ea03304e469daca858d45b202a341adad35fb\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/BaseRateAverageIndex/IBaseRateMinimum.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\n/**\\n * @title IBaseRateMinimum\\n * @notice Pluggable minimum-rate source for `IndexBaseRateV1`. Returns a WAD-scaled APR\\n *         that the realized TWAR is clamped UP to. Implementations are protocol-specific\\n *         (e.g. `AaveBaseBorrowRateMinimum` reads Aave's IRM base borrow rate); the\\n *         generic oracle has no protocol knowledge.\\n *\\n * @dev Implementations MUST return `(0, false)` rather than reverting on failure \\u2014 the\\n *      oracle propagates `isValid=false` upward when the read fails. Returning\\n *      `(0, true)` is a valid \\\"no minimum constrains the rate today\\\" answer; reverting\\n *      is not.\\n */\\ninterface IBaseRateMinimum {\\n    /// @notice Read the current minimum APR in WAD (1e18-scaled).\\n    /// @return minWad The lower-bound APR. The oracle clamps its realized TWAR up to\\n    ///                this value when the TWAR is below it.\\n    /// @return ok     `true` if the read succeeded; `false` propagates oracle invalidity.\\n    function getMinimumWad() external view returns (uint256 minWad, bool ok);\\n}\\n\",\"keccak256\":\"0x5e7088324ba04775b854809888a84b879a0b71c59069b1e8614f5bea03d28b46\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c0346100b357601f61038c38819003918201601f19168301916001600160401b038311848410176100b75780849260409485528339810103126100b357610052602061004b836100cb565b92016100cb565b906001600160a01b031680156100a4576001600160a01b038216156100a45760805260a0526040516102ac90816100e0823960805181818160520152610171015260a05181818160bf015261013b0152f35b63d92e233d60e01b5f5260045ffd5b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b03821682036100b35756fe6080806040526004361015610012575f80fd5b5f3560e01c90816338d52e0f146100ad5750806345908917146100855763b334ed861461003d575f80fd5b34610081575f366003190112610081576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5f80fd5b34610081575f36600319011261008157604061009f610124565b825191825215156020820152f35b34610081575f366003190112610081577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761011057604052565b634e487b7160e01b5f52604160045260245ffd5b6040516333a21b1560e11b81526001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116600483018190529190602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa5f9181610232575b506101a85750505f905f90565b6001600160a01b031690811561022a5760209060246040518094819363cca22ea160e01b835260048301525afa5f91816101f6575b506101e957505f905f90565b633b9aca00900490600190565b9091506020813d602011610222575b81610212602093836100ee565b810103126100815751905f6101dd565b3d9150610205565b50505f905f90565b9091506020813d60201161026e575b8161024e602093836100ee565b8101031261008157516001600160a01b038116810361008157905f61019b565b3d915061024156fea2646970667358221220a1c71e5536b6505a8eed211a701f6e5acd7bdc539b5204fd451f261c02a94c2a64736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816338d52e0f146100ad5750806345908917146100855763b334ed861461003d575f80fd5b34610081575f366003190112610081576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5f80fd5b34610081575f36600319011261008157604061009f610124565b825191825215156020820152f35b34610081575f366003190112610081577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b90601f8019910116810190811067ffffffffffffffff82111761011057604052565b634e487b7160e01b5f52604160045260245ffd5b6040516333a21b1560e11b81526001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116600483018190529190602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa5f9181610232575b506101a85750505f905f90565b6001600160a01b031690811561022a5760209060246040518094819363cca22ea160e01b835260048301525afa5f91816101f6575b506101e957505f905f90565b633b9aca00900490600190565b9091506020813d602011610222575b81610212602093836100ee565b810103126100815751905f6101dd565b3d9150610205565b50505f905f90565b9091506020813d60201161026e575b8161024e602093836100ee565b8101031261008157516001600160a01b038116810361008157905f61019b565b3d915061024156fea2646970667358221220a1c71e5536b6505a8eed211a701f6e5acd7bdc539b5204fd451f261c02a94c2a64736f6c63430008220033",
+  "devdoc": {
+    "details": "Failure modes are returned as `(0, false)` — this adapter itself never reverts — so the      failure surfaces as a typed signal the caller can act on rather than an opaque bubbled      revert, keeping the adapter composable:        - Strategy address resolves to `address(0)` → `(0, false)`        - `getInterestRateStrategyAddress` reverts → `(0, false)`        - `getBaseVariableBorrowRate` reverts → `(0, false)`      **Non-reverting here is NOT a protocol-level liveness guarantee.** The `(0, false)` is      propagated, not absorbed: `IndexBaseRateV1._readMinimum` → `_realizedTwar` (returns      `(0, false)` when `minOk` is false) → `getRateByTenor` / `getRates` / `realizedTwar`, and      `Utils.getBaseRateOracle` / `Utils.getBaseRateOracleBatch` convert `isValid == false` into      a hard `Errors.E611` revert. A misbehaving or unavailable Aave data provider therefore      still blocks every operation that requires a live base-rate quote — `buySwap` (both the      own-side and twin-market quotes), early-exit settlement, and the fair-leg LP share price      reached from `withdrawCollateral` — and `Utils.validateOracles` rejects the oracle at      `createMarket` with `Errors.E603`. Operators must treat a stalled minimum source as a      market outage, not a degraded read.      What the non-reverting contract does buy is that the paths designed to degrade gracefully      can: `Utils.tryBaseRateOracle` swallows the invalid quote and falls back to the stored      `swap.baseRate`, so permissionless liquidation is never bricked, and normal-expiry      settlement uses the stored `swap.baseRate` without touching the oracle at all.",
+    "kind": "dev",
+    "methods": {
+      "getMinimumWad()": {
+        "returns": {
+          "minWad": "The lower-bound APR. The oracle clamps its realized TWAR up to                this value when the TWAR is below it.",
+          "ok": "    `true` if the read succeeded; `false` propagates oracle invalidity."
+        }
+      }
+    },
+    "title": "AaveBaseBorrowRateMinimum",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "getMinimumWad()": {
+        "notice": "Read the current minimum APR in WAD (1e18-scaled)."
+      }
+    },
+    "notice": "`IBaseRateMinimum` adapter that returns Aave V3's per-asset base variable borrow         rate (the IRM intercept — the rate the asset would pay at zero utilization, often         called `R0` in Aave's whitepaper) as the lower-bound APR, in WAD. Reads through         Aave's `ProtocolDataProvider` on every call so governance changes to the IRM         strategy propagate automatically.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

@@ -1,0 +1,3 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the Aave book only
+collateralBudget,60,

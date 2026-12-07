@@ -1,0 +1,1406 @@
+{
+  "AaveBaseBorrowRateMinimum": {
+    "runtime_size": 910,
+    "init_size": 1341,
+    "runtime_margin": 23666,
+    "init_margin": 47811
+  },
+  "AaveIndexBaseRateV1": {
+    "runtime_size": 4258,
+    "init_size": 5361,
+    "runtime_margin": 20318,
+    "init_margin": 43791
+  },
+  "AaveParametricBaseRateV1": {
+    "runtime_size": 6697,
+    "init_size": 8429,
+    "runtime_margin": 17879,
+    "init_margin": 40723
+  },
+  "AaveUtilBaseRateV1": {
+    "runtime_size": 4238,
+    "init_size": 5445,
+    "runtime_margin": 20338,
+    "init_margin": 43707
+  },
+  "AaveZeroDebtDataProviderModel": {
+    "runtime_size": 463,
+    "init_size": 656,
+    "runtime_margin": 24113,
+    "init_margin": 48496
+  },
+  "AaveZeroDebtReserveModel": {
+    "runtime_size": 1843,
+    "init_size": 1974,
+    "runtime_margin": 22733,
+    "init_margin": 47178
+  },
+  "AaveZeroDebtStrategyModel": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "Address": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "Admin": {
+    "runtime_size": 6699,
+    "init_size": 7257,
+    "runtime_margin": 17877,
+    "init_margin": 41895
+  },
+  "BacktestMockAaveDataProvider": {
+    "runtime_size": 372,
+    "init_size": 428,
+    "runtime_margin": 24204,
+    "init_margin": 48724
+  },
+  "BacktestMockAaveIrmStrategy": {
+    "runtime_size": 330,
+    "init_size": 441,
+    "runtime_margin": 24246,
+    "init_margin": 48711
+  },
+  "Base64": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "BaseRateWithBands": {
+    "runtime_size": 3296,
+    "init_size": 4307,
+    "runtime_margin": 21280,
+    "init_margin": 44845
+  },
+  "BaseSwapRate": {
+    "runtime_size": 2575,
+    "init_size": 3232,
+    "runtime_margin": 22001,
+    "init_margin": 45920
+  },
+  "BatchRevertingOracle": {
+    "runtime_size": 1028,
+    "init_size": 1168,
+    "runtime_margin": 23548,
+    "init_margin": 47984
+  },
+  "BlendMemberFloorSettlementCaller": {
+    "runtime_size": 1699,
+    "init_size": 2116,
+    "runtime_margin": 22877,
+    "init_margin": 47036
+  },
+  "BlendMockMorpho": {
+    "runtime_size": 1655,
+    "init_size": 1681,
+    "runtime_margin": 22921,
+    "init_margin": 47471
+  },
+  "BlendPokeRegistryHarness": {
+    "runtime_size": 697,
+    "init_size": 723,
+    "runtime_margin": 23879,
+    "init_margin": 48429
+  },
+  "BlendPokeWindowConsumingCaller": {
+    "runtime_size": 2261,
+    "init_size": 2678,
+    "runtime_margin": 22315,
+    "init_margin": 46474
+  },
+  "BlendRateIndexHarness": {
+    "runtime_size": 569,
+    "init_size": 595,
+    "runtime_margin": 24007,
+    "init_margin": 48557
+  },
+  "BlendSettableIrm": {
+    "runtime_size": 703,
+    "init_size": 805,
+    "runtime_margin": 23873,
+    "init_margin": 48347
+  },
+  "BrokenBatchOracle": {
+    "runtime_size": 1622,
+    "init_size": 1788,
+    "runtime_margin": 22954,
+    "init_margin": 47364
+  },
+  "BrokenBatchValidityOracle": {
+    "runtime_size": 1009,
+    "init_size": 1180,
+    "runtime_margin": 23567,
+    "init_margin": 47972
+  },
+  "BucketBoundsLib": {
+    "runtime_size": 20056,
+    "init_size": 20086,
+    "runtime_margin": 4520,
+    "init_margin": 29066
+  },
+  "BucketBoundsRef": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "BucketOps": {
+    "runtime_size": 4991,
+    "init_size": 5017,
+    "runtime_margin": 19585,
+    "init_margin": 44135
+  },
+  "Buffer": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "BuggyMetadataCumulativeOracle": {
+    "runtime_size": 692,
+    "init_size": 813,
+    "runtime_margin": 23884,
+    "init_margin": 48339
+  },
+  "CAND001SeverityAaveDataProvider": {
+    "runtime_size": 447,
+    "init_size": 626,
+    "runtime_margin": 24129,
+    "init_margin": 48526
+  },
+  "CAND001SeverityAavePool": {
+    "runtime_size": 740,
+    "init_size": 842,
+    "runtime_margin": 23836,
+    "init_margin": 48310
+  },
+  "CAND001SeverityAaveStrategy": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "CAND001TempLiqAaveDataProvider": {
+    "runtime_size": 447,
+    "init_size": 626,
+    "runtime_margin": 24129,
+    "init_margin": 48526
+  },
+  "CAND001TempLiqAavePool": {
+    "runtime_size": 740,
+    "init_size": 842,
+    "runtime_margin": 23836,
+    "init_margin": 48310
+  },
+  "CAND001TempLiqAaveStrategy": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "CBOR": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "CanonicalJensenSettlementToken": {
+    "runtime_size": 1698,
+    "init_size": 2534,
+    "runtime_margin": 22878,
+    "init_margin": 46618
+  },
+  "CappedBatchOracle": {
+    "runtime_size": 1059,
+    "init_size": 1230,
+    "runtime_margin": 23517,
+    "init_margin": 47922
+  },
+  "ChainlinkAdapter": {
+    "runtime_size": 2020,
+    "init_size": 2455,
+    "runtime_margin": 22556,
+    "init_margin": 46697
+  },
+  "ChainlinkFunctionsConsumer": {
+    "runtime_size": 6646,
+    "init_size": 7959,
+    "runtime_margin": 17930,
+    "init_margin": 41193
+  },
+  "ConfigurableTenorOracle": {
+    "runtime_size": 1207,
+    "init_size": 1248,
+    "runtime_margin": 23369,
+    "init_margin": 47904
+  },
+  "ConfirmedOwner": {
+    "runtime_size": 579,
+    "init_size": 789,
+    "runtime_margin": 23997,
+    "init_margin": 48363
+  },
+  "ConfirmedOwnerWithProposal": {
+    "runtime_size": 579,
+    "init_size": 978,
+    "runtime_margin": 23997,
+    "init_margin": 48174
+  },
+  "ConstantRateIrmM05": {
+    "runtime_size": 637,
+    "init_size": 762,
+    "runtime_margin": 23939,
+    "init_margin": 48390
+  },
+  "ConvexOps": {
+    "runtime_size": 2230,
+    "init_size": 2256,
+    "runtime_margin": 22346,
+    "init_margin": 46896
+  },
+  "CumulativeIndexBorrowAave": {
+    "runtime_size": 1824,
+    "init_size": 3177,
+    "runtime_margin": 22752,
+    "init_margin": 45975
+  },
+  "CumulativeIndexBorrowCompound": {
+    "runtime_size": 1569,
+    "init_size": 2232,
+    "runtime_margin": 23007,
+    "init_margin": 46920
+  },
+  "CumulativeIndexBorrowMorpho": {
+    "runtime_size": 2301,
+    "init_size": 3186,
+    "runtime_margin": 22275,
+    "init_margin": 45966
+  },
+  "CumulativeIndexBorrowMorphoBlend": {
+    "runtime_size": 5010,
+    "init_size": 8441,
+    "runtime_margin": 19566,
+    "init_margin": 40711
+  },
+  "CumulativeIndexSupplyAave": {
+    "runtime_size": 1932,
+    "init_size": 3040,
+    "runtime_margin": 22644,
+    "init_margin": 46112
+  },
+  "CumulativeIndexSupplyCompound": {
+    "runtime_size": 1566,
+    "init_size": 2229,
+    "runtime_margin": 23010,
+    "init_margin": 46923
+  },
+  "CumulativeIndexSupplyMorpho": {
+    "runtime_size": 2519,
+    "init_size": 3404,
+    "runtime_margin": 22057,
+    "init_margin": 45748
+  },
+  "DeductVestingHarness": {
+    "runtime_size": 430,
+    "init_size": 456,
+    "runtime_margin": 24146,
+    "init_margin": 48696
+  },
+  "DiscountCurve": {
+    "runtime_size": 769,
+    "init_size": 953,
+    "runtime_margin": 23807,
+    "init_margin": 48199
+  },
+  "DualIrm": {
+    "runtime_size": 658,
+    "init_size": 684,
+    "runtime_margin": 23918,
+    "init_margin": 48468
+  },
+  "ECDSA": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "ERC1967Utils": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "EarlyExitSettlementHarness": {
+    "runtime_size": 2078,
+    "init_size": 2104,
+    "runtime_margin": 22498,
+    "init_margin": 47048
+  },
+  "EnumerableSet": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "Errors": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "EthRejector": {
+    "runtime_size": 111,
+    "init_size": 135,
+    "runtime_margin": 24465,
+    "init_margin": 49017
+  },
+  "ExpWadHarness": {
+    "runtime_size": 1078,
+    "init_size": 1104,
+    "runtime_margin": 23498,
+    "init_margin": 48048
+  },
+  "FeeOnTransferToken": {
+    "runtime_size": 1965,
+    "init_size": 2747,
+    "runtime_margin": 22611,
+    "init_margin": 46405
+  },
+  "FixedPointMathLib": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "FixedRatePricingOracle": {
+    "runtime_size": 14411,
+    "init_size": 17432,
+    "runtime_margin": 10165,
+    "init_margin": 31720
+  },
+  "FixedRatePricingOracleVictory": {
+    "runtime_size": 7782,
+    "init_size": 9634,
+    "runtime_margin": 16794,
+    "init_margin": 39518
+  },
+  "ForwardCurve": {
+    "runtime_size": 769,
+    "init_size": 953,
+    "runtime_margin": 23807,
+    "init_margin": 48199
+  },
+  "FunctionsRequest": {
+    "runtime_size": 112,
+    "init_size": 140,
+    "runtime_margin": 24464,
+    "init_margin": 49012
+  },
+  "FunctionsResponse": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "GasBurningRefOracle": {
+    "runtime_size": 238,
+    "init_size": 278,
+    "runtime_margin": 24338,
+    "init_margin": 48874
+  },
+  "GetIndexDataHarness": {
+    "runtime_size": 852,
+    "init_size": 878,
+    "runtime_margin": 23724,
+    "init_margin": 48274
+  },
+  "HookToken": {
+    "runtime_size": 2188,
+    "init_size": 3003,
+    "runtime_margin": 22388,
+    "init_margin": 46149
+  },
+  "ImpliedBaseRate": {
+    "runtime_size": 4464,
+    "init_size": 6095,
+    "runtime_margin": 20112,
+    "init_margin": 43057
+  },
+  "IndexBaseRateV1": {
+    "runtime_size": 6081,
+    "init_size": 7534,
+    "runtime_margin": 18495,
+    "init_margin": 41618
+  },
+  "KairosBuyerAdapter": {
+    "runtime_size": 9306,
+    "init_size": 10528,
+    "runtime_margin": 15270,
+    "init_margin": 38624
+  },
+  "KairosBuyerAdapterFactory": {
+    "runtime_size": 13212,
+    "init_size": 13366,
+    "runtime_margin": 11364,
+    "init_margin": 35786
+  },
+  "KairosMarketAdapter": {
+    "runtime_size": 7287,
+    "init_size": 8440,
+    "runtime_margin": 17289,
+    "init_margin": 40712
+  },
+  "KairosMarketAdapterFactory": {
+    "runtime_size": 11091,
+    "init_size": 11245,
+    "runtime_margin": 13485,
+    "init_margin": 37907
+  },
+  "KairosOracle": {
+    "runtime_size": 6333,
+    "init_size": 8641,
+    "runtime_margin": 18243,
+    "init_margin": 40511
+  },
+  "KairosOracleBeta": {
+    "runtime_size": 1728,
+    "init_size": 2533,
+    "runtime_margin": 22848,
+    "init_margin": 46619
+  },
+  "KairosTimeKrystals": {
+    "runtime_size": 5449,
+    "init_size": 6415,
+    "runtime_margin": 19127,
+    "init_margin": 42737
+  },
+  "KlaimKrystals": {
+    "runtime_size": 3969,
+    "init_size": 4320,
+    "runtime_margin": 20607,
+    "init_margin": 44832
+  },
+  "L15SettleBatchCallbackToken": {
+    "runtime_size": 2208,
+    "init_size": 3032,
+    "runtime_margin": 22368,
+    "init_margin": 46120
+  },
+  "L15SettleCallbackToken": {
+    "runtime_size": 2100,
+    "init_size": 2935,
+    "runtime_margin": 22476,
+    "init_margin": 46217
+  },
+  "LocalMockMorpho": {
+    "runtime_size": 1417,
+    "init_size": 1443,
+    "runtime_margin": 23159,
+    "init_margin": 47709
+  },
+  "LockedRedeemAttacker": {
+    "runtime_size": 1147,
+    "init_size": 1288,
+    "runtime_margin": 23429,
+    "init_margin": 47864
+  },
+  "LongTenorBatchInvalidatingOracle": {
+    "runtime_size": 1171,
+    "init_size": 1517,
+    "runtime_margin": 23405,
+    "init_margin": 47635
+  },
+  "M19AaveDataProvider": {
+    "runtime_size": 447,
+    "init_size": 626,
+    "runtime_margin": 24129,
+    "init_margin": 48526
+  },
+  "M19AavePool": {
+    "runtime_size": 740,
+    "init_size": 842,
+    "runtime_margin": 23836,
+    "init_margin": 48310
+  },
+  "M19AaveStrategy": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "M19AccrualControlCore": {
+    "runtime_size": 24092,
+    "init_size": 24306,
+    "runtime_margin": 484,
+    "init_margin": 24846
+  },
+  "MMBurnCreateMarket": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "Math": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "MessageHashUtils": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "MirrorHarness": {
+    "runtime_size": 1409,
+    "init_size": 1435,
+    "runtime_margin": 23167,
+    "init_margin": 47717
+  },
+  "MismatchedDecimalsCumulativeOracle": {
+    "runtime_size": 506,
+    "init_size": 627,
+    "runtime_margin": 24070,
+    "init_margin": 48525
+  },
+  "MixedMaturityDirectLpBurnHarness": {
+    "runtime_size": 25433,
+    "init_size": 25647,
+    "runtime_margin": -857,
+    "init_margin": 23505
+  },
+  "MockAaveDP": {
+    "runtime_size": 455,
+    "init_size": 591,
+    "runtime_margin": 24121,
+    "init_margin": 48561
+  },
+  "MockAaveDataProvider": {
+    "runtime_size": 372,
+    "init_size": 428,
+    "runtime_margin": 24204,
+    "init_margin": 48724
+  },
+  "MockAaveDataProviderV1": {
+    "runtime_size": 897,
+    "init_size": 923,
+    "runtime_margin": 23679,
+    "init_margin": 48229
+  },
+  "MockAaveDataProviderV2": {
+    "runtime_size": 897,
+    "init_size": 923,
+    "runtime_margin": 23679,
+    "init_margin": 48229
+  },
+  "MockAaveIrmStrategy": {
+    "runtime_size": 401,
+    "init_size": 456,
+    "runtime_margin": 24175,
+    "init_margin": 48696
+  },
+  "MockAavePool": {
+    "runtime_size": 760,
+    "init_size": 862,
+    "runtime_margin": 23816,
+    "init_margin": 48290
+  },
+  "MockAavePoolWithPremium": {
+    "runtime_size": 498,
+    "init_size": 634,
+    "runtime_margin": 24078,
+    "init_margin": 48518
+  },
+  "MockAaveRateStrategyV1": {
+    "runtime_size": 1226,
+    "init_size": 1252,
+    "runtime_margin": 23350,
+    "init_margin": 47900
+  },
+  "MockAaveRateStrategyV2": {
+    "runtime_size": 1226,
+    "init_size": 1252,
+    "runtime_margin": 23350,
+    "init_margin": 47900
+  },
+  "MockAaveStrategy": {
+    "runtime_size": 384,
+    "init_size": 486,
+    "runtime_margin": 24192,
+    "init_margin": 48666
+  },
+  "MockAdaptiveCurveIrm": {
+    "runtime_size": 348,
+    "init_size": 374,
+    "runtime_margin": 24228,
+    "init_margin": 48778
+  },
+  "MockAggregator": {
+    "runtime_size": 541,
+    "init_size": 683,
+    "runtime_margin": 24035,
+    "init_margin": 48469
+  },
+  "MockBlendSource": {
+    "runtime_size": 694,
+    "init_size": 881,
+    "runtime_margin": 23882,
+    "init_margin": 48271
+  },
+  "MockCapIrm": {
+    "runtime_size": 216,
+    "init_size": 332,
+    "runtime_margin": 24360,
+    "init_margin": 48820
+  },
+  "MockCapMorpho": {
+    "runtime_size": 917,
+    "init_size": 1051,
+    "runtime_margin": 23659,
+    "init_margin": 48101
+  },
+  "MockComet": {
+    "runtime_size": 1632,
+    "init_size": 1658,
+    "runtime_margin": 22944,
+    "init_margin": 47494
+  },
+  "MockCumulativeOnlyOracle": {
+    "runtime_size": 1123,
+    "init_size": 1327,
+    "runtime_margin": 23453,
+    "init_margin": 47825
+  },
+  "MockDualSidedOracle": {
+    "runtime_size": 1521,
+    "init_size": 1585,
+    "runtime_margin": 23055,
+    "init_margin": 47567
+  },
+  "MockERC20": {
+    "runtime_size": 1698,
+    "init_size": 2780,
+    "runtime_margin": 22878,
+    "init_margin": 46372
+  },
+  "MockEmptyRevertOracle": {
+    "runtime_size": 3614,
+    "init_size": 3842,
+    "runtime_margin": 20962,
+    "init_margin": 45310
+  },
+  "MockFlashLoanAttacker": {
+    "runtime_size": 757,
+    "init_size": 892,
+    "runtime_margin": 23819,
+    "init_margin": 48260
+  },
+  "MockGasGriefingOracle": {
+    "runtime_size": 3280,
+    "init_size": 3508,
+    "runtime_margin": 21296,
+    "init_margin": 45644
+  },
+  "MockIrm": {
+    "runtime_size": 502,
+    "init_size": 528,
+    "runtime_margin": 24074,
+    "init_margin": 48624
+  },
+  "MockLPContract": {
+    "runtime_size": 773,
+    "init_size": 926,
+    "runtime_margin": 23803,
+    "init_margin": 48226
+  },
+  "MockMalformedRingOracle": {
+    "runtime_size": 3726,
+    "init_size": 3954,
+    "runtime_margin": 20850,
+    "init_margin": 45198
+  },
+  "MockMinimum": {
+    "runtime_size": 493,
+    "init_size": 610,
+    "runtime_margin": 24083,
+    "init_margin": 48542
+  },
+  "MockMorpho": {
+    "runtime_size": 1165,
+    "init_size": 1191,
+    "runtime_margin": 23411,
+    "init_margin": 47961
+  },
+  "MockMorphoM05": {
+    "runtime_size": 1024,
+    "init_size": 1158,
+    "runtime_margin": 23552,
+    "init_margin": 47994
+  },
+  "MockNonCanonicalBoolOracle": {
+    "runtime_size": 129,
+    "init_size": 153,
+    "runtime_margin": 24447,
+    "init_margin": 48999
+  },
+  "MockOOGPokeOracle": {
+    "runtime_size": 3462,
+    "init_size": 3716,
+    "runtime_margin": 21114,
+    "init_margin": 45436
+  },
+  "MockOracle": {
+    "runtime_size": 946,
+    "init_size": 972,
+    "runtime_margin": 23630,
+    "init_margin": 48180
+  },
+  "MockPokeableOracle": {
+    "runtime_size": 3882,
+    "init_size": 4107,
+    "runtime_margin": 20694,
+    "init_margin": 45045
+  },
+  "MockPoolWithoutPremiumGetter": {
+    "runtime_size": 145,
+    "init_size": 169,
+    "runtime_margin": 24431,
+    "init_margin": 48983
+  },
+  "MockPyth": {
+    "runtime_size": 623,
+    "init_size": 649,
+    "runtime_margin": 23953,
+    "init_margin": 48503
+  },
+  "MockReturndataBombOracle": {
+    "runtime_size": 3628,
+    "init_size": 3856,
+    "runtime_margin": 20948,
+    "init_margin": 45296
+  },
+  "MockRingForwarder": {
+    "runtime_size": 3522,
+    "init_size": 3890,
+    "runtime_margin": 21054,
+    "init_margin": 45262
+  },
+  "MockRingGrieferOracle": {
+    "runtime_size": 3360,
+    "init_size": 3588,
+    "runtime_margin": 21216,
+    "init_margin": 45564
+  },
+  "MockRingPokeableOracle": {
+    "runtime_size": 3653,
+    "init_size": 4004,
+    "runtime_margin": 20923,
+    "init_margin": 45148
+  },
+  "MockRiskPremiumRateOracle": {
+    "runtime_size": 261,
+    "init_size": 419,
+    "runtime_margin": 24315,
+    "init_margin": 48733
+  },
+  "MockSpreadSource": {
+    "runtime_size": 490,
+    "init_size": 610,
+    "runtime_margin": 24086,
+    "init_margin": 48542
+  },
+  "MockSupportsInterfaceGriefer": {
+    "runtime_size": 3143,
+    "init_size": 3371,
+    "runtime_margin": 21433,
+    "init_margin": 45781
+  },
+  "MockUSDC": {
+    "runtime_size": 1698,
+    "init_size": 2651,
+    "runtime_margin": 22878,
+    "init_margin": 46501
+  },
+  "MockVaultV2": {
+    "runtime_size": 8115,
+    "init_size": 8292,
+    "runtime_margin": 16461,
+    "init_margin": 40860
+  },
+  "MockVaultV2Factory": {
+    "runtime_size": 8730,
+    "init_size": 8756,
+    "runtime_margin": 15846,
+    "init_margin": 40396
+  },
+  "MockZeroRingOracle": {
+    "runtime_size": 3364,
+    "init_size": 3592,
+    "runtime_margin": 21212,
+    "init_margin": 45560
+  },
+  "MorphoBaseRateBlendV1": {
+    "runtime_size": 8695,
+    "init_size": 11234,
+    "runtime_margin": 15881,
+    "init_margin": 37918
+  },
+  "MorphoBaseRateBlendV1BumpHarness": {
+    "runtime_size": 8753,
+    "init_size": 11225,
+    "runtime_margin": 15823,
+    "init_margin": 37927
+  },
+  "MorphoBaseRateV1": {
+    "runtime_size": 7870,
+    "init_size": 9909,
+    "runtime_margin": 16706,
+    "init_margin": 39243
+  },
+  "MorphoBaseRateV1BumpHarness": {
+    "runtime_size": 7928,
+    "init_size": 9895,
+    "runtime_margin": 16648,
+    "init_margin": 39257
+  },
+  "MorphoRateIndexHarness": {
+    "runtime_size": 569,
+    "init_size": 595,
+    "runtime_margin": 24007,
+    "init_margin": 48557
+  },
+  "NavVault": {
+    "runtime_size": 3779,
+    "init_size": 4696,
+    "runtime_margin": 20797,
+    "init_margin": 44456
+  },
+  "NoErc165Oracle": {
+    "runtime_size": 306,
+    "init_size": 332,
+    "runtime_margin": 24270,
+    "init_margin": 48820
+  },
+  "NoMetadataOracle": {
+    "runtime_size": 421,
+    "init_size": 447,
+    "runtime_margin": 24155,
+    "init_margin": 48705
+  },
+  "NonConformantOracle": {
+    "runtime_size": 424,
+    "init_size": 450,
+    "runtime_margin": 24152,
+    "init_margin": 48702
+  },
+  "NotDualSidedOracle": {
+    "runtime_size": 372,
+    "init_size": 398,
+    "runtime_margin": 24204,
+    "init_margin": 48754
+  },
+  "OnchainRateModel": {
+    "runtime_size": 6077,
+    "init_size": 7206,
+    "runtime_margin": 18499,
+    "init_margin": 41946
+  },
+  "OracleFactory": {
+    "runtime_size": 3311,
+    "init_size": 3337,
+    "runtime_margin": 21265,
+    "init_margin": 45815
+  },
+  "OraclePokeLib": {
+    "runtime_size": 889,
+    "init_size": 921,
+    "runtime_margin": 23687,
+    "init_margin": 48231
+  },
+  "PayoutHookToken": {
+    "runtime_size": 2255,
+    "init_size": 3071,
+    "runtime_margin": 22321,
+    "init_margin": 46081
+  },
+  "PoolInternalsLib": {
+    "runtime_size": 13996,
+    "init_size": 14028,
+    "runtime_margin": 10580,
+    "init_margin": 35124
+  },
+  "PoolValueChangeHarness": {
+    "runtime_size": 288,
+    "init_size": 314,
+    "runtime_margin": 24288,
+    "init_margin": 48838
+  },
+  "PositionBlindBatchOracle": {
+    "runtime_size": 1032,
+    "init_size": 1203,
+    "runtime_margin": 23544,
+    "init_margin": 47949
+  },
+  "PositionalBatchOracle": {
+    "runtime_size": 1010,
+    "init_size": 1181,
+    "runtime_margin": 23566,
+    "init_margin": 47971
+  },
+  "PythAdapter": {
+    "runtime_size": 1947,
+    "init_size": 3198,
+    "runtime_margin": 22629,
+    "init_margin": 45954
+  },
+  "PythSOFR": {
+    "runtime_size": 913,
+    "init_size": 1057,
+    "runtime_margin": 23663,
+    "init_margin": 48095
+  },
+  "PythStructs": {
+    "runtime_size": 57,
+    "init_size": 81,
+    "runtime_margin": 24519,
+    "init_margin": 49071
+  },
+  "RateIndexHarness": {
+    "runtime_size": 1646,
+    "init_size": 1672,
+    "runtime_margin": 22930,
+    "init_margin": 47480
+  },
+  "RateIndexLib": {
+    "runtime_size": 5155,
+    "init_size": 5187,
+    "runtime_margin": 19421,
+    "init_margin": 43965
+  },
+  "RateIndexPokeHarness": {
+    "runtime_size": 950,
+    "init_size": 993,
+    "runtime_margin": 23626,
+    "init_margin": 48159
+  },
+  "RawIndexBaseRateV1": {
+    "runtime_size": 1985,
+    "init_size": 2177,
+    "runtime_margin": 22591,
+    "init_margin": 46975
+  },
+  "RawMorphoBaseRateBlendV1": {
+    "runtime_size": 1994,
+    "init_size": 2186,
+    "runtime_margin": 22582,
+    "init_margin": 46966
+  },
+  "RawMorphoBaseRateV1": {
+    "runtime_size": 1994,
+    "init_size": 2186,
+    "runtime_margin": 22582,
+    "init_margin": 46966
+  },
+  "RedeemDuringSettlementToken": {
+    "runtime_size": 2278,
+    "init_size": 3099,
+    "runtime_margin": 22298,
+    "init_margin": 46053
+  },
+  "RedeemReentrant": {
+    "runtime_size": 1240,
+    "init_size": 1380,
+    "runtime_margin": 23336,
+    "init_margin": 47772
+  },
+  "ReentrantActor": {
+    "runtime_size": 2023,
+    "init_size": 2299,
+    "runtime_margin": 22553,
+    "init_margin": 46853
+  },
+  "ReentrantFailToken": {
+    "runtime_size": 2114,
+    "init_size": 2934,
+    "runtime_margin": 22462,
+    "init_margin": 46218
+  },
+  "ReentrantMultisig": {
+    "runtime_size": 1460,
+    "init_size": 1596,
+    "runtime_margin": 23116,
+    "init_margin": 47556
+  },
+  "ReentrantOwner": {
+    "runtime_size": 1501,
+    "init_size": 1637,
+    "runtime_margin": 23075,
+    "init_margin": 47515
+  },
+  "ReentrantProbeToken": {
+    "runtime_size": 3071,
+    "init_size": 3891,
+    "runtime_margin": 21505,
+    "init_margin": 45261
+  },
+  "ReentrantSettleToken": {
+    "runtime_size": 2100,
+    "init_size": 2920,
+    "runtime_margin": 22476,
+    "init_margin": 46232
+  },
+  "ReferenceRate": {
+    "runtime_size": 1148,
+    "init_size": 1346,
+    "runtime_margin": 23428,
+    "init_margin": 47806
+  },
+  "ReferenceRateAave": {
+    "runtime_size": 1486,
+    "init_size": 2289,
+    "runtime_margin": 23090,
+    "init_margin": 46863
+  },
+  "ReferenceRateCompound": {
+    "runtime_size": 1245,
+    "init_size": 1905,
+    "runtime_margin": 23331,
+    "init_margin": 47247
+  },
+  "ReferenceRateMorpho": {
+    "runtime_size": 1885,
+    "init_size": 2554,
+    "runtime_margin": 22691,
+    "init_margin": 46598
+  },
+  "ReferralIdGenerator": {
+    "runtime_size": 1050,
+    "init_size": 1076,
+    "runtime_margin": 23526,
+    "init_margin": 48076
+  },
+  "RenounceOracleHarness": {
+    "runtime_size": 11900,
+    "init_size": 14542,
+    "runtime_margin": 12676,
+    "init_margin": 34610
+  },
+  "RetargetAaveDataProvider": {
+    "runtime_size": 447,
+    "init_size": 626,
+    "runtime_margin": 24129,
+    "init_margin": 48526
+  },
+  "RetargetAavePool": {
+    "runtime_size": 740,
+    "init_size": 842,
+    "runtime_margin": 23836,
+    "init_margin": 48310
+  },
+  "RetargetAaveStrategy": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "RevertingIrm": {
+    "runtime_size": 503,
+    "init_size": 529,
+    "runtime_margin": 24073,
+    "init_margin": 48623
+  },
+  "RiskRateOracle": {
+    "runtime_size": 15283,
+    "init_size": 18304,
+    "runtime_margin": 9293,
+    "init_margin": 30848
+  },
+  "SafeCast": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "SafeERC20": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "SharedRingAaveDataProvider": {
+    "runtime_size": 447,
+    "init_size": 626,
+    "runtime_margin": 24129,
+    "init_margin": 48526
+  },
+  "SharedRingAavePool": {
+    "runtime_size": 740,
+    "init_size": 842,
+    "runtime_margin": 23836,
+    "init_margin": 48310
+  },
+  "SharedRingAaveStrategy": {
+    "runtime_size": 233,
+    "init_size": 349,
+    "runtime_margin": 24343,
+    "init_margin": 48803
+  },
+  "ShortBatchOracle": {
+    "runtime_size": 966,
+    "init_size": 1137,
+    "runtime_margin": 23610,
+    "init_margin": 48015
+  },
+  "ShortStrings": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "SignedMath": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "SignedTenorMockOracle": {
+    "runtime_size": 1044,
+    "init_size": 1080,
+    "runtime_margin": 23532,
+    "init_margin": 48072
+  },
+  "SimpleOracle": {
+    "runtime_size": 1814,
+    "init_size": 2449,
+    "runtime_margin": 22762,
+    "init_margin": 46703
+  },
+  "SpotRefBadDecimals": {
+    "runtime_size": 622,
+    "init_size": 742,
+    "runtime_margin": 23954,
+    "init_margin": 48410
+  },
+  "StaticRiskPremiumOracle": {
+    "runtime_size": 703,
+    "init_size": 1377,
+    "runtime_margin": 23873,
+    "init_margin": 47775
+  },
+  "StorageSlot": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "Strings": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "SwapCore": {
+    "runtime_size": 23790,
+    "init_size": 24004,
+    "runtime_margin": 786,
+    "init_margin": 25148
+  },
+  "SwapCoreHarness": {
+    "runtime_size": 25081,
+    "init_size": 25295,
+    "runtime_margin": -505,
+    "init_margin": 23857
+  },
+  "SwapCoreHarnessV2": {
+    "runtime_size": 25122,
+    "init_size": 25336,
+    "runtime_margin": -546,
+    "init_margin": 23816
+  },
+  "SwapEvents": {
+    "runtime_size": 57,
+    "init_size": 81,
+    "runtime_margin": 24519,
+    "init_margin": 49071
+  },
+  "SwapFormulas": {
+    "runtime_size": 23766,
+    "init_size": 23796,
+    "runtime_margin": 810,
+    "init_margin": 25356
+  },
+  "SwapFormulasTestWrapper": {
+    "runtime_size": 4455,
+    "init_size": 4481,
+    "runtime_margin": 20121,
+    "init_margin": 44671
+  },
+  "SwapPositionWrapper": {
+    "runtime_size": 12147,
+    "init_size": 13149,
+    "runtime_margin": 12429,
+    "init_margin": 36003
+  },
+  "SwapPositionWrapperHarness": {
+    "runtime_size": 12194,
+    "init_size": 13196,
+    "runtime_margin": 12382,
+    "init_margin": 35956
+  },
+  "SwapStore": {
+    "runtime_size": 814,
+    "init_size": 1386,
+    "runtime_margin": 23762,
+    "init_margin": 47766
+  },
+  "SwapStoreGovernor": {
+    "runtime_size": 4006,
+    "init_size": 6074,
+    "runtime_margin": 20570,
+    "init_margin": 43078
+  },
+  "TWAPOracle": {
+    "runtime_size": 3775,
+    "init_size": 4842,
+    "runtime_margin": 20801,
+    "init_margin": 44310
+  },
+  "TenorGapHarness": {
+    "runtime_size": 11900,
+    "init_size": 14529,
+    "runtime_margin": 12676,
+    "init_margin": 34623
+  },
+  "TenorRiskPremiumWrapper": {
+    "runtime_size": 857,
+    "init_size": 1473,
+    "runtime_margin": 23719,
+    "init_margin": 47679
+  },
+  "TenorSetOracle": {
+    "runtime_size": 1261,
+    "init_size": 1432,
+    "runtime_margin": 23315,
+    "init_margin": 47720
+  },
+  "TestERC20": {
+    "runtime_size": 1703,
+    "init_size": 2664,
+    "runtime_margin": 22873,
+    "init_margin": 46488
+  },
+  "TransientMorphoBlendMarkets": {
+    "runtime_size": 2772,
+    "init_size": 3246,
+    "runtime_margin": 21804,
+    "init_margin": 45906
+  },
+  "TransientMorphoBlendMarketsPW": {
+    "runtime_size": 2772,
+    "init_size": 3246,
+    "runtime_margin": 21804,
+    "init_margin": 45906
+  },
+  "Types": {
+    "runtime_size": 57,
+    "init_size": 85,
+    "runtime_margin": 24519,
+    "init_margin": 49067
+  },
+  "UpgradableCumulativeRateOracle": {
+    "runtime_size": 4255,
+    "init_size": 5056,
+    "runtime_margin": 20321,
+    "init_margin": 44096
+  },
+  "UpgradableRateOracle": {
+    "runtime_size": 4488,
+    "init_size": 5354,
+    "runtime_margin": 20088,
+    "init_margin": 43798
+  },
+  "UpgradableSidedPremiumOracle": {
+    "runtime_size": 4890,
+    "init_size": 5823,
+    "runtime_margin": 19686,
+    "init_margin": 43329
+  },
+  "UpgradableTenorRateOracle": {
+    "runtime_size": 7209,
+    "init_size": 9563,
+    "runtime_margin": 17367,
+    "init_margin": 39589
+  },
+  "UtilFeeExposer": {
+    "runtime_size": 1234,
+    "init_size": 1260,
+    "runtime_margin": 23342,
+    "init_margin": 47892
+  },
+  "Utils": {
+    "runtime_size": 24525,
+    "init_size": 24557,
+    "runtime_margin": 51,
+    "init_margin": 24595
+  },
+  "ValidateHarness": {
+    "runtime_size": 856,
+    "init_size": 882,
+    "runtime_margin": 23720,
+    "init_margin": 48270
+  },
+  "VariableDecimalsMockOracle": {
+    "runtime_size": 1566,
+    "init_size": 1859,
+    "runtime_margin": 23010,
+    "init_margin": 47293
+  },
+  "Views": {
+    "runtime_size": 19984,
+    "init_size": 20306,
+    "runtime_margin": 4592,
+    "init_margin": 28846
+  },
+  "VirtualShareLib": {
+    "runtime_size": 14186,
+    "init_size": 14216,
+    "runtime_margin": 10390,
+    "init_margin": 34936
+  },
+  "Whitelist": {
+    "runtime_size": 3572,
+    "init_size": 4087,
+    "runtime_margin": 21004,
+    "init_margin": 45065
+  },
+  "WholeBatchInvalidatingOracle": {
+    "runtime_size": 1309,
+    "init_size": 1480,
+    "runtime_margin": 23267,
+    "init_margin": 47672
+  },
+  "WorkingIrm": {
+    "runtime_size": 472,
+    "init_size": 498,
+    "runtime_margin": 24104,
+    "init_margin": 48654
+  },
+  "ZeroRateBlendIrm": {
+    "runtime_size": 465,
+    "init_size": 491,
+    "runtime_margin": 24111,
+    "init_margin": 48661
+  },
+  "ZeroRateBlendIrmPW": {
+    "runtime_size": 465,
+    "init_size": 491,
+    "runtime_margin": 24111,
+    "init_margin": 48661
+  }
+}

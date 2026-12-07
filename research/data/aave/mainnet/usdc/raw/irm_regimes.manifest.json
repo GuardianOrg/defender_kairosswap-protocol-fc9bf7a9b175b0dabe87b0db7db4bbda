@@ -1,0 +1,16 @@
+{
+  "dataset": "irm_regimes",
+  "market": "aave_mainnet_usdc",
+  "layer": "raw",
+  "generated_at": "2026-08-26T14:33:58+00:00",
+  "code_version": "cea0d105",
+  "rows": 34,
+  "block_range": [
+    16496802,
+    24605101
+  ],
+  "head_block": 25840007,
+  "sha256": "ce087366e47feff4f64d2925a10003b8f60403e0f9f900088a2c55655c95c84f",
+  "invariants_passed": true,
+  "notes": "full rescan each run (not incremental) \u2014 deliberate"
+}

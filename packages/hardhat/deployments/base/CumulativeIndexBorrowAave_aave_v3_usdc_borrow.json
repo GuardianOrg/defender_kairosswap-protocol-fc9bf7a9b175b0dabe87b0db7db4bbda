@@ -1,0 +1,189 @@
+{
+  "address": "0xDF0812F3A05f9E43688e8Bc31ADd2E7b672ce19B",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_aavePool",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_asset",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "description_",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "aavePool",
+      "outputs": [
+        {
+          "internalType": "contract IAavePool",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "asset",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCumulativeIndex",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "cumulativeIndex",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x5c9eaa275aaf5c5d241e96997b6a3e39999e4bc11cdc97003ff53f08ab4a6203",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xDF0812F3A05f9E43688e8Bc31ADd2E7b672ce19B",
+    "transactionIndex": 197,
+    "gasUsed": "352247",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0x5c9eaa275aaf5c5d241e96997b6a3e39999e4bc11cdc97003ff53f08ab4a6203",
+    "logs": [],
+    "blockNumber": 50574525,
+    "cumulativeGasUsed": "32634853",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "Aave V3 Base USDC variable borrow index"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "19f478b8395a4e336f2e9ed0b114ed24",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_aavePool\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_asset\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"description_\",\"type\":\"string\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"aavePool\",\"outputs\":[{\"internalType\":\"contract IAavePool\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"asset\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getCumulativeIndex\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"cumulativeIndex\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"supportsInterface(bytes4)\":{\"details\":\"Advertises the oracle interfaces the upgradable wrapper requires      (IOracleMetadata + ICumulativeRateOracle); IERC165 itself is handled by super.\"}},\"title\":\"CumulativeIndexBorrowAave\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Adapter that exposes Aave V3's projected variable borrow index as a cumulative oracle.         Returns the index in RAY (1e27) \\u2014 no conversion needed for RateIndexLib's Cumulative convention.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/oracles/cumulativeIndex/CumulativeIndexBorrowAave.sol\":\"CumulativeIndexBorrowAave\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /**\\n     * @dev See {IERC165-supportsInterface}.\\n     */\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting a simple/un-bumped rate\\n///         return `false` (or omit this interface, treated as `false`) and keep straight-line accrual.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x43bcd89ec81288bdbf0995d638773f938f4cb895ef9065603e562d99e00ff8c6\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/AbstractCumulativeIndex.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { ERC165 } from \\\"@openzeppelin/contracts/utils/introspection/ERC165.sol\\\";\\nimport { ICumulativeRateOracle, IOracleMetadata } from \\\"../../interfaces/External.sol\\\";\\n\\n/// @title AbstractCumulativeIndex\\n/// @notice Base contract for cumulative index oracle adapters.\\n///         Provides shared boilerplate: description storage and setReferenceRate no-op.\\n///         Children must implement getCumulativeIndex() and decimals().\\n/// @dev Inherits ERC165 and advertises both IOracleMetadata and ICumulativeRateOracle\\n///      (UpgradableCumulativeRateOracle's _requireDownstreamInterface() gates on\\n///      ERC-165 support at construction, queue, and activation). The advertisement is retained\\n///      for uniform introspection and the interface-gate regression tests, but note\\n///      the deployment policy documented on UpgradableCumulativeRateOracle: these adapters are consumed DIRECTLY as a\\n///      market's referenceRateOracle \\u2014 the upgradable wrapper must NOT be deployed in front\\n///      of them in that slot (a downstream repoint would splice unrelated absolute index\\n///      levels under one RateIndexLib history key). Every cumulative adapter\\n///      (Aave/Compound/Morpho) inherits this, so the advertisement is shared in one place.\\nabstract contract AbstractCumulativeIndex is ERC165, ICumulativeRateOracle {\\n    string private _description;\\n\\n    constructor(string memory description_) {\\n        _description = description_;\\n    }\\n\\n    function description() external view returns (string memory) {\\n        return _description;\\n    }\\n\\n    function setReferenceRate(int256) external {\\n        // No-op \\u2014 cumulative index is read from an external protocol, not settable\\n    }\\n\\n    /// @inheritdoc ERC165\\n    /// @dev Advertises the oracle interfaces the upgradable wrapper requires\\n    ///      (IOracleMetadata + ICumulativeRateOracle); IERC165 itself is handled by super.\\n    function supportsInterface(bytes4 interfaceId)\\n        public\\n        view\\n        virtual\\n        override(ERC165)\\n        returns (bool)\\n    {\\n        return interfaceId == type(IOracleMetadata).interfaceId\\n            || interfaceId == type(ICumulativeRateOracle).interfaceId\\n            || super.supportsInterface(interfaceId);\\n    }\\n}\\n\",\"keccak256\":\"0x187704023eceb89f64cb9a7502af10d2c40189e5cb0e49e36af3acd34978fa8a\",\"license\":\"BUSL-1.1\"},\"contracts/oracles/cumulativeIndex/CumulativeIndexBorrowAave.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { AbstractCumulativeIndex } from \\\"./AbstractCumulativeIndex.sol\\\";\\n\\n/// @notice Minimal interface for Aave V3 Pool \\u2014 projected variable debt index\\ninterface IAavePool {\\n    /// @notice Returns the normalized variable debt index, projected to the current block\\n    /// @dev Uses the same binomial approximation as Aave's internal accrual logic,\\n    ///      so the returned value matches what Aave would store on the next state update.\\n    /// @param asset The address of the underlying borrow asset\\n    /// @return The cumulative variable borrow index in RAY (1e27)\\n    function getReserveNormalizedVariableDebt(address asset) external view returns (uint256);\\n}\\n\\n/// @title CumulativeIndexBorrowAave\\n/// @notice Adapter that exposes Aave V3's projected variable borrow index as a cumulative oracle.\\n///         Returns the index in RAY (1e27) \\u2014 no conversion needed for RateIndexLib's Cumulative convention.\\ncontract CumulativeIndexBorrowAave is AbstractCumulativeIndex {\\n    IAavePool public immutable aavePool;\\n    address public immutable asset;\\n\\n    constructor(address _aavePool, address _asset, string memory description_)\\n        AbstractCumulativeIndex(description_)\\n    {\\n        require(_aavePool != address(0), \\\"Invalid pool\\\");\\n        require(_asset != address(0), \\\"Invalid asset\\\");\\n        aavePool = IAavePool(_aavePool);\\n        asset = _asset;\\n    }\\n\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid) {\\n        try aavePool.getReserveNormalizedVariableDebt(asset) returns (uint256 index) {\\n            return (index, index > 0);\\n        } catch {\\n            return (0, false);\\n        }\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 27;\\n    }\\n}\\n\",\"keccak256\":\"0x91369af3211afc67ab89b523e01ef0fd9a31ecea91d492fda932a4dd871fe79e\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60c0604052346102c7576106fb80380380610019816102cb565b9283398101906060818303126102c757610032816102f0565b61003e602083016102f0565b604083015190926001600160401b0382116102c7570183601f820112156102c7578051906001600160401b0382116102b357610083601f8301601f19166020016102cb565b94828652602083830101116102c757815f9260208093018388015e8501015282516001600160401b0381116102b3575f54600181811c911680156102a9575b602082101461029557601f8111610228575b506020601f82116001146101c757819293945f926101bc575b50508160011b915f199060031b1c1916175f555b6001600160a01b03168015610188576001600160a01b038216156101535760805260a0526040516103f69081610305823960805181818160aa015261034f015260a05181818161021b015261031d0152f35b60405162461bcd60e51b815260206004820152600d60248201526c125b9d985b1a5908185cdcd95d609a1b6044820152606490fd5b60405162461bcd60e51b815260206004820152600c60248201526b125b9d985b1a59081c1bdbdb60a21b6044820152606490fd5b015190505f806100ed565b601f198216905f8052805f20915f5b818110610210575095836001959697106101f8575b505050811b015f55610101565b01515f1960f88460031b161c191690555f80806101eb565b9192602060018192868b0151815501940192016101d6565b818111156100d4575f8052601f820160051c7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5636020841061028d575b81601f9101920160051c03905f5b8281106102805750506100d4565b5f82820155600101610272565b5f9150610264565b634e487b7160e01b5f52602260045260245ffd5b90607f16906100c2565b634e487b7160e01b5f52604160045260245ffd5b5f80fd5b6040519190601f01601f191682016001600160401b038111838210176102b357604052565b51906001600160a01b03821682036102c75756fe6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461026557508063313ce5671461024a57806338d52e0f146102065780637284e416146100ec5780637b9146ce146100d9578063a03e4bc3146100955763cd6d494714610069575f80fd5b34610091575f366003190112610091576040610083610306565b825191825215156020820152f35b5f80fd5b34610091575f366003190112610091576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461009157602036600319011261009157005b34610091575f366003190112610091576040515f905f54918260011c600184169384156101fc575b6020821085146101e85781845260208401949081156101cd5750600114610171575b50906101468160409303826102d0565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b5f8080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563939250905b8082106101b357509091508101602001610146610136565b91926001816020925483858801015201910190929161019b565b60ff1916855250151560051b82016020019050610146610136565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610114565b34610091575f366003190112610091576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610091575f366003190112610091576020604051601b8152f35b34610091576020366003190112610091576004359063ffffffff60e01b8216809203610091576020916343b8017160e01b81149081156102bf575b81156102ae575b5015158152f35b6301ffc9a760e01b149050836102a7565b63cd6d494760e01b811491506102a0565b90601f8019910116810190811067ffffffffffffffff8211176102f257604052565b634e487b7160e01b5f52604160045260245ffd5b60405163386497fd60e01b81526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000081166004830152602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa5f918161038c575b5061038557505f905f90565b9081151590565b9091506020813d6020116103b8575b816103a8602093836102d0565b810103126100915751905f610379565b3d915061039b56fea264697066735822122006fd7d2357edc0fe04431abaae75197aa6649618404a5a3656bb472b2b03acfc64736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461026557508063313ce5671461024a57806338d52e0f146102065780637284e416146100ec5780637b9146ce146100d9578063a03e4bc3146100955763cd6d494714610069575f80fd5b34610091575f366003190112610091576040610083610306565b825191825215156020820152f35b5f80fd5b34610091575f366003190112610091576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461009157602036600319011261009157005b34610091575f366003190112610091576040515f905f54918260011c600184169384156101fc575b6020821085146101e85781845260208401949081156101cd5750600114610171575b50906101468160409303826102d0565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b5f8080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563939250905b8082106101b357509091508101602001610146610136565b91926001816020925483858801015201910190929161019b565b60ff1916855250151560051b82016020019050610146610136565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610114565b34610091575f366003190112610091576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610091575f366003190112610091576020604051601b8152f35b34610091576020366003190112610091576004359063ffffffff60e01b8216809203610091576020916343b8017160e01b81149081156102bf575b81156102ae575b5015158152f35b6301ffc9a760e01b149050836102a7565b63cd6d494760e01b811491506102a0565b90601f8019910116810190811067ffffffffffffffff8211176102f257604052565b634e487b7160e01b5f52604160045260245ffd5b60405163386497fd60e01b81526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000081166004830152602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa5f918161038c575b5061038557505f905f90565b9081151590565b9091506020813d6020116103b8575b816103a8602093836102d0565b810103126100915751905f610379565b3d915061039b56fea264697066735822122006fd7d2357edc0fe04431abaae75197aa6649618404a5a3656bb472b2b03acfc64736f6c63430008220033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {
+      "supportsInterface(bytes4)": {
+        "details": "Advertises the oracle interfaces the upgradable wrapper requires      (IOracleMetadata + ICumulativeRateOracle); IERC165 itself is handled by super."
+      }
+    },
+    "title": "CumulativeIndexBorrowAave",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Adapter that exposes Aave V3's projected variable borrow index as a cumulative oracle.         Returns the index in RAY (1e27) — no conversion needed for RateIndexLib's Cumulative convention.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 66620,
+        "contract": "contracts/oracles/cumulativeIndex/CumulativeIndexBorrowAave.sol:CumulativeIndexBorrowAave",
+        "label": "_description",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_string_storage"
+      }
+    ],
+    "types": {
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

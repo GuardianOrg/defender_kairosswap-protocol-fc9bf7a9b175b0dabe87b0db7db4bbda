@@ -1,0 +1,18 @@
+# Web3 / blockchain
+web3>=6.0,<7.0
+# ABI encode/decode for hand-built calldata (data/aave_live.py imports it
+# directly; pinned explicitly rather than relied on transitively via web3)
+eth-abi>=4.0,<6.0
+
+# AWS SDK
+boto3>=1.28,<2.0
+
+# IANA time zones for the daily digest (monitoring/digest.py): the Lambda
+# image ships no system tz database, so zoneinfo needs this package.
+tzdata>=2024.1
+
+# Local dev (.env loading)
+python-dotenv>=1.0,<2.0
+
+# Testing (not included in Docker image)
+pytest>=7.0,<9.0

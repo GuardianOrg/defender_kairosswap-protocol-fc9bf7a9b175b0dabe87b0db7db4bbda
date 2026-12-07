@@ -1,0 +1,94 @@
+# ==========================================================================
+# CRE WORKFLOW SETTINGS FILE
+# ==========================================================================
+# Workflow-specific settings for CRE CLI targets.
+# Each target defines user-workflow and workflow-artifacts groups.
+# Settings here override CRE Project Settings File values.
+#
+# Example custom target:
+# my-target:
+#   user-workflow:
+#     workflow-name: "MyExampleWorkflow"    # Required: Workflow Registry name
+#   workflow-artifacts:
+#     workflow-path: "./main.ts"            # Path to workflow entry point
+#     config-path: "./config.yaml"          # Path to config file
+#     secrets-path: "../secrets.yaml"       # Path to secrets file (project root by default)
+
+# ==========================================================================
+# Simulation only — never select for --broadcast, deploy, or any lifecycle command.
+local-simulation:
+  user-workflow:
+    workflow-name: "hl-funding-local-simulation"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.local-simulation.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+# Local Anvil fork of Sepolia; `receiver` in its config is the fork-deployed feed.
+local-fork:
+  user-workflow:
+    workflow-name: "hl-funding-local-fork"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.local-fork.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+staging-settings:
+  user-workflow:
+    workflow-name: "hl-funding-staging"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.staging.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+production-settings:
+  user-workflow:
+    workflow-name: "hl-funding-production"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.production.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+# ETH: same code, its own config, workflow name and feed. Simulation only.
+eth-local-simulation:
+  user-workflow:
+    workflow-name: "hl-funding-eth-local-simulation"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.eth.local-simulation.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+eth-staging-settings:
+  user-workflow:
+    workflow-name: "hl-funding-eth-staging"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.eth.staging.json"
+    secrets-path: ""
+
+
+# ==========================================================================
+eth-production-settings:
+  user-workflow:
+    workflow-name: "hl-funding-eth-production"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./main.ts"
+    config-path: "./config.eth.production.json"
+    secrets-path: ""

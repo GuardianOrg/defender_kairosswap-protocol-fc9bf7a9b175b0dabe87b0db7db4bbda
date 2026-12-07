@@ -1,0 +1,11 @@
+# Allowlist: everything else (node_modules, .env, other packages) stays out of the image.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!.npmrc
+!packages/orderbook-maker/package.json
+!packages/orderbook-maker/tsconfig.json
+!packages/orderbook-maker/src
+!packages/hardhat/deployments/base/*RateOrderBook*.json
+**/.env*

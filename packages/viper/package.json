@@ -1,0 +1,45 @@
+{
+  "name": "@se-2/viper",
+  "version": "0.0.1",
+  "description": "Kairos Viper Bot — a scheduled, execution-grounded AI security reviewer for KairosSwap. The model is a swappable component; the durable asset is the methodology.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "bin": {
+    "viper": "dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "check-types": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "review": "tsx src/cli.ts review",
+    "review:claude": "tsx src/cli.ts review --claude",
+    "review:grok": "tsx src/cli.ts review --grok",
+    "review:openai": "tsx src/cli.ts review --openai",
+    "report": "tsx src/cli.ts report",
+    "report:all": "tsx src/cli.ts report --all",
+    "board:publish": "tsx src/cli.ts publish",
+    "benchmark": "tsx src/cli.ts benchmark",
+    "registry": "tsx src/cli.ts registry",
+    "demo": "tsx src/cli.ts demo",
+    "ui": "pnpm ui:build && tsx src/cli.ts ui",
+    "ui:dev": "cd ui && vite",
+    "ui:build": "cd ui && vite build",
+    "ui:build:hosted": "cd ui && VITE_VIPER_MODE=hosted vite build"
+  },
+  "dependencies": {
+    "preact": "^10.22.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.1",
+    "@types/node": "^20.14.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.4.8"
+  },
+  "engines": {
+    "node": ">=20.18.3"
+  }
+}

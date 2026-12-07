@@ -1,0 +1,72 @@
+name: Publish SDK
+
+# Stages @kairosswap/sdk on npm when a tag `sdk-v<version>` is pushed, e.g.
+#   git tag sdk-v0.2.0 && git push origin sdk-v0.2.0
+# The tag must match packages/sdk/package.json "version".
+#
+# Authenticates with npm Trusted Publishing (OIDC): no npm token is stored anywhere. The package's
+# trusted publisher on npmjs.com must name kairosswap/protocol and this file (sdk-publish.yml).
+# `npm stage publish` puts the release in npm's staging area; it goes live only once a maintainer
+# approves it with 2FA (`npm stage approve <id>` or the Staged Packages tab on npmjs.com).
+# Provenance is not generated: npm does not support it for private source repositories.
+
+on:
+  push:
+    tags:
+      - "sdk-v*"
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing (OIDC)
+
+concurrency:
+  group: sdk-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      # No dependency cache in release builds.
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+
+      # Staged publishing needs npm >= 11.15.0.
+      - name: Install npm
+        run: npm install -g npm@11.19.1
+
+      - name: Check tag matches package version
+        run: |
+          version=$(node -p "require('./packages/sdk/package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "sdk-v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match packages/sdk/package.json version ${version}"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check typings
+        run: pnpm sdk:check-types
+
+      - name: Run tests
+        run: pnpm sdk:test
+
+      - name: Build and check the package exports
+        run: pnpm sdk:build && pnpm sdk:lint-package
+
+      - name: Stage on npm
+        working-directory: packages/sdk
+        run: npm stage publish

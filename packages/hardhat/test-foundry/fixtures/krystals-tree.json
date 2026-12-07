@@ -1,0 +1,113 @@
+{
+  "chainId": 8453,
+  "distributor": "0x00000000000000000000000000000000000d1570",
+  "roots": [
+    {
+      "root": "0xd0af3c03ea42b36795ee79fe9d808e936fcd7c660836adae9f06f021517cf681",
+      "totalCumulative": "9069500000000000000001",
+      "claims": [
+        {
+          "account": "0x1000000000000000000000000000000000000001",
+          "cumulative": "1000000000000000000000",
+          "proof": [
+            "0x9064b0261d32a33e46855e16a33cefa09df4187a45f97138fbbaec795c1d620b",
+            "0x72ef82b0aa498bfec4095f3fdd4c262b82c1fb601ee2780fa1a4883da82526b9",
+            "0xf775c20bc0faf10a39fdb5834233de3da276f774dcb5e6b0be0e196bd85e593b"
+          ]
+        },
+        {
+          "account": "0x2000000000000000000000000000000000000002",
+          "cumulative": "250500000000000000000",
+          "proof": [
+            "0x4dcbe12f55f9622f76773ca7852a5f461c871d7a02f94c4ff69a15283d7089fb",
+            "0x786806cf46dd800251079ee3d9266e789bbaa2993ed7b68a4c0fd709ed0e571c",
+            "0xf775c20bc0faf10a39fdb5834233de3da276f774dcb5e6b0be0e196bd85e593b"
+          ]
+        },
+        {
+          "account": "0x3000000000000000000000000000000000000003",
+          "cumulative": "42000000000000000000",
+          "proof": [
+            "0x92f4695307ca8ac81ce7a092db82e8ebd2931d29e0e6953a9e5c4491e1e2dcd5"
+          ]
+        },
+        {
+          "account": "0x4000000000000000000000000000000000000004",
+          "cumulative": "7777000000000000000000",
+          "proof": [
+            "0x6ba7fb3aea53d8e16531a65ea2f059e7e6e5367b9a5da8caced113eccdb72d06",
+            "0x72ef82b0aa498bfec4095f3fdd4c262b82c1fb601ee2780fa1a4883da82526b9",
+            "0xf775c20bc0faf10a39fdb5834233de3da276f774dcb5e6b0be0e196bd85e593b"
+          ]
+        },
+        {
+          "account": "0x5000000000000000000000000000000000000005",
+          "cumulative": "1",
+          "proof": [
+            "0x2e1fa99b7327759008dbb379bbde4e153f0ebb6a916500c3af7450e73f420482",
+            "0x786806cf46dd800251079ee3d9266e789bbaa2993ed7b68a4c0fd709ed0e571c",
+            "0xf775c20bc0faf10a39fdb5834233de3da276f774dcb5e6b0be0e196bd85e593b"
+          ]
+        }
+      ]
+    },
+    {
+      "root": "0x4cdbe4325138b6faf0c4f09f870594118a8d584cd5d8c6eaf15d86211247a6f6",
+      "totalCumulative": "10853500000000000000001",
+      "claims": [
+        {
+          "account": "0x1000000000000000000000000000000000000001",
+          "cumulative": "1500000000000000000000",
+          "proof": [
+            "0x2e1fa99b7327759008dbb379bbde4e153f0ebb6a916500c3af7450e73f420482",
+            "0xbcd32e5728abb1a3533d92437021780967e5941ee2cd16e4f194e6ee22a588fe",
+            "0xb45a72a385367a7ea95fa46f3f70365c9f975446094f4a440d3c0c405b7d796e"
+          ]
+        },
+        {
+          "account": "0x2000000000000000000000000000000000000002",
+          "cumulative": "250500000000000000000",
+          "proof": [
+            "0x2b5128606d3321c2a1b729e6f9256ba867283757e130130788789042835c11c4",
+            "0xbcd32e5728abb1a3533d92437021780967e5941ee2cd16e4f194e6ee22a588fe",
+            "0xb45a72a385367a7ea95fa46f3f70365c9f975446094f4a440d3c0c405b7d796e"
+          ]
+        },
+        {
+          "account": "0x3000000000000000000000000000000000000003",
+          "cumulative": "100000000000000000000",
+          "proof": [
+            "0x4dcbe12f55f9622f76773ca7852a5f461c871d7a02f94c4ff69a15283d7089fb",
+            "0x48e9b2e3a422ec849ff4f834102822e9f7027f300bc1a54cc4bcfca2ea592e87",
+            "0xb45a72a385367a7ea95fa46f3f70365c9f975446094f4a440d3c0c405b7d796e"
+          ]
+        },
+        {
+          "account": "0x4000000000000000000000000000000000000004",
+          "cumulative": "9000000000000000000000",
+          "proof": [
+            "0xb5163e1bb07b054e37910cc2a035cc986dd1d047005bc3ebbc82c3efd4cfbad3",
+            "0x6032f946c17c1cbdb32f16e2f0cc4c774058117bdf3c1a631291679477330a0b"
+          ]
+        },
+        {
+          "account": "0x5000000000000000000000000000000000000005",
+          "cumulative": "1",
+          "proof": [
+            "0x35af7c65c1893d5d696f00046aebc35e96bc38a2f5201c58ce0b24fddae476e5",
+            "0x48e9b2e3a422ec849ff4f834102822e9f7027f300bc1a54cc4bcfca2ea592e87",
+            "0xb45a72a385367a7ea95fa46f3f70365c9f975446094f4a440d3c0c405b7d796e"
+          ]
+        },
+        {
+          "account": "0x6000000000000000000000000000000000000006",
+          "cumulative": "3000000000000000000",
+          "proof": [
+            "0x9703ad148ef833b8dbbd587e88acf84cfb11b5074f7a155943a0a40195fc28c5",
+            "0x6032f946c17c1cbdb32f16e2f0cc4c774058117bdf3c1a631291679477330a0b"
+          ]
+        }
+      ]
+    }
+  ]
+}

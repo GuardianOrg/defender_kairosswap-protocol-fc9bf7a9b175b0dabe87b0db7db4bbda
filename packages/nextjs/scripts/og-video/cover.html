@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Animated og:video variant of a still blog cover. render.mjs sets the size and image via the
+  query string (?src=…&w=…&h=…), then calls window.renderFrame(t) per frame. Motion: a slow
+  breathing push-in, drifting aurora orbs and one light sheen per loop, all periodic in LOOP.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        overflow: hidden;
+        background: #08090e;
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+      }
+      #img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: 50% 50%;
+        will-change: transform;
+      }
+      .fx {
+        position: absolute;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        will-change: transform;
+      }
+      #orbA {
+        width: 60%;
+        height: 80%;
+        left: -15%;
+        bottom: -35%;
+        border-radius: 50%;
+        filter: blur(70px);
+        background: radial-gradient(circle, rgba(0, 255, 200, 0.22), rgba(0, 255, 200, 0) 70%);
+      }
+      #orbB {
+        width: 60%;
+        height: 80%;
+        right: -15%;
+        top: -35%;
+        border-radius: 50%;
+        filter: blur(70px);
+        background: radial-gradient(circle, rgba(0, 163, 224, 0.22), rgba(0, 163, 224, 0) 70%);
+      }
+      #sheen {
+        top: -50%;
+        height: 200%;
+        width: 22%;
+        left: 0;
+        background: linear-gradient(90deg, rgba(127, 246, 255, 0), rgba(127, 246, 255, 0.07) 50%, rgba(127, 246, 255, 0));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <img id="img" alt="" />
+      <div class="fx" id="orbA"></div>
+      <div class="fx" id="orbB"></div>
+      <div class="fx" id="sheen"></div>
+    </div>
+    <script>
+      const LOOP = 6;
+      const TAU = Math.PI * 2;
+      const $ = id => document.getElementById(id);
+      const params = new URLSearchParams(location.search);
+      const W = Number(params.get("w"));
+      const H = Number(params.get("h"));
+      document.body.style.width = $("stage").style.width = `${W}px`;
+      document.body.style.height = $("stage").style.height = `${H}px`;
+      $("img").src = params.get("src");
+
+      window.renderFrame = t => {
+        const p = (t % LOOP) / LOOP;
+        // 1.00 → 1.03 → 1.00 with a small elliptical pan; scale ≥ 1 keeps the edges covered.
+        const s = 1.015 - 0.015 * Math.cos(TAU * p);
+        const pan = (s - 1) * 0.5;
+        $("img").style.transform = `scale(${s}) translate(${pan * 40 * Math.sin(TAU * p)}%, ${pan * 24 * Math.cos(TAU * p)}%)`;
+        $("orbA").style.transform = `translate(${W * 0.06 * Math.sin(TAU * p)}px, ${-H * 0.05 * Math.cos(TAU * p)}px)`;
+        $("orbA").style.opacity = 0.75 + 0.25 * Math.sin(TAU * p);
+        $("orbB").style.transform = `translate(${-W * 0.06 * Math.cos(TAU * p)}px, ${H * 0.05 * Math.sin(TAU * p)}px)`;
+        $("orbB").style.opacity = 0.75 - 0.25 * Math.sin(TAU * p);
+        // Sheen crosses from off-left to off-right during the first half, then rests off-stage.
+        const k = Math.min(1, p * 2);
+        $("sheen").style.transform = `translateX(${-W * 0.6 + k * W * 1.9}px) rotate(18deg)`;
+      };
+      window.LOOP = LOOP;
+    </script>
+  </body>
+</html>

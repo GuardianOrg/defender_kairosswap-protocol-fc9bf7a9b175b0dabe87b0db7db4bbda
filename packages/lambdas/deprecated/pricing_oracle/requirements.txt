@@ -1,0 +1,24 @@
+# Core data science
+numpy>=1.24,<2.0
+pandas>=2.0,<3.0
+scipy>=1.11,<1.15
+
+# Time series models
+statsmodels>=0.14,<1.0
+pmdarima>=2.0,<3.0
+arch>=6.0,<7.0
+
+# Web3 / blockchain
+web3>=6.0,<7.0
+
+# AWS SDK
+boto3>=1.28,<2.0
+
+# HTTP client
+requests>=2.31,<3.0
+
+# Parquet support (for S3 cache)
+pyarrow>=14.0,<18.0
+
+# Testing (not included in Docker image)
+pytest>=7.0,<9.0

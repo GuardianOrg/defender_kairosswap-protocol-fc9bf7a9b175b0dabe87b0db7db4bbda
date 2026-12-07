@@ -1,0 +1,1488 @@
+/* ================================================================
+   /get-started: the design system of the guided first rate trade (Aurora)
+   ----------------------------------------------------------------
+   Tokens, the scene (the site's orbs, a scene-local grid, noise), the page grid, the step rail, the question header,
+   the CTA and its opaque sticky bars, choice rows, chips, links, tips, fault lines, the footer and the status cards.
+   Every raw colour the flow uses lives in this file and nowhere else; components use these classes and the --ts-*
+   tokens. The four package stylesheets (trade-glass, trade-steps, trade-review, trade-intro) build on the tokens only.
+   Everything is scoped under `.trade-scene`, which ui/Scene.tsx renders with data-theme="dark", so DaisyUI and Aurora
+   tokens resolve dark inside it whatever the site theme is (the scene is always dark; light mode is not in v1).
+
+   Unlayered on purpose: Aurora's own rules are unlayered (h1-h3 in Instrument Serif, .btn with !important), and only
+   an unlayered rule can beat them. Sizing that a composer may want to change stays in Tailwind utilities.
+   ================================================================ */
+
+/* Same order as Tailwind's own statement (globals.css), repeated so this file can never be first to name a layer. */
+@layer theme, base, components, utilities;
+
+/* globals.css gives every <p> 1rem margins (base layer); the scene's primitives space themselves. Layered, so a
+   margin utility on a paragraph inside the scene still wins. */
+@layer base {
+  .trade-scene p {
+    margin: 0;
+  }
+}
+
+/* ---------- Aurora dark palette ---------- */
+/* Copied from globals.aurora.css ([data-style-theme="aurora"][data-theme="dark"]). That rule needs both attributes on
+   <html>, so on this nested data-theme="dark" DaisyUI's generic dark theme (blue primary) would take over without
+   these. Keep in sync with the Aurora file.
+
+   The same block goes on <html> while the scene is mounted: the scene is always dark, so the site header, footer,
+   tab bar and any sheet portalled to <body> must be too, whatever the visitor's theme. `html:root:has()` is (0,2,1),
+   above Aurora's [data-style-theme][data-theme=light] and DaisyUI's [data-theme=light] (0,2,0 at most). */
+html:root:has(.trade-scene),
+.trade-scene {
+  --color-primary: #00ffc8;
+  --color-primary-content: #08090e;
+  --color-secondary: #00d4ff;
+  --color-secondary-content: #08090e;
+  --color-accent: #00ffc8;
+  --color-accent-content: #08090e;
+  --color-neutral: #1e293b;
+  --color-neutral-content: #e2e8f0;
+  --color-base-100: #08090e;
+  --color-base-200: #0e1018;
+  --color-base-300: #161822;
+  --color-base-content: rgba(255, 255, 255, 0.95);
+  --color-success: #00ffc8;
+  --color-success-content: #08090e;
+  --color-warning: #fbbf24;
+  --color-warning-content: #08090e;
+  --color-error: #f87171;
+  --color-error-content: #08090e;
+  --color-info: #00d4ff;
+  --color-info-content: #08090e;
+  --kv1-accent: #00ffc8;
+  --kv1-accent-2: #00d4ff;
+  --kv1-gradient: linear-gradient(135deg, #0088cc, #00d4ff);
+  --kv1-gradient-subtle: linear-gradient(135deg, rgba(0, 136, 204, 0.1), rgba(0, 212, 255, 0.1));
+  --kv1-glass: rgba(255, 255, 255, 0.03);
+  --kv1-glass-border: rgba(255, 255, 255, 0.06);
+  --kv1-glass-highlight: rgba(255, 255, 255, 0.07);
+  --kv1-glass-hover: rgba(255, 255, 255, 0.06);
+  --kv1-glass-border-hover: rgba(255, 255, 255, 0.12);
+  --kv1-text-muted: rgba(255, 255, 255, 0.45);
+  --kv1-focus-ring: rgba(0, 255, 200, 0.3);
+  --kv1-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --kv1-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.3);
+  --kv1-active-text: #08090e;
+  --kv1-blue: #00d4ff;
+  --kv1-blue-2: #0088cc;
+  --kv1-gradient-blue: linear-gradient(135deg, #0088cc, #00d4ff);
+  --kv1-gradient-green: linear-gradient(135deg, #00ffc8, #33ffd6);
+  --kv1-header-bg: rgba(8, 9, 14, 0.6);
+  --kv1-shadow-sm: none;
+  --kv1-shadow-glow: 0 0 32px rgba(0, 136, 204, 0.15);
+  --kv1-shadow-blue: 0 0 32px rgba(0, 212, 255, 0.15);
+  --kv1-shadow-green: 0 0 24px rgba(0, 255, 200, 0.2);
+  --kv1-seg-thumb: color-mix(in oklab, var(--color-base-content) 20%, var(--color-base-200));
+  --kv1-seg-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.24);
+  color-scheme: dark;
+}
+
+/* ---------- Tokens (tasks/plan-get-started.md §3.1) ---------- */
+/* Colour meanings, everywhere on the page: teal = fixed and Up (and gains), blue = Down, amber = Aave's rate only,
+   violet = an average (your target, the average so far), grey = a loss (never red), red = faults only. */
+.trade-scene {
+  /* Ink ramp: -4 labels, -5 dim, -6 rules. */
+  --ts-ink: rgba(255, 255, 255, 0.95);
+  --ts-ink-2: rgba(255, 255, 255, 0.78);
+  --ts-ink-3: rgba(255, 255, 255, 0.62);
+  --ts-ink-4: rgba(255, 255, 255, 0.46);
+  --ts-ink-5: rgba(255, 255, 255, 0.3);
+  --ts-ink-6: rgba(255, 255, 255, 0.12);
+
+  /* Borders, hairlines and glass. Phone cards are solid (no blur below 761px). */
+  --ts-line: rgba(255, 255, 255, 0.08);
+  --ts-hair: rgba(255, 255, 255, 0.06);
+  --ts-card: rgba(255, 255, 255, 0.03);
+  --ts-card-2: rgba(255, 255, 255, 0.05);
+  --ts-card-solid: rgba(14, 16, 24, 0.88);
+
+  /* Meanings. */
+  --ts-fixed: var(--color-primary);
+  --ts-fixed-2: #33ffd6;
+  --ts-cyan: var(--color-secondary);
+  --ts-down: #00a3e0;
+  --ts-float: var(--color-warning);
+  --ts-avg: #b4a2ff;
+  --ts-loss: rgba(255, 255, 255, 0.4);
+  --ts-grad: linear-gradient(135deg, #00ffc8, #00a3e0);
+
+  /* Buttons: disabled and busy are solid, so a sticky bar never shows content through its CTA. */
+  --ts-btn: var(--kv1-gradient-green);
+  --ts-btn-off: #0f2b27;
+  --ts-btn-busy: #123631;
+  --ts-btn-shadow: 0 8px 40px rgba(0, 255, 200, 0.14);
+
+  /* The homepage rate card's selection ring (teal into blue, never white), over an opaque row. */
+  --ts-ring: linear-gradient(
+    135deg,
+    rgba(0, 255, 200, 0.9),
+    rgba(0, 255, 200, 0.05) 45%,
+    rgba(0, 212, 255, 0.05) 60%,
+    rgba(0, 212, 255, 0.8)
+  );
+  --ts-row-sel: rgba(13, 17, 22, 0.94);
+  --ts-row-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+
+  /* The scene's grid lines and the tooltip bubble. */
+  --ts-grid: rgba(255, 255, 255, 0.022);
+  --ts-bubble: #16181f;
+
+  /* Radius scale. */
+  --ts-r-card: 16px;
+  --ts-r-glass: 20px;
+  --ts-r-btn: 14px;
+  --ts-r-input: 12px;
+  --ts-r-pill: 999px;
+
+  /* All motion. */
+  --ts-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The tone a row, a radio or a chip takes: teal unless a Down or neutral tone class says otherwise. */
+  --ts-tone: var(--ts-fixed);
+
+  /* Its own stacking context, so the grid can sit behind the content (z-index -1) without leaving the scene. */
+  position: relative;
+  isolation: isolate;
+  /* [data-theme] paints base-200 behind itself (globals.css); the canvas and the site's orbs show through. */
+  background: transparent;
+  color: var(--ts-ink);
+  font-family: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+}
+
+/* Beats globals.css's `[data-theme] { background }` regardless of stylesheet order. */
+.trade-scene[data-theme] {
+  background: transparent;
+}
+
+.trade-scene .ts-tone-up {
+  --ts-tone: var(--ts-fixed);
+}
+.trade-scene .ts-tone-down {
+  --ts-tone: var(--ts-cyan);
+}
+.trade-scene .ts-tone-neutral {
+  --ts-tone: var(--ts-ink);
+}
+
+/* ---------- The scene ---------- */
+/* The page canvas is Aurora's base, so overscroll never flashes another colour. The theme toggle goes: the scene is
+   always dark, so it would only flip the chrome around it. next-themes writes the visitor's color-scheme inline on
+   <html>; the scene's chrome is dark (scrollbars, controls). */
+:root:has(.trade-scene) {
+  background: var(--color-base-100);
+}
+:root:has(.trade-scene) div:has(> #theme-toggle) {
+  display: none;
+}
+html:root:has(.trade-scene) {
+  color-scheme: dark !important;
+  /* The orbs' strength: full on desktop, lighter where they are drawn without blur. */
+  --ts-orb-o: 1;
+}
+
+/* The atmosphere is the site's own Aurora decorations (components/pageDecorations/AuroraPageDecorations.tsx), placed
+   as on the brand card: a teal orb top-left, a blue one bottom-right, a faint teal one in the centre, plus the noise.
+   Reusing that layer keeps one fixed full-viewport layer on the page (a second one is what makes iOS Safari kill the
+   tab). They float on desktop only (the site's own animation); the position and size changes here never touch
+   `transform`, which that animation owns, so Down's nudge and the lock use `translate` and `scale`. */
+:root:has(.trade-scene) .aurora-orb {
+  opacity: var(--ts-orb-o);
+}
+:root:has(.trade-scene) .aurora-orb--1 {
+  width: 640px;
+  height: 640px;
+  top: -160px;
+  left: -200px;
+  right: auto;
+  bottom: auto;
+  background: radial-gradient(circle, rgba(0, 255, 200, 0.2), transparent 70%);
+}
+:root:has(.trade-scene) .aurora-orb--2 {
+  width: 600px;
+  height: 600px;
+  top: auto;
+  left: auto;
+  right: -180px;
+  bottom: -240px;
+  background: radial-gradient(circle, rgba(0, 163, 224, 0.2), transparent 70%);
+}
+:root:has(.trade-scene) .aurora-orb--3 {
+  width: 420px;
+  height: 420px;
+  top: 40%;
+  left: 48%;
+  right: auto;
+  bottom: auto;
+  background: radial-gradient(circle, rgba(0, 255, 200, 0.07), transparent 70%);
+}
+:root:has(.trade-scene) .aurora-noise {
+  opacity: 0.03;
+}
+/* Down: the blue orb rises toward the content and the teal one dims. */
+:root:has(.trade-scene[data-tone="down"]) .aurora-orb--1 {
+  opacity: calc(var(--ts-orb-o) * 0.7);
+}
+:root:has(.trade-scene[data-tone="down"]) .aurora-orb--2 {
+  translate: -40px -60px;
+  scale: 1.1;
+}
+/* Phones and tablets: static, unblurred orbs (the site already drops their blur, animation and the noise here). */
+@media (max-width: 1023px) {
+  html:root:has(.trade-scene) {
+    --ts-orb-o: 0.75;
+  }
+  :root:has(.trade-scene) .aurora-orb {
+    transform: none;
+  }
+  :root:has(.trade-scene) .aurora-orb--1 {
+    width: 520px;
+    height: 520px;
+    top: -210px;
+    left: -260px;
+  }
+  :root:has(.trade-scene) .aurora-orb--2 {
+    width: 480px;
+    height: 480px;
+    right: -260px;
+    bottom: -160px;
+  }
+  :root:has(.trade-scene) .aurora-orb--3 {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.trade-scene) .aurora-orb {
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      translate 1s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 1s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.6s ease;
+  }
+}
+/* The position opens (desktop only): the teal orb swells and brightens for 1.2s (Scene's flashLock). */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  :root:has(.trade-scene[data-lock="on"]) .aurora-orb--1 {
+    scale: 1.12;
+    filter: blur(80px) brightness(1.45);
+  }
+}
+
+/* A faint 64px grid under the headline, local to the scene (absolute, never fixed) and faded out by a radial mask. */
+.trade-scene .ts-scene__grid {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100%, 100lvh);
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--ts-grid) 1px, transparent 1px), linear-gradient(90deg, var(--ts-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 75%);
+}
+
+/* ---------- Type helpers ---------- */
+/* Figures and data: Space Mono. */
+.trade-scene .ts-num {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  letter-spacing: -0.02em;
+}
+/* A mono caps label (card headers, key lines, captions). */
+.trade-scene .ts-label {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+/* A quiet plain-words line under a control. */
+.trade-scene .ts-quiet {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ts-ink-4);
+  max-width: 520px;
+}
+.trade-scene .ts-quiet__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* A text link (or a button that reads as one): DM Sans, ink-2, dotted underline. Aurora colours every <a> teal with a
+   long :not() chain (0,8,1), so the colour needs !important here. */
+.trade-scene .ts-link {
+  position: relative;
+  display: inline;
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: var(--ts-ink-2) !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.trade-scene .ts-link:hover {
+  color: var(--ts-ink) !important;
+  opacity: 1;
+}
+.trade-scene .ts-link:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* A 44px tall tap area around an inline link, without moving the text. */
+.trade-scene .ts-link::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  translate: 0 -50%;
+}
+.trade-scene .ts-link:disabled,
+.trade-scene .ts-link[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* A 6-8% white rule between parts of a card or a list. No perforations, scallops or notches anywhere. */
+.trade-scene .ts-hairline {
+  height: 1px;
+  border: 0;
+  background: var(--ts-hair);
+}
+/* A plain glass panel (a list card, the target's value panel): solid on phones, where nothing is blurred. */
+.trade-scene .ts-panel {
+  border-radius: var(--ts-r-card);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-quiet {
+    font-size: 13px;
+  }
+  .trade-scene .ts-panel {
+    background: var(--ts-card-solid);
+  }
+}
+
+/* The colour key ("AMBER ALWAYS MEANS AAVE'S RATE"): a short swatch, then mono caps. */
+.trade-scene .ts-keyline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-swatch {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ts-float);
+}
+.trade-scene .ts-swatch--fixed {
+  background: var(--ts-fixed);
+}
+.trade-scene .ts-swatch--avg {
+  background: var(--ts-avg);
+}
+.trade-scene .ts-swatch--down {
+  background: var(--ts-down);
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-keyline {
+    font-size: 10px;
+  }
+}
+
+/* ---------- Page grid (§6.2) ---------- */
+/* ≥1024px: the Aurora split, the rail across the top, the question and the step on the left, the one glass card on
+   the right (604px; the column keeps its width before the card mounts, so nothing shifts when it fills). Below that:
+   one column, and each step shows its own card in its slot. */
+.trade-scene .ts-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "rail"
+    "head"
+    "body";
+  width: 100%;
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.trade-scene .ts-layout__rail {
+  grid-area: rail;
+  min-width: 0;
+}
+.trade-scene .ts-layout__head {
+  grid-area: head;
+  min-width: 0;
+  margin-top: 16px;
+}
+.trade-scene .ts-layout__body {
+  grid-area: body;
+  min-width: 0;
+  margin-top: 14px;
+}
+.trade-scene .ts-layout__card {
+  grid-area: card;
+  display: none;
+  min-width: 0;
+}
+@media (min-width: 761px) {
+  .trade-scene .ts-layout {
+    padding: 0 32px;
+  }
+  .trade-scene .ts-layout__head {
+    margin-top: 42px;
+  }
+  .trade-scene .ts-layout__body {
+    margin-top: 26px;
+  }
+}
+@media (min-width: 1024px) {
+  .trade-scene .ts-layout {
+    grid-template-columns: minmax(0, 1fr) 604px;
+    grid-template-areas:
+      "rail rail"
+      "head card"
+      "body card";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 64px;
+    align-items: start;
+  }
+  .trade-scene .ts-layout__card {
+    display: block;
+    align-self: start;
+    position: sticky;
+    top: 88px;
+    margin-top: 38px;
+  }
+  /* The site's fixed bottom strip (Footer.tsx, from 1024 px: the local network's tools, otherwise empty and
+     click-through) covers the viewport's last 32 px, 868-900 at 1440 x 900. The flow leaves it room (final review
+     round): it fills the first viewport under the 61 px header (less the footer's 34 px margin), so the compliance
+     footer starts at the fold rather than under the strip; anything scrolled into view (a focused CTA, the
+     acknowledgement) stops 72 px above the bottom; and each step's CTA ends above the strip at 900 px tall (the side
+     step's rows are a little tighter here, trade-steps.css). */
+  :root:has(.trade-scene) {
+    scroll-padding-bottom: 72px;
+  }
+  .trade-scene .ts-layout {
+    min-height: calc(100vh - 95px);
+  }
+}
+
+/* ---------- Step rail (G8, §2 row 2, §3.10) ---------- */
+/* Desktop and tablets: six ruled columns, the stepper and the recap in one. Done: a muted teal rule and the answer
+   in teal mono (cyan for Down), a button that jumps back. Current: the teal-to-blue rule and the name in full ink
+   (never white: a white current step is the reference app's pill). Upcoming: dim. Intro: what each step decides. */
+.trade-scene .ts-rail {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .ts-rail__s {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+/* The rule: a hairline, with its fill drawn left to right when the column is finished or current. */
+.trade-scene .ts-rail__s::before,
+.trade-scene .ts-rail__s::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.trade-scene .ts-rail__s::before {
+  background: var(--ts-hair);
+}
+.trade-scene .ts-rail__s::after {
+  background: color-mix(in srgb, var(--ts-fixed) 42%, transparent);
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 0.3s var(--ts-ease);
+}
+.trade-scene .ts-rail__s[data-state="done"]::after {
+  scale: 1 1;
+}
+.trade-scene .ts-rail__s[data-state="now"]::after {
+  background: var(--ts-grad);
+  scale: 1 1;
+}
+.trade-scene .ts-rail__hit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.trade-scene button.ts-rail__hit {
+  cursor: pointer;
+}
+.trade-scene button.ts-rail__hit:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.trade-scene .ts-rail__k {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-ink-5);
+  transition: color 0.2s ease;
+}
+.trade-scene .ts-rail__k b {
+  font-weight: 400;
+}
+.trade-scene .ts-rail__v {
+  display: block;
+  height: 15px;
+  margin-top: 7px;
+  overflow: hidden;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-5);
+}
+.trade-scene .ts-rail__s[data-state="done"] .ts-rail__k {
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-rail__s[data-state="done"] .ts-rail__k b,
+.trade-scene .ts-rail__s[data-state="done"] .ts-rail__v {
+  color: var(--ts-fixed);
+}
+.trade-scene .ts-rail__s[data-state="done"] .ts-rail__v[data-tone="down"] {
+  color: var(--ts-cyan);
+}
+.trade-scene .ts-rail__s[data-state="now"] .ts-rail__k {
+  color: var(--ts-ink);
+}
+.trade-scene .ts-rail__s[data-state="now"] .ts-rail__v {
+  color: var(--ts-ink-4);
+  text-transform: none;
+}
+.trade-scene .ts-rail__s[data-state="done"] button.ts-rail__hit:hover .ts-rail__k {
+  color: var(--ts-ink);
+}
+
+/* Phones: "← Back" and "2 of 6 · Side" over six short segments with the step names only (never the answers). */
+.trade-scene .ts-mrail {
+  display: none;
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-rail {
+    display: none;
+  }
+  .trade-scene .ts-mrail {
+    display: block;
+    margin-top: 14px;
+  }
+}
+.trade-scene .ts-mrail__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-mrail__count {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.trade-scene .ts-mrail__count b {
+  font-weight: 400;
+  color: var(--ts-ink);
+}
+.trade-scene .ts-mrail__segs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trade-scene .ts-mrail__seg {
+  min-width: 0;
+  margin: 0;
+}
+.trade-scene .ts-mrail__seg i {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ts-ink-6);
+  transition: background-color 0.3s ease;
+}
+.trade-scene .ts-mrail__seg span {
+  display: block;
+  margin-top: 6px;
+  overflow: hidden;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-5);
+}
+.trade-scene .ts-mrail__seg[data-state="done"] i {
+  background: color-mix(in srgb, var(--ts-fixed) 42%, transparent);
+}
+.trade-scene .ts-mrail__seg[data-state="done"] span {
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-mrail__seg[data-state="now"] i {
+  background: var(--ts-grad);
+}
+.trade-scene .ts-mrail__seg[data-state="now"] span {
+  color: var(--ts-ink);
+}
+
+/* "← Back" (rail and eyebrow): mono, quiet, with a 44px tap area that never moves the line. */
+.trade-scene .ts-back-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.trade-scene .ts-back-link::after {
+  content: "";
+  position: absolute;
+  inset: -14px -10px;
+}
+.trade-scene .ts-back-link:hover:not(:disabled) {
+  color: var(--ts-ink);
+}
+.trade-scene .ts-back-link:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.trade-scene .ts-back-link:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Question header (§3.2) ---------- */
+/* One grid cell holds the outgoing and the incoming copy while they swap (ui/QuestionHeader.tsx). */
+.trade-scene .ts-qhead {
+  display: grid;
+  min-width: 0;
+}
+.trade-scene .ts-qhead > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+/* "— 2 OF 6 · SIDE", with "← BACK" on the right. On phones a step's eyebrow gives way to the rail, which says the
+   same; other eyebrows (the intro's, the success's) stay. */
+.trade-scene .ts-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 11px;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: var(--ts-fixed);
+}
+.trade-scene .ts-eyebrow__aside {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  letter-spacing: 0.08em;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-eyebrow .ts-back-link {
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-question {
+  margin: 18px 0 0;
+  font-family: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ts-ink);
+  text-wrap: pretty;
+}
+.trade-scene .ts-question:first-child {
+  margin-top: 0;
+}
+/* Focus lands on a heading from script (a screen change); it is not a control, so no ring. */
+.trade-scene .ts-question:focus {
+  outline: none;
+  box-shadow: none;
+}
+.trade-scene .ts-question--hero {
+  font-size: 72px;
+  line-height: 0.98;
+}
+/* The one italic gradient phrase per screen. Its cell clips the roll-up (FlipLine's motion) and keeps the line box:
+   the padding gives the italic overhang and the descenders room, the negative margins give that room back. */
+.trade-scene .ts-accent-cell {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.1em 0.14em 0;
+  margin: 0 -0.1em -0.14em 0;
+}
+.trade-scene .ts-accent {
+  display: inline-block;
+  padding-right: 0.08em;
+  font-style: italic;
+  background: var(--ts-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.trade-scene .ts-subtitle {
+  margin-top: 14px;
+  max-width: 520px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-subtitle b,
+.trade-scene .ts-subtitle strong {
+  font-weight: 600;
+  color: var(--ts-ink);
+}
+.trade-scene .ts-subtitle .ts-num {
+  font-size: 15.5px;
+  color: var(--ts-ink);
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-eyebrow {
+    font-size: 10.5px;
+  }
+  .trade-scene .ts-eyebrow--step {
+    display: none;
+  }
+  /* The rail stands in for a step's eyebrow; the h1 keeps the rail's 16px gap. */
+  .trade-scene .ts-eyebrow--step + .ts-question {
+    margin-top: 0;
+  }
+  .trade-scene .ts-question {
+    margin-top: 10px;
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .trade-scene .ts-question--hero {
+    margin-top: 14px;
+    font-size: 46px;
+    line-height: 1;
+  }
+  .trade-scene .ts-subtitle {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .trade-scene .ts-subtitle .ts-num {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- The CTA and its bars (§3.3) ---------- */
+/* DaisyUI's btn btn-primary in Aurora (mint gradient, dark ink, radius 14), at the flow's size. Disabled is
+   aria-disabled (it stays focusable and keeps announcing what is missing) and, like busy, solid. */
+.trade-scene .ts-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+.trade-scene .ts-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 28px;
+  font-family: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: var(--ts-btn-shadow);
+}
+.trade-scene .ts-cta:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 3px;
+}
+.trade-scene .ts-cta[aria-disabled="true"],
+.trade-scene .ts-cta[aria-disabled="true"]:hover {
+  background: var(--ts-btn-off) !important;
+  color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: none !important;
+  transform: none;
+  filter: none;
+  cursor: not-allowed;
+}
+.trade-scene .ts-cta[aria-busy="true"],
+.trade-scene .ts-cta[aria-busy="true"]:hover {
+  background: var(--ts-btn-busy) !important;
+  color: var(--ts-ink-2) !important;
+  /* Aurora removes every .btn border with !important: an inset ring draws the busy edge instead. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ts-fixed) 25%, transparent) !important;
+  transform: none;
+  filter: none;
+  cursor: progress;
+}
+.trade-scene .ts-cta__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* What sits beside the CTA (a caption such as "Step 1 of 2", or the intro's links), and the keyboard hint. */
+.trade-scene .ts-cta-row__after {
+  min-width: 0;
+}
+.trade-scene .ts-cta-row__caption {
+  display: block;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-hint {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-4);
+}
+@media (hover: none) {
+  .trade-scene .ts-hint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .trade-scene .ts-cta {
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+  }
+  .trade-scene .ts-cta-row__caption {
+    font-size: 10.5px;
+    text-align: center;
+  }
+  .trade-scene .ts-hint {
+    display: none;
+  }
+}
+
+/* The flow's bar (FlowBar, steps 1-5) and the review's and success's own bar (.ts-review-bar, which must never be
+   .ts-flow-bar: TradeFlow's Enter handler presses only `.ts-flow-bar .ts-cta`, so it can never approve or buy).
+   Below 1024px both stick above the tab bar and are opaque: solid base-100 behind the CTA and its caption, with only a
+   14px fade above, so no page text ghosts through. At 1024px and up they sit inline under the left column. */
+.trade-scene .ts-flow-bar,
+.trade-scene .ts-review-bar {
+  position: sticky;
+  bottom: var(--app-bottom-inset, 0px);
+  z-index: 20;
+  align-self: stretch;
+  margin: 28px -16px 0;
+  padding: 14px 16px 12px;
+  background: linear-gradient(180deg, transparent 0, var(--color-base-100) 14px);
+}
+@media (min-width: 761px) {
+  .trade-scene .ts-flow-bar,
+  .trade-scene .ts-review-bar {
+    margin-left: -32px;
+    margin-right: -32px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .trade-scene .ts-flow-bar,
+  .trade-scene .ts-review-bar {
+    position: static;
+    margin: 28px 0 0;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* The site's tab bar (MobileTabBar) is translucent and blurred elsewhere. Under these opaque bars a blur does not hide
+   large serif or mono text, so on this page it is solid base-100 too, and unblurred (§3.10). The site header likewise
+   (round 4): once a phone's side step scrolls a row clear, the step rail sat under it and showed through crisp. */
+:root:has(.trade-scene) .mobile-tabbar,
+:root:has(.trade-scene) .kv1h {
+  background: var(--color-base-100);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Words only one width shows (a sub-line's phone and desktop forms). Plain text only: a control twin is never hidden
+   this way. */
+@media (max-width: 760px) {
+  .trade-scene .ts-desk-only {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .trade-scene .ts-phone-only {
+    display: none;
+  }
+}
+
+/* ---------- Choice rows (ui/ChoiceRow.tsx: rate cards, side rows, term rows) ---------- */
+/* A ChoiceGroup lays nothing out; `ts-choices` stacks its rows. */
+.trade-scene .ts-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-choices {
+    gap: 10px;
+  }
+}
+/* Radius 16, 3% glass, 5% on hover. Selected: the homepage's teal-to-blue ring (neutral rows), a tinted fill and edge
+   in the row's tone (Up and Down rows), or a 3px inset teal bar (flush table rows). No inner glow, no white rim. */
+.trade-scene .ts-choice {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--ts-r-card);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  color: var(--ts-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.3s ease;
+}
+.trade-scene .ts-choice:hover:not(:disabled) {
+  background-color: var(--ts-card-2);
+}
+.trade-scene .ts-choice:focus-visible {
+  outline: 2px solid var(--ts-tone);
+  outline-offset: 2px;
+}
+.trade-scene .ts-choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.trade-scene .ts-choice[data-tone="neutral"][aria-checked="true"] {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--ts-row-sel), var(--ts-row-sel)) padding-box,
+    var(--ts-ring) border-box;
+  box-shadow: var(--ts-row-shadow);
+}
+.trade-scene .ts-choice[data-tone="up"][aria-checked="true"] {
+  border-color: color-mix(in srgb, var(--ts-fixed) 38%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ts-fixed) 7%, transparent),
+    color-mix(in srgb, var(--ts-fixed) 1.5%, transparent)
+  );
+}
+.trade-scene .ts-choice[data-tone="down"][aria-checked="true"] {
+  border-color: color-mix(in srgb, var(--ts-cyan) 42%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ts-down) 12%, transparent),
+    color-mix(in srgb, var(--ts-down) 2%, transparent)
+  );
+}
+/* Rows flush inside one table card (the term table). */
+.trade-scene .ts-choice.ts-choice--flush {
+  padding: 0 18px;
+  border: 0;
+  border-top: 1px solid var(--ts-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.trade-scene .ts-choice.ts-choice--flush:first-child {
+  border-top: 0;
+}
+.trade-scene .ts-choice.ts-choice--flush:hover:not(:disabled) {
+  background: var(--ts-card);
+}
+.trade-scene .ts-choice.ts-choice--flush[aria-checked="true"] {
+  background: color-mix(in srgb, var(--ts-fixed) 5.5%, transparent);
+  box-shadow: inset 3px 0 0 var(--ts-fixed);
+}
+.trade-scene .ts-choice.ts-choice--flush:focus-visible {
+  outline-offset: -2px;
+}
+/* The radio mark a row shows (ChoiceMark): a ring, filled with the row's tone when chosen. */
+.trade-scene .ts-radio {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.2s ease;
+}
+.trade-scene [aria-checked="true"] .ts-radio {
+  border-color: var(--ts-tone);
+}
+.trade-scene [aria-checked="true"] .ts-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ts-tone);
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-choice {
+    padding: 12px 14px;
+  }
+  .trade-scene .ts-choice.ts-choice--flush {
+    padding: 0 12px;
+  }
+}
+
+/* ---------- Chips (§3.3) ---------- */
+/* Space Mono caps in a 999px pill with a 1px edge. Status chips have no dot; busy adds DaisyUI's spinner. The live
+   chip has the pulsing teal dot. One modifier per GlassChip tone: up (the default), down, live, busy, locked, quiet. */
+.trade-scene .ts-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: var(--ts-r-pill);
+  border: 1px solid color-mix(in srgb, var(--ts-fixed) 24%, transparent);
+  background: color-mix(in srgb, var(--ts-fixed) 7%, transparent);
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-fixed);
+}
+.trade-scene .ts-chip--down {
+  border-color: color-mix(in srgb, var(--ts-cyan) 30%, transparent);
+  background: color-mix(in srgb, var(--ts-down) 10%, transparent);
+  color: var(--ts-cyan);
+}
+.trade-scene .ts-chip--live {
+  border-color: color-mix(in srgb, var(--ts-fixed) 18%, transparent);
+  background: color-mix(in srgb, var(--ts-fixed) 5%, transparent);
+  color: var(--ts-ink-2);
+}
+.trade-scene .ts-chip--quiet,
+.trade-scene .ts-chip--busy {
+  border-color: var(--ts-line);
+  background: var(--ts-card);
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-chip--busy {
+  color: var(--ts-ink-2);
+}
+.trade-scene .ts-chip .loading {
+  width: 11px;
+}
+.trade-scene .ts-live-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ts-fixed);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--ts-fixed) 15%, transparent),
+    0 0 10px var(--ts-fixed);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trade-scene .ts-live-dot {
+    animation: kh-pulseGlow 2s ease infinite;
+  }
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-chip {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+}
+
+/* ---------- Tips (StatTip: the fine print's dotted labels and ⓘ) ---------- */
+/* The label: Space Mono caps with a dotted underline. */
+.trade-scene .ts-tip-label {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: inherit;
+  text-align: left;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(255, 255, 255, 0.32);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: help;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.trade-scene .ts-tip-label:hover,
+.trade-scene .ts-tip-label[aria-expanded="true"] {
+  color: var(--ts-ink);
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+.trade-scene .ts-tip-label:focus-visible,
+.trade-scene .ts-tip-icon:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.trade-scene .ts-tip-label::after,
+.trade-scene .ts-tip-icon::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+.trade-scene .ts-tip-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ts-fixed);
+  cursor: help;
+}
+/* An ⓘ inside a step's sub-line (the amount's "position"): sits on the text, never adds a line of its own. */
+.trade-scene .ts-sub-tip {
+  margin-left: 4px;
+  font-size: 0.95em;
+  vertical-align: -0.12em;
+}
+.trade-scene .ts-tip {
+  position: fixed;
+  z-index: 10001;
+  max-width: min(17rem, calc(100vw - 24px));
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: var(--ts-bubble);
+  border: 1px solid var(--ts-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  color: var(--ts-ink);
+  pointer-events: none;
+}
+
+/* ---------- Fault lines (FaultLine.tsx) ---------- */
+/* Red only for a fault that blocks the trade; news that is not a fault is neutral glass. */
+.trade-scene .ts-fault {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--ts-r-input);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ts-ink-2);
+}
+.trade-scene .ts-fault--error {
+  border-color: color-mix(in srgb, var(--color-error) 30%, transparent);
+  background: color-mix(in srgb, var(--color-error) 9%, transparent);
+  color: var(--color-error);
+}
+.trade-scene .ts-fault--compact {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.trade-scene .ts-fault__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+.trade-scene .ts-fault--neutral .ts-fault__icon {
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-fault__body {
+  flex: 1;
+  min-width: 0;
+}
+.trade-scene .ts-fault__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.trade-scene .ts-fault__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--ts-r-pill);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent;
+  font:
+    600 13px/1 var(--font-dm-sans, "DM Sans"),
+    system-ui,
+    sans-serif;
+  color: inherit !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.trade-scene .ts-fault__action:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  opacity: 1;
+}
+.trade-scene .ts-fault__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-fault__action {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Footer (TradeFooter.tsx) ---------- */
+/* Left-aligned small print (never centred, never below 12px, never joined by a middot): the access notice, the
+   review's risk line when it has one, and the way out to the full order form. */
+.trade-scene .ts-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  width: 100%;
+  max-width: 1232px;
+  margin: 34px auto 0;
+  padding: 16px 32px 28px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-footer__notes {
+  max-width: 640px;
+}
+.trade-scene .ts-footer__risk {
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-footer__exit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ts-ink-3) !important;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.trade-scene .ts-footer__exit:hover {
+  color: var(--ts-ink) !important;
+  opacity: 1;
+}
+.trade-scene .ts-footer__exit:focus-visible {
+  outline: 2px solid var(--ts-fixed);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+@media (min-width: 1024px) {
+  .trade-scene .ts-footer__exit {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-footer {
+    display: block;
+    margin-top: 22px;
+    padding: 0 16px 24px;
+    font-size: 12px;
+  }
+  .trade-scene .ts-footer__exit {
+    white-space: normal;
+  }
+}
+
+/* ---------- Status screens (TradeStatus.tsx) ---------- */
+.trade-scene .ts-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: var(--ts-r-glass);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+}
+.trade-scene .ts-status__title {
+  font-family: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ts-ink);
+}
+.trade-scene .ts-status__sub {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-status__actions {
+  margin-top: 8px;
+}
+/* The loading state: two quiet rate-card shapes where the cards will be, so nothing jumps when they land. */
+.trade-scene .ts-skeleton {
+  border-radius: var(--ts-r-card);
+  border: 1px solid var(--ts-hair);
+  background: var(--ts-card);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trade-scene .ts-skeleton {
+    animation: kh-pulseGlow 1.6s ease-in-out infinite;
+  }
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-status {
+    padding: 18px;
+    background: var(--ts-card-solid);
+  }
+  .trade-scene .ts-status__title {
+    font-size: 24px;
+  }
+}
+
+/* ---------- Step body (steps/StepBody.tsx) ---------- */
+.trade-scene .ts-step-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.trade-scene .ts-step-body__hint {
+  margin-top: 16px;
+}
+
+/* ---------- Form controls ---------- */
+/* A ticked box is teal with a dark tick, like the CTA beside it (Aurora's own checked fill is the blue gradient,
+   the Down tone). One more element in the selector to beat Aurora's (0,3,0) rule whatever the stylesheet order. */
+html .trade-scene .checkbox:checked,
+html .trade-scene .checkbox[aria-checked="true"] {
+  background: var(--ts-fixed);
+  color: var(--color-base-100);
+  border-color: transparent;
+}
+
+/* ---------- Reduced motion ---------- */
+/* The controls snap instead of easing; the scene already holds still (its transitions and the live dot's pulse only
+   run under no-preference). Drag and keys still work. */
+@media (prefers-reduced-motion: reduce) {
+  .trade-scene .ts-rail__s::after,
+  .trade-scene .ts-rail__k,
+  .trade-scene .ts-mrail__seg i,
+  .trade-scene .ts-back-link,
+  .trade-scene .ts-link,
+  .trade-scene .ts-cta,
+  .trade-scene .ts-choice,
+  .trade-scene .ts-radio,
+  .trade-scene .ts-tip-label,
+  .trade-scene .ts-fault__action,
+  .trade-scene .ts-footer__exit {
+    transition: none;
+  }
+}

@@ -1,0 +1,65 @@
+name: Deploy API (Dev)
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "packages/api/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: "10.33.0"
+
+      - name: Install dependencies
+        run: pnpm --filter @se-2/api install
+
+      - name: Build TypeScript
+        run: pnpm --filter @se-2/api build
+
+      - name: Create deployment package
+        working-directory: packages/api
+        run: |
+          mkdir -p deploy-package
+          cp -r dist deploy-package/
+          cp package.json deploy-package/
+          cp Procfile deploy-package/
+          cp -r .ebextensions deploy-package/
+          cp -r certs deploy-package/
+          cd deploy-package
+          npm install --omit=dev --legacy-peer-deps
+          cd ..
+          cd deploy-package && zip -r ../deploy.zip . && cd ..
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::453229563488:role/github-actions-api-deploy
+          aws-region: us-east-1
+
+      - name: Deploy to Elastic Beanstalk
+        uses: aws-actions/aws-elasticbeanstalk-deploy@1f56e4e813ae4eb167e69ca324234c336c1df573 # v1.0.4
+        with:
+          aws-region: us-east-1
+          application-name: kairos-api
+          environment-name: kairos-api-dev-si
+          version-label: api-dev-${{ github.sha }}
+          deployment-package-path: packages/api/deploy.zip
+          use-existing-application-version-if-available: "true"

@@ -1,0 +1,260 @@
+{
+  "schema": "kairos.signal_params.v2",
+  "pool": "aave-mainnet-usdt",
+  "side": "borrow",
+  "term_days": 1,
+  "leverage": 8.0,
+  "params": {
+    "anchor": 0.0002,
+    "k_rev": 0.3,
+    "k_mom": 0.8,
+    "floor_min": 0.0001,
+    "strike_error_tolerance": 0.0004
+  },
+  "selection": {
+    "method": "sweep",
+    "cli": {
+      "pool": "aave-mainnet-usdt",
+      "routine": "none",
+      "anchor": 0.0002,
+      "floor_min": 0.0001,
+      "strike_error_tolerance": 0.0004,
+      "k_rev": 0.3,
+      "k_mom": 0.8,
+      "regimes": [
+        "2026-01-05",
+        "2026-03-07"
+      ],
+      "min_honest_roc": -0.3,
+      "max_attack_roc": -0.01,
+      "max_one_tick_move": 0.2
+    },
+    "grid": {
+      "k_rev": [
+        0.0,
+        1.0,
+        0.1
+      ],
+      "k_mom": [
+        0.0,
+        1.0,
+        0.05
+      ]
+    }
+  },
+  "panel": {
+    "vbi": "indices_1h.parquet",
+    "irm": "irm_regimes.parquet",
+    "source": "research/data/aave/mainnet/usdt/raw",
+    "sha256": {
+      "vbi": "sha256:62711ffe46ec95974cb633605a7bca1b1b93d552b981581346ca2e7443158a4c",
+      "irm": "sha256:7cab913b8ec3ea2a6a374a50db3dc7e376b0a704496e464887268c2c3266bd40"
+    },
+    "manifests": {
+      "vbi": {
+        "sha256": "62711ffe46ec95974cb633605a7bca1b1b93d552b981581346ca2e7443158a4c",
+        "code_version": "23843c4a",
+        "rows": 18240,
+        "block_range": [
+          20375100,
+          25846800
+        ],
+        "generated_at": "2026-08-27T14:47:04+00:00",
+        "dataset": "indices_1h",
+        "market": "aave_mainnet_usdt"
+      },
+      "irm": {
+        "sha256": "7cab913b8ec3ea2a6a374a50db3dc7e376b0a704496e464887268c2c3266bd40",
+        "code_version": "4d99e6b3",
+        "rows": 37,
+        "block_range": [
+          16620256,
+          24605101
+        ],
+        "generated_at": "2026-08-27T15:01:30+00:00",
+        "dataset": "irm_regimes",
+        "market": "aave_mainnet_usdt"
+      }
+    },
+    "rows": 18141,
+    "from": "2024-07-28 11:38:47",
+    "to": "2026-08-27 13:16:35"
+  },
+  "routine": null,
+  "diagnostics": {
+    "attacks": {
+      "reversion_hi": {
+        "trades": 3798,
+        "mean_roc": -0.27420634571237623,
+        "win_rate": 0.24986835176408637
+      },
+      "reversion_lo": {
+        "trades": 5760,
+        "mean_roc": -0.20068958459470995,
+        "win_rate": 0.23472222222222222
+      },
+      "momentum_hi": {
+        "trades": 1996,
+        "mean_roc": -0.07951774581947342,
+        "win_rate": 0.5150300601202404
+      },
+      "momentum_lo": {
+        "trades": 3240,
+        "mean_roc": -0.12057835493949574,
+        "win_rate": 0.4287037037037037
+      },
+      "worst_mean_roc": -0.07951774581947342
+    },
+    "honest": {
+      "mean_roc_up": -0.10592356371413922,
+      "win_rate_up": 0.3392945851962245,
+      "ruin_rate_up": 0.07661312579345367,
+      "beyond_reach_up": 0.025908163827793398,
+      "full_collateral_up": 0.042665784686621466,
+      "mean_roc_lo": -0.16268998037091031,
+      "win_rate_lo": 0.25274603963128556,
+      "ruin_rate_lo": 0.09482806204117679,
+      "beyond_reach_lo": 0.049831872553883466,
+      "full_collateral_lo": 0.07568491262885177,
+      "honest_mean_roc": -0.13430677204252478,
+      "honest_ruin_rate": 0.08572059391731524,
+      "beyond_reach_either": 0.05997464307370046,
+      "move_p95_bp": 195.88178604003366,
+      "median_spread_bp": 8.360466993224122
+    },
+    "one_tick_move_apy": 0.16662420828716834,
+    "regimes": {
+      "from_2024-07-28": {
+        "rows": 12534,
+        "attacks": {
+          "reversion_hi": {
+            "trades": 3188,
+            "mean_roc": -0.27206238581723713,
+            "win_rate": 0.25407779171894607
+          },
+          "reversion_lo": {
+            "trades": 4734,
+            "mean_roc": -0.1673966334866344,
+            "win_rate": 0.2613012251795522
+          },
+          "momentum_hi": {
+            "trades": 1675,
+            "mean_roc": -0.06407642284474221,
+            "win_rate": 0.5211940298507463
+          },
+          "momentum_lo": {
+            "trades": 2753,
+            "mean_roc": -0.1337453225278807,
+            "win_rate": 0.4268071195059935
+          },
+          "worst_mean_roc": -0.06407642284474221
+        },
+        "honest": {
+          "mean_roc_up": -0.10847686892489791,
+          "win_rate_up": 0.3478538375618318,
+          "ruin_rate_up": 0.08177756502313707,
+          "beyond_reach_up": 0.02289771820647838,
+          "full_collateral_up": 0.04627413435455561,
+          "mean_roc_lo": -0.17533627432460763,
+          "win_rate_lo": 0.28123504068932503,
+          "ruin_rate_lo": 0.11233445029519706,
+          "beyond_reach_lo": 0.04866762406254987,
+          "full_collateral_lo": 0.08879846816658689,
+          "honest_mean_roc": -0.1419065716247528,
+          "honest_ruin_rate": 0.09705600765916707,
+          "beyond_reach_either": 0.05520982926440083,
+          "move_p95_bp": 248.70251624177385,
+          "median_spread_bp": 10.560673103250792
+        }
+      },
+      "from_2026-01-05": {
+        "rows": 1457,
+        "attacks": {
+          "reversion_hi": {
+            "trades": 187,
+            "mean_roc": -0.034550841530502495,
+            "win_rate": 0.32620320855614976
+          },
+          "reversion_lo": {
+            "trades": 392,
+            "mean_roc": -0.1709335054400235,
+            "win_rate": 0.14540816326530612
+          },
+          "momentum_hi": {
+            "trades": 61,
+            "mean_roc": -0.2682556624279381,
+            "win_rate": 0.3114754098360656
+          },
+          "momentum_lo": {
+            "trades": 150,
+            "mean_roc": -0.05124413163392859,
+            "win_rate": 0.3
+          },
+          "worst_mean_roc": -0.034550841530502495
+        },
+        "honest": {
+          "mean_roc_up": -0.09772295994522857,
+          "win_rate_up": 0.3150308853809197,
+          "ruin_rate_up": 0.02539464653397392,
+          "beyond_reach_up": 0.0061770761839396015,
+          "full_collateral_up": 0.004804392587508579,
+          "mean_roc_lo": -0.11509339466188677,
+          "win_rate_lo": 0.24708304735758407,
+          "ruin_rate_lo": 0.03225806451612903,
+          "beyond_reach_lo": 0.019217570350034317,
+          "full_collateral_lo": 0.009608785175017159,
+          "honest_mean_roc": -0.10640817730355767,
+          "honest_ruin_rate": 0.028826355525051476,
+          "beyond_reach_either": 0.02196293754289636,
+          "move_p95_bp": 44.05804444736816,
+          "median_spread_bp": 6.155155890164005
+        }
+      },
+      "from_2026-03-07": {
+        "rows": 4150,
+        "attacks": {
+          "reversion_hi": {
+            "trades": 423,
+            "mean_roc": -0.3963116020426691,
+            "win_rate": 0.18439716312056736
+          },
+          "reversion_lo": {
+            "trades": 634,
+            "mean_roc": -0.4676820350273071,
+            "win_rate": 0.0914826498422713
+          },
+          "momentum_hi": {
+            "trades": 260,
+            "mean_roc": -0.1347146807023903,
+            "win_rate": 0.5230769230769231
+          },
+          "momentum_lo": {
+            "trades": 337,
+            "mean_roc": -0.04387649062202183,
+            "win_rate": 0.5014836795252225
+          },
+          "worst_mean_roc": -0.04387649062202183
+        },
+        "honest": {
+          "mean_roc_up": -0.10106296075234897,
+          "win_rate_up": 0.32186136694134754,
+          "ruin_rate_up": 0.07901114881240912,
+          "beyond_reach_up": 0.04072289156626506,
+          "full_collateral_up": 0.04506024096385542,
+          "mean_roc_lo": -0.14108057100649082,
+          "win_rate_lo": 0.16820164808531265,
+          "ruin_rate_lo": 0.06374212312166748,
+          "beyond_reach_lo": 0.046506024096385545,
+          "full_collateral_lo": 0.05927710843373494,
+          "honest_mean_roc": -0.1210717658794199,
+          "honest_ruin_rate": 0.0713766359670383,
+          "beyond_reach_either": 0.06626506024096386,
+          "move_p95_bp": 92.41216272508626,
+          "median_spread_bp": 5.083363730248775
+        }
+      }
+    }
+  },
+  "calibrated_at": "2026-09-29T14:32:49+00:00",
+  "content_hash": "sha256:efa8e24b311ffd9e3ca5df3ceb522b30c2cfb04fbad9bf32fcbc2cb934f368c5"
+}

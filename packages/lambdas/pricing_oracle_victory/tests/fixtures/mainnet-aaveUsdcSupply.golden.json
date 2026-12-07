@@ -1,0 +1,432 @@
+{
+ "anchor_block": 25763401,
+ "key": "mainnet-aaveUsdcSupply",
+ "quotes": [
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": null,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0043366311,
+       "irm_regime": 0.0,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0006633689
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0016057113,
+       "irm_regime": 1.99532e-05,
+       "kink_anchor": 0.0002790345,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.003496634
+      }
+     }
+    },
+    "prior_priced": false,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 0.0,
+    "regime_pos_apy": 1.99232e-05,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 1,
+    "up_premium_apy": 0.005401333,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 1,
+   "up_bp": 54.0133302728
+  },
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": null,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0023668674,
+       "irm_regime": 8.69577e-05,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.002546175
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0003106335,
+       "irm_regime": 0.0005592823,
+       "kink_anchor": 0.0002882909,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0042431264
+      }
+     }
+    },
+    "prior_priced": false,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 8.68471e-05,
+    "regime_pos_apy": 0.0005582339,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 30,
+    "up_premium_apy": 0.005401333,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 30,
+   "up_bp": 54.0133302728
+  },
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": null,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0008033989,
+       "irm_regime": 0.0004630152,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0037335859
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0,
+       "irm_regime": 0.0012912186,
+       "kink_anchor": 0.000236799,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0057114185
+      }
+     }
+    },
+    "prior_priced": false,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 0.0004621531,
+    "regime_pos_apy": 0.0012878961,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 60,
+    "up_premium_apy": 0.0072394361,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 60,
+   "up_bp": 72.394361029
+  },
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": null,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0001841351,
+       "irm_regime": 0.000452954,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0043629109
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0,
+       "irm_regime": 0.0023547506,
+       "kink_anchor": 0.0005752098,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0049686338
+      }
+     }
+    },
+    "prior_priced": false,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 0.000451969,
+    "regime_pos_apy": 0.0023491687,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 90,
+    "up_premium_apy": 0.0078985942,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 90,
+   "up_bp": 78.9859422241
+  },
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": 90,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0001841351,
+       "irm_regime": 0.000452954,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0043629109
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0,
+       "irm_regime": 0.0023547506,
+       "kink_anchor": 0.0005752098,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0049686338
+      }
+     }
+    },
+    "prior_priced": true,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 0.000451969,
+    "regime_pos_apy": 0.0023491687,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 180,
+    "up_premium_apy": 0.0078985942,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 180,
+   "up_bp": 78.9859422241
+  },
+  {
+   "lo_bp": 50.0,
+   "meta": {
+    "anchor_tenor_days": 90,
+    "bucket": "[-5,0)",
+    "composition": "apy-approx",
+    "gs_above": 1.0644912781,
+    "gs_below": 0.0715624389,
+    "irm_transition_shift_cc": 0.0,
+    "lo_premium_apy": 0.005,
+    "markup_lo_apy": 0.0,
+    "markup_up_apy": 0.0,
+    "min_width": 0.005,
+    "offer_reanchored": true,
+    "oracle_base_rate": null,
+    "parts": {
+     "lo": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0001841351,
+       "irm_regime": 0.000452954,
+       "kink_anchor": 0.0,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0043629109
+      }
+     },
+     "up": {
+      "clamp": 0.0,
+      "shift": {
+       "center": 0.0,
+       "irm_transition": 0.0,
+       "ring": 0.0,
+       "window": 0.0
+      },
+      "width": {
+       "floor": 0.0,
+       "irm_regime": 0.0023547506,
+       "kink_anchor": 0.0005752098,
+       "markup": 0.0,
+       "ring_error": 0.0,
+       "stress_floor": 0.0,
+       "util_tail": 0.0049686338
+      }
+     }
+    },
+    "prior_priced": true,
+    "r_b_incept": 0.0397569105,
+    "r_s_incept": 0.032718667,
+    "regime_neg_apy": 0.000451969,
+    "regime_pos_apy": 0.0023491687,
+    "rf": 0.1,
+    "ring_shift_cc": 0.0,
+    "side": "supply",
+    "tenor_days": 365,
+    "up_premium_apy": 0.0078985942,
+    "window_shift_cc": 0.0,
+    "x_norm": -0.006077238
+   },
+   "tenor_days": 365,
+   "up_bp": 78.9859422241
+  }
+ ],
+ "state": {
+  "anchor_block": 25763401,
+  "base_compounded": false,
+  "irm": {
+   "base_rate": 0.0,
+   "slope1": 0.04,
+   "slope2": 0.1,
+   "u_kink": 0.92
+  },
+  "quorum": "2-of-2",
+  "u_incept": 0.9144069657
+ }
+}

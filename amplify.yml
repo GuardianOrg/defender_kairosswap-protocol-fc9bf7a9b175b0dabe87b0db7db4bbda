@@ -1,0 +1,115 @@
+# AWS Amplify Hosting build spec for every Amplify app connected to this repo.
+#
+# IMPORTANT: a root `amplify.yml` OVERRIDES the build spec stored in the Amplify console
+# for ALL apps wired to this repository. Each app builds the one `applications:` entry
+# whose `appRoot` matches its own monorepo app root (`AMPLIFY_MONOREPO_APP_ROOT`); an app
+# whose root has no entry here fails the build outright with
+# "Invalid monorepo spec, no matching appRoot found in build spec".
+# So: adding an app root to the console is not enough — it must also be added below.
+#
+# Apps:
+#   packages/nextjs — the main site (dev.kairosswap.com / kairosswap.com), Next.js SSR
+#   packages/viper  — the Viper triage board (viper.kairosswap.com), static Preact SPA
+version: 1
+applications:
+  # ---------------------------------------------------------------------------
+  # Main site — Next.js 15 SSR on Amplify compute.
+  #
+  # Amplify console env vars (per branch): NEXT_PUBLIC_* (client, baked at build) plus the
+  # server-only secrets folded into .env.production below for the SSR runtime.
+  # ---------------------------------------------------------------------------
+  - appRoot: packages/nextjs
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 20
+            - nvm use 20
+            - npm install -g pnpm@10.33.0
+            # Install from the workspace root so the pnpm lockfile resolves, then return
+            # to the app root for the build (Amplify runs these in one shell, so cd sticks).
+            - cd ../../
+            - pnpm install --frozen-lockfile
+            - cd packages/nextjs
+            - pnpm install
+        build:
+          commands:
+            - |
+              set -e
+              # Write server-side env vars for the SSR runtime (all branches). Each value is
+              # passed positionally and always quoted, so no expansion of secret contents ever
+              # reaches the parser — no `eval`, and no bash-only indirect expansion either.
+              add_env() {
+                [ -n "$2" ] || return 0
+                printf "%s=%s\n" "$1" "$2" >> .env.production
+                printf "NODE_ENV=development\n" >> .env.production
+              }
+              add_env RPC_PROXY_SECRET "$RPC_PROXY_SECRET"
+              add_env RPC_URL_MAINNET "$RPC_URL_MAINNET"
+              add_env RPC_URL_BASE "$RPC_URL_BASE"
+              add_env RPC_URL_SEPOLIA "$RPC_URL_SEPOLIA"
+              add_env IPINFO_TOKEN "$IPINFO_TOKEN"
+              add_env TRM_API_KEY "$TRM_API_KEY"
+              # Kairos API /internal/* key (same value as the API's INTERNAL_API_KEY, per environment).
+              add_env KAIROS_API_INTERNAL_KEY "$KAIROS_API_INTERNAL_KEY"
+              # NEXT_PUBLIC_* values are baked in by `next build` straight from the branch env. Say
+              # whether this build will send analytics, without ever printing the token.
+              if [ -n "$NEXT_PUBLIC_MIXPANEL_TOKEN" ] && [ "$NEXT_PUBLIC_MIXPANEL_TOKEN" != "0" ]; then
+                echo "[$AWS_BRANCH] Mixpanel analytics: ON (NEXT_PUBLIC_MIXPANEL_TOKEN is set)"
+              else
+                echo "[$AWS_BRANCH] Mixpanel analytics: OFF (NEXT_PUBLIC_MIXPANEL_TOKEN unset, empty or 0)"
+              fi
+              if [ "$AWS_BRANCH" = "main" ]; then
+                printf "NODE_ENV=production\n" >> .env.production
+                rm -rf app/tools
+              fi
+            - pnpm run build
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+
+  # ---------------------------------------------------------------------------
+  # Viper triage board — static Preact SPA built in hosted mode; pulls the findings
+  # snapshot from PRIVATE S3 at build time into the artifact under /data. Findings are
+  # NOT committed to git — they live in s3://kairos-viper/published/<env>/ (bucket has
+  # Block Public Access on) and are baked into the basic-auth-gated site here. Update
+  # findings with: `viper publish` then
+  # `aws s3 sync packages/viper/data/published s3://kairos-viper/published/dev --delete`,
+  # then redeploy this branch. Live triage is served by the viper_triage Lambda.
+  #
+  # Amplify console env vars (per branch):
+  #   VITE_VIPER_MODE=hosted
+  #   VITE_VIPER_API_BASE=<viper_triage API Gateway endpoint, no trailing slash>
+  #   VIPER_PUBLISH_ENV=dev                                    # S3 prefix under published/
+  #   VIPER_S3_ACCESS_KEY_ID / VIPER_S3_SECRET_ACCESS_KEY      # read-only user viper-board-s3-read
+  # ---------------------------------------------------------------------------
+  - appRoot: packages/viper
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - npm i -g pnpm@10
+            - pnpm install --frozen-lockfile
+        build:
+          commands:
+            - pnpm ui:build:hosted
+            - mkdir -p ui/dist/data
+            # Pull the findings snapshot from private S3 into the (gated) artifact. Uses a
+            # dedicated read-only credential (distinct from AWS_* so it can't clobber the
+            # build env). Fails the build on sync error so a broken credential can't silently
+            # ship an empty board — the last good deploy stays live until it's fixed.
+            - AWS_ACCESS_KEY_ID="$VIPER_S3_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$VIPER_S3_SECRET_ACCESS_KEY" aws s3 sync "s3://kairos-viper/published/${VIPER_PUBLISH_ENV:-dev}" ui/dist/data --region us-east-1 --only-show-errors
+      artifacts:
+        baseDirectory: ui/dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
+    customHeaders:
+      # The board polls /data every 15s; keep the CDN from pinning a stale publish.
+      - pattern: '/data/**'
+        headers:
+          - key: 'Cache-Control'
+            value: 'no-cache'

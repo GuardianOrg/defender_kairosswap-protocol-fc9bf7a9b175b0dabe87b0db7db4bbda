@@ -1,0 +1,12 @@
+setting,value,notes
+halt,FALSE,TRUE pauses the Aave 7-day book only
+collateralBudget,60,
+sigma.6,20.7,aave 7-day sigma (bp/yr) by hours left (required: default's are Aave's daily)
+sigma.12,30.9,
+sigma.24,38.8,
+sigma.48,31.4,
+sigma.72,33.1,
+sigma.96,27.6,
+sigma.120,20.4,
+sigma.144,19.3,
+sigma.168,24,

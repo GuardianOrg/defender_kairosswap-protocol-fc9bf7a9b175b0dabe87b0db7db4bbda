@@ -1,0 +1,1457 @@
+{
+  "address": "0xA6c04B4Bb0E8C0656f140a4BCf32f631D40d5208",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_forwarder",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "_expectedWorkflowId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "tenors_",
+          "type": "uint256[]"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxAbsRateWad",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxPremiumWad",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_maxAge",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_changeDelay",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "description_",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int256",
+          "name": "center",
+          "type": "int256"
+        }
+      ],
+      "name": "CenterOutOfBounds",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ChangeAlreadyPending",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "expiredAt",
+          "type": "uint256"
+        }
+      ],
+      "name": "ChangeExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidChangeDelay",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidMaxAbsRate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidMaxAge",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidMaxPremium",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "InvalidSender",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTenors",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "received",
+          "type": "bytes32"
+        }
+      ],
+      "name": "InvalidWorkflowId",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "LengthMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "length",
+          "type": "uint256"
+        }
+      ],
+      "name": "MetadataTooShort",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoPendingChange",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "observedAt",
+          "type": "uint256"
+        }
+      ],
+      "name": "ObservationInFuture",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "premium",
+          "type": "uint256"
+        }
+      ],
+      "name": "PremiumOutOfBounds",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RenounceDisabled",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "observedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "latest",
+          "type": "uint256"
+        }
+      ],
+      "name": "StaleObservation",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "TimelockNotElapsed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroWorkflowId",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "forwarder",
+          "type": "address"
+        }
+      ],
+      "name": "ForwarderChangeCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "forwarder",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "ForwarderChangeQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousForwarder",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newForwarder",
+          "type": "address"
+        }
+      ],
+      "name": "ForwarderUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "observedAt",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256[]",
+          "name": "centers",
+          "type": "int256[]"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "ups",
+          "type": "uint256[]"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "los",
+          "type": "uint256[]"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8[]",
+          "name": "sources",
+          "type": "uint8[]"
+        }
+      ],
+      "name": "QuotesReported",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "workflowId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "WorkflowIdChangeCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "workflowId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "WorkflowIdChangeQueued",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "previousWorkflowId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "newWorkflowId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "WorkflowIdUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "ACTIVATION_WINDOW",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_CHANGE_DELAY",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_PREMIUM_BOUND",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_RATE_BOUND",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_TENORS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_TENOR_SECONDS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateForwarderChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "activateWorkflowIdChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelForwarderChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cancelWorkflowIdChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "changeDelay",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "expectedWorkflowId",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "forwarder",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tenorSeconds",
+          "type": "uint256"
+        }
+      ],
+      "name": "getLoRateByTenor",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "tenorSeconds",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "getLoRates",
+      "outputs": [
+        {
+          "internalType": "int256[]",
+          "name": "",
+          "type": "int256[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tenorSeconds",
+          "type": "uint256"
+        }
+      ],
+      "name": "getRateByTenor",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "tenorSeconds",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "getRates",
+      "outputs": [
+        {
+          "internalType": "int256[]",
+          "name": "",
+          "type": "int256[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tenorSeconds",
+          "type": "uint256"
+        }
+      ],
+      "name": "getUpRateByTenor",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "tenorSeconds",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "getUpRates",
+      "outputs": [
+        {
+          "internalType": "int256[]",
+          "name": "",
+          "type": "int256[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxAbsRateWad",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxAge",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxPremiumWad",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "observedAt",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "metadata",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes",
+          "name": "report",
+          "type": "bytes"
+        }
+      ],
+      "name": "onReport",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingForwarderChange",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "forwarder",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingWorkflowIdChange",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "workflowId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "activationTime",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newForwarder",
+          "type": "address"
+        }
+      ],
+      "name": "queueForwarderChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "newWorkflowId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "queueWorkflowIdChange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "quotes",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "int128",
+              "name": "center",
+              "type": "int128"
+            },
+            {
+              "internalType": "uint64",
+              "name": "up",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "lo",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct CreTenorPricingFeed.Quote[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "tenors",
+      "outputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x8d160c8a0199b8c18ab0bd64d8365b548136c8ddceae8952e72d3719377c83c7",
+  "receipt": {
+    "to": null,
+    "from": "0xa1a5858e4b244Fd855EBbAc3C39f9C77134F93EC",
+    "contractAddress": "0xA6c04B4Bb0E8C0656f140a4BCf32f631D40d5208",
+    "transactionIndex": 41,
+    "gasUsed": "11656953",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000880000000008000000000000000001000000800000000000000000000000000000000000000080000000000000000000000000000008000001000000000000000000000000000000002100020000000000000000000800000000000000000000000000000004400000000000000000000000000080000000000000000000000000000000000000000001000000000000040000000000000000000000000000220000000000000000480000000000200000000000000000000000000000000000000000000020000000000000000000000000004000000000000000000000000000000000000000",
+    "blockHash": "0xc0878f4a82ee8a3f69673f423fc4c196d5380a4ad85d51a2b69b9a8c545e072a",
+    "transactionHash": "0x8d160c8a0199b8c18ab0bd64d8365b548136c8ddceae8952e72d3719377c83c7",
+    "logs": [
+      {
+        "transactionIndex": 41,
+        "blockNumber": 11999095,
+        "transactionHash": "0x8d160c8a0199b8c18ab0bd64d8365b548136c8ddceae8952e72d3719377c83c7",
+        "address": "0xA6c04B4Bb0E8C0656f140a4BCf32f631D40d5208",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fb68781e326d2f9cbdd9e0301d07ac20ab853788"
+        ],
+        "data": "0x",
+        "logIndex": 35,
+        "blockHash": "0xc0878f4a82ee8a3f69673f423fc4c196d5380a4ad85d51a2b69b9a8c545e072a"
+      },
+      {
+        "transactionIndex": 41,
+        "blockNumber": 11999095,
+        "transactionHash": "0x8d160c8a0199b8c18ab0bd64d8365b548136c8ddceae8952e72d3719377c83c7",
+        "address": "0xA6c04B4Bb0E8C0656f140a4BCf32f631D40d5208",
+        "topics": [
+          "0xfbea789d6a139c51ef0f88cde81c3881e90e894fde6c8665726e118af8b13c35",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000f8344cfd5c43616a4366c34e3eee75af79a74482"
+        ],
+        "data": "0x",
+        "logIndex": 36,
+        "blockHash": "0xc0878f4a82ee8a3f69673f423fc4c196d5380a4ad85d51a2b69b9a8c545e072a"
+      },
+      {
+        "transactionIndex": 41,
+        "blockNumber": 11999095,
+        "transactionHash": "0x8d160c8a0199b8c18ab0bd64d8365b548136c8ddceae8952e72d3719377c83c7",
+        "address": "0xA6c04B4Bb0E8C0656f140a4BCf32f631D40d5208",
+        "topics": [
+          "0x613b34de8a8f430eb6241217ca1a065b4645b1023088272cdc09e45af73d8982",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x00365585ae9ef377ff55537c867bdceaa80a529da1bce48dabd6b9a7d5f0e326"
+        ],
+        "data": "0x",
+        "logIndex": 37,
+        "blockHash": "0xc0878f4a82ee8a3f69673f423fc4c196d5380a4ad85d51a2b69b9a8c545e072a"
+      }
+    ],
+    "blockNumber": 11999095,
+    "cumulativeGasUsed": "58664379",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xF8344CFd5c43616a4366C34E3EEE75af79a74482",
+    "0x00365585ae9ef377ff55537c867bdceaa80a529da1bce48dabd6b9a7d5f0e326",
+    [
+      "2592000",
+      "5184000",
+      "7776000"
+    ],
+    "350400000000000000000",
+    "500000000000000000",
+    10800,
+    0,
+    "HL BTC funding pricing",
+    "0xFb68781E326d2f9cBDD9e0301d07ac20Ab853788"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "cb9668ebd785ea4ded76513f3fc66485",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_forwarder\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"_expectedWorkflowId\",\"type\":\"bytes32\"},{\"internalType\":\"uint256[]\",\"name\":\"tenors_\",\"type\":\"uint256[]\"},{\"internalType\":\"uint256\",\"name\":\"_maxAbsRateWad\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_maxPremiumWad\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_maxAge\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_changeDelay\",\"type\":\"uint256\"},{\"internalType\":\"string\",\"name\":\"description_\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"center\",\"type\":\"int256\"}],\"name\":\"CenterOutOfBounds\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ChangeAlreadyPending\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"expiredAt\",\"type\":\"uint256\"}],\"name\":\"ChangeExpired\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"EnforcedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExpectedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidChangeDelay\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidMaxAbsRate\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidMaxAge\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidMaxPremium\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"InvalidSender\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTenors\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"received\",\"type\":\"bytes32\"}],\"name\":\"InvalidWorkflowId\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"LengthMismatch\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"length\",\"type\":\"uint256\"}],\"name\":\"MetadataTooShort\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoPendingChange\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"observedAt\",\"type\":\"uint256\"}],\"name\":\"ObservationInFuture\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"premium\",\"type\":\"uint256\"}],\"name\":\"PremiumOutOfBounds\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RenounceDisabled\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"observedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"latest\",\"type\":\"uint256\"}],\"name\":\"StaleObservation\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"TimelockNotElapsed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroWorkflowId\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"forwarder\",\"type\":\"address\"}],\"name\":\"ForwarderChangeCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"forwarder\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"ForwarderChangeQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousForwarder\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newForwarder\",\"type\":\"address\"}],\"name\":\"ForwarderUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"observedAt\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"int256[]\",\"name\":\"centers\",\"type\":\"int256[]\"},{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"ups\",\"type\":\"uint256[]\"},{\"indexed\":false,\"internalType\":\"uint256[]\",\"name\":\"los\",\"type\":\"uint256[]\"},{\"indexed\":false,\"internalType\":\"uint8[]\",\"name\":\"sources\",\"type\":\"uint8[]\"}],\"name\":\"QuotesReported\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"workflowId\",\"type\":\"bytes32\"}],\"name\":\"WorkflowIdChangeCancelled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"workflowId\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"name\":\"WorkflowIdChangeQueued\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"previousWorkflowId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"newWorkflowId\",\"type\":\"bytes32\"}],\"name\":\"WorkflowIdUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"ACTIVATION_WINDOW\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_CHANGE_DELAY\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_PREMIUM_BOUND\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_RATE_BOUND\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_TENORS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_TENOR_SECONDS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateForwarderChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"activateWorkflowIdChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelForwarderChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"cancelWorkflowIdChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"changeDelay\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"expectedWorkflowId\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"forwarder\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tenorSeconds\",\"type\":\"uint256\"}],\"name\":\"getLoRateByTenor\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"tenorSeconds\",\"type\":\"uint256[]\"}],\"name\":\"getLoRates\",\"outputs\":[{\"internalType\":\"int256[]\",\"name\":\"\",\"type\":\"int256[]\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tenorSeconds\",\"type\":\"uint256\"}],\"name\":\"getRateByTenor\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"tenorSeconds\",\"type\":\"uint256[]\"}],\"name\":\"getRates\",\"outputs\":[{\"internalType\":\"int256[]\",\"name\":\"\",\"type\":\"int256[]\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tenorSeconds\",\"type\":\"uint256\"}],\"name\":\"getUpRateByTenor\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"tenorSeconds\",\"type\":\"uint256[]\"}],\"name\":\"getUpRates\",\"outputs\":[{\"internalType\":\"int256[]\",\"name\":\"\",\"type\":\"int256[]\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxAbsRateWad\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxAge\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"maxPremiumWad\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"observedAt\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"metadata\",\"type\":\"bytes\"},{\"internalType\":\"bytes\",\"name\":\"report\",\"type\":\"bytes\"}],\"name\":\"onReport\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingForwarderChange\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"forwarder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingWorkflowIdChange\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"workflowId\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"activationTime\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newForwarder\",\"type\":\"address\"}],\"name\":\"queueForwarderChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"newWorkflowId\",\"type\":\"bytes32\"}],\"name\":\"queueWorkflowIdChange\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"quotes\",\"outputs\":[{\"components\":[{\"internalType\":\"int128\",\"name\":\"center\",\"type\":\"int128\"},{\"internalType\":\"uint64\",\"name\":\"up\",\"type\":\"uint64\"},{\"internalType\":\"uint64\",\"name\":\"lo\",\"type\":\"uint64\"}],\"internalType\":\"struct CreTenorPricingFeed.Quote[]\",\"name\":\"\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"tenors\",\"outputs\":[{\"internalType\":\"uint256[]\",\"name\":\"\",\"type\":\"uint256[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"unpause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Reads mirror `BaseTimelockedOracle`: an exact tenor returns its point, a tenor between two      points is linear in tenor, one shorter than the first point reads the first point, and one      longer than the last is invalid. Everything is invalid once `observedAt` is older than      `maxAge`, and before the first report. Bounds revert at intake rather than clamp, so a bad      report leaves the previous quotes in place to go stale.\",\"errors\":{\"EnforcedPause()\":[{\"details\":\"The operation failed because the contract is paused.\"}],\"ExpectedPause()\":[{\"details\":\"The operation failed because the contract is not paused.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"events\":{\"Paused(address)\":{\"details\":\"Emitted when the pause is triggered by `account`.\"},\"Unpaused(address)\":{\"details\":\"Emitted when the pause is lifted by `account`.\"}},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"constructor\":{\"params\":{\"_maxAbsRateWad\":\"Largest accepted |center| in WAD.\",\"_maxAge\":\"Seconds after `observedAt` that quotes stay valid.\",\"_maxPremiumWad\":\"Largest accepted premium in WAD, at most `MAX_PREMIUM_BOUND`.\",\"tenors_\":\"Tenors in seconds, strictly ascending, nonzero, at most `MAX_TENOR_SECONDS`.\"}},\"onReport(bytes,bytes)\":{\"details\":\"If this function call reverts, it can be retried with a higher gas limit. The receiver is responsible for discarding stale reports.\",\"params\":{\"metadata\":\"Report's metadata.\",\"report\":\"Workflow report.\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"paused()\":{\"details\":\"Returns true if the contract is paused, and false otherwise.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"supportsInterface(bytes4)\":{\"details\":\"See {IERC165-supportsInterface}.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"title\":\"CreTenorPricingFeed\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"ACTIVATION_WINDOW()\":{\"notice\":\"How long a matured change stays activatable, so a change is never applied long after         its public notice. Same window as SwapStoreGovernor's.\"},\"MAX_PREMIUM_BOUND()\":{\"notice\":\"Ceiling for `maxPremiumWad`: 100% a year, which also keeps premiums inside `uint64`.\"},\"MAX_RATE_BOUND()\":{\"notice\":\"Ceiling for `maxAbsRateWad`; mirrors `SwapFormulas.MAX_RATE_WAD`.\"},\"getRates(uint256[])\":{\"notice\":\"Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\"},\"onReport(bytes,bytes)\":{\"notice\":\"Handles incoming keystone reports.\"},\"pause()\":{\"notice\":\"Rejects every report until unpaused. Immediate: it only narrows who may report.\"},\"queueWorkflowIdChange(bytes32)\":{\"notice\":\"Queues the workflow ID reports must carry. Never zero: unpinning would accept every workflow.\"},\"quotes()\":{\"notice\":\"Stored point quotes per configured tenor, regardless of freshness.\"},\"tenors()\":{\"notice\":\"The configured tenors, in seconds.\"},\"unpause()\":{\"notice\":\"Resumes intake under the current forwarder and workflow ID.\"}},\"notice\":\"Chainlink CRE receiver for a market's fixed-leg pricing: per tenor, the center (base rate)         and the two non-negative premiums, upper for BUY_FIXED and lower for BUY_FLOATING. It serves         `ITenorRateOracle` for the base-rate slots (behind `UpgradableTenorRateOracle`) and         `IDualSidedPremiumOracle` for the premium slots (behind two `UpgradableSidedPremiumOracle`s).         Report payload: `abi.encode(uint256 observedAt, int256[] centers, uint256[] ups,         uint256[] los, uint8[] sources)`, one entry per configured tenor in ascending order.         `sources` tags how each center was set and is only emitted.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/dev/oracles/cre/CreTenorPricingFeed.sol\":\"CreTenorPricingFeed\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Pausable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/Pausable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which allows children to implement an emergency stop\\n * mechanism that can be triggered by an authorized account.\\n *\\n * This module is used through inheritance. It will make available the\\n * modifiers `whenNotPaused` and `whenPaused`, which can be applied to\\n * the functions of your contract. Note that they will not be pausable by\\n * simply including this module, only once the modifiers are put in place.\\n */\\nabstract contract Pausable is Context {\\n    bool private _paused;\\n\\n    /**\\n     * @dev Emitted when the pause is triggered by `account`.\\n     */\\n    event Paused(address account);\\n\\n    /**\\n     * @dev Emitted when the pause is lifted by `account`.\\n     */\\n    event Unpaused(address account);\\n\\n    /**\\n     * @dev The operation failed because the contract is paused.\\n     */\\n    error EnforcedPause();\\n\\n    /**\\n     * @dev The operation failed because the contract is not paused.\\n     */\\n    error ExpectedPause();\\n\\n    /**\\n     * @dev Initializes the contract in unpaused state.\\n     */\\n    constructor() {\\n        _paused = false;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is not paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    modifier whenNotPaused() {\\n        _requireNotPaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    modifier whenPaused() {\\n        _requirePaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns true if the contract is paused, and false otherwise.\\n     */\\n    function paused() public view virtual returns (bool) {\\n        return _paused;\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is paused.\\n     */\\n    function _requireNotPaused() internal view virtual {\\n        if (paused()) {\\n            revert EnforcedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is not paused.\\n     */\\n    function _requirePaused() internal view virtual {\\n        if (!paused()) {\\n            revert ExpectedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Triggers stopped state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    function _pause() internal virtual whenNotPaused {\\n        _paused = true;\\n        emit Paused(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Returns to normal state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    function _unpause() internal virtual whenPaused {\\n        _paused = false;\\n        emit Unpaused(_msgSender());\\n    }\\n}\\n\",\"keccak256\":\"0xb2e5f50762c27fb4b123e3619c3c02bdcba5e515309382e5bfb6f7d6486510bd\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /**\\n     * @dev See {IERC165-supportsInterface}.\\n     */\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/dev/oracles/cre/CreReceiverAuth.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { Ownable2Step } from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport { ERC165 } from \\\"@openzeppelin/contracts/utils/introspection/ERC165.sol\\\";\\nimport { IERC165 } from \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\nimport { Pausable } from \\\"@openzeppelin/contracts/utils/Pausable.sol\\\";\\nimport { IReceiver } from \\\"./IReceiver.sol\\\";\\n\\n/**\\n * @title CreReceiverAuth\\n * @notice Who may deliver a Chainlink CRE report: only `forwarder`, and when `expectedWorkflowId` is\\n *         nonzero, only reports whose metadata carries that workflow ID. Both change through a\\n *         queue/activate timelock of `changeDelay`; a queued change must be activated within\\n *         `ACTIVATION_WINDOW` of its activation time or be queued again. The owner can pause intake at\\n *         once, since pausing only narrows who may report.\\n * @dev A zero workflow ID accepts any workflow's report through `forwarder`. It serves\\n *      `MockKeystoneForwarder` simulations, which send no metadata, and bootstrapping: a receiver\\n *      deployed before its workflow starts unpinned and the owner pins the ID once the workflow is\\n *      deployed. Only the constructor can leave a receiver unpinned; production receivers pin there.\\n */\\nabstract contract CreReceiverAuth is Ownable2Step, Pausable, ERC165, IReceiver {\\n    uint256 public constant MAX_CHANGE_DELAY = 30 days;\\n    /// @notice How long a matured change stays activatable, so a change is never applied long after\\n    ///         its public notice. Same window as SwapStoreGovernor's.\\n    uint256 public constant ACTIVATION_WINDOW = 14 days;\\n\\n    struct PendingForwarderChange {\\n        address forwarder;\\n        uint256 activationTime;\\n    }\\n\\n    struct PendingWorkflowIdChange {\\n        bytes32 workflowId;\\n        uint256 activationTime;\\n    }\\n\\n    uint256 public immutable changeDelay;\\n\\n    address public forwarder;\\n    bytes32 public expectedWorkflowId;\\n    PendingForwarderChange public pendingForwarderChange;\\n    PendingWorkflowIdChange public pendingWorkflowIdChange;\\n\\n    event ForwarderChangeQueued(address indexed forwarder, uint256 activationTime);\\n    event ForwarderChangeCancelled(address indexed forwarder);\\n    event ForwarderUpdated(address indexed previousForwarder, address indexed newForwarder);\\n    event WorkflowIdChangeQueued(bytes32 indexed workflowId, uint256 activationTime);\\n    event WorkflowIdChangeCancelled(bytes32 indexed workflowId);\\n    event WorkflowIdUpdated(bytes32 indexed previousWorkflowId, bytes32 indexed newWorkflowId);\\n\\n    error ZeroAddress();\\n    error ZeroWorkflowId();\\n    error InvalidChangeDelay();\\n    error InvalidSender(address sender);\\n    error MetadataTooShort(uint256 length);\\n    error InvalidWorkflowId(bytes32 received);\\n    error ChangeAlreadyPending();\\n    error NoPendingChange();\\n    error TimelockNotElapsed(uint256 activationTime);\\n    error ChangeExpired(uint256 expiredAt);\\n    error RenounceDisabled();\\n\\n    constructor(address _forwarder, bytes32 _expectedWorkflowId, uint256 _changeDelay, address _owner) Ownable(_owner) {\\n        if (_forwarder == address(0)) revert ZeroAddress();\\n        if (_changeDelay > MAX_CHANGE_DELAY) revert InvalidChangeDelay();\\n        forwarder = _forwarder;\\n        expectedWorkflowId = _expectedWorkflowId;\\n        changeDelay = _changeDelay;\\n        emit ForwarderUpdated(address(0), _forwarder);\\n        emit WorkflowIdUpdated(bytes32(0), _expectedWorkflowId);\\n    }\\n\\n    /// @dev Reverts while paused, and unless the caller is the forwarder and, when pinned, the metadata's\\n    ///      workflow ID is accepted.\\n    function _authenticate(bytes calldata metadata) internal view {\\n        _requireNotPaused();\\n        if (msg.sender != forwarder) revert InvalidSender(msg.sender);\\n        bytes32 pinned = expectedWorkflowId;\\n        if (pinned == bytes32(0)) return;\\n        // Metadata is abi.encodePacked(bytes32 workflowId, bytes10 name, address owner[, bytes2 reportId]).\\n        if (metadata.length < 32) revert MetadataTooShort(metadata.length);\\n        bytes32 workflowId = bytes32(metadata[:32]);\\n        if (workflowId != pinned && !_alsoAccepts(workflowId)) revert InvalidWorkflowId(workflowId);\\n    }\\n\\n    /// @dev Workflow IDs accepted besides the pinned one; none by default.\\n    function _alsoAccepts(bytes32) internal view virtual returns (bool) {\\n        return false;\\n    }\\n\\n    /// @dev Reverts unless a change queued for `activationTime` can be activated now.\\n    function _requireActivatable(uint256 activationTime) internal view {\\n        if (activationTime == 0) revert NoPendingChange();\\n        if (block.timestamp < activationTime) revert TimelockNotElapsed(activationTime);\\n        if (block.timestamp > activationTime + ACTIVATION_WINDOW) {\\n            revert ChangeExpired(activationTime + ACTIVATION_WINDOW);\\n        }\\n    }\\n\\n    /// @dev A pending change blocks a new one until it is activated, cancelled, or expired.\\n    function _requireNoLivePending(uint256 activationTime) internal view {\\n        if (activationTime != 0 && block.timestamp <= activationTime + ACTIVATION_WINDOW) {\\n            revert ChangeAlreadyPending();\\n        }\\n    }\\n\\n    // ============ Pause ============\\n\\n    /// @notice Rejects every report until unpaused. Immediate: it only narrows who may report.\\n    function pause() external onlyOwner {\\n        _pause();\\n    }\\n\\n    /// @notice Resumes intake under the current forwarder and workflow ID.\\n    function unpause() external onlyOwner {\\n        _unpause();\\n    }\\n\\n    // ============ Timelocked forwarder ============\\n\\n    function queueForwarderChange(address newForwarder) external onlyOwner {\\n        if (newForwarder == address(0)) revert ZeroAddress();\\n        _requireNoLivePending(pendingForwarderChange.activationTime);\\n        uint256 activation = block.timestamp + changeDelay;\\n        pendingForwarderChange = PendingForwarderChange({ forwarder: newForwarder, activationTime: activation });\\n        emit ForwarderChangeQueued(newForwarder, activation);\\n    }\\n\\n    function activateForwarderChange() external onlyOwner {\\n        PendingForwarderChange memory pending = pendingForwarderChange;\\n        _requireActivatable(pending.activationTime);\\n        address previous = forwarder;\\n        forwarder = pending.forwarder;\\n        delete pendingForwarderChange;\\n        emit ForwarderUpdated(previous, pending.forwarder);\\n    }\\n\\n    function cancelForwarderChange() external onlyOwner {\\n        PendingForwarderChange memory pending = pendingForwarderChange;\\n        if (pending.activationTime == 0) revert NoPendingChange();\\n        emit ForwarderChangeCancelled(pending.forwarder);\\n        delete pendingForwarderChange;\\n    }\\n\\n    // ============ Timelocked workflow ID ============\\n\\n    /// @notice Queues the workflow ID reports must carry. Never zero: unpinning would accept every workflow.\\n    function queueWorkflowIdChange(bytes32 newWorkflowId) external onlyOwner {\\n        if (newWorkflowId == bytes32(0)) revert ZeroWorkflowId();\\n        _requireNoLivePending(pendingWorkflowIdChange.activationTime);\\n        uint256 activation = block.timestamp + changeDelay;\\n        pendingWorkflowIdChange = PendingWorkflowIdChange({ workflowId: newWorkflowId, activationTime: activation });\\n        emit WorkflowIdChangeQueued(newWorkflowId, activation);\\n    }\\n\\n    function activateWorkflowIdChange() public virtual onlyOwner {\\n        PendingWorkflowIdChange memory pending = pendingWorkflowIdChange;\\n        _requireActivatable(pending.activationTime);\\n        bytes32 previous = expectedWorkflowId;\\n        expectedWorkflowId = pending.workflowId;\\n        delete pendingWorkflowIdChange;\\n        emit WorkflowIdUpdated(previous, pending.workflowId);\\n    }\\n\\n    function cancelWorkflowIdChange() external onlyOwner {\\n        PendingWorkflowIdChange memory pending = pendingWorkflowIdChange;\\n        if (pending.activationTime == 0) revert NoPendingChange();\\n        emit WorkflowIdChangeCancelled(pending.workflowId);\\n        delete pendingWorkflowIdChange;\\n    }\\n\\n    // ============ Admin ============\\n\\n    function renounceOwnership() public pure override {\\n        revert RenounceDisabled();\\n    }\\n\\n    /// @inheritdoc ERC165\\n    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165, IERC165) returns (bool) {\\n        return interfaceId == type(IReceiver).interfaceId || super.supportsInterface(interfaceId);\\n    }\\n}\\n\",\"keccak256\":\"0x1a7d76452ab2785d29caf32f2809b645b37d32faabd6ed889cb94671e24a8305\",\"license\":\"BUSL-1.1\"},\"contracts/dev/oracles/cre/CreTenorPricingFeed.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { IDualSidedPremiumOracle, IOracleMetadata, ITenorRateOracle } from \\\"../../../interfaces/External.sol\\\";\\nimport { CreReceiverAuth } from \\\"./CreReceiverAuth.sol\\\";\\n\\n/**\\n * @title CreTenorPricingFeed\\n * @notice Chainlink CRE receiver for a market's fixed-leg pricing: per tenor, the center (base rate)\\n *         and the two non-negative premiums, upper for BUY_FIXED and lower for BUY_FLOATING. It serves\\n *         `ITenorRateOracle` for the base-rate slots (behind `UpgradableTenorRateOracle`) and\\n *         `IDualSidedPremiumOracle` for the premium slots (behind two `UpgradableSidedPremiumOracle`s).\\n *\\n *         Report payload: `abi.encode(uint256 observedAt, int256[] centers, uint256[] ups,\\n *         uint256[] los, uint8[] sources)`, one entry per configured tenor in ascending order.\\n *         `sources` tags how each center was set and is only emitted.\\n *\\n * @dev Reads mirror `BaseTimelockedOracle`: an exact tenor returns its point, a tenor between two\\n *      points is linear in tenor, one shorter than the first point reads the first point, and one\\n *      longer than the last is invalid. Everything is invalid once `observedAt` is older than\\n *      `maxAge`, and before the first report. Bounds revert at intake rather than clamp, so a bad\\n *      report leaves the previous quotes in place to go stale.\\n */\\ncontract CreTenorPricingFeed is CreReceiverAuth, ITenorRateOracle, IDualSidedPremiumOracle {\\n    /// @notice Ceiling for `maxAbsRateWad`; mirrors `SwapFormulas.MAX_RATE_WAD`.\\n    uint256 public constant MAX_RATE_BOUND = 1e27;\\n    /// @notice Ceiling for `maxPremiumWad`: 100% a year, which also keeps premiums inside `uint64`.\\n    uint256 public constant MAX_PREMIUM_BOUND = 1e18;\\n    uint256 public constant MAX_TENORS = 8;\\n    uint256 public constant MAX_TENOR_SECONDS = 730 days;\\n\\n    struct Quote {\\n        int128 center;\\n        uint64 up;\\n        uint64 lo;\\n    }\\n\\n    uint256 public immutable maxAbsRateWad;\\n    uint256 public immutable maxPremiumWad;\\n    uint256 public immutable maxAge;\\n\\n    uint256[] private _tenors;\\n    Quote[] private _quotes;\\n    uint256 public observedAt;\\n    string private _description;\\n\\n    event QuotesReported(uint256 observedAt, int256[] centers, uint256[] ups, uint256[] los, uint8[] sources);\\n\\n    error InvalidTenors();\\n    error InvalidMaxAbsRate();\\n    error InvalidMaxPremium();\\n    error InvalidMaxAge();\\n    error LengthMismatch();\\n    error ObservationInFuture(uint256 observedAt);\\n    error StaleObservation(uint256 observedAt, uint256 latest);\\n    error CenterOutOfBounds(uint256 index, int256 center);\\n    error PremiumOutOfBounds(uint256 index, uint256 premium);\\n\\n    /// @param tenors_ Tenors in seconds, strictly ascending, nonzero, at most `MAX_TENOR_SECONDS`.\\n    /// @param _maxAbsRateWad Largest accepted |center| in WAD.\\n    /// @param _maxPremiumWad Largest accepted premium in WAD, at most `MAX_PREMIUM_BOUND`.\\n    /// @param _maxAge Seconds after `observedAt` that quotes stay valid.\\n    constructor(\\n        address _forwarder,\\n        bytes32 _expectedWorkflowId,\\n        uint256[] memory tenors_,\\n        uint256 _maxAbsRateWad,\\n        uint256 _maxPremiumWad,\\n        uint256 _maxAge,\\n        uint256 _changeDelay,\\n        string memory description_,\\n        address _owner\\n    ) CreReceiverAuth(_forwarder, _expectedWorkflowId, _changeDelay, _owner) {\\n        uint256 n = tenors_.length;\\n        if (n == 0 || n > MAX_TENORS) revert InvalidTenors();\\n        for (uint256 i = 0; i < n; i++) {\\n            if (tenors_[i] == 0 || tenors_[i] > MAX_TENOR_SECONDS) revert InvalidTenors();\\n            if (i > 0 && tenors_[i] <= tenors_[i - 1]) revert InvalidTenors();\\n            _tenors.push(tenors_[i]);\\n            _quotes.push();\\n        }\\n        if (_maxAbsRateWad == 0 || _maxAbsRateWad > MAX_RATE_BOUND) revert InvalidMaxAbsRate();\\n        if (_maxPremiumWad == 0 || _maxPremiumWad > MAX_PREMIUM_BOUND) revert InvalidMaxPremium();\\n        if (_maxAge == 0) revert InvalidMaxAge();\\n        maxAbsRateWad = _maxAbsRateWad;\\n        maxPremiumWad = _maxPremiumWad;\\n        maxAge = _maxAge;\\n        _description = description_;\\n    }\\n\\n    // ============ Report intake ============\\n\\n    function onReport(bytes calldata metadata, bytes calldata report) external {\\n        _authenticate(metadata);\\n        (uint256 at, int256[] memory centers, uint256[] memory ups, uint256[] memory los, uint8[] memory sources) =\\n            abi.decode(report, (uint256, int256[], uint256[], uint256[], uint8[]));\\n\\n        uint256 n = _tenors.length;\\n        if (centers.length != n || ups.length != n || los.length != n || sources.length != n) revert LengthMismatch();\\n        if (at > block.timestamp) revert ObservationInFuture(at);\\n        if (at <= observedAt) revert StaleObservation(at, observedAt);\\n\\n        int256 bound = int256(maxAbsRateWad);\\n        uint256 premiumBound = maxPremiumWad;\\n        for (uint256 i = 0; i < n; i++) {\\n            if (centers[i] > bound || centers[i] < -bound) revert CenterOutOfBounds(i, centers[i]);\\n            if (ups[i] > premiumBound) revert PremiumOutOfBounds(i, ups[i]);\\n            if (los[i] > premiumBound) revert PremiumOutOfBounds(i, los[i]);\\n            // Safe narrowing: |center| <= MAX_RATE_BOUND fits int128; premiums <= 1e18 fit uint64.\\n            _quotes[i] = Quote({ center: int128(centers[i]), up: uint64(ups[i]), lo: uint64(los[i]) });\\n        }\\n        observedAt = at;\\n        emit QuotesReported(at, centers, ups, los, sources);\\n    }\\n\\n    // ============ Reads ============\\n\\n    /// @inheritdoc ITenorRateOracle\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid) {\\n        return _read(_center, tenorSeconds);\\n    }\\n\\n    /// @inheritdoc ITenorRateOracle\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory, bool) {\\n        return _readBatch(_center, tenorSeconds);\\n    }\\n\\n    /// @inheritdoc IDualSidedPremiumOracle\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid) {\\n        return _read(_up, tenorSeconds);\\n    }\\n\\n    /// @inheritdoc IDualSidedPremiumOracle\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid) {\\n        return _read(_lo, tenorSeconds);\\n    }\\n\\n    /// @inheritdoc IDualSidedPremiumOracle\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory, bool) {\\n        return _readBatch(_up, tenorSeconds);\\n    }\\n\\n    /// @inheritdoc IDualSidedPremiumOracle\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory, bool) {\\n        return _readBatch(_lo, tenorSeconds);\\n    }\\n\\n    /// @notice The configured tenors, in seconds.\\n    function tenors() external view returns (uint256[] memory) {\\n        return _tenors;\\n    }\\n\\n    /// @notice Stored point quotes per configured tenor, regardless of freshness.\\n    function quotes() external view returns (Quote[] memory) {\\n        return _quotes;\\n    }\\n\\n    /// @inheritdoc IOracleMetadata\\n    function decimals() external pure returns (uint8) {\\n        return 18;\\n    }\\n\\n    /// @inheritdoc IOracleMetadata\\n    function description() external view returns (string memory) {\\n        return _description;\\n    }\\n\\n    /// @inheritdoc CreReceiverAuth\\n    function supportsInterface(bytes4 interfaceId) public view override returns (bool) {\\n        return interfaceId == type(ITenorRateOracle).interfaceId\\n            || interfaceId == type(IDualSidedPremiumOracle).interfaceId\\n            || interfaceId == type(IOracleMetadata).interfaceId\\n            || super.supportsInterface(interfaceId);\\n    }\\n\\n    // ============ Internal ============\\n\\n    function _center(Quote memory q) private pure returns (int256) {\\n        return q.center;\\n    }\\n\\n    function _up(Quote memory q) private pure returns (int256) {\\n        return int256(uint256(q.up));\\n    }\\n\\n    function _lo(Quote memory q) private pure returns (int256) {\\n        return int256(uint256(q.lo));\\n    }\\n\\n    function _fresh() private view returns (bool) {\\n        uint256 at = observedAt;\\n        return at != 0 && block.timestamp - at <= maxAge;\\n    }\\n\\n    function _read(\\n        function(Quote memory) pure returns (int256) field,\\n        uint256 tenorSeconds\\n    ) private view returns (int256, bool) {\\n        if (!_fresh()) return (0, false);\\n        return _at(field, _tenors, _quotes, tenorSeconds);\\n    }\\n\\n    /// @dev Valid only when every requested tenor is; rates of a rejected batch are not meaningful.\\n    function _readBatch(\\n        function(Quote memory) pure returns (int256) field,\\n        uint256[] calldata tenorSeconds\\n    ) private view returns (int256[] memory rates, bool) {\\n        rates = new int256[](tenorSeconds.length);\\n        if (!_fresh()) return (rates, false);\\n        uint256[] memory points = _tenors;\\n        Quote[] memory values = _quotes;\\n        for (uint256 i = 0; i < tenorSeconds.length; i++) {\\n            bool ok;\\n            (rates[i], ok) = _at(field, points, values, tenorSeconds[i]);\\n            if (!ok) return (rates, false);\\n        }\\n        return (rates, true);\\n    }\\n\\n    function _at(\\n        function(Quote memory) pure returns (int256) field,\\n        uint256[] memory points,\\n        Quote[] memory values,\\n        uint256 tenorSeconds\\n    ) private pure returns (int256, bool) {\\n        uint256 last = points.length - 1;\\n        if (tenorSeconds > points[last]) return (0, false);\\n        if (tenorSeconds <= points[0]) return (field(values[0]), true);\\n        uint256 i = 1;\\n        while (points[i] < tenorSeconds) i++;\\n        int256 a = field(values[i - 1]);\\n        int256 b = field(values[i]);\\n        // Tenor gaps are below MAX_TENOR_SECONDS and |rates| below MAX_RATE_BOUND: no overflow.\\n        int256 rate = a + ((b - a) * int256(tenorSeconds - points[i - 1])) / int256(points[i] - points[i - 1]);\\n        return (rate, true);\\n    }\\n}\\n\",\"keccak256\":\"0x7cee2d0ac1cdcfa7c85c17dfa6de0b409ad69408145ae77726b13ee30afd841b\",\"license\":\"BUSL-1.1\"},\"contracts/dev/oracles/cre/IReceiver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity 0.8.34;\\n\\nimport { IERC165 } from \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\n\\n/// @title IReceiver - receives keystone reports\\n/// @notice Implementations must support the IReceiver interface through ERC165.\\n/// @dev Copied from the Chainlink CRE consumer-contract guide\\n///      (docs.chain.link/cre/guides/workflow/using-evm-client/onchain-write/building-consumer-contracts),\\n///      importing OpenZeppelin's IERC165 in place of the guide's identical local copy.\\ninterface IReceiver is IERC165 {\\n    /// @notice Handles incoming keystone reports.\\n    /// @dev If this function call reverts, it can be retried with a higher gas\\n    /// limit. The receiver is responsible for discarding stale reports.\\n    /// @param metadata Report's metadata.\\n    /// @param report Workflow report.\\n    function onReport(bytes calldata metadata, bytes calldata report) external;\\n}\\n\",\"keccak256\":\"0x5eacdede176c341986d8e7e071dd097075e7f7c824fccff8a8bbdad27b69a0cc\",\"license\":\"MIT\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting an un-bumped rate return\\n///         `false` (or omit this interface, treated as `false`) and keep straight-line accrual. `false`\\n///         attests only that the bump is absent, not the rate's representation: a simple annual rate\\n///         and an un-bumped continuously compounded rate (e.g. `RawIndexBaseRateV1`) both return it.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\n/// @dev Read-invariance contract. poke() may only advance internal history: it MUST NOT\\n///      change the value of a valid read and MUST NOT invalidate one. It may restore a read\\n///      that was invalid or reverting (a ring past its liveness gap), which is safe because\\n///      no consumer prices an invalid read. SwapCore reads oracles from views that cannot\\n///      poke and pokes from permissionless paths, so a value that steps at poke would let\\n///      anyone mark against the un-poked quote and settle against the post-poke one.\\n///      Non-pokeable feeds satisfy this trivially.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\",\"keccak256\":\"0x2f9afb5c83f5f915bbb3edb13690eaf9cee1f3a67748c90cc8024e0cfeb5cafe\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x610100604052346105c3576120788038038061001a816105d7565b928339810190610120818303126105c357610034816105fc565b602082015160408301519192916001600160401b0381116105c357820184601f820112156105c3578051906001600160401b0382116103fb578160051b60208061007f8184016105d7565b809581520191830101918783116105c357602001905b8282106105c75750505060608301519160808401519360a08101519560c08201519160e081015160018060401b0381116105c357810189601f820112156105c3578051906001600160401b0382116103fb576100fa601f8301601f19166020016105d7565b9a828c52602083830101116105c357815f928c60208080950191015e8b0101526001600160a01b039061013090610100016105fc565b1680156105b0576001545f80546001600160a01b03198116841782559192916001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a36001600160a81b0319166001556001600160a01b03169081156105a15762278d00811161059257600280546001600160a01b0319168317905560038390556080525f7ffbea789d6a139c51ef0f88cde81c3881e90e894fde6c8665726e118af8b13c358180a35f7f613b34de8a8f430eb6241217ca1a065b4645b1023088272cdc09e45af73d89828180a380519081158015610588575b610525575f5b828110610462575050508015801561044d575b61043e578115801561042d575b61041e57821561040f5760a05260c05260e05280516001600160401b0381116103fb57600b54600181811c911680156103f1575b60208210146103dd57601f811161036f575b50602091601f821160011461030f579181925f92610304575b50508160011b915f199060031b1c191617600b555b604051611a53908161062582396080518181816103d70152818161045b0152611061015260a0518181816108ae01526110d0015260c05181818161088d0152610c41015260e051818181610e1e01526118290152f35b015190505f80610299565b601f19821692600b5f52805f20915f5b8581106103575750836001951061033f575b505050811b01600b556102ae565b01515f1960f88460031b161c191690555f8080610331565b9192602060018192868501518155019401920161031f565b8181111561028057600b5f52601f820160051c7f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01db9602084106103d5575b81601f9101920160051c03905f5b8281106103c8575050610280565b5f828201556001016103ba565b5f91506103ac565b634e487b7160e01b5f52602260045260245ffd5b90607f169061026e565b634e487b7160e01b5f52604160045260245ffd5b63225d34a960e21b5f5260045ffd5b632179e77560e01b5f5260045ffd5b50670de0b6b3a7640000821161023a565b630df6e6f360e41b5f5260045ffd5b506b033b2e3c9fd0803ce8000000811161022d565b61046c8183610610565b51158015610571575b6105255780151580610534575b610525576104908183610610565b51600854680100000000000000008110156103fb57600181016008556008548110156105115760085f527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee3015560095490680100000000000000008210156103fb57600182016009556009548210156105115760095f52600101905061021a565b634e487b7160e01b5f52603260045260245ffd5b63f1d128bf60e01b5f5260045ffd5b5061053f8183610610565b515f19820182811161055d576105559084610610565b511015610482565b634e487b7160e01b5f52601160045260245ffd5b506303c267006105818284610610565b5111610475565b5060088211610214565b6398fd664960e01b5f5260045ffd5b63d92e233d60e01b5f5260045ffd5b631e4fbdf760e01b5f525f60045260245ffd5b5f80fd5b8151815260209182019101610095565b6040519190601f01601f191682016001600160401b038111838210176103fb57604052565b51906001600160a01b03821682036105c357565b80518210156105115760209160051b01019056fe6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461112e575080630d536db814611117578063172b2f5a146110f35780631c3f3ff3146110b95780631f30c7c61461100c578063313ce56714610ff15780633528aa6114610fd557806338ff1c3814610fb85780633df2427914610f925780633f22e47c14610f1f5780633f4ba83a14610eb157806340f7477314610e825780635c975abb14610e5d578063625b9c3814610e41578063687043c514610e075780636d71abbb14610da0578063715018a614610d815780637284e41614610c6457806374da577514610c2a57806379ba509714610baa5780637c5074fe14610b93578063805f2132146106eb5780638456cb591461068a5780638da5cb5b146106635780639be7dadb146106465780639d1fa5f91461062b578063a6bd5dd214610604578063b4e198cb146105e2578063b6b273d51461055f578063b727c5a91461052b578063b9bef7381461050d578063c25be3a61461049b578063c409b1a21461047e578063c55e4af814610444578063d29f84e214610370578063d6a5d7db146102ef578063dd5927da146102d2578063e2473fb3146102a6578063e30c39781461027e578063f2fde38b1461020b5763f645d4f9146101df575f80fd5b34610207575f366003190112610207576002546040516001600160a01b039091168152602090f35b5f80fd5b34610207576020366003190112610207576004356001600160a01b038116908190036102075761023961165d565b600180546001600160a01b031916821790555f80546001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a3005b34610207575f366003190112610207576001546040516001600160a01b039091168152602090f35b34610207575f36600319011261020757604060018060a01b036004541660055482519182526020820152f35b34610207575f36600319011261020757602060405162278d008152f35b34610207575f36600319011261020757610307611419565b6040518091602082016020835281518091526020604084019201905f5b818110610332575050500390f35b91935091602060606001926001600160401b03604088518051600f0b8452828682015116868501520151166040820152019401910191849392610324565b34610207576020366003190112610207576004356001600160a01b038116908190036102075761039e61165d565b8015610435576103af600554611670565b7fb7212c797e97006967b5d65b76ca1c111dd18cabdd46fc9e40e9b11e38c8f5d960206103fc7f00000000000000000000000000000000000000000000000000000000000000004261129d565b808260405161040a816112aa565b8681520152836bffffffffffffffffffffffff60a01b600454161760045580600555604051908152a2005b63d92e233d60e01b5f5260045ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f366003190112610207576020600354604051908152f35b34610207575f366003190112610207576104b361165d565b6104bb6113f4565b6020810151156104fe57516001600160a01b03167f15844ab227ed740ce19c5dfb8706884573eb1d11ad5e507c708270699066dcdd5f80a25f6004819055600555005b63147fde5f60e31b5f5260045ffd5b34610207575f3660031901126102075760206040516303c267008152f35b3461020757602036600319011261020757610547600435611705565b604080519283529015156020830152819081015b0390f35b34610207575f3660031901126102075761057761165d565b61057f6113f4565b61058c602082015161172e565b6002805491516001600160a01b039081166001600160a01b0319841681179092555f60048190556005819055919216907ffbea789d6a139c51ef0f88cde81c3881e90e894fde6c8665726e118af8b13c359080a3005b34610207575f366003190112610207576020604051670de0b6b3a76400008152f35b346102075761061b610615366111cb565b906115d9565b9061055b60405192839283611250565b34610207575f36600319011261020757602060405160088152f35b34610207575f366003190112610207576020600a54604051908152f35b34610207575f366003190112610207575f546040516001600160a01b039091168152602090f35b34610207575f366003190112610207576106a261165d565b6106aa6119ab565b6001805460ff60a01b1916600160a01b1790556040513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25890602090a1005b34610207576040366003190112610207576004356001600160401b0381116102075761071b903690600401611270565b6024356001600160401b0381116102075761073d610745913690600401611270565b929093611776565b810160a0828203126102075781359060208301356001600160401b0381116102075783019281601f85011215610207578335936107818561135f565b9461078f60405196876112f4565b80865260208087019160051b8301019184831161020757602001905b828210610b835750505060408101356001600160401b03811161020757826107d4918301611376565b60608201356001600160401b03811161020757836107f3918401611376565b916080810135906001600160401b03821161020757019483601f87011215610207578535956108218761135f565b9461082f60405196876112f4565b87865260208601916020839960051b82010191821161020757602001915b818310610b695750505060085480825114801590610b5e575b8015610b53575b8015610b48575b610b3957428611610b2657600a5480871115610b1057507f00000000000000000000000000000000000000000000000000000000000000007f00000000000000000000000000000000000000000000000000000000000000005f5b83811061097957505050509161091061091e9261090260209588600a5560405198895260a0878a015260a089019061121d565b90878203604089015261121d565b90858203606087015261121d565b91838303608085015251918281520192905f5b818110610960577ffcc38ef860034d1885c59ee4e5621283a89a0ee6f92928e81f30ed7adbad015284860385a1005b825160ff16855260209485019490920191600101610931565b8161098482876113e0565b51138015610adc575b610abb578261099c82886113e0565b5111610ab157826109ad82896113e0565b5111610a90576109bd81866113e0565b51600f0b906001600160401b036109d482896113e0565b51166001600160401b036109e8838b6113e0565b5116604051936109f7856112d9565b84526020840191825260408401908152600954831015610a7c576fffffffffffffffffffffffffffffffff60019460095f5251926001600160401b0360801b905160801b16916001600160401b0360c01b905160c01b1692161717817f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af0155016108cf565b634e487b7160e01b5f52603260045260245ffd5b610a9a81886113e0565b51906390a156d560e01b5f5260045260245260445ffd5b610a9a81876113e0565b610ac581866113e0565b51906315fc38a960e31b5f5260045260245260445ffd5b50610ae781866113e0565b51600160ff1b8314610afc57825f031361098d565b634e487b7160e01b5f52601160045260245ffd5b86630dfbe97b60e31b5f5260045260245260445ffd5b85633c7aef4f60e11b5f5260045260245ffd5b631fec674760e31b5f5260045ffd5b508085511415610874565b50808451141561086d565b508083511415610866565b823560ff811681036102075781526020928301920161084d565b81358152602091820191016107ab565b346102075761061b610ba4366111cb565b90611555565b34610207575f36600319011261020757600154336001600160a01b03821603610c17576001600160a01b03199081166001555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f366003190112610207576040515f90600b54918260011c60018416938415610d77575b602082108514610d63578184526020840194908115610d485750600114610cea575b5090610cbf8160409303826112f4565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b919050600b5f527f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01db9915f905b808210610d2e57509091508101602001610cbf610caf565b919260018160209254838588010152019101909291610d16565b60ff1916855250151560051b82016020019050610cbf610caf565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610c8d565b34610207575f36600319011261020757638905116560e01b5f5260045ffd5b34610207575f36600319011261020757610db861165d565b604051610dc4816112aa565b6006548152600754806020830152156104fe57517fec6c7daccd0377fe7f3f1bb54f53372874537c7ca41676acd7e7ae74fc33436f5f80a25f6006819055600755005b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207576020366003190112610207576105476004356116dc565b34610207575f36600319011261020757602060ff60015460a01c166040519015158152f35b34610207575f3660031901126102075761055b610e9d611315565b60405191829160208352602083019061121d565b34610207575f36600319011261020757610ec961165d565b60015460ff8160a01c1615610f105760ff60a01b19166001556040513381527f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa90602090a1005b638dfc202b60e01b5f5260045ffd5b34610207575f36600319011261020757610f3761165d565b604051610f43816112aa565b6006548152610f5960075480602084015261172e565b6003549080516003555f6006555f60075551907f613b34de8a8f430eb6241217ca1a065b4645b1023088272cdc09e45af73d89825f80a3005b34610207575f3660031901126102075760206040516b033b2e3c9fd0803ce80000008152f35b34610207575f366003190112610207576020604051621275008152f35b34610207576020366003190112610207576105476004356116a8565b34610207575f36600319011261020757602060405160128152f35b346102075760203660031901126102075760043561102861165d565b80156110aa57611039600754611670565b7f5cc6f968840775da0b5085dd43f4edb545e635dd21fd15b66f857437b661596560206110867f00000000000000000000000000000000000000000000000000000000000000004261129d565b8082604051611094816112aa565b86815201528360065580600755604051908152a2005b6316695d4760e31b5f5260045ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f36600319011261020757604060065460075482519182526020820152f35b346102075761061b611128366111cb565b906114b1565b34610207576020366003190112610207576004359063ffffffff60e01b82168092036102075760209163387bc7d960e01b81149081156111ba575b81156111a9575b811561117e575b5015158152f35b63402f909960e11b811491508115611198575b5083611177565b6301ffc9a760e01b14905083611191565b6343b8017160e01b81149150611170565b630f9170bd60e01b81149150611169565b906020600319830112610207576004356001600160401b0381116102075782602382011215610207578060040135926001600160401b0384116102075760248460051b83010111610207576024019190565b90602080835192838152019201905f5b81811061123a5750505090565b825184526020938401939092019160010161122d565b9061126860209194939460408452604084019061121d565b931515910152565b9181601f84011215610207578235916001600160401b038311610207576020838186019501011161020757565b91908201809211610afc57565b604081019081106001600160401b038211176112c557604052565b634e487b7160e01b5f52604160045260245ffd5b606081019081106001600160401b038211176112c557604052565b90601f801991011681019081106001600160401b038211176112c557604052565b60405190600854808352826020810160085f5260205f20925f5b818110611346575050611344925003836112f4565b565b845483526001948501948794506020909301920161132f565b6001600160401b0381116112c55760051b60200190565b9080601f8301121561020757813561138d8161135f565b9261139b60405194856112f4565b81845260208085019260051b82010192831161020757602001905b8282106113c35750505090565b81358152602091820191016113b6565b805115610a7c5760200190565b8051821015610a7c5760209160051b010190565b60405190611401826112aa565b6004546001600160a01b031682526005546020830152565b600954906114268261135f565b9161143460405193846112f4565b80835260095f9081527f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af602085015b8383106114705750505050565b600160208192604051611482816112d9565b855480600f0b82526001600160401b038160801c168483015260c01c6040820152815201920192019190611463565b6114ba8261135f565b906114c860405192836112f4565b828252601f196114d78461135f565b01366020840137816114e761180c565b1561154c57506114f5611315565b906114fe611419565b905f5b858110156115405761151c8160051b8301358486600161184d565b9061152783886113e0565b521561153557600101611501565b505050509050905f90565b50505050905090600190565b92505050905f90565b61155e8261135f565b9061156c60405192836112f4565b828252601f1961157b8461135f565b013660208401378161158b61180c565b1561154c5750611599611315565b906115a2611419565b905f5b85811015611540576115c08160051b8301358486600261184d565b906115cb83886113e0565b5215611535576001016115a5565b6115e28261135f565b906115f060405192836112f4565b828252601f196115ff8461135f565b013660208401378161160f61180c565b1561154c575061161d611315565b90611626611419565b905f5b85811015611540576116448160051b8301358486600361184d565b9061164f83886113e0565b521561153557600101611629565b5f546001600160a01b03163303610c1757565b8015159081611690575b5061168157565b632403388560e11b5f5260045ffd5b9050621275008101809111610afc574211155f61167a565b6116b061180c565b156116d5576116d1906116c1611315565b6116c9611419565b90600161184d565b9091565b505f905f90565b6116e461180c565b156116d5576116d1906116f5611315565b6116fd611419565b90600361184d565b61170d61180c565b156116d5576116d19061171e611315565b611726611419565b90600261184d565b80156104fe5780421061176457621275008101809111610afc578042116117525750565b63192e08dd60e31b5f5260045260245ffd5b634086279560e11b5f5260045260245ffd5b61177e6119ab565b6002546001600160a01b031633036117ec576003549182156117e757602081106117d557602011610207573590811415806117cd575b6117bb5750565b630ede7c4d60e31b5f5260045260245ffd5b5060016117b4565b630f35db2560e01b5f5260045260245ffd5b505050565b6313053d9360e21b5f523360045260245ffd5b91908203918211610afc57565b600a54801515908161181c575090565b6118279150426117ff565b7f0000000000000000000000000000000000000000000000000000000000000000101590565b93929080515f198101908111610afc5761186790826113e0565b5182116119a057611877816113d3565b5182111561198a5760015b8261188d82846113e0565b5110156118a4575f198114610afc57600101611882565b90919293945f19820190828211610afc576118de906118d7846118d16118ca868b6113e0565b51846119c9565b986113e0565b51906119c9565b92858403925f8712948515968186128716828713891617610afc5761190e9061190786866113e0565b51906117ff565b85810295905f8212600160ff1b821416610afc57899187051491141715610afc576119479261194061190792846113e0565b51926113e0565b90811561197657600160ff1b81145f19831416610afc570580930192831290811516911617610afc5790600190565b634e487b7160e01b5f52601260045260245ffd5b5050916118d761199a92936113d3565b90600190565b50505090505f905f90565b60ff60015460a01c166119ba57565b63d93c066560e01b5f5260045ffd5b80600114611a155780600314611a04576002146119f457634e487b7160e01b5f52605160045260245ffd5b602001516001600160401b031690565b50604001516001600160401b031690565b5051600f0b9056fea26469706673582212209735fa314bba3d38ff514fe7a21d59851d478492a8a31c8b1669599e2427bdb464736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a71461112e575080630d536db814611117578063172b2f5a146110f35780631c3f3ff3146110b95780631f30c7c61461100c578063313ce56714610ff15780633528aa6114610fd557806338ff1c3814610fb85780633df2427914610f925780633f22e47c14610f1f5780633f4ba83a14610eb157806340f7477314610e825780635c975abb14610e5d578063625b9c3814610e41578063687043c514610e075780636d71abbb14610da0578063715018a614610d815780637284e41614610c6457806374da577514610c2a57806379ba509714610baa5780637c5074fe14610b93578063805f2132146106eb5780638456cb591461068a5780638da5cb5b146106635780639be7dadb146106465780639d1fa5f91461062b578063a6bd5dd214610604578063b4e198cb146105e2578063b6b273d51461055f578063b727c5a91461052b578063b9bef7381461050d578063c25be3a61461049b578063c409b1a21461047e578063c55e4af814610444578063d29f84e214610370578063d6a5d7db146102ef578063dd5927da146102d2578063e2473fb3146102a6578063e30c39781461027e578063f2fde38b1461020b5763f645d4f9146101df575f80fd5b34610207575f366003190112610207576002546040516001600160a01b039091168152602090f35b5f80fd5b34610207576020366003190112610207576004356001600160a01b038116908190036102075761023961165d565b600180546001600160a01b031916821790555f80546001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a3005b34610207575f366003190112610207576001546040516001600160a01b039091168152602090f35b34610207575f36600319011261020757604060018060a01b036004541660055482519182526020820152f35b34610207575f36600319011261020757602060405162278d008152f35b34610207575f36600319011261020757610307611419565b6040518091602082016020835281518091526020604084019201905f5b818110610332575050500390f35b91935091602060606001926001600160401b03604088518051600f0b8452828682015116868501520151166040820152019401910191849392610324565b34610207576020366003190112610207576004356001600160a01b038116908190036102075761039e61165d565b8015610435576103af600554611670565b7fb7212c797e97006967b5d65b76ca1c111dd18cabdd46fc9e40e9b11e38c8f5d960206103fc7f00000000000000000000000000000000000000000000000000000000000000004261129d565b808260405161040a816112aa565b8681520152836bffffffffffffffffffffffff60a01b600454161760045580600555604051908152a2005b63d92e233d60e01b5f5260045ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f366003190112610207576020600354604051908152f35b34610207575f366003190112610207576104b361165d565b6104bb6113f4565b6020810151156104fe57516001600160a01b03167f15844ab227ed740ce19c5dfb8706884573eb1d11ad5e507c708270699066dcdd5f80a25f6004819055600555005b63147fde5f60e31b5f5260045ffd5b34610207575f3660031901126102075760206040516303c267008152f35b3461020757602036600319011261020757610547600435611705565b604080519283529015156020830152819081015b0390f35b34610207575f3660031901126102075761057761165d565b61057f6113f4565b61058c602082015161172e565b6002805491516001600160a01b039081166001600160a01b0319841681179092555f60048190556005819055919216907ffbea789d6a139c51ef0f88cde81c3881e90e894fde6c8665726e118af8b13c359080a3005b34610207575f366003190112610207576020604051670de0b6b3a76400008152f35b346102075761061b610615366111cb565b906115d9565b9061055b60405192839283611250565b34610207575f36600319011261020757602060405160088152f35b34610207575f366003190112610207576020600a54604051908152f35b34610207575f366003190112610207575f546040516001600160a01b039091168152602090f35b34610207575f366003190112610207576106a261165d565b6106aa6119ab565b6001805460ff60a01b1916600160a01b1790556040513381527f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25890602090a1005b34610207576040366003190112610207576004356001600160401b0381116102075761071b903690600401611270565b6024356001600160401b0381116102075761073d610745913690600401611270565b929093611776565b810160a0828203126102075781359060208301356001600160401b0381116102075783019281601f85011215610207578335936107818561135f565b9461078f60405196876112f4565b80865260208087019160051b8301019184831161020757602001905b828210610b835750505060408101356001600160401b03811161020757826107d4918301611376565b60608201356001600160401b03811161020757836107f3918401611376565b916080810135906001600160401b03821161020757019483601f87011215610207578535956108218761135f565b9461082f60405196876112f4565b87865260208601916020839960051b82010191821161020757602001915b818310610b695750505060085480825114801590610b5e575b8015610b53575b8015610b48575b610b3957428611610b2657600a5480871115610b1057507f00000000000000000000000000000000000000000000000000000000000000007f00000000000000000000000000000000000000000000000000000000000000005f5b83811061097957505050509161091061091e9261090260209588600a5560405198895260a0878a015260a089019061121d565b90878203604089015261121d565b90858203606087015261121d565b91838303608085015251918281520192905f5b818110610960577ffcc38ef860034d1885c59ee4e5621283a89a0ee6f92928e81f30ed7adbad015284860385a1005b825160ff16855260209485019490920191600101610931565b8161098482876113e0565b51138015610adc575b610abb578261099c82886113e0565b5111610ab157826109ad82896113e0565b5111610a90576109bd81866113e0565b51600f0b906001600160401b036109d482896113e0565b51166001600160401b036109e8838b6113e0565b5116604051936109f7856112d9565b84526020840191825260408401908152600954831015610a7c576fffffffffffffffffffffffffffffffff60019460095f5251926001600160401b0360801b905160801b16916001600160401b0360c01b905160c01b1692161717817f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af0155016108cf565b634e487b7160e01b5f52603260045260245ffd5b610a9a81886113e0565b51906390a156d560e01b5f5260045260245260445ffd5b610a9a81876113e0565b610ac581866113e0565b51906315fc38a960e31b5f5260045260245260445ffd5b50610ae781866113e0565b51600160ff1b8314610afc57825f031361098d565b634e487b7160e01b5f52601160045260245ffd5b86630dfbe97b60e31b5f5260045260245260445ffd5b85633c7aef4f60e11b5f5260045260245ffd5b631fec674760e31b5f5260045ffd5b508085511415610874565b50808451141561086d565b508083511415610866565b823560ff811681036102075781526020928301920161084d565b81358152602091820191016107ab565b346102075761061b610ba4366111cb565b90611555565b34610207575f36600319011261020757600154336001600160a01b03821603610c17576001600160a01b03199081166001555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f366003190112610207576040515f90600b54918260011c60018416938415610d77575b602082108514610d63578184526020840194908115610d485750600114610cea575b5090610cbf8160409303826112f4565b8151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b919050600b5f527f0175b7a638427703f0dbe7bb9bbf987a2551717b34e79f33b5b1008d1fa01db9915f905b808210610d2e57509091508101602001610cbf610caf565b919260018160209254838588010152019101909291610d16565b60ff1916855250151560051b82016020019050610cbf610caf565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610c8d565b34610207575f36600319011261020757638905116560e01b5f5260045ffd5b34610207575f36600319011261020757610db861165d565b604051610dc4816112aa565b6006548152600754806020830152156104fe57517fec6c7daccd0377fe7f3f1bb54f53372874537c7ca41676acd7e7ae74fc33436f5f80a25f6006819055600755005b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207576020366003190112610207576105476004356116dc565b34610207575f36600319011261020757602060ff60015460a01c166040519015158152f35b34610207575f3660031901126102075761055b610e9d611315565b60405191829160208352602083019061121d565b34610207575f36600319011261020757610ec961165d565b60015460ff8160a01c1615610f105760ff60a01b19166001556040513381527f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa90602090a1005b638dfc202b60e01b5f5260045ffd5b34610207575f36600319011261020757610f3761165d565b604051610f43816112aa565b6006548152610f5960075480602084015261172e565b6003549080516003555f6006555f60075551907f613b34de8a8f430eb6241217ca1a065b4645b1023088272cdc09e45af73d89825f80a3005b34610207575f3660031901126102075760206040516b033b2e3c9fd0803ce80000008152f35b34610207575f366003190112610207576020604051621275008152f35b34610207576020366003190112610207576105476004356116a8565b34610207575f36600319011261020757602060405160128152f35b346102075760203660031901126102075760043561102861165d565b80156110aa57611039600754611670565b7f5cc6f968840775da0b5085dd43f4edb545e635dd21fd15b66f857437b661596560206110867f00000000000000000000000000000000000000000000000000000000000000004261129d565b8082604051611094816112aa565b86815201528360065580600755604051908152a2005b6316695d4760e31b5f5260045ffd5b34610207575f3660031901126102075760206040517f00000000000000000000000000000000000000000000000000000000000000008152f35b34610207575f36600319011261020757604060065460075482519182526020820152f35b346102075761061b611128366111cb565b906114b1565b34610207576020366003190112610207576004359063ffffffff60e01b82168092036102075760209163387bc7d960e01b81149081156111ba575b81156111a9575b811561117e575b5015158152f35b63402f909960e11b811491508115611198575b5083611177565b6301ffc9a760e01b14905083611191565b6343b8017160e01b81149150611170565b630f9170bd60e01b81149150611169565b906020600319830112610207576004356001600160401b0381116102075782602382011215610207578060040135926001600160401b0384116102075760248460051b83010111610207576024019190565b90602080835192838152019201905f5b81811061123a5750505090565b825184526020938401939092019160010161122d565b9061126860209194939460408452604084019061121d565b931515910152565b9181601f84011215610207578235916001600160401b038311610207576020838186019501011161020757565b91908201809211610afc57565b604081019081106001600160401b038211176112c557604052565b634e487b7160e01b5f52604160045260245ffd5b606081019081106001600160401b038211176112c557604052565b90601f801991011681019081106001600160401b038211176112c557604052565b60405190600854808352826020810160085f5260205f20925f5b818110611346575050611344925003836112f4565b565b845483526001948501948794506020909301920161132f565b6001600160401b0381116112c55760051b60200190565b9080601f8301121561020757813561138d8161135f565b9261139b60405194856112f4565b81845260208085019260051b82010192831161020757602001905b8282106113c35750505090565b81358152602091820191016113b6565b805115610a7c5760200190565b8051821015610a7c5760209160051b010190565b60405190611401826112aa565b6004546001600160a01b031682526005546020830152565b600954906114268261135f565b9161143460405193846112f4565b80835260095f9081527f6e1540171b6c0c960b71a7020d9f60077f6af931a8bbf590da0223dacf75c7af602085015b8383106114705750505050565b600160208192604051611482816112d9565b855480600f0b82526001600160401b038160801c168483015260c01c6040820152815201920192019190611463565b6114ba8261135f565b906114c860405192836112f4565b828252601f196114d78461135f565b01366020840137816114e761180c565b1561154c57506114f5611315565b906114fe611419565b905f5b858110156115405761151c8160051b8301358486600161184d565b9061152783886113e0565b521561153557600101611501565b505050509050905f90565b50505050905090600190565b92505050905f90565b61155e8261135f565b9061156c60405192836112f4565b828252601f1961157b8461135f565b013660208401378161158b61180c565b1561154c5750611599611315565b906115a2611419565b905f5b85811015611540576115c08160051b8301358486600261184d565b906115cb83886113e0565b5215611535576001016115a5565b6115e28261135f565b906115f060405192836112f4565b828252601f196115ff8461135f565b013660208401378161160f61180c565b1561154c575061161d611315565b90611626611419565b905f5b85811015611540576116448160051b8301358486600361184d565b9061164f83886113e0565b521561153557600101611629565b5f546001600160a01b03163303610c1757565b8015159081611690575b5061168157565b632403388560e11b5f5260045ffd5b9050621275008101809111610afc574211155f61167a565b6116b061180c565b156116d5576116d1906116c1611315565b6116c9611419565b90600161184d565b9091565b505f905f90565b6116e461180c565b156116d5576116d1906116f5611315565b6116fd611419565b90600361184d565b61170d61180c565b156116d5576116d19061171e611315565b611726611419565b90600261184d565b80156104fe5780421061176457621275008101809111610afc578042116117525750565b63192e08dd60e31b5f5260045260245ffd5b634086279560e11b5f5260045260245ffd5b61177e6119ab565b6002546001600160a01b031633036117ec576003549182156117e757602081106117d557602011610207573590811415806117cd575b6117bb5750565b630ede7c4d60e31b5f5260045260245ffd5b5060016117b4565b630f35db2560e01b5f5260045260245ffd5b505050565b6313053d9360e21b5f523360045260245ffd5b91908203918211610afc57565b600a54801515908161181c575090565b6118279150426117ff565b7f0000000000000000000000000000000000000000000000000000000000000000101590565b93929080515f198101908111610afc5761186790826113e0565b5182116119a057611877816113d3565b5182111561198a5760015b8261188d82846113e0565b5110156118a4575f198114610afc57600101611882565b90919293945f19820190828211610afc576118de906118d7846118d16118ca868b6113e0565b51846119c9565b986113e0565b51906119c9565b92858403925f8712948515968186128716828713891617610afc5761190e9061190786866113e0565b51906117ff565b85810295905f8212600160ff1b821416610afc57899187051491141715610afc576119479261194061190792846113e0565b51926113e0565b90811561197657600160ff1b81145f19831416610afc570580930192831290811516911617610afc5790600190565b634e487b7160e01b5f52601260045260245ffd5b5050916118d761199a92936113d3565b90600190565b50505090505f905f90565b60ff60015460a01c166119ba57565b63d93c066560e01b5f5260045ffd5b80600114611a155780600314611a04576002146119f457634e487b7160e01b5f52605160045260245ffd5b602001516001600160401b031690565b50604001516001600160401b031690565b5051600f0b9056fea26469706673582212209735fa314bba3d38ff514fe7a21d59851d478492a8a31c8b1669599e2427bdb464736f6c63430008220033",
+  "devdoc": {
+    "details": "Reads mirror `BaseTimelockedOracle`: an exact tenor returns its point, a tenor between two      points is linear in tenor, one shorter than the first point reads the first point, and one      longer than the last is invalid. Everything is invalid once `observedAt` is older than      `maxAge`, and before the first report. Bounds revert at intake rather than clamp, so a bad      report leaves the previous quotes in place to go stale.",
+    "errors": {
+      "EnforcedPause()": [
+        {
+          "details": "The operation failed because the contract is paused."
+        }
+      ],
+      "ExpectedPause()": [
+        {
+          "details": "The operation failed because the contract is not paused."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "events": {
+      "Paused(address)": {
+        "details": "Emitted when the pause is triggered by `account`."
+      },
+      "Unpaused(address)": {
+        "details": "Emitted when the pause is lifted by `account`."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "constructor": {
+        "params": {
+          "_maxAbsRateWad": "Largest accepted |center| in WAD.",
+          "_maxAge": "Seconds after `observedAt` that quotes stay valid.",
+          "_maxPremiumWad": "Largest accepted premium in WAD, at most `MAX_PREMIUM_BOUND`.",
+          "tenors_": "Tenors in seconds, strictly ascending, nonzero, at most `MAX_TENOR_SECONDS`."
+        }
+      },
+      "onReport(bytes,bytes)": {
+        "details": "If this function call reverts, it can be retried with a higher gas limit. The receiver is responsible for discarding stale reports.",
+        "params": {
+          "metadata": "Report's metadata.",
+          "report": "Workflow report."
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "paused()": {
+        "details": "Returns true if the contract is paused, and false otherwise."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "supportsInterface(bytes4)": {
+        "details": "See {IERC165-supportsInterface}."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "title": "CreTenorPricingFeed",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "ACTIVATION_WINDOW()": {
+        "notice": "How long a matured change stays activatable, so a change is never applied long after         its public notice. Same window as SwapStoreGovernor's."
+      },
+      "MAX_PREMIUM_BOUND()": {
+        "notice": "Ceiling for `maxPremiumWad`: 100% a year, which also keeps premiums inside `uint64`."
+      },
+      "MAX_RATE_BOUND()": {
+        "notice": "Ceiling for `maxAbsRateWad`; mirrors `SwapFormulas.MAX_RATE_WAD`."
+      },
+      "getRates(uint256[])": {
+        "notice": "Batch variant — returns interpolated rates for multiple tenors in a single call.         Used by SwapCore on the LP MtM critical path to amortise external-call overhead."
+      },
+      "onReport(bytes,bytes)": {
+        "notice": "Handles incoming keystone reports."
+      },
+      "pause()": {
+        "notice": "Rejects every report until unpaused. Immediate: it only narrows who may report."
+      },
+      "queueWorkflowIdChange(bytes32)": {
+        "notice": "Queues the workflow ID reports must carry. Never zero: unpinning would accept every workflow."
+      },
+      "quotes()": {
+        "notice": "Stored point quotes per configured tenor, regardless of freshness."
+      },
+      "tenors()": {
+        "notice": "The configured tenors, in seconds."
+      },
+      "unpause()": {
+        "notice": "Resumes intake under the current forwarder and workflow ID."
+      }
+    },
+    "notice": "Chainlink CRE receiver for a market's fixed-leg pricing: per tenor, the center (base rate)         and the two non-negative premiums, upper for BUY_FIXED and lower for BUY_FLOATING. It serves         `ITenorRateOracle` for the base-rate slots (behind `UpgradableTenorRateOracle`) and         `IDualSidedPremiumOracle` for the premium slots (behind two `UpgradableSidedPremiumOracle`s).         Report payload: `abi.encode(uint256 observedAt, int256[] centers, uint256[] ups,         uint256[] los, uint8[] sources)`, one entry per configured tenor in ascending order.         `sources` tags how each center was set and is only emitted.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 54,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 202,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 975,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_paused",
+        "offset": 20,
+        "slot": "1",
+        "type": "t_bool"
+      },
+      {
+        "astId": 4874,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "forwarder",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      },
+      {
+        "astId": 4876,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "expectedWorkflowId",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_bytes32"
+      },
+      {
+        "astId": 4879,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "pendingForwarderChange",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_struct(PendingForwarderChange)4865_storage"
+      },
+      {
+        "astId": 4882,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "pendingWorkflowIdChange",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_struct(PendingWorkflowIdChange)4870_storage"
+      },
+      {
+        "astId": 5445,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_tenors",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_array(t_uint256)dyn_storage"
+      },
+      {
+        "astId": 5449,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_quotes",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_array(t_struct(Quote)5436_storage)dyn_storage"
+      },
+      {
+        "astId": 5451,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "observedAt",
+        "offset": 0,
+        "slot": "10",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 5453,
+        "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+        "label": "_description",
+        "offset": 0,
+        "slot": "11",
+        "type": "t_string_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_struct(Quote)5436_storage)dyn_storage": {
+        "base": "t_struct(Quote)5436_storage",
+        "encoding": "dynamic_array",
+        "label": "struct CreTenorPricingFeed.Quote[]",
+        "numberOfBytes": "32"
+      },
+      "t_array(t_uint256)dyn_storage": {
+        "base": "t_uint256",
+        "encoding": "dynamic_array",
+        "label": "uint256[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_int128": {
+        "encoding": "inplace",
+        "label": "int128",
+        "numberOfBytes": "16"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(PendingForwarderChange)4865_storage": {
+        "encoding": "inplace",
+        "label": "struct CreReceiverAuth.PendingForwarderChange",
+        "members": [
+          {
+            "astId": 4862,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "forwarder",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 4864,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "activationTime",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          }
+        ],
+        "numberOfBytes": "64"
+      },
+      "t_struct(PendingWorkflowIdChange)4870_storage": {
+        "encoding": "inplace",
+        "label": "struct CreReceiverAuth.PendingWorkflowIdChange",
+        "members": [
+          {
+            "astId": 4867,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "workflowId",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_bytes32"
+          },
+          {
+            "astId": 4869,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "activationTime",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          }
+        ],
+        "numberOfBytes": "64"
+      },
+      "t_struct(Quote)5436_storage": {
+        "encoding": "inplace",
+        "label": "struct CreTenorPricingFeed.Quote",
+        "members": [
+          {
+            "astId": 5431,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "center",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_int128"
+          },
+          {
+            "astId": 5433,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "up",
+            "offset": 16,
+            "slot": "0",
+            "type": "t_uint64"
+          },
+          {
+            "astId": 5435,
+            "contract": "contracts/dev/oracles/cre/CreTenorPricingFeed.sol:CreTenorPricingFeed",
+            "label": "lo",
+            "offset": 24,
+            "slot": "0",
+            "type": "t_uint64"
+          }
+        ],
+        "numberOfBytes": "32"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint64": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8"
+      }
+    }
+  }
+}

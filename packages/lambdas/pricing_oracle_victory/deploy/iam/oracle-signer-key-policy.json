@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Id": "kairos-signer-key-lockdown",
+  "Statement": [
+    {
+      "Sid": "Enable IAM User Permissions",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::453229563488:root" },
+      "Action": "kms:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowVictoryOracleRoleToSign",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::453229563488:role/kairos-lambda-victory-oracle-role" },
+      "Action": ["kms:Sign", "kms:GetPublicKey", "kms:DescribeKey"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenySignExceptVictoryOracleRole",
+      "Effect": "Deny",
+      "Principal": { "AWS": "*" },
+      "Action": ["kms:Sign", "kms:CreateGrant"],
+      "Resource": "*",
+      "Condition": {
+        "StringNotLike": {
+          "aws:PrincipalArn": "arn:aws:iam::453229563488:role/kairos-lambda-victory-oracle-role"
+        }
+      }
+    }
+  ]
+}

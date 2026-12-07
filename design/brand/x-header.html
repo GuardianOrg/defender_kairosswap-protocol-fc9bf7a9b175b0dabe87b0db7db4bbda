@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Kairos X (Twitter) header 1500x500, Aurora theme (matches packages/nextjs/public/thumbnail.png).
+     Design source for packages/nextjs/public/brand/x/x-header-1500x500.png; open locally and screenshot.
+     Kept out of public/ so the site never serves a page that loads Google Fonts.
+     X's avatar covers the bottom-left (~x 0-420, y 330-500), so keep that area empty. -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{--bg:#08090E;--accent:#00ffc8;--grad-to:#00A3E0;--t2:rgba(255,255,255,.85);--t3:rgba(255,255,255,.55);--t4:rgba(255,255,255,.38)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1500px;height:500px;overflow:hidden;background:var(--bg)}
+body{position:relative;font-family:"DM Sans",sans-serif;color:#fff}
+.orb{position:absolute;border-radius:50%}
+.o1{width:900px;height:800px;left:-300px;top:-380px;background:radial-gradient(circle,rgba(0,255,200,.2),transparent 70%)}
+.o2{width:900px;height:800px;right:-320px;top:60px;background:radial-gradient(circle,rgba(0,163,224,.2),transparent 70%)}
+.o3{width:900px;height:360px;left:300px;top:330px;background:radial-gradient(ellipse,rgba(0,255,200,.1),transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:50px 50px}
+.copy{position:absolute;left:96px;top:92px}
+.h{font-family:"Instrument Serif",serif;font-size:84px;line-height:.98;letter-spacing:-.01em;color:rgba(255,255,255,.95)}
+.h em{background:linear-gradient(90deg,var(--accent),var(--grad-to));-webkit-background-clip:text;color:transparent;padding-right:8px}
+.sub{margin-top:22px;font-size:22px;color:var(--t3)}
+.chip{position:absolute;top:56px;right:60px;display:flex;align-items:center;gap:10px;padding:9px 18px;border:1px solid rgba(0,255,200,.22);background:rgba(0,255,200,.07);border-radius:999px;font-size:16px;color:var(--t2)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.card{position:absolute;right:60px;top:122px;width:440px;height:290px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);backdrop-filter:blur(8px);padding:24px 26px;font-family:"Space Mono",monospace;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.mk{font-size:13px;letter-spacing:.06em;color:var(--t4)}
+.badge{font-size:12px;letter-spacing:.06em;color:var(--accent);background:rgba(0,255,200,.12);padding:5px 10px;border-radius:8px}
+.nums{display:flex;gap:40px;margin-top:22px}
+.lbl{font-size:11px;letter-spacing:.08em;color:var(--t4)}
+.v{font-size:30px;font-weight:700;margin-top:4px}.v.f{color:var(--accent)}.v.var{color:rgba(255,255,255,.55)}
+.card svg{position:absolute;left:26px;right:26px;bottom:44px;width:388px;height:82px}
+.leg{position:absolute;left:26px;bottom:18px;display:flex;gap:20px;font-size:11px;color:var(--t4)}
+.leg b{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.url{position:absolute;bottom:34px;right:60px;font-family:"Space Mono",monospace;font-size:15px;color:var(--t4)}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
+<div class="copy">
+ <div class="h">Convert variable rates<br><em>to fixed.</em></div>
+ <div class="sub">On-chain interest rate swaps. Hedge, trade, lock in yield.</div>
+</div>
+<div class="chip"><i></i>Live on Ethereum Mainnet</div>
+<div class="card">
+ <div class="row"><span class="mk">USDC · AAVE</span><span class="badge">FIXED LOCKED</span></div>
+ <div class="nums"><div><div class="lbl">FIXED</div><div class="v f">5.20%</div></div><div><div class="lbl">VARIABLE</div><div class="v var">4.1–7.8%</div></div></div>
+ <svg viewBox="0 0 388 82" preserveAspectRatio="none">
+  <defs><linearGradient id="fl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="388" y2="0"><stop offset="0" stop-color="#00ffc8"/><stop offset="1" stop-color="#00A3E0"/></linearGradient>
+  <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ffc8" stop-opacity=".16"/><stop offset="1" stop-color="#00ffc8" stop-opacity="0"/></linearGradient></defs>
+  <line x1="0" y1="1" x2="388" y2="1" stroke="rgba(255,255,255,.06)"/>
+  <rect x="0" y="34" width="388" height="48" fill="url(#fa)"/>
+  <path d="M0 40 C25 18 50 18 70 30 S110 62 135 52 S170 4 200 12 S245 62 270 50 S310 6 340 14 S375 48 388 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="0" y1="34" x2="382" y2="34" stroke="url(#fl)" stroke-width="3"/>
+  <circle cx="382" cy="34" r="6" fill="#00A3E0"/><circle cx="382" cy="34" r="11" fill="#00A3E0" opacity=".25"/>
+ </svg>
+ <div class="leg"><span><b style="background:#00ffc8"></b>Fixed</span><span><b style="background:rgba(255,255,255,.4)"></b>Variable</span></div>
+</div>
+<div class="url">kairosswap.com</div>
+</body></html>

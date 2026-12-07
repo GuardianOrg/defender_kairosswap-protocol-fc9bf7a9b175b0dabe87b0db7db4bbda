@@ -1,0 +1,45 @@
+{
+  "family": "${FAMILY}",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "taskRoleArn": "arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-role",
+  "executionRoleArn": "arn:aws:iam::${ACCOUNT}:role/kairos-ecs-task-execution-${COLOR}",
+  "containerDefinitions": [
+    {
+      "name": "ponder",
+      "image": "${IMAGE}",
+      "essential": true,
+      "portMappings": [{ "containerPort": 42069, "hostPort": 42069, "protocol": "tcp" }],
+      "environment": [
+        { "name": "DATABASE_SCHEMA", "value": "${SCHEMA}" },
+        { "name": "DATABASE_VIEWS_SCHEMA", "value": "${VIEWS_SCHEMA}" },
+        { "name": "PONDER_COLOR", "value": "${COLOR}" },
+        { "name": "PONDER_ENV", "value": "${ENV}" },
+        { "name": "PONDER_DEPLOY_SHA", "value": "${SHA}" },
+        { "name": "PONDER_IMAGE", "value": "${IMAGE}" },
+        { "name": "PONDER_TELEMETRY_DISABLED", "value": "true" }
+      ],
+      "secrets": [
+        { "name": "DATABASE_URL", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:DATABASE_URL::" },
+        { "name": "PONDER_RPC_URL_BASE", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:PONDER_RPC_URL_BASE::" },
+        { "name": "PONDER_RPC_URL_MAINNET", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:PONDER_RPC_URL_MAINNET::" },
+        { "name": "PONDER_RPC_URL_MAINNET_FALLBACK", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:PONDER_RPC_URL_MAINNET_FALLBACK::" },
+        { "name": "PONDER_RPC_URL_SEPOLIA", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:PONDER_RPC_URL_SEPOLIA::" },
+        { "name": "SLACK_WEBHOOK_URL", "valueFrom": "arn:aws:secretsmanager:${REGION}:${ACCOUNT}:secret:kairos/indexer/${ENV}:SLACK_WEBHOOK_URL::" }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:42069/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": { "awslogs-group": "/ecs/kairos-indexer", "awslogs-region": "${REGION}", "awslogs-stream-prefix": "${ENV}" }
+      }
+    }
+  ]
+}

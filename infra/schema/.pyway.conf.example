@@ -1,0 +1,19 @@
+# Pyway configuration. Copy to `.pyway.conf` and fill in the connection
+# details from your password manager. The real `.pyway.conf` is gitignored;
+# never commit a populated copy.
+#
+# pyway auto-loads `.pyway.conf` from the current working directory, so:
+#     cd infra/schema
+#     pyway info
+# is enough — no env vars, no shell sourcing.
+
+database_migration_dir: migrations
+database_table: pyway
+database_type: mysql
+database_collation: utf8mb4_0900_ai_ci
+
+database_host:
+database_port: 3306
+database_name:
+database_username:
+database_password:

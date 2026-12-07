@@ -1,0 +1,499 @@
+{
+  "address": "0xe1b0d3c35F0Ba972eE9680d8517f4B7b40ee0a9a",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "E102",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E103",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E150",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E151",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E152",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E153",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E154",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E155",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E201",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E202",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E203",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E205",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E206",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E300",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E301",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E304",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E400",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E404",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E405",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E407",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E411",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E412",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E413",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E414",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E415",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E416",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E417",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E418",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E419",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E420",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E421",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E422",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E423",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E450",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E451",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E500",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E501",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E502",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E503",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E506",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E507",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E508",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E509",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E510",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E511",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E512",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E513",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E550",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E552",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E600",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E602",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E603",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E605",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E606",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E607",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E608",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E609",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E610",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E611",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E612",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E613",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E614",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E615",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E702",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E703",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E704",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E705",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E706",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E707",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E710",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E711",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E712",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E713",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E714",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E715",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E716",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E717",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E718",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E719",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E720",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E721",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E722",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E723",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E724",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E725",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E726",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E728",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E729",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E730",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E731",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "E732",
+      "type": "error"
+    }
+  ],
+  "transactionHash": "0x531e9375dc4142297e51d0d3a23e486d940940ff74d162e11984e6292af4822c",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0xe1b0d3c35F0Ba972eE9680d8517f4B7b40ee0a9a",
+    "transactionIndex": 25,
+    "gasUsed": "296230",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x62bac825d363cb17fb72baecc88b3509109c80b7f608d0b4c7cf2c3354377a29",
+    "transactionHash": "0x531e9375dc4142297e51d0d3a23e486d940940ff74d162e11984e6292af4822c",
+    "logs": [],
+    "blockNumber": 11999657,
+    "cumulativeGasUsed": "19467738",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 9,
+  "solcInputHash": "92faeea4a3c75ecd9c531f7a7b67947b",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"E102\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E103\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E150\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E151\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E152\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E153\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E154\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E155\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E201\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E202\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E203\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E205\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E206\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E300\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E301\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E304\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E400\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E404\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E405\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E407\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E411\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E412\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E413\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E414\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E415\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E416\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E417\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E418\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E419\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E420\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E421\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E422\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E423\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E450\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E451\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E500\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E501\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E502\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E503\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E506\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E507\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E508\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E509\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E510\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E511\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E512\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E513\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E550\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E552\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E600\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E602\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E603\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E605\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E606\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E607\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E608\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E609\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E610\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E611\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E612\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E613\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E614\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E615\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E702\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E703\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E704\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E705\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E706\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E707\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E710\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E711\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E712\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E713\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E714\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E715\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E716\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E717\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E718\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E719\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E720\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E721\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E722\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E723\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E724\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E725\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E726\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E728\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E729\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E730\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E731\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"E732\",\"type\":\"error\"}],\"devdoc\":{\"details\":\"Using custom errors instead of require strings for gas efficiency Error codes are organized by category for easier maintenance\",\"kind\":\"dev\",\"methods\":{},\"title\":\"Errors\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Custom error definitions for SwapCore contract\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/lib/Errors.sol\":\"Errors\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"contracts/lib/Errors.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\n/**\\n * @title Errors\\n * @notice Custom error definitions for SwapCore contract\\n * @dev Using custom errors instead of require strings for gas efficiency\\n * Error codes are organized by category for easier maintenance\\n */\\nlibrary Errors {\\n    // ========== CONFIGURATION ERRORS (100-199) ==========\\n    error E102(); // Invalid admin address\\n    error E103(); // Invalid address (cannot be zero)\\n    error E150(); // Insufficient ETH for market creation fee\\n    error E151(); // ETH transfer failed\\n    error E152(); // Non-standard fee token: amount received != amount requested\\n    error E153(); // Market creation deadline passed\\n    error E154(); // Live creation fee token differs from expectedFeeToken\\n    error E155(); // Live creation fee exceeds maxFeeAmount\\n\\n    // ========== AUTHORIZATION ERRORS (200-299) ==========\\n    error E201(); // User not whitelisted\\n    error E202(); // Not market owner\\n    error E203(); // Not swap owner\\n    error E205(); // Market LP whitelist not enabled\\n    error E206(); // Not authorized to act on behalf\\n\\n    // ========== MARKET ERRORS (300-399) ==========\\n    error E300(); // Market does not exist\\n    error E301(); // Market already exists\\n    error E304(); // Market terminated\\n\\n    // ========== COLLATERAL ERRORS (400-499) ==========\\n    error E400(); // Invalid amount\\n    error E404(); // Insufficient pool collateral\\n    error E405(); // Insufficient available collateral\\n    error E407(); // No pool shares exist\\n    error E411(); // Supply slippage: shares minted below minSharesOut\\n    error E412(); // Withdraw slippage: collateral received below minCollateralOut\\n    error E413(); // Withdrawal blocked: LP shares still vesting (same block as deposit)\\n    error E414(); // Pool underwater with active swaps: deposits blocked\\n    error E415(); // Expired unsettled swaps exist: settle them before LP supply/withdraw or early exit\\n    error E416(); // Last share locked: active swaps require at least 1 share outstanding\\n    error E417(); // Profit-vest cap is active on a full last-LP exit of an idle pool: wait for vest to expire or do a partial withdrawal that leaves shares outstanding\\n    error E418(); // Withdraw slippage: shares to redeem above maxSharesToRedeem\\n    error E419(); // Outstanding early-exit vesting on a full last-LP exit of an idle pool: wait for it to drip in, or do a partial withdrawal that leaves shares outstanding\\n    error E420(); // Permissionless adapter exit while the position's profit-vest cap binds beyond the dust band: the un-vested surplus would leak to co-LPs\\n    error E421(); // Permissionless adapter exit while a liquidation gap is open (a buyer-side cap binds, or the accrued-only leg's lower bound clears the fair leg's upper): the pending recovery would leak to co-LPs\\n    error E422(); // Permissionless adapter exit would forfeit more than the rounding tolerance of the withdrawn amount to co-LPs (a burn below the reported mark, the withheld settlement reserve, floor pricing, rounding)\\n    error E423(); // Buy rate limit: this buy would lock more LP collateral than the market's per-window budget has left \\u2014 retry once it refills (SwapFormulas.BUY_RATE_WINDOW) or buy less\\n\\n    // ========== SETTLEMENT INDEX ERRORS (450-469) ==========\\n    error E450(); // No snapshot at/after expiry and the settlement grace period has not elapsed: call updateMarketRateIndex while the oracle is healthy, then retry. After expiry + Admin.settlementGracePeriodSec, settlement proceeds permissionlessly at the extrapolated last-known index (emits ExpiryIndexExtrapolated)\\n    error E451(); // Insufficient gas to adjudicate the dead-oracle settlement fallback: retry with more gas (prevents gas starvation from forcing extrapolated settlement)\\n\\n    // ========== SWAP ERRORS (500-599) ==========\\n    error E500(); // Swap does not exist\\n    error E501(); // Swap already settled\\n    error E502(); // Swap is expired\\n    error E503(); // Buyer or LP collateral below minimum threshold\\n    error E506(); // Exit too early\\n    error E507(); // Swap not liquidatable\\n    error E508(); // Insufficient liquidity\\n    error E509(); // Zero notional amount\\n    error E510(); // Swap rate exceeds maxSwapRate (slippage protection)\\n    error E511(); // Markup exceeds maxMarkup (utilizationFee + riskPremium)\\n    error E512(); // Negative base rate not allowed on a Cumulative reference oracle (floating leg cannot go negative, fixed leg would be mispriced / one-sided). Enforced at entry (full-term quote) and on every remaining-tenor consumer: MtM/virtual share price and early-exit/NAV settlement\\n    error E513(); // Total tokens pulled exceeds maxTotalIn (slippage protection)\\n\\n    // ========== EARLY EXIT ERRORS (550-559) ==========\\n    error E550(); // Early exit not allowed\\n    error E552(); // Early exit slippage: payout below minExitAmount\\n\\n    // ========== ORACLE ERRORS (600-699) ==========\\n    error E600(); // baseSwapRateOracle must implement IBaseRateOracle\\n    error E602(); // riskPremiumOracle must implement IRateOracle\\n    error E603(); // baseSwapRateOracle rate invalid\\n    error E605(); // riskPremiumOracle rate invalid\\n    error E606(); // Oracle returned invalid or zero data\\n    error E607(); // Convention mismatch for already-initialized oracle\\n    error E608(); // Oracle not initialized (call initialize() first)\\n    error E609(); // Invalid oracle address (address zero)\\n    error E610(); // Stale or invalid oracle answer\\n    error E611(); // Invalid base rate oracle\\n    error E612(); // Risk premium cannot be negative\\n    error E613(); // Fixed-slot base oracle quote attestation invalid for the market's convention (Cumulative requires isCompoundedTenorQuote() == true; Spot conventions forbid it)\\n    error E614(); // Floating-slot base oracle must not attest a compounded-equivalent tenor quote (and must attest explicitly on Cumulative markets)\\n    error E615(); // Paired base-rate oracles must derive from one shared observation ring: if either advertises baseRateRing(), both must resolve to the same non-zero ring (independent-ring inversion guard)\\n\\n    // ========== VALIDATION ERRORS (700-799) ==========\\n    error E702(); // Trade size exceeds available liquidity\\n    error E703(); // numBuckets must be between 1 and MAX_NUM_BUCKETS (181)\\n    error E704(); // bucketInterval must be between 1200 and swapTerm\\n    error E705(); // numBuckets * bucketInterval must be >= swapTerm + bucketInterval\\n    error E706(); // totalLiquidity is zero\\n    error E707(); // availableLiquidity exceeds totalLiquidity\\n    error E710(); // Invalid reference rate oracle address\\n    error E711(); // Invalid base swap rate oracle address\\n    error E712(); // Invalid swap token address\\n    error E713(); // Invalid leverage multiplier\\n    error E714(); // Invalid liquidation incentive\\n    error E715(); // Invalid swap term\\n    error E716(); // Kink utilization must be < 100%\\n    error E717(); // Early exit fee must be <= 100%\\n    error E718(); // utilFeeSlopeWad must be <= 1000%\\n    error E719(); // maxKinkFeeWad must be <= 1000%\\n    error E720(); // Invalid rate type\\n    error E721(); // minCollateral must be > 0\\n    error E722(); // Bucket interval must be > 0\\n    error E723(); // Number of buckets must be > 0\\n    error E724(); // SafeCast: uint256 to int256 overflow\\n    error E725(); // Spot rate magnitude out of range: reading exceeds MAX_RATE_WAD before rate*time accumulation\\n    error E726(); // Compound exponent out of range: accumulated rate * time would drive the index past MAX_INDEX\\n    error E728(); // Oracle index at floor: refuse swap entry to prevent corrupted entryFloatingIndex\\n    error E729(); // bucketInterval too fine (DoS): bucketInterval * MAX_ACTIVE_WINDOWS must be >= swapTerm\\n    error E730(); // Internal invariant: sub-bucket id absent from the occupancy set during virtual settlement\\n    error E731(); // Rate index exceeds the uint208 snapshot bound \\u2014 refuse rather than truncate\\n    error E732(); // Buy rate limit above 100% of the pool per window\\n}\\n\",\"keccak256\":\"0x1b4580145f3f06c3598c0dbae09f9c93876f837e9e36a846e60695a8f1701df5\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x6080806040523460175760399081601c823930815050f35b5f80fdfe5f80fdfea26469706673582212201f9fe35b96f8e75f789e906ae17185a676c1beff5ba90069d0b5a865290dd13b64736f6c63430008220033",
+  "deployedBytecode": "0x5f80fdfea26469706673582212201f9fe35b96f8e75f789e906ae17185a676c1beff5ba90069d0b5a865290dd13b64736f6c63430008220033",
+  "devdoc": {
+    "details": "Using custom errors instead of require strings for gas efficiency Error codes are organized by category for easier maintenance",
+    "kind": "dev",
+    "methods": {},
+    "title": "Errors",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Custom error definitions for SwapCore contract",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

@@ -1,0 +1,7 @@
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+run_local.py
+deploy/
+.dockerignore

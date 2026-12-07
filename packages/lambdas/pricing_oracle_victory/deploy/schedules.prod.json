@@ -1,0 +1,338 @@
+{
+  "_comment": "Oracles the prod Risk Premium Oracle Lambda feeds \u2014 ONE EventBridge schedule per chain. Each enabled entry is sent verbatim in that chain's payload and runs in list order inside one invocation, so same-chain sends are serialized by construction: put the most important oracle FIRST. `enabled: false` keeps an oracle on file without running it. Keys: riskPremiumContract (RiskRateOracle on that chain), modelKey (models/registry.py), tenors (days, must equal the oracle's tenorBuckets in order), and optional knobs posting / acknowledgedIrm / signal / baseRateOracle / baseWindowHours / leverage / settlementGate (see README, 'Per-oracle knobs'). Validate with: python3 -m schedules validate deploy/schedules.prod.json --timeout 600",
+  "defaults": {
+    "schedule": "cron(1/15 * * * ? *)",
+    "periodSec": 900,
+    "_schedule_note": "Explicit cron minute instead of rate(15 minutes): a rate() schedule's phase is set by the Scheduler at create/update time, so every deploy could re-phase the ticks onto another job's minute on the shared, per-second-capped QuikNode account. dev fires at :10/:25/:40/:55, prod at :01/:16/:31/:46 (after prod's :00 market-data and keeper runs, matching the pre-2026-09-17 order)."
+  },
+  "chains": {
+    "mainnet": {
+      "oracles": [
+        {
+          "enabled": true,
+          "riskPremiumContract": "0x9D2AB2720A374399AE922AFfBc075f6d0ceAB945",
+          "modelKey": "aaveUsdcBorrow",
+          "tenors": [
+            1,
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "baseWindowHours": {
+            "60": 24,
+            "90": 24
+          },
+          "centerWindowHours": {
+            "30": 24
+          },
+          "strikeErrorOracles": {
+            "30": "0xA02eF38209FDd5AcC6e1e2A35eeEC7FeC98b9a06",
+            "60": "0xd27840de3B55d0F6eAf9Ab983B69a2b0447A58ca",
+            "90": "0xd27840de3B55d0F6eAf9Ab983B69a2b0447A58ca"
+          },
+          "minWidthBps": 20,
+          "acknowledgedIrm": {
+            "u_kink": 0.92,
+            "slope1": 0.041,
+            "slope2": 0.1,
+            "base_rate": 0
+          },
+          "inventoryLean": {
+            "enabled": true,
+            "_note": "ENFORCE: the lean is posted, +lean on the crowded pool's side and -lean on the empty pool's, slope 2bp per 1% of the crowded pool (decided 2026-11-04: under the audited contracts the empty side stops at zero premium, so the lean protects a tilted book rather than attracting the offsetting trade; at 2 one 25% bite moves the pair 50bp, inside the width, and the empty side keeps room until the book is two thirds locked). Enforced before the buy rate limit is on mainnet (decided 2026-11-03): the pools are about $1k to $3k a side, so a buyer who takes a side at one posted price before the next tick re-leans it can win at most that pool; drop to a flat width once the limit is live. Pairs verified on SwapCore 0x8d271F5196Dd19E9C4A117ff8053285134582895 on 2026-11-02 (correspondingMarketId both ways, side, term, not terminated). Needs SWAP_CORE_MAINNET on the lambda (deploy.sh sets it).",
+            "mode": "enforce",
+            "slopeBpPerPct": 2,
+            "tenors": [
+              30,
+              60,
+              90
+            ],
+            "kairos_markets": {
+              "fixed": {
+                "30": "0x97cfc9d38d152bb8b35b639d5481d30c9b70ab17f76f1fddb94055a237bf0587",
+                "60": "0x9d9e88523713d7763355c54902849e01cf6f060b4192685da1c5702352681145",
+                "90": "0x4dc873d1f693e61f4eb2d0ac3ec07f09c0ff5a4085709972bee831b2b393a2b3"
+              },
+              "floating": {
+                "30": "0x9c30c90d3ea124db8143387644875426bdfa54fd595fcda987afe70141c60019",
+                "60": "0xc7f028812d82af6187bd91b1d98bfa584c6c5e6fc67ef0c7113dec4b3568bf39",
+                "90": "0xddd4b995e7822c2002c3b13b401886d0a4ad7f1f3f70cbecfefd7f09d9ba1c8d"
+              }
+            }
+          },
+          "feeDiscount": {
+            "_note": "ENFORCE (decided 2026-11-05, ahead of the buy rate limit): the contract's utilization fee for a bite of shareOfPool of the pool, at the pool's seasoned utilization as the contract prices it (locked over the seasoned depth capped at spot) on the market's own fee curve, capped at the fee rate at the kink, computed per side from its own pool and taken off that side's width before the lean, clamped at zero. A buyer of exactly shareOfPool pays width plus or minus the lean below the kink; a smaller buyer is ahead by at most slope x share / 2; a larger one pays the excess fee, and the cliff above the kink stays with the contract. Once the limit is on chain shareOfPool must equal the limit's share.",
+            "enabled": true,
+            "mode": "enforce",
+            "shareOfPool": 0.25
+          }
+        },
+        {
+          "enabled": true,
+          "_note": "1-day signal-engine oracle: tenorBuckets [86400], minRateBoundWad 0, maxAgeSec 6h. Consumers: UpgradableSidedPremiumOracle_aave_v3_usdc_borrow_1d_signal_{up,lo}.",
+          "riskPremiumContract": "0x4789dC31aa8d22298275292F95b57dd8526c7955",
+          "modelKey": "aaveUsdcBorrow1d",
+          "baseRateOracle": "0xd27840de3B55d0F6eAf9Ab983B69a2b0447A58ca",
+          "tenors": [
+            1
+          ],
+          "acknowledgedIrm": {
+            "u_kink": 0.92,
+            "slope1": 0.041,
+            "slope2": 0.1,
+            "base_rate": 0
+          }
+        },
+        {
+          "enabled": true,
+          "_note": "Aave mainnet USDT borrow. Base-rate stack and RiskRateOracle deployed 2026-09-10; premium wrappers _30d_{up,lo} over this oracle back the USDT-AAVE-V3-30D market. acknowledgedIrm read live at block 25942609.",
+          "riskPremiumContract": "0x47C228A3B0532A52a45aBB5a568Fc22062547F28",
+          "modelKey": "aaveUsdtBorrow",
+          "tenors": [
+            1,
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "baseWindowHours": {
+            "60": 24,
+            "90": 24
+          },
+          "strikeErrorOracles": {
+            "30": "0x652C91cd2356feE8857Dc9FD69Cb036B53741725",
+            "60": "0xF6F6c9c854C8d692a16C1367254E17bC41d80608",
+            "90": "0xF6F6c9c854C8d692a16C1367254E17bC41d80608"
+          },
+          "minWidthBps": 20,
+          "acknowledgedIrm": {
+            "u_kink": 0.94,
+            "slope1": 0.044,
+            "slope2": 0.1,
+            "base_rate": 0
+          },
+          "inventoryLean": {
+            "enabled": true,
+            "_note": "ENFORCE: the lean is posted, +lean on the crowded pool's side and -lean on the empty pool's, slope 2bp per 1% of the crowded pool (decided 2026-11-04: under the audited contracts the empty side stops at zero premium, so the lean protects a tilted book rather than attracting the offsetting trade; at 2 one 25% bite moves the pair 50bp, inside the width, and the empty side keeps room until the book is two thirds locked). Enforced before the buy rate limit is on mainnet (decided 2026-11-03): the pools are about $1k to $3k a side, so a buyer who takes a side at one posted price before the next tick re-leans it can win at most that pool; drop to a flat width once the limit is live. Pairs verified on SwapCore 0x8d271F5196Dd19E9C4A117ff8053285134582895 on 2026-11-02 (correspondingMarketId both ways, side, term, not terminated). Needs SWAP_CORE_MAINNET on the lambda (deploy.sh sets it).",
+            "mode": "enforce",
+            "slopeBpPerPct": 2,
+            "tenors": [
+              30,
+              60,
+              90
+            ],
+            "kairos_markets": {
+              "fixed": {
+                "30": "0x336f2237e0d0262eba42dc1c66764c5d0373540b02889428ad7c1fac284ff540",
+                "60": "0x0089d09f47f5dfda286e2469abf2213d9c4c6a8673294919cc3d1d824752ae53",
+                "90": "0xd0dfd0821124235a0c0835e0ef5acbc0fb86186bc189a16b2c61954d0a63d34d"
+              },
+              "floating": {
+                "30": "0x5e270d3286e5e62338fe88e1addef04a365306836637b86ab12a97853b16c11d",
+                "60": "0x314a0a03d90f780be8d997299ce6dbc4ae76139a531285cb9a2c4eb93656a726",
+                "90": "0xcb5bb01ab5987115d36deb1c3dec1008e4980455c0a9582e5e5ee295e8fe6669"
+              }
+            }
+          },
+          "feeDiscount": {
+            "_note": "ENFORCE (decided 2026-11-05, ahead of the buy rate limit): the contract's utilization fee for a bite of shareOfPool of the pool, at the pool's seasoned utilization as the contract prices it (locked over the seasoned depth capped at spot) on the market's own fee curve, capped at the fee rate at the kink, computed per side from its own pool and taken off that side's width before the lean, clamped at zero. A buyer of exactly shareOfPool pays width plus or minus the lean below the kink; a smaller buyer is ahead by at most slope x share / 2; a larger one pays the excess fee, and the cliff above the kink stays with the contract. Once the limit is on chain shareOfPool must equal the limit's share.",
+            "enabled": true,
+            "mode": "enforce",
+            "shareOfPool": 0.25
+          }
+        },
+        {
+          "enabled": true,
+          "_note": "1-day signal-engine oracle on Aave mainnet USDT (models/signal_params_aave_mainnet_usdt.json, no nightly routine): tenorBuckets [86400], minRateBoundWad 0, maxAgeSec 6h, deployed 2026-09-23. Consumers: UpgradableSidedPremiumOracle_aave_v3_usdt_borrow_1d_signal_{up,lo}. acknowledgedIrm = live USDT curve (kink 0.93) as of 2026-09-23.",
+          "riskPremiumContract": "0x241e9162b196e2DD9ef608cD2F016cd9Be4F38aD",
+          "modelKey": "aaveUsdtBorrow1d",
+          "baseRateOracle": "0xF6F6c9c854C8d692a16C1367254E17bC41d80608",
+          "tenors": [
+            1
+          ],
+          "acknowledgedIrm": {
+            "u_kink": 0.93,
+            "slope1": 0.044,
+            "slope2": 0.1,
+            "base_rate": 0
+          }
+        },
+        {
+          "enabled": true,
+          "_note": "Morpho cbBTC/USDC borrow on mainnet (market 0x64d65c9a\u2026, canonical AdaptiveCurveIrm). RiskRateOracle_morpho_blue_usdc_cbbtc_borrow (buckets 30/60/90/180/365, maxAge 6h); baseRateOracle is the fixed UpgradableTenorRateOracle over the 24h MorphoBaseRateV1 (the strike-error charge reads its ring). Markets: USDC-MORPHO-CBBTC-30D/60D/90D. The settlementGate block (observe) is added once create-markets returns the ids.",
+          "riskPremiumContract": "0x9D89E5b4eC94640eac8c00c84B545983479a63bE",
+          "modelKey": "morphoCbbtcUsdcBorrow",
+          "baseRateOracle": "0x759Bf9b30FBeeEF9c079b4550c823C94ef626154",
+          "tenors": [
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "minWidthBps": 20
+        },
+        {
+          "enabled": false,
+          "_note": "Morpho USDC benchmark (cbBTC/WBTC/wstETH blend) 30d: adapter, model and tables on file. Needs PR #1188 deployed: add networks.mainnet.assets['benchmark-usdc'] = CumulativeIndexBorrowMorphoBlend, baseRateOracle = MorphoBaseRateBlendV1, riskPremiumContract = the benchmark RiskRateOracle (tenorBuckets must match tenors), then enable.",
+          "riskPremiumContract": "",
+          "modelKey": "morphoBenchmarkUsdcBorrow",
+          "tenors": [
+            30
+          ],
+          "baseRateOracle": ""
+        },
+        {
+          "enabled": false,
+          "_note": "Morpho cbBTC/USDC SUPPLY market (supplier swap on the #1310 interest-only supply index): model + supply-side table on file (modelKey morphoCbbtcUsdcSupply). Needs the MorphoSupplyBaseRateV1 ring over CumulativeIndexSupplyMorpho deployed on mainnet (baseRateOracle; #1310, 24h window), and a RiskRateOracle for this market (riskPremiumContract, tenorBuckets = tenors); then enable. No settlementGate on this entry: the gate is not ported to the supply side.",
+          "riskPremiumContract": "",
+          "modelKey": "morphoCbbtcUsdcSupply",
+          "tenors": [
+            1,
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "baseRateOracle": ""
+        },
+        {
+          "enabled": false,
+          "_note": "Aave mainnet USDC SUPPLY-rate market (modelKey aaveUsdcSupply: same pool-level table as aaveUsdcBorrow, supply regime block, supply map r_s = r_b*U*(1-RF) with live RF). PARKED: no supply base-rate stack or RiskRateOracle on mainnet yet. Decision 2026-09-21: EVERY supply tenor strikes on a 24h IndexBaseRateV1 ring (no 12h legacy here), hence baseWindowHours 24 for 30/60/90 (180/365 follow 90d and must not be listed). acknowledgedIrm = live curve at block 26027333 (kink 0.94, slope1 0.044). To enable: riskPremiumContract = the supply RiskRateOracle (tenorBuckets must equal tenors), then enabled: true.",
+          "riskPremiumContract": "",
+          "modelKey": "aaveUsdcSupply",
+          "tenors": [
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "baseWindowHours": {
+            "30": 24,
+            "60": 24,
+            "90": 24
+          },
+          "acknowledgedIrm": {
+            "u_kink": 0.94,
+            "slope1": 0.044,
+            "slope2": 0.1,
+            "base_rate": 0
+          }
+        }
+      ],
+      "schedule": "cron(1/15 * * * ? *)",
+      "periodSec": 900
+    },
+    "base": {
+      "oracles": [
+        {
+          "enabled": true,
+          "riskPremiumContract": "0x345Bb29e5031e3097459102b32c458a865cD6B20",
+          "modelKey": "aaveUsdcBorrow",
+          "tenors": [
+            1,
+            30,
+            60,
+            90,
+            180,
+            365
+          ],
+          "acknowledgedIrm": {
+            "u_kink": 0.9,
+            "slope1": 0.046,
+            "slope2": 0.1,
+            "base_rate": 0
+          }
+        },
+        {
+          "enabled": false,
+          "_note": "Morpho cbBTC/USDC on Base: NOT runnable as written. 7d/14d are not model tenors, config.json has no base cbbtc-usdc market id (the active Base market is 0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836, 86% LLTV), no Base baseRate stack exists, and this oracle's minUpdateIntervalSec is 14400 (needs <=600). Kept on file only; a Base launch is a new oracle, a Base asset id and a decision on the table.",
+          "riskPremiumContract": "0x44cDd9f972a4B0dfd7C76dd6E6b2D97f0B16959C",
+          "modelKey": "morphoCbbtcUsdcBorrow",
+          "minWidthBps": 20,
+          "tenors": [
+            7,
+            14,
+            30,
+            60,
+            90,
+            180,
+            365
+          ]
+        },
+        {
+          "enabled": false,
+          "_note": "Legacy 7-bucket Aave oracle (7d/14d are not calibrated tenors); not consumed by a live market.",
+          "riskPremiumContract": "0x3dF12D9b3B0E549155dc2195251359CD5803E2d9",
+          "modelKey": "aaveUsdcBorrow",
+          "tenors": [
+            7,
+            14,
+            30,
+            60,
+            90,
+            180,
+            365
+          ]
+        },
+        {
+          "enabled": false,
+          "_note": "No Compound adapter/model yet; listed so the oracle is on file.",
+          "riskPremiumContract": "0x6D44A34654826Ca6cEEDaa53C2354EA9cceE1965",
+          "modelKey": "compoundUsdcBorrow",
+          "tenors": [
+            7,
+            14,
+            30,
+            60,
+            90,
+            180,
+            365
+          ]
+        },
+        {
+          "enabled": false,
+          "_note": "No ETH-staking adapter/model yet; listed so the oracle is on file.",
+          "riskPremiumContract": "0x131042873E26261638BB16C6a1B0aBa576D97D71",
+          "modelKey": "ethStaking",
+          "tenors": [
+            7,
+            14,
+            30,
+            60,
+            90,
+            180,
+            365
+          ]
+        }
+      ],
+      "schedule": "cron(1/15 * * * ? *)",
+      "periodSec": 900
+    },
+    "sepolia": {
+      "oracles": [
+        {
+          "enabled": false,
+          "_note": "Testnet oracle; enable for a live-write smoke test of the poster.",
+          "riskPremiumContract": "0x6BFF41b76097093f43fb30D415Bb6e276Fb839b0",
+          "modelKey": "aaveUsdcBorrow",
+          "tenors": [
+            1,
+            30,
+            60,
+            90,
+            180,
+            365
+          ]
+        }
+      ],
+      "schedule": "cron(1/15 * * * ? *)",
+      "periodSec": 900
+    }
+  }
+}

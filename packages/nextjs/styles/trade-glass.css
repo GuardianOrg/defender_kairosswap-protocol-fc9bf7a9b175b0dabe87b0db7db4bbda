@@ -1,0 +1,1416 @@
+/* ================================================================
+   /get-started: the glass (the hourglass, its card, slider, outcome rows and worked example), and the Amount step's
+   two figures and what-if calculator (§10.3, §10.4)
+   ----------------------------------------------------------------
+   Owned by WP-A (tasks/plan-get-started.md §3.1). Imported by app/get-started/layout.tsx after styles/trade.css, which
+   holds the tokens. Every selector is scoped under `.trade-scene` and uses only the --ts-* tokens: raw colours live
+   only in styles/trade.css. The SVG takes its colours here too (stop-color, fill, stroke), with alpha as the SVG
+   opacity properties, so components/trade/glass/*.tsx carry no colour at all.
+
+   Phone and desktop follow the glass's preset (`[data-size]`, one of components/trade/glass/glassMath's GLASS_SIZES),
+   not the viewport, because the SVG is drawn 1:1 at the preset's sizes; the card's chrome follows the viewport like
+   the rest of the scene (≤760 px: solid, unblurred).
+
+   Motion: a mark draws in only when its step arrives, the lock ("the neck opens") plays once per hash, and nothing
+   moves while an order is pending. Under reduced motion every draw is skipped and the lock is a 150 ms fade.
+   ================================================================ */
+
+/* Same order as Tailwind's own statement (globals.css), repeated so this file can never be first to name a layer. */
+@layer theme, base, components, utilities;
+
+.trade-scene .tg-card,
+.trade-scene .tg-worked {
+  --tg-mono: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  --tg-serif: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  --tg-sans: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+  /* The glass's light tint: the stream's head, the sand's surface, the open neck's core. */
+  --tg-light: color-mix(in srgb, var(--ts-fixed) 22%, var(--ts-ink));
+}
+
+/* ---------- The card (§3.3) ---------- */
+.trade-scene .tg-card {
+  position: relative;
+  min-width: 0;
+  padding: 20px 24px 18px;
+  border-radius: var(--ts-r-glass);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+/* A faint teal glow in the top-left corner and a teal→cyan highlight along the top edge. */
+.trade-scene .tg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px 260px at 0% 0%,
+    color-mix(in srgb, var(--ts-fixed) 7%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.trade-scene .tg-card::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ts-fixed) 35%, transparent),
+    color-mix(in srgb, var(--ts-cyan) 15%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+/* The meta line and the chip share a row (phones track both tighter so "USDC · 30D · $100.01" and "DOWN · RECEIVE
+   FIXED", or "LIVE ON ETHEREUM MAINNET", fit side by side down to 360 px); only where they still cannot does the chip
+   wrap under the meta, rather than cut either short. */
+.trade-scene .tg-card__top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 27px;
+}
+.trade-scene .tg-meta {
+  min-width: 0;
+  white-space: nowrap;
+  font-family: var(--tg-mono);
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+/* The status chip crossfades (§1.2): the old one fades out under the new one in the same grid cell. */
+.trade-scene .tg-chip-stack {
+  display: inline-grid;
+  justify-items: end;
+  flex: none;
+  margin-left: auto;
+}
+.trade-scene .tg-chip-stack > * {
+  grid-area: 1 / 1;
+}
+.trade-scene .tg-chip-in {
+  animation: tg-fade 200ms ease both;
+}
+.trade-scene .tg-chip-out {
+  animation: tg-fade-out 200ms ease both;
+}
+.trade-scene .tg-stage {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+}
+.trade-scene .tg-card__cap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 13px;
+  border-top: 1px solid var(--ts-hair);
+}
+/* The success's foot is its key alone (review r7: no sentence); it keeps the key's place on the right. */
+.trade-scene .tg-card__cap > .tg-key:only-child {
+  margin-left: auto;
+}
+.trade-scene .tg-cap {
+  max-width: 360px;
+  font-family: var(--tg-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-cap--serif {
+  max-width: none;
+  font-family: var(--tg-serif);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ts-ink);
+}
+.trade-scene .tg-cap__more {
+  display: block;
+  font-family: var(--tg-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-cap__float {
+  color: var(--ts-float);
+  font-weight: 500;
+}
+.trade-scene .tg-cap__fixed {
+  color: var(--ts-fixed);
+  font-weight: 500;
+}
+.trade-scene .tg-cap__avg {
+  color: var(--ts-avg);
+  font-weight: 500;
+}
+.trade-scene .tg-cap__cyan {
+  color: var(--ts-cyan);
+  font-weight: 500;
+}
+/* Italic gradient text paints only its own box: the padding gives the last glyph's overhang the gradient, the
+   negative margin gives the room back (build r2: the stamp's final "7" was sheared). */
+.trade-scene .tg-cap__em {
+  padding-right: 0.1em;
+  margin-right: -0.1em;
+  font-family: var(--tg-serif);
+  font-style: italic;
+  background: var(--ts-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.trade-scene .tg-key {
+  flex: none;
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-key i {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 7px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--ts-float);
+}
+.trade-scene .tg-card__foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ts-hair);
+}
+.trade-scene .tg-card__intro {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .trade-scene .tg-card {
+    padding: 12px 14px 12px;
+    background: var(--ts-card-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .trade-scene .tg-card__top {
+    min-height: 24px;
+  }
+  .trade-scene .tg-stage {
+    margin-top: 2px;
+  }
+  .trade-scene .tg-meta {
+    font-size: 10.5px;
+  }
+  .trade-scene .tg-card__cap {
+    padding-top: 10px;
+  }
+  .trade-scene .tg-cap {
+    font-size: 12.5px;
+  }
+  .trade-scene .tg-key {
+    font-size: 10px;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .trade-scene .tg-card__top {
+    column-gap: 8px;
+  }
+  .trade-scene .tg-card__top .tg-meta {
+    letter-spacing: 0.06em;
+  }
+  .trade-scene .tg-card__top .ts-chip {
+    padding-left: 9px;
+    padding-right: 9px;
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 370px) {
+  .trade-scene .tg-card__top .tg-meta,
+  .trade-scene .tg-card__top .ts-chip {
+    letter-spacing: 0.03em;
+  }
+}
+/* Phones show no sentence in or under the glass (§10.4). The side card's chrome is a little tighter (round 4: the
+   Down row's risk clause sat under the sticky bar at 390). */
+@media (max-width: 760px) {
+  .trade-scene .tg-card[data-step="side"] {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+}
+/* Under 380 px (build r2): the strip, side and sealed glasses are shorter (glassMath's SHORT_PRESETS) and the card's
+   chrome is tighter, so each screen's next choice clears the sticky bar. */
+@media (max-width: 379px) {
+  .trade-scene .tg-card {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  .trade-scene .tg-card[data-step="side"] {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+}
+
+/* ---------- The glass (§3.4–§3.6) ---------- */
+.trade-scene .tg-hg {
+  position: relative;
+}
+.trade-scene .tg-hg__glass {
+  position: relative;
+}
+.trade-scene .tg-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.trade-scene .tg-hg__stamp-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+/* Colours for the SVG: a tone class sets --tg-c, and strokes, fills and HTML text read it. */
+.trade-scene .tg-tone-float {
+  --tg-c: var(--ts-float);
+}
+.trade-scene .tg-tone-fixed {
+  --tg-c: var(--ts-fixed);
+}
+.trade-scene .tg-tone-avg {
+  --tg-c: var(--ts-avg);
+}
+.trade-scene .tg-tone-down {
+  --tg-c: var(--ts-cyan);
+}
+.trade-scene .tg-tone-ink {
+  --tg-c: var(--ts-ink);
+}
+.trade-scene .tg-tone-dim {
+  --tg-c: var(--ts-ink-4);
+}
+.trade-scene .tg-worked .tg-tone-float,
+.trade-scene .tg-worked .tg-tone-fixed,
+.trade-scene .tg-worked .tg-tone-avg,
+.trade-scene .tg-legend .tg-tone-fixed,
+.trade-scene .tg-legend .tg-tone-ink,
+.trade-scene .tg-legend .tg-tone-avg,
+.trade-scene .tg-legend .tg-tone-float {
+  color: var(--tg-c);
+}
+
+.trade-scene .tg-stop-fixed {
+  stop-color: var(--ts-fixed);
+}
+.trade-scene .tg-stop-cyan {
+  stop-color: var(--ts-cyan);
+}
+.trade-scene .tg-stop-down {
+  stop-color: var(--ts-down);
+}
+.trade-scene .tg-stop-ink {
+  stop-color: var(--ts-ink);
+}
+.trade-scene .tg-stop-light {
+  stop-color: var(--tg-light);
+}
+.trade-scene .tg-grain {
+  fill: var(--ts-ink);
+}
+.trade-scene .tg-grain--light {
+  fill: var(--tg-light);
+}
+.trade-scene .tg-hatch {
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+/* The stream's reveal: a mask line whose dash runs from the neck down (the mask reads its luminance). */
+.trade-scene .tg-stream-reveal {
+  fill: none;
+  stroke: var(--ts-ink);
+  stroke-width: 14;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.trade-scene .tg-halo {
+  fill: var(--ts-fixed);
+}
+.trade-scene .tg-outline {
+  fill: none;
+  stroke-linejoin: round;
+}
+.trade-scene .tg-outline-glow {
+  fill: none;
+  stroke: var(--ts-fixed);
+  stroke-opacity: 0.16;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.trade-scene .tg-inner {
+  fill: none;
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.06;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.trade-scene .tg-streak {
+  fill: none;
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.1;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.trade-scene .tg-bar {
+  stroke-linecap: round;
+}
+.trade-scene .tg-sand-surface {
+  fill: none;
+  stroke: var(--tg-light);
+  stroke-opacity: 0.8;
+  stroke-width: 1.3;
+}
+.trade-scene .tg-ghost {
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.3;
+  stroke-dasharray: 3 5;
+}
+.trade-scene .tg-tick line {
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.2;
+  stroke-width: 1.1;
+}
+.trade-scene .tg-tick--major line {
+  stroke-opacity: 0.4;
+}
+.trade-scene .tg-tick text,
+.trade-scene .tg-term-tick text {
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  fill: var(--ts-ink);
+  fill-opacity: 0.5;
+}
+.trade-scene .tg-term-tick text {
+  font-size: 11px;
+}
+.trade-scene .tg-term-tick line {
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.4;
+  stroke-width: 1.2;
+}
+.trade-scene .tg-term-tick--on line {
+  stroke: var(--ts-fixed);
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+.trade-scene .tg-term-tick--on text {
+  fill: var(--ts-fixed);
+  fill-opacity: 1;
+}
+.trade-scene .tg-scale-caption {
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  fill: var(--ts-ink);
+  fill-opacity: 0.46;
+}
+
+/* The lower bulb's lines: Aave's rate amber and dashed, the fixed rate teal, the what-if violet (§3.1, §10.3). */
+.trade-scene .tg-line line {
+  stroke-linecap: round;
+}
+.trade-scene .tg-line--today line {
+  stroke: var(--ts-float);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+.trade-scene .tg-line--fixed line {
+  stroke: var(--ts-fixed);
+  stroke-width: 2.4;
+}
+.trade-scene .tg-line--fixed .tg-line-glow {
+  stroke-width: 7;
+  opacity: 0.22;
+}
+.trade-scene .tg-line--fixed circle {
+  fill: var(--ts-fixed);
+}
+.trade-scene .tg-line--target line {
+  stroke: var(--ts-avg);
+  stroke-width: 2.2;
+}
+/* Success: Aave's average so far is Aave's rate, so its dot is amber (build r2, §3.6). No what-if line (§10.3). */
+/* Success, where fees part them: the break-even the position wins against, dashed teal under the fixed line. */
+.trade-scene .tg-line--be line {
+  stroke: var(--ts-fixed);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 4;
+  opacity: 0.75;
+}
+.trade-scene .tg-fill-avg {
+  fill: var(--ts-float);
+}
+.trade-scene .tg-ring-avg {
+  fill: none;
+  stroke: var(--ts-float);
+  stroke-opacity: 0.35;
+}
+
+/* The outcome rows' leaders: from the wall at the row's exact height to the row (§3.8). */
+.trade-scene .tg-row-leader--avg {
+  --tg-c: var(--ts-avg);
+}
+.trade-scene .tg-row-leader--float {
+  --tg-c: var(--ts-float);
+}
+.trade-scene .tg-row-leader--fixed {
+  --tg-c: var(--ts-fixed);
+}
+.trade-scene .tg-row-leader--ink {
+  --tg-c: var(--ts-ink-2);
+}
+.trade-scene .tg-row-leader path {
+  fill: none;
+  stroke: var(--tg-c);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.trade-scene .tg-row-leader[data-selected] path {
+  stroke-opacity: 0.9;
+}
+.trade-scene .tg-row-leader circle {
+  fill: var(--tg-c);
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-row-leader path {
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+  stroke-dasharray: none;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-row-leader[data-selected] path {
+  stroke-opacity: 0.9;
+}
+
+/* The neck: sealed (a dashed ring) until the open is mined, then open (§3.6). */
+.trade-scene .tg-seal-ring {
+  fill: none;
+  stroke: var(--ts-fixed);
+  stroke-opacity: 0.38;
+  stroke-dasharray: 2 3;
+}
+.trade-scene .tg-seal-core {
+  fill: var(--color-base-100);
+  stroke-width: 2;
+}
+.trade-scene .tg-open-ring {
+  fill: none;
+  stroke: var(--ts-fixed);
+  stroke-opacity: 0.18;
+}
+.trade-scene .tg-open-glow {
+  fill: var(--ts-fixed);
+  opacity: 0.32;
+}
+.trade-scene .tg-open-core {
+  fill: var(--tg-light);
+}
+.trade-scene .tg-bloom {
+  fill: none;
+  stroke: var(--ts-fixed);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.trade-scene .tg-stream-line {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-dasharray: 2.2 3.4;
+  stroke-linecap: round;
+}
+.trade-scene .tg-stream-glow {
+  stroke: var(--ts-fixed);
+  stroke-opacity: 0.25;
+  stroke-width: 5;
+}
+.trade-scene .tg-stamp-leader path {
+  fill: none;
+  stroke: var(--ts-fixed);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 2 3;
+}
+.trade-scene .tg-stamp-leader circle {
+  fill: var(--ts-fixed);
+}
+
+/* The intro's numbered markers (phones) and leaders to every label. */
+.trade-scene .tg-marker circle {
+  fill: var(--color-base-100);
+  stroke: var(--tg-c);
+  stroke-opacity: 0.75;
+}
+.trade-scene .tg-marker text {
+  font-family: var(--tg-mono);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--tg-c);
+}
+.trade-scene .tg-leader path {
+  fill: none;
+  stroke: var(--tg-c);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* ---------- Labels (§3.2: 10 px minimum; names at ink-4, subs at ink-3) ---------- */
+.trade-scene .tg-label {
+  position: absolute;
+  transform: translateY(-50%);
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-label b {
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--tg-c);
+}
+.trade-scene .tg-label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-label--stacked .tg-label__name {
+  display: block;
+  margin-top: 2px;
+  white-space: normal;
+}
+/* The side step's zone labels: no value, the chosen side's name in its colour. */
+.trade-scene .tg-label[data-key="zoneUp"].tg-tone-fixed,
+.trade-scene .tg-label[data-key="zoneDown"].tg-tone-down {
+  color: var(--tg-c);
+}
+.trade-scene .tg-label[data-key="ghostTerm"] {
+  color: var(--ts-ink-5);
+}
+.trade-scene .tg-label--callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 250px;
+  line-height: 1.35;
+  white-space: normal;
+  color: var(--ts-ink-2);
+}
+.trade-scene .tg-label--callout i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tg-c) 60%, transparent);
+  background: var(--color-base-100);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tg-c);
+}
+.trade-scene .tg-zone-word {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--tg-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-c);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.trade-scene .tg-zone-word[data-on] {
+  opacity: 1;
+}
+.trade-scene .tg-sealed-note {
+  position: absolute;
+  width: 124px;
+  transform: translateY(-50%);
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.09em;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-label {
+  font-size: 10px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-label b {
+  margin-right: 6px;
+  font-size: 12.5px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-label small {
+  font-size: 10px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-zone-word {
+  font-size: 10px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-tick text,
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-term-tick text {
+  font-size: 10px;
+}
+
+/* ---------- The stamp (§1.2): the block's time is the hero ---------- */
+.trade-scene .tg-stamp__k {
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-stamp__t {
+  margin-top: 8px;
+  padding-inline: 0.04em 0.16em;
+  margin-inline: -0.04em -0.16em;
+  font-family: var(--tg-serif);
+  font-size: 56px;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--ts-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.trade-scene .tg-stamp__m {
+  margin-top: 8px;
+  font-family: var(--tg-mono);
+  font-size: 11px;
+  line-height: 1.75;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-hg[data-size="desktop"] .tg-stamp {
+  position: absolute;
+  transform: translateY(-52%);
+  transform-origin: left center;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-stamp__k {
+  font-size: 10px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-stamp__t {
+  font-size: 42px;
+}
+.trade-scene .tg-hg:not([data-size="desktop"]) .tg-stamp__m {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.trade-scene .tg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ts-hair);
+  font-family: var(--tg-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+}
+
+/* ---------- Overlays: the slider, the outcome rows, the zone taps ---------- */
+.trade-scene .tg-slider {
+  position: absolute;
+  z-index: 2;
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+}
+.trade-scene .tg-slider[data-dragging] {
+  cursor: grabbing;
+}
+/* The line runs on past the wall to its grip. */
+.trade-scene .tg-slider__ext {
+  position: absolute;
+  top: 50%;
+  left: var(--tg-line-end);
+  width: var(--tg-ext);
+  height: 2.2px;
+  transform: translateY(-50%);
+  background: var(--ts-avg);
+}
+/* A plain grip: a violet dot with a dark core and a faint halo, inside a 44 px hit area that takes the touch. */
+.trade-scene .tg-slider__grip {
+  position: absolute;
+  top: 50%;
+  left: var(--tg-grip-x);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+}
+.trade-scene .tg-slider__dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--color-base-100) 34%, var(--ts-avg) 40%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-avg) 13%, transparent);
+  outline: 1.4px solid transparent;
+  outline-offset: 7px;
+}
+.trade-scene .tg-slider[data-phone] .tg-slider__dot {
+  width: 12px;
+  height: 12px;
+}
+/* A ring while focused or dragging. */
+.trade-scene .tg-slider:focus-visible .tg-slider__dot,
+.trade-scene .tg-slider[data-dragging] .tg-slider__dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-avg) 24%, transparent);
+  outline-color: color-mix(in srgb, var(--ts-avg) 60%, transparent);
+}
+
+.trade-scene .tg-rows {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  --tg-bar-col: 60px;
+}
+.trade-scene .tg-rows__head {
+  position: absolute;
+  left: 8px;
+  transform: translateY(-50%);
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-rows__list {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+.trade-scene .tg-rows__sel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ts-avg) 9%, transparent);
+  box-shadow: inset 2px 0 0 var(--ts-avg);
+  pointer-events: none;
+  transition: top 220ms var(--ts-ease);
+}
+.trade-scene .tg-rows__list:focus-visible .tg-rows__sel {
+  box-shadow:
+    inset 2px 0 0 var(--ts-avg),
+    0 0 0 2px color-mix(in srgb, var(--ts-avg) 55%, transparent);
+}
+.trade-scene .tg-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 60px 86px var(--tg-bar-col) minmax(0, 1fr);
+  align-items: center;
+  height: 24px;
+  padding: 0 6px;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  font-family: var(--tg-mono);
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+}
+.trade-scene .tg-row:hover {
+  background: var(--ts-card-2);
+}
+.trade-scene .tg-row__r {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ts-ink-2);
+}
+.trade-scene .tg-row__c {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-row__v {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ts-ink-2);
+}
+.trade-scene .tg-row[data-tone="gain"] .tg-row__v {
+  color: var(--ts-fixed);
+}
+.trade-scene .tg-row[data-key="today"] .tg-row__c {
+  color: var(--ts-float);
+}
+.trade-scene .tg-row[data-key="breakEven"] .tg-row__c {
+  color: color-mix(in srgb, var(--ts-fixed) 75%, transparent);
+}
+.trade-scene .tg-row[data-key="gainsStop"] .tg-row__r,
+.trade-scene .tg-row[data-key="allLost"] .tg-row__r,
+.trade-scene .tg-row[data-key="bestCase"] .tg-row__r {
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-row[aria-selected="true"] .tg-row__r,
+.trade-scene .tg-row[aria-selected="true"] .tg-row__c {
+  color: var(--ts-avg);
+}
+/* Diverging bars: a zero axis, gains teal to the right, losses grey to the left, never red (G1). */
+.trade-scene .tg-row__bar {
+  position: relative;
+  height: 6px;
+  margin: 0 4px;
+}
+.trade-scene .tg-row__bar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--ts-ink-6);
+}
+.trade-scene .tg-row__bar i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+}
+.trade-scene .tg-row__bar i[data-dir="gain"] {
+  left: 50%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ts-fixed) 55%, transparent), var(--ts-fixed));
+}
+.trade-scene .tg-row__bar i[data-dir="loss"] {
+  right: 50%;
+  background: var(--ts-loss);
+}
+/* Phones: two lines per row, rate and result over caption and bar. */
+.trade-scene .tg-rows[data-compact] .tg-rows__head {
+  left: 6px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+.trade-scene .tg-rows[data-compact] .tg-rows__sel {
+  height: 38px;
+}
+.trade-scene .tg-rows[data-compact] .tg-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  row-gap: 4px;
+  column-gap: 6px;
+  height: auto;
+  padding: 4px 6px;
+  font-size: 11.5px;
+}
+.trade-scene .tg-rows[data-compact] .tg-row__r {
+  grid-column: 1;
+  grid-row: 1;
+}
+.trade-scene .tg-rows[data-compact] .tg-row__v {
+  grid-column: 2;
+  grid-row: 1;
+}
+.trade-scene .tg-rows[data-compact] .tg-row__c {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 10px;
+}
+.trade-scene .tg-rows[data-compact] .tg-row__bar {
+  grid-column: 2;
+  grid-row: 2;
+  width: var(--tg-bar-col);
+  height: 5px;
+  margin: 0;
+  justify-self: end;
+}
+
+.trade-scene .tg-zone-tap {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.trade-scene .tg-zone-tap:hover {
+  background: color-mix(in srgb, var(--ts-ink) 5%, transparent);
+}
+
+/* ---------- The worked example (§3.8, G2) ---------- */
+.trade-scene .tg-worked {
+  position: relative;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--ts-r-input);
+  border: 1px solid var(--ts-hair);
+  background: var(--ts-card);
+}
+.trade-scene .tg-worked__k {
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ts-ink-4);
+}
+.trade-scene .tg-worked__f {
+  margin-top: 8px;
+  font-family: var(--tg-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ts-ink-2);
+}
+.trade-scene .tg-worked__f b {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ts-ink);
+}
+.trade-scene .tg-worked__f b[data-tone="gain"] {
+  color: var(--ts-fixed);
+}
+.trade-scene .tg-worked__key {
+  margin-top: 6px;
+  font-family: var(--tg-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ts-ink-3);
+}
+.trade-scene .tg-worked__stays {
+  margin-top: 8px;
+  font-family: var(--tg-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ts-ink-4);
+}
+@media (max-width: 760px) {
+  .trade-scene .tg-worked {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+  .trade-scene .tg-worked__f {
+    font-size: 11.5px;
+  }
+  .trade-scene .tg-worked__key {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .trade-scene .tg-worked__stays {
+    font-size: 12.5px;
+  }
+}
+
+/* ---------- The Amount step's two figures (§10.4) ---------- */
+/* Each a mono caps label over its value: the most you can lose (ink) and the most you can make (teal). No card. */
+.trade-scene .ts-amount-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin: 22px 0 0;
+}
+.trade-scene .ts-amount-fig {
+  min-width: 0;
+}
+.trade-scene .ts-amount-fig__k {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ts-ink-4);
+}
+.trade-scene .ts-amount-fig__v {
+  margin: 4px 0 0;
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ts-ink);
+}
+.trade-scene .ts-amount-fig__v[data-tone="gain"] {
+  color: var(--ts-fixed);
+}
+.trade-scene .ts-amount-fig__wait,
+.trade-scene .ts-whatif__wait {
+  display: inline-block;
+  width: 5.5ch;
+  height: 0.95em;
+  border-radius: 4px;
+  vertical-align: -0.1em;
+}
+
+/* ---------- The what-if calculator (§10.3, ui/WhatIf) ---------- */
+/* One bordered row in the amount field's card style: the question (a short violet rule ties it to the glass's violet
+   line), − value + ?, and the answer. One row from 480 px where it fits; under 480 the question takes its own line,
+   and under 380 the answer wraps under the stepper. The value is the serif in violet at rest and Space Mono while it
+   moves; it never rolls. */
+.trade-scene .ts-whatif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 16px;
+  padding: 8px 14px 8px 16px;
+  border-radius: var(--ts-r-card);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+}
+.trade-scene .ts-whatif__q {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ts-ink-2);
+}
+.trade-scene .ts-whatif__q::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ts-avg);
+}
+.trade-scene .ts-whatif__ctl {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+.trade-scene .ts-whatif__step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--ts-r-input);
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ts-ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.trade-scene .ts-whatif__step:hover:not([aria-disabled="true"]) {
+  background: var(--ts-card-2);
+  border-color: var(--ts-ink-6);
+}
+.trade-scene .ts-whatif__step:focus-visible {
+  outline: 2px solid var(--ts-avg);
+  outline-offset: 2px;
+}
+/* The end of the range: dimmed but still focusable (aria-disabled), so focus never drops to the page (review r7). */
+.trade-scene .ts-whatif__step[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.trade-scene .ts-whatif__cell {
+  display: inline-grid;
+  place-items: center;
+  min-width: 84px;
+  height: 44px;
+}
+.trade-scene .ts-whatif__v {
+  font-family: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ts-avg);
+}
+.trade-scene .ts-whatif__v--live {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trade-scene .ts-whatif__v--back {
+    animation: tg-fade 0.12s var(--ts-ease) both;
+  }
+}
+.trade-scene .ts-whatif__qm {
+  margin-left: 2px;
+  font-family: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-whatif__result {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ts-ink-3);
+}
+.trade-scene .ts-whatif__result b {
+  font-family: var(--font-space-mono, "Space Mono"), ui-monospace, monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ts-ink);
+}
+.trade-scene .ts-whatif__result b[data-tone="gain"] {
+  color: var(--ts-fixed);
+}
+.trade-scene .ts-whatif__wait--result {
+  width: 18ch;
+}
+/* "Just a calculator. It doesn't change your trade." One quiet line under the stepper and the answer (review r7). */
+.trade-scene .ts-whatif__note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ts-ink-3);
+}
+/* The worked example, moved into the Amount step's Details (§10.4), sits under its list. */
+.trade-scene .tr-fine__body .tg-worked {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .trade-scene .ts-amount-figs {
+    gap: 8px 28px;
+    margin-top: 14px;
+  }
+  .trade-scene .ts-amount-fig__v {
+    font-size: 17px;
+  }
+  .trade-scene .ts-whatif {
+    margin-top: 12px;
+    padding: 8px 10px 8px 14px;
+    background: var(--ts-card-solid);
+  }
+}
+/* Under 480 px: the question on its own line, then the stepper with the answer beside it (wrapping in its own box);
+   under 380 the answer goes under the stepper. */
+@media (max-width: 479px) {
+  .trade-scene .ts-whatif {
+    column-gap: 10px;
+  }
+  .trade-scene .ts-whatif__q {
+    flex-basis: 100%;
+  }
+  .trade-scene .ts-whatif__cell {
+    min-width: 76px;
+  }
+  .trade-scene .ts-whatif__result {
+    flex: 1 1 0;
+    min-width: 7em;
+    font-size: 14px;
+  }
+}
+@media (max-width: 379px) {
+  .trade-scene .ts-whatif__result {
+    flex-basis: 100%;
+  }
+  .trade-scene .ts-whatif__v {
+    font-size: 27px;
+  }
+}
+
+/* ---------- Motion (§3.9) ---------- */
+@keyframes tg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tg-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes tg-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tg-wash {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes tg-bloom {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  43% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes tg-reveal {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes tg-stamp-rise {
+  from {
+    opacity: 0;
+    transform: translate(var(--tg-from-x, 0px), -52%) scale(0.6);
+  }
+}
+@keyframes tg-stamp-rise-phone {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A step's new marks: lines draw from the centre out, zones wash from the fixed line, labels fade in after. */
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-draw > line {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tg-draw-x 500ms var(--ts-ease) both;
+  }
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-wash {
+    transform-box: fill-box;
+    animation: tg-wash 350ms var(--ts-ease) both;
+  }
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-wash--up {
+    transform-origin: center bottom;
+  }
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-wash--down {
+    transform-origin: center top;
+  }
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-fade {
+    animation: tg-fade 400ms var(--ts-ease) both;
+  }
+  .trade-scene .tg-hg:not([data-motion="reduce"]) .tg-fade-late {
+    animation: tg-fade 300ms var(--ts-ease) 620ms both;
+  }
+
+  /* "The neck opens" (§1.2): rings bloom from the neck, the stream draws once and holds, the stamp rises from the neck
+     point, and at 1.4 s the rings have settled to one faint ring and the average-so-far label is in. */
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-bloom {
+    animation: tg-bloom 1400ms var(--ts-ease) both;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-bloom--1 {
+    animation-delay: 40ms;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-bloom--2 {
+    animation-delay: 80ms;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-open-ring {
+    animation: tg-fade 300ms ease 1100ms both;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-stream-reveal {
+    animation: tg-reveal 400ms ease-out both;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-avg-dot {
+    animation: tg-fade 250ms ease 380ms both;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-stamp,
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-stamp-leader {
+    animation: tg-stamp-rise 800ms var(--ts-ease) 450ms both;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-stamp-leader {
+    animation-name: tg-fade;
+  }
+  .trade-scene .tg-hg[data-lock="play"][data-size="stamp"]:not([data-motion="reduce"]) .tg-stamp {
+    animation-name: tg-stamp-rise-phone;
+  }
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-label--avg-so-far,
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-leader[data-key="avgSoFar"],
+  .trade-scene .tg-hg[data-lock="play"]:not([data-motion="reduce"]) .tg-legend__avg {
+    animation: tg-fade 300ms ease 1400ms both;
+  }
+}
+
+/* Reduced motion: no drawing; the lock is one 150 ms crossfade to its settled state. */
+.trade-scene .tg-hg[data-lock="play"][data-motion="reduce"] .tg-hg__glass,
+.trade-scene .tg-hg[data-lock="play"][data-motion="reduce"] .tg-stamp,
+.trade-scene .tg-hg[data-lock="play"][data-motion="reduce"] .tg-legend {
+  animation: tg-fade 150ms ease both;
+}
+.trade-scene .tg-hg[data-lock="play"][data-motion="reduce"] .tg-bloom {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trade-scene .tg-chip-in,
+  .trade-scene .tg-chip-out {
+    animation-duration: 120ms;
+  }
+  .trade-scene .tg-rows__sel,
+  .trade-scene .ts-whatif__step {
+    transition: none;
+  }
+}

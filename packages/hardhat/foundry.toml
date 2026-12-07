@@ -1,0 +1,92 @@
+[profile.default]
+src = "contracts"
+out = "out"
+libs = ["../../node_modules", "lib"]
+test = "test-foundry"
+cache_path = "cache-foundry"
+allow_paths = ["../../node_modules"]
+
+# Use the same Solidity version as Hardhat
+solc_version = "0.8.34"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+# Pin the EVM target to Hardhat's `evmVersion` (hardhat.config.ts) so the size
+# `forge build --sizes` reports is the size that actually deploys. Forge picks
+# its own default per release (prague on 1.5, osaka on 1.6+); under solc 0.8.34
+# those happen to emit byte-identical code, but that is a coincidence to stop
+# depending on, not a guarantee — the next forge or solc bump moves it.
+evm_version = "cancun"
+
+# Link libraries into test bytecode at compile time. Forge 1.6 flipped the
+# default to deploy-time linking, which relayouts every test contract that
+# touches a linked library (VirtualShareLib: effectively all of them). Under
+# via_ir that relayout pushed a cross-sub-assembly jump target in
+# MorphoMarketAdapter.t.sol past byte 65,536, which solc 0.8.34 cannot encode
+# in the two bytes it reserved: "Assembly exception for bytecode: Tag too large
+# for reserved space" (solidity#15004, #15248 — unfixed as of 0.8.37).
+dynamic_test_linking = false
+
+# Forge 1.6 also flipped this default to true. The gas budgets are sized from
+# the explicit `forge test --isolate` step; the plain --gas-report step is
+# calibrated as non-isolated and reads ~25% low by design. Isolating it too
+# would silently re-baseline every number those gates compare against.
+isolate = false
+
+# Emit the output selection halmos requests, so every build in a job produces
+# artifacts it can reuse. halmos shells out to
+# `forge build --ast --extra-output storageLayout metadata` before it solves
+# anything; without these keys that selection misses the cache the ordinary
+# `forge test` steps populated, and halmos silently redoes the FULL via_ir
+# compile of every contract inside its own timed step. That rebuild — not the
+# solver — is what exhausted the halmos timeout-minutes ceilings in CI, and it
+# also made the ceilings unsizable, since the local reference wall-times they
+# were derived from were measured against a warm build.
+# Cost is larger artifacts on every build; the saving is one via_ir compile per
+# CI job instead of two.
+ast = true
+extra_output = ["storageLayout", "metadata"]
+
+# Backtests replay thousands of historical observations in a single test and can
+# use ~1B gas. Forge's default block gas limit is 2^30 ≈ 1.073B; double it to
+# avoid OOG on heavy backtests across forge versions.
+block_gas_limit = 2_147_483_648
+
+# Enable FFI for advanced testing capabilities
+ffi = false
+fs_permissions = [
+    { access = "read", path = "./" },
+    { access = "read-write", path = "./test-foundry/results" },
+]
+
+# Remappings for dependencies
+# Point to root node_modules since pnpm hoists everything there
+# OpenZeppelin uses versioned directories in pnpm
+remappings = [
+    "@bgd-labs/=../../node_modules/@bgd-labs/",
+    "@chainlink/=../../node_modules/@chainlink/",
+    "@openzeppelin/contracts/=../../node_modules/@openzeppelin/contracts-5.0.2/",
+    "@pythnetwork/=../../node_modules/@pythnetwork/",
+    "forge-std/=lib/forge-std/src/",
+    "solady/=../../node_modules/solady/",
+]
+
+[invariant]
+runs = 256
+depth = 50
+fail_on_revert = false
+
+# Static-analysis-only profile (used by the Security CI workflow's Slither job).
+# Skips the experimental contracts/dev oracles: ChainlinkFunctionOracle imports
+# @chainlink Functions libraries whose ../../node_modules paths break Slither's
+# filename resolution in this pnpm monorepo. Core/production contracts are
+# unaffected and compile identically. Select with FOUNDRY_PROFILE=slither.
+[profile.slither]
+skip = ["contracts/dev/**"]
+
+[rpc_endpoints]
+localhost = "http://127.0.0.1:8545"
+sepolia = "${ALCHEMY_API_KEY}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

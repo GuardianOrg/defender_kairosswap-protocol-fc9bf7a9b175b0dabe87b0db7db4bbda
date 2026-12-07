@@ -1,0 +1,27 @@
+referenceRates:
+
+✅ Successfully deployed ReferenceRateCompound (ReferenceRateCompound_compound_usdc_borrow_apr) for pool 0xb125E6687d4313864e53df431d5425969c15Eb2F
+📋 Contract address: 0x84B07A2AE7f2eFE2c1D4C2a69E376348FCf62000
+
+✅ Successfully deployed ReferenceRateAave (ReferenceRateAave_aave_usdc_borrow_apr) for pool 0x0F43731EB8d45A581f4a36DD74F5f358bc90C73A
+📋 Contract address: 0x26B02F85F0C308c9C3bB59b1F58c3f87610c4408
+
+✅ Successfully deployed ReferenceRateMorpho (ReferenceRateMorpho_morpho_usdc_cbbtc_borrow_apr) for pool 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb
+📋 Contract address: 0x2775289dEb423980AD2D7344850089Fb7F23963F
+
+✅ Successfully deployed ReferenceRateMorpho (ReferenceRateMorpho_morpho_usdc_eth_borrow_apr) for pool 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb
+📋 Contract address: 0xCF4CDC41D7f6F7411626475af005d82CC47bC35B
+
+baseRatesTWAR:
+
+✅ Successfully deployed TWAPOracle_compound_twar_oracle
+📋 Contract address: 0xde5229Fa1d9178Fb64722B503E040C7AE0Cfb663
+
+✅ Successfully deployed TWAPOracle_aave_twar_oracle
+📋 Contract address: 0xf0Df79a2012B63C3CA462d0c3ed75F88817492c3
+
+✅ Successfully deployed TWAPOracle_morpho_cbbtc_twar_oracle
+📋 Contract address: 0x88Baa62bDB3bfCE41D9Ad7086851A8109cbD8509
+
+✅ Successfully deployed TWAPOracle_morpho_eth_twar_oracle
+📋 Contract address: 0x0f3E45C98717365fa8Fc993034eB562c85EA2d7e

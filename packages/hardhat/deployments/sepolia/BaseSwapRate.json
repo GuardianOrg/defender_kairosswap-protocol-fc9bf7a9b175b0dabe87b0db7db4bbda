@@ -1,0 +1,530 @@
+{
+  "address": "0x0c31500C04C33f4A50141D409946e5530a26B28b",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address[]",
+          "name": "contractAddresses",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValueBps",
+          "type": "uint256"
+        }
+      ],
+      "name": "BaseSwapRateUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address[]",
+          "name": "newAddresses",
+          "type": "address[]"
+        }
+      ],
+      "name": "ContractAddressesUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "baseSwapRateWadMock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "baseSwapRateWeightedAverage",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "description",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "getContractAddress",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getContractAddresses",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getContractAddressesCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRate",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "rate",
+          "type": "int256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isValid",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "setBaseSwapRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address[]",
+          "name": "newAddresses",
+          "type": "address[]"
+        }
+      ],
+      "name": "setContractAddresses",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "newRate",
+          "type": "int256"
+        }
+      ],
+      "name": "setReferenceRate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xd7e7e5487bdd1e8e748db54077ea7827d43e1fbda090ab02dd1c89523a194b89",
+  "receipt": {
+    "to": null,
+    "from": "0xFA2aba6EDC760d9c42d1642Fd164Fb21Ce53591A",
+    "contractAddress": "0x0c31500C04C33f4A50141D409946e5530a26B28b",
+    "transactionIndex": 97,
+    "gasUsed": "786018",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000008000000000020000000000000000000200100000000020000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000080000000000000000000000000000000000000000000000000000000040000000000000040000000000001000000000000000000080000000000000000000000000000000000000000000000000000020000000000000020020000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x2ac6e7f320a0f00fc7378ae3b325ffcaa4d40ac771858d972fb6c17d32a89555",
+    "transactionHash": "0xd7e7e5487bdd1e8e748db54077ea7827d43e1fbda090ab02dd1c89523a194b89",
+    "logs": [
+      {
+        "transactionIndex": 97,
+        "blockNumber": 11558762,
+        "transactionHash": "0xd7e7e5487bdd1e8e748db54077ea7827d43e1fbda090ab02dd1c89523a194b89",
+        "address": "0x0c31500C04C33f4A50141D409946e5530a26B28b",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000fa2aba6edc760d9c42d1642fd164fb21ce53591a"
+        ],
+        "data": "0x",
+        "logIndex": 507,
+        "blockHash": "0x2ac6e7f320a0f00fc7378ae3b325ffcaa4d40ac771858d972fb6c17d32a89555"
+      },
+      {
+        "transactionIndex": 97,
+        "blockNumber": 11558762,
+        "transactionHash": "0xd7e7e5487bdd1e8e748db54077ea7827d43e1fbda090ab02dd1c89523a194b89",
+        "address": "0x0c31500C04C33f4A50141D409946e5530a26B28b",
+        "topics": [
+          "0x677cc59e319e1cda693801b1649158b6814286f1d2fd5e0b1a1032bd157615c6"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0dfbda3c58000",
+        "logIndex": 508,
+        "blockHash": "0x2ac6e7f320a0f00fc7378ae3b325ffcaa4d40ac771858d972fb6c17d32a89555"
+      },
+      {
+        "transactionIndex": 97,
+        "blockNumber": 11558762,
+        "transactionHash": "0xd7e7e5487bdd1e8e748db54077ea7827d43e1fbda090ab02dd1c89523a194b89",
+        "address": "0x0c31500C04C33f4A50141D409946e5530a26B28b",
+        "topics": [
+          "0x22c11e9ff32f9b928c8144446aa3e98e9240d1d02af00d6dd8a07047d9cc15b5"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000004000000000000000000000000b41076315a9edd46cceeb1b30fda8fda5f32358b00000000000000000000000009bdc26dd7e23fa5c427046a0f59470a4746a3410000000000000000000000004613e83912eb8b4c60e50579e049e30b6b160c8a00000000000000000000000038edd156b2f104718277d27ed1cfe0b9b856c020",
+        "logIndex": 509,
+        "blockHash": "0x2ac6e7f320a0f00fc7378ae3b325ffcaa4d40ac771858d972fb6c17d32a89555"
+      }
+    ],
+    "blockNumber": 11558762,
+    "cumulativeGasUsed": "17873368",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    [
+      "0xb41076315A9EdD46Cceeb1b30FDa8fDA5F32358b",
+      "0x09bdc26DD7e23fA5c427046a0F59470A4746A341",
+      "0x4613e83912eb8b4c60E50579e049e30B6B160c8a",
+      "0x38EDd156b2f104718277d27Ed1cFe0B9B856c020"
+    ]
+  ],
+  "numDeployments": 8,
+  "solcInputHash": "19f478b8395a4e336f2e9ed0b114ed24",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.34+commit.80d5c536\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address[]\",\"name\":\"contractAddresses\",\"type\":\"address[]\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValueBps\",\"type\":\"uint256\"}],\"name\":\"BaseSwapRateUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address[]\",\"name\":\"newAddresses\",\"type\":\"address[]\"}],\"name\":\"ContractAddressesUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"baseSwapRateWadMock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"baseSwapRateWeightedAverage\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"description\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"getContractAddress\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getContractAddresses\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getContractAddressesCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRate\",\"outputs\":[{\"internalType\":\"int256\",\"name\":\"rate\",\"type\":\"int256\"},{\"internalType\":\"bool\",\"name\":\"isValid\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"latestRoundData\",\"outputs\":[{\"internalType\":\"uint80\",\"name\":\"roundId\",\"type\":\"uint80\"},{\"internalType\":\"int256\",\"name\":\"answer\",\"type\":\"int256\"},{\"internalType\":\"uint256\",\"name\":\"startedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"updatedAt\",\"type\":\"uint256\"},{\"internalType\":\"uint80\",\"name\":\"answeredInRound\",\"type\":\"uint80\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"setBaseSwapRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[]\",\"name\":\"newAddresses\",\"type\":\"address[]\"}],\"name\":\"setContractAddresses\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"int256\",\"name\":\"newRate\",\"type\":\"int256\"}],\"name\":\"setReferenceRate\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"supportsInterface(bytes4)\":{\"details\":\"See {IERC165-supportsInterface}.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/dev/oracles/dev/BaseSwapRate.sol\":\"BaseSwapRate\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /**\\n     * @dev See {IERC165-supportsInterface}.\\n     */\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/dev/oracles/dev/BaseSwapRate.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { Ownable2Step } from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport { ERC165 } from \\\"@openzeppelin/contracts/utils/introspection/ERC165.sol\\\";\\nimport { IERC165 } from \\\"@openzeppelin/contracts/utils/introspection/IERC165.sol\\\";\\nimport \\\"../../../interfaces/External.sol\\\";\\nimport \\\"./ReferenceRate/AbstractReferenceRate.sol\\\";\\n\\ncontract BaseSwapRate is Ownable2Step, ERC165, IRateOracle {\\n    uint256 private _baseSwapRate;\\n    address[] private _contractAddresses;\\n    // // hack to set scale at 6 decimals (instead of 18), since current code expects that\\n    // // TODO update all swap formulas to use 18 decimal scale\\n    // uint256 private constant SCALE_6 = 1e6;\\n\\n    event BaseSwapRateUpdated(uint256 oldValue, uint256 newValueBps);\\n    event ContractAddressesUpdated(address[] newAddresses);\\n\\n    constructor(address[] memory contractAddresses) Ownable(msg.sender) {\\n        _baseSwapRate = 0.0678e18; // 6.78% in WAD format (0.0678 * 1e18)\\n        _contractAddresses = contractAddresses;\\n        emit BaseSwapRateUpdated(0, _baseSwapRate);\\n        emit ContractAddressesUpdated(contractAddresses);\\n    }\\n\\n    function setBaseSwapRate(uint256 newValue) external onlyOwner {\\n        uint256 oldValue = _baseSwapRate;\\n        _baseSwapRate = newValue;\\n        emit BaseSwapRateUpdated(oldValue, _baseSwapRate);\\n    }\\n\\n    function setReferenceRate(int256 newRate) external onlyOwner {\\n        uint256 oldValue = _baseSwapRate;\\n        _baseSwapRate = uint256(newRate);\\n        emit BaseSwapRateUpdated(oldValue, _baseSwapRate);\\n    }\\n\\n    function setContractAddresses(address[] memory newAddresses) external onlyOwner {\\n        _contractAddresses = newAddresses;\\n        emit ContractAddressesUpdated(newAddresses);\\n    }\\n\\n    function getContractAddresses() external view returns (address[] memory) {\\n        return _contractAddresses;\\n    }\\n\\n    function getContractAddress(uint256 index) external view returns (address) {\\n        require(index < _contractAddresses.length, \\\"Index out of bounds\\\");\\n        return _contractAddresses[index];\\n    }\\n\\n    function getContractAddressesCount() external view returns (uint256) {\\n        return _contractAddresses.length;\\n    }\\n\\n    // Override the getter to return a pseudo-random value between 5% and 7% (0.05 to 0.07 in WAD format)\\n    function baseSwapRateWadMock() public view returns (uint256) {\\n        // eg 5% in WAD format (0.05 * 1e18)\\n        uint256 min = 0.05e18;\\n        uint256 max = 0.05e18;\\n        uint256 pseudoRandom = uint256(\\n            keccak256(abi.encodePacked(block.timestamp, block.prevrandao, block.number, address(this)))\\n        );\\n        uint256 randomValue = min + (pseudoRandom % (max - min + 1));\\n        return randomValue;\\n    }\\n\\n    function baseSwapRateWeightedAverage() public view returns (uint256) {\\n        // If no oracles are configured, return the mock rate\\n        if (_contractAddresses.length == 0) {\\n            return baseSwapRateWadMock();\\n        }\\n\\n        uint256 totalWeightedRate = 0;\\n        uint256 totalBorrow = 0;\\n\\n        // Iterate through all oracles\\n        for (uint256 i = 0; i < _contractAddresses.length; i++) {\\n            address oracleAddress = _contractAddresses[i];\\n\\n            // Get the rate from latestRoundData\\n            (, int256 rateAnswer, , , ) = IChainlinkOracle(oracleAddress).latestRoundData();\\n            uint256 rate = uint256(rateAnswer);\\n\\n            // Get the total borrow amount (in USDC 6 decimals)\\n            uint256 borrowAmount = AbstractReferenceRate(oracleAddress).getTotalBorrow();\\n\\n            // Add to weighted sum: rate * borrowAmount\\n            totalWeightedRate += rate * borrowAmount;\\n            totalBorrow += borrowAmount;\\n        }\\n\\n        // If no total borrow, return 100%\\n        if (totalBorrow == 0) {\\n            return 1 * 1e18;\\n        }\\n\\n        // Calculate weighted average: totalWeightedRate / totalBorrow\\n        // totalWeightedRate is in (18 + 6) = 24 decimals\\n        // totalBorrow is in 6 decimals\\n        // Result: 24 - 6 = 18 decimals (perfect!)\\n        return totalWeightedRate / totalBorrow;\\n    }\\n\\n    function latestRoundData()\\n        public\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)\\n    {\\n        uint256 rate = baseSwapRateWadMock();\\n        return (0, int256(rate), block.timestamp, block.timestamp, 0);\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 18; // Return 18 decimals (WAD format)\\n    }\\n\\n    function description() external pure returns (string memory) {\\n        return \\\"Base Swap Rate Oracle\\\";\\n    }\\n\\n    function getRate() external view returns (int256 rate, bool isValid) {\\n        (, rate, , , ) = latestRoundData();\\n        return (rate, true);\\n    }\\n\\n    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165) returns (bool) {\\n        return\\n            interfaceId == type(IOracleMetadata).interfaceId ||\\n            interfaceId == type(IRateOracle).interfaceId ||\\n            super.supportsInterface(interfaceId);\\n    }\\n}\\n\",\"keccak256\":\"0x72a928dbb75ff52f4ed2a34cdcb534408f276d1708b2ad23779841c7b3dfc299\",\"license\":\"BUSL-1.1\"},\"contracts/dev/oracles/dev/ReferenceRate/AbstractReferenceRate.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\nimport { IRateOracle } from \\\"../../../../interfaces/External.sol\\\";\\n\\nabstract contract AbstractReferenceRate is IRateOracle {\\n    string public description;\\n    address public pool;\\n\\n    constructor(address _pool, string memory _description) {\\n        require(_pool != address(0), \\\"Pool is not set\\\");\\n        description = _description;\\n        pool = _pool;\\n    }\\n\\n    function decimals() external pure returns (uint8) {\\n        return 18;\\n    }\\n\\n    function latestRoundData()\\n        public\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)\\n    {\\n        // Chainlink-compatible surface: fail closed when the underlying source does not\\n        // exist, rather than reporting a fresh-timestamped phantom 0 that a Chainlink-style\\n        // consumer cannot tell apart from a genuine live 0% rate. Core protocol accounting\\n        // reads validity through getRate() (which never routes here); this guard protects\\n        // any external integrator that only reads latestRoundData().\\n        (uint256 rate, bool isValid) = _getRate(pool);\\n        require(isValid, \\\"Reference source not valid\\\");\\n        return (0, int256(rate), block.timestamp, block.timestamp, 0);\\n    }\\n\\n    /// @dev Returns the source rate and whether the underlying source is a real,\\n    ///      created market/reserve. A child MUST return isValid=false (rather than a\\n    ///      phantom 0 rate) when the source does not exist, so getRate() can fail closed.\\n    function _getRate(address pool) internal view virtual returns (uint256 rate, bool isValid);\\n\\n    function getTotalBorrow() external view virtual returns (uint256);\\n\\n    function getRate() external view virtual returns (int256 rate, bool isValid) {\\n        (uint256 r, bool ok) = _getRate(pool);\\n        return (int256(r), ok);\\n    }\\n\\n    function setReferenceRate(int256 newRate) external virtual {\\n        // Default implementation does nothing - can be overridden by child contracts\\n        // This is required by the IRateOracle interface\\n    }\\n}\\n\",\"keccak256\":\"0xbff93448a420cb54809d60c7cb90159e179cada219bf7b96fd1d2f517e83dd1a\",\"license\":\"BUSL-1.1\"},\"contracts/interfaces/External.sol\":{\"content\":\"// SPDX-License-Identifier: BUSL-1.1\\npragma solidity 0.8.34;\\n\\ninterface IWETH {\\n    function deposit() external payable;\\n    function withdraw(uint256 amount) external;\\n    function transfer(address to, uint256 value) external returns (bool);\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n    function balanceOf(address account) external view returns (uint256);\\n    function approve(address spender, uint256 amount) external returns (bool);\\n    function allowance(address owner, address spender) external view returns (uint256);\\n}\\n\\n// Minimal ERC20 interface for decimals detection\\ninterface IERC20Decimals {\\n    function decimals() external view returns (uint8);\\n}\\n\\ninterface IBaseSwapRateOracle {\\n    function baseSwapRateWad() external view returns (uint256);\\n}\\n\\ninterface ICollateralPriceOracle {\\n    function collateralPriceWad() external view returns (uint256);\\n}\\n\\ninterface IChainlinkOracle {\\n    function latestRoundData()\\n        external\\n        view\\n        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Shared metadata for all Kairos oracle types.\\n/// @dev Implementations that may be wrapped by `BaseUpgradableOracleWrapper` must\\n///      additionally implement ERC-165 `supportsInterface(bytes4)` advertising both\\n///      `IOracleMetadata` and the specific read interface they implement\\n///      (`IRateOracle` / `ITenorRateOracle` / `ICumulativeRateOracle`).\\n///      This is intentionally not enforced by the interface itself so existing\\n///      non-wrapped oracles continue to compile unchanged.\\ninterface IOracleMetadata {\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\\n/// @notice Read-only rate oracle \\u2014 provides a single spot rate\\n/// @dev Precondition for adapters backing a RateConvention.SpotRate or .SpotCompoundRate market:\\n///      getRate() MUST clamp (saturate, never revert or return isValid=false) readings below a\\n///      feed-specific negative floor. RateIndexLib accumulates rate\\u00b7time into an index floored at\\n///      MIN_INDEX; unbounded negative accrual pins the index to that floor, and BOTH spot conventions\\n///      then understate the floating leg at settlement because accrual below the floor is dropped.\\n///      A floor bounds the decay rate and keeps the pinned regime unreachable in practice. See the\\n///      RateConvention notes in Types.sol. Returning isValid=false instead of clamping bricks index\\n///      updates and blocks settlement, so the bound must saturate.\\n///      The first-party adapters carry a constructor-configured `minRateWad` for exactly this\\n///      (ChainlinkAdapter, PythAdapter); a third-party adapter must implement the same saturation.\\n///      Note this is an accounting bound, not a liveness one: deriveRateFromIndex takes the\\n///      SpotCompoundRate log as a difference of logs on the raw indices, so a floored index no longer\\n///      truncates a ratio to 0 and can no longer revert settlement/liquidation/MTM.\\ninterface IRateOracle is IOracleMetadata {\\n    function getRate() external view returns (int256 rate, bool isValid);\\n}\\n\\n/// @notice Unified tenor-dependent rate oracle \\u2014 used for both base rate and risk rate oracles\\ninterface ITenorRateOracle is IOracleMetadata {\\n    function getRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    /// @notice Batch variant \\u2014 returns interpolated rates for multiple tenors in a single call.\\n    ///         Used by SwapCore on the LP MtM critical path to amortise external-call overhead.\\n    function getRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice Optional capability advertised by a base-rate oracle whose per-tenor quote is a full-tenor\\n///         compounded-equivalent (bumped) rate B \\u2014 i.e. B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR) \\u2212 1. A `true`\\n///         answer tells the interim (accrued-only) valuation to accrue the fixed leg on the compounded\\n///         curve so it tracks a convex Cumulative floating leg; oracles quoting a simple/un-bumped rate\\n///         return `false` (or omit this interface, treated as `false`) and keep straight-line accrual.\\n///\\n/// @dev    IMPLEMENTER CONTRACT for a `true` return: the per-tenor rate B returned by `getRateByTenor`\\n///         MUST satisfy the identity `1 + B\\u00b7tenor/YEAR == exp(r\\u00b7tenor/YEAR)`, where `r` is the\\n///         continuously-compounded rate the quote represents. The consuming valuation recovers\\n///         `r = ln(1 + B\\u00b7tenor/YEAR)\\u00b7YEAR/tenor` and re-accrues as `exp(r\\u00b7elapsed/YEAR) \\u2212 1`\\n///         (see `SwapFormulas.calculateCompoundAccruedFixedPayment`), so the compounded mark is only\\n///         correct when B was produced by exactly this bump. An oracle that returns `true` but bumps\\n///         with a different convention is still valued far more accurately than a `false`/straight-line\\n///         quote (the error is the small gap between two nearby convex curves, and it vanishes at\\n///         maturity where both collapse to the straight line), but a NEW opt-in oracle SHOULD match the\\n///         identity above \\u2014 verify it with a round-trip test before pointing a market at it.\\ninterface ICompoundedTenorQuote {\\n    function isCompoundedTenorQuote() external view returns (bool);\\n}\\n\\n/// @notice Attestation binding a base-rate oracle to the SINGLE observation ring whose\\n///         snapshots produce its per-tenor quote. The compounded (BUY_FIXED) base oracle and\\n///         its raw (BUY_FLOATING) counterpart of a Cumulative market pair MUST report the same\\n///         ring address, so both quotes are two transforms \\u2014 `(exp(r\\u00b7T/YEAR) \\u2212 1)\\u00b7YEAR/T` and\\n///         `r` \\u2014 of ONE realized reading. Because the bump is convex (`exp(x) \\u2212 1 \\u2265 x`), a shared\\n///         reading guarantees `compoundedQuote \\u2265 rawQuote` at every block, which makes a paired\\n///         equal-notional BUY_FIXED + BUY_FLOATING position (whose floating legs cancel on the\\n///         shared reference index) always loss-making \\u2014 closing the independent-ring inversion\\n///         and, with it, the transient-liquidity amplification that depended on it.\\n/// @dev    `baseRateRing()` returns `address(0)` for an oracle with no such ring (e.g. a\\n///         Chainlink-fed spot oracle). `createMarket` rejects a pair where either side advertises\\n///         a ring but the two do not resolve to the same non-zero ring (E615). Self-attested, like\\n///         `ICompoundedTenorQuote`: it guards against wiring two independent rings, not against an\\n///         oracle that lies about its ring \\u2014 base oracles wired into a market are already trusted\\n///         for pricing correctness. The canonical `RawIndexBaseRateV1` / `RawMorphoBaseRateV1`\\n///         prove the relationship structurally: they hold no ring of their own and read their\\n///         compounded parent's, so their `baseRateRing()` cannot diverge from what they quote.\\ninterface ISharedRingBaseRate {\\n    function baseRateRing() external view returns (address);\\n}\\n\\n/// @notice Dual-sided premium oracle \\u2014 exposes per-tenor \\\"upper\\\" (BUY_FIXED) and\\n///         \\\"lower\\\" (BUY_FLOATING) premiums from a single posting. Read by side-flagged\\n///         wrappers; SwapCore points each market side at its corresponding wrapper.\\ninterface IDualSidedPremiumOracle is IOracleMetadata {\\n    function getUpRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getLoRateByTenor(uint256 tenorSeconds) external view returns (int256 rate, bool isValid);\\n    function getUpRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n    function getLoRates(uint256[] calldata tenorSeconds) external view returns (int256[] memory rates, bool isValid);\\n}\\n\\n/// @notice For reference rate oracles that provide a cumulative index directly.\\n///         The cumulative index represents the total growth factor since some epoch,\\n///         normalized to RAY scale (1e27). Each adapter matches its source's native\\n///         convention (compound for Aave, simple for stETH, etc.).\\ninterface ICumulativeRateOracle is IOracleMetadata {\\n    function getCumulativeIndex() external view returns (uint256 cumulativeIndex, bool isValid);\\n}\\n\\n/// @notice Oracles that expose a permissionless keeper hook to advance their own\\n///         internal state (e.g. a TWAR ring buffer's observations). SwapCore opportunistically\\n///         calls this from `updateMarketRateIndex` and at market creation for any oracle slot\\n///         that advertises this interface via ERC-165. Implementations should be safe to call\\n///         from anyone and cheap to reject when called too early (e.g. revert `TooEarly`).\\n///         Pokeable oracles MUST also advertise `IPokeable` via `supportsInterface`.\\ninterface IPokeable {\\n    function poke() external;\\n}\\n\\n/// @notice Signed rate oracle \\u2014 extends IRateOracle with EIP-712 N-of-M rate setting + admin\\ninterface IKairosOracle is IRateOracle {\\n    function setRate(int256 newRate, uint256 deadline, bytes[] calldata signatures) external;\\n    function setMaxAge(uint256 newMaxAge) external;\\n    function setMaxRateChange(uint256 newMaxRateChange) external;\\n    function setRateBounds(int256 newMin, int256 newMax) external;\\n}\\n\\n/// @notice Legacy owner-only oracle interface\\ninterface IKairosOracleBeta {\\n    function setReferenceRate(int256 newRate) external;\\n    function getRate() external view returns (int256 rate, bool isValid);\\n    function decimals() external view returns (uint8);\\n    function description() external view returns (string memory);\\n}\\n\",\"keccak256\":\"0x43bcd89ec81288bdbf0995d638773f938f4cb895ef9065603e562d99e00ff8c6\",\"license\":\"BUSL-1.1\"}},\"version\":1}",
+  "bytecode": "0x60806040523461026757610ca0803803806100198161026b565b928339810190602081830312610267578051906001600160401b038211610267570181601f82011215610267578051906001600160401b038211610220578160051b92602061006981860161026b565b8094815201916020839582010191821161026757602001915b81831061024757505050331561023457600180546001600160a01b03199081169091555f8054339281168317825560405192916001600160a01b03909116907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a366f0dfbda3c5800060025581516001600160401b0381116102205768010000000000000000811161022057600354816003558082106101f5575b508360035f5260205f205f5b8381106101d85786867f677cc59e319e1cda693801b1649158b6814286f1d2fd5e0b1a1032bd157615c66040886002545f82526020820152a160405190602082019060208352518091526040820192905f5b8181106101b9577f22c11e9ff32f9b928c8144446aa3e98e9240d1d02af00d6dd8a07047d9cc15b584860385a1604051610a0f90816102918239f35b82516001600160a01b031685526020948501949092019160010161017d565b82516001600160a01b03168183015560209092019160010161012b565b60035f52818060205f20019103905f5b82811061021357505061011f565b5f82820155600101610205565b634e487b7160e01b5f52604160045260245ffd5b631e4fbdf760e01b5f525f60045260245ffd5b82516001600160a01b038116810361026757815260209283019201610082565b5f80fd5b6040519190601f01601f191682016001600160401b038111838210176102205760405256fe6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a7146106c2575080631439e7d7146106a8578063313ce5671461068d5780633b996c2c146104f3578063653db0e9146104d6578063679aefce146104ae578063715018a61461044b5780637284e416146103b957806379ba5097146103345780637b9146ce146101bb5780638da5cb5b1461030d578063953874d214610280578063aefa7d9814610203578063b503ac6e146101e1578063c4f0e977146101bb578063e30c397814610193578063f2fde38b146101205763feaf968c146100e2575f80fd5b3461011c575f36600319011261011c5760a06100fc61098f565b604051905f825260208201524260408201524260608201525f6080820152f35b5f80fd5b3461011c57602036600319011261011c576004356001600160a01b0381169081900361011c5761014e6109c6565b600180546001600160a01b031916821790555f80546001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a3005b3461011c575f36600319011261011c576001546040516001600160a01b039091168152602090f35b3461011c57602036600319011261011c576101d46109c6565b6101df600435610956565b005b3461011c575f36600319011261011c5760206101fb61098f565b604051908152f35b3461011c57602036600319011261011c576004356003548110156102455761022c602091610791565b905460405160039290921b1c6001600160a01b03168152f35b60405162461bcd60e51b8152602060048201526013602482015272496e646578206f7574206f6620626f756e647360681b6044820152606490fd5b3461011c575f36600319011261011c5760405180602060035491828152019060035f527fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b905f5b8181106102ee576102ea856102de8187038261072d565b6040519182918261074f565b0390f35b82546001600160a01b03168452602090930192600192830192016102c7565b3461011c575f36600319011261011c575f546040516001600160a01b039091168152602090f35b3461011c575f36600319011261011c57600154336001600160a01b03909116036103a657600180546001600160a01b03199081169091555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b3461011c575f36600319011261011c576040516040810181811067ffffffffffffffff821117610437576040526015815260406020820191744261736520537761702052617465204f7261636c6560581b83528151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b634e487b7160e01b5f52604160045260245ffd5b3461011c575f36600319011261011c576104636109c6565b600180546001600160a01b03199081169091555f80549182168155906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b3461011c575f36600319011261011c5760406104c861098f565b815190815260016020820152f35b3461011c575f36600319011261011c576020600354604051908152f35b3461011c57602036600319011261011c5760043567ffffffffffffffff811161011c573660238201121561011c5780600401359067ffffffffffffffff8211610437578160051b906040519261054c602084018561072d565b83526020830190602482938201019036821161011c57602401915b81831061066d575050506105796109c6565b81519067ffffffffffffffff82116104375768010000000000000000821161043757816003548160035580821061062c575b505060035f525f5b8281106105ef576040517f22c11e9ff32f9b928c8144446aa3e98e9240d1d02af00d6dd8a07047d9cc15b590806105ea878261074f565b0390a1005b81516001600160a01b03167fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b8201556020909101906001016105b3565b035f5b81811061063e578391506105ab565b5f8482017fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b015560010161062f565b82356001600160a01b038116810361011c57815260209283019201610567565b3461011c575f36600319011261011c57602060405160128152f35b3461011c575f36600319011261011c5760206101fb6107f5565b3461011c57602036600319011261011c576004359063ffffffff60e01b821680920361011c576020916343b8017160e01b811490811561071c575b811561070b575b5015158152f35b6301ffc9a760e01b14905083610704565b6333cd77e760e11b811491506106fd565b90601f8019910116810190811067ffffffffffffffff82111761043757604052565b60206040818301928281528451809452019201905f5b8181106107725750505090565b82516001600160a01b0316845260209384019390920191600101610765565b6003548110156107a95760035f5260205f2001905f90565b634e487b7160e01b5f52603260045260245ffd5b519069ffffffffffffffffffff8216820361011c57565b919082018092116107e157565b634e487b7160e01b5f52601160045260245ffd5b600354801561094a575f5f915f905b8082106108255750508115610817570490565b5050670de0b6b3a764000090565b90929161083184610791565b9054604051633fabe5a360e21b81529160031b1c6001600160a01b031660a082600481845afa9182156108ec575f926108f7575b506020600491604051928380926371bfc53f60e11b82525afa9081156108ec575f916108bb575b50808202918083048214901517156107e1576108ad6108b3926001946107d4565b946107d4565b930190610804565b90506020813d82116108e4575b816108d56020938361072d565b8101031261011c57515f61088c565b3d91506108c8565b6040513d5f823e3d90fd5b90915060a0813d8211610942575b8161091260a0938361072d565b8101031261011c576020816109286004936107bd565b5061093960808383015192016107bd565b50929150610865565b3d9150610905565b5061095361098f565b90565b60407f677cc59e319e1cda693801b1649158b6814286f1d2fd5e0b1a1032bd157615c691600254908060025582519182526020820152a1565b6109bb60946040514260208201524460408201524360608201523060601b60808201526074815261072d565b66b1a2bc2ec5000090565b5f546001600160a01b031633036103a65756fea2646970667358221220c81eaf51bfc9306eb5e24b50224de5481b2c71bf1695d115c138b917635cc21664736f6c63430008220033",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a7146106c2575080631439e7d7146106a8578063313ce5671461068d5780633b996c2c146104f3578063653db0e9146104d6578063679aefce146104ae578063715018a61461044b5780637284e416146103b957806379ba5097146103345780637b9146ce146101bb5780638da5cb5b1461030d578063953874d214610280578063aefa7d9814610203578063b503ac6e146101e1578063c4f0e977146101bb578063e30c397814610193578063f2fde38b146101205763feaf968c146100e2575f80fd5b3461011c575f36600319011261011c5760a06100fc61098f565b604051905f825260208201524260408201524260608201525f6080820152f35b5f80fd5b3461011c57602036600319011261011c576004356001600160a01b0381169081900361011c5761014e6109c6565b600180546001600160a01b031916821790555f80546001600160a01b0316907f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009080a3005b3461011c575f36600319011261011c576001546040516001600160a01b039091168152602090f35b3461011c57602036600319011261011c576101d46109c6565b6101df600435610956565b005b3461011c575f36600319011261011c5760206101fb61098f565b604051908152f35b3461011c57602036600319011261011c576004356003548110156102455761022c602091610791565b905460405160039290921b1c6001600160a01b03168152f35b60405162461bcd60e51b8152602060048201526013602482015272496e646578206f7574206f6620626f756e647360681b6044820152606490fd5b3461011c575f36600319011261011c5760405180602060035491828152019060035f527fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b905f5b8181106102ee576102ea856102de8187038261072d565b6040519182918261074f565b0390f35b82546001600160a01b03168452602090930192600192830192016102c7565b3461011c575f36600319011261011c575f546040516001600160a01b039091168152602090f35b3461011c575f36600319011261011c57600154336001600160a01b03909116036103a657600180546001600160a01b03199081169091555f805433928116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b63118cdaa760e01b5f523360045260245ffd5b3461011c575f36600319011261011c576040516040810181811067ffffffffffffffff821117610437576040526015815260406020820191744261736520537761702052617465204f7261636c6560581b83528151928391602083525180918160208501528484015e5f828201840152601f01601f19168101030190f35b634e487b7160e01b5f52604160045260245ffd5b3461011c575f36600319011261011c576104636109c6565b600180546001600160a01b03199081169091555f80549182168155906001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b3461011c575f36600319011261011c5760406104c861098f565b815190815260016020820152f35b3461011c575f36600319011261011c576020600354604051908152f35b3461011c57602036600319011261011c5760043567ffffffffffffffff811161011c573660238201121561011c5780600401359067ffffffffffffffff8211610437578160051b906040519261054c602084018561072d565b83526020830190602482938201019036821161011c57602401915b81831061066d575050506105796109c6565b81519067ffffffffffffffff82116104375768010000000000000000821161043757816003548160035580821061062c575b505060035f525f5b8281106105ef576040517f22c11e9ff32f9b928c8144446aa3e98e9240d1d02af00d6dd8a07047d9cc15b590806105ea878261074f565b0390a1005b81516001600160a01b03167fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b8201556020909101906001016105b3565b035f5b81811061063e578391506105ab565b5f8482017fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b015560010161062f565b82356001600160a01b038116810361011c57815260209283019201610567565b3461011c575f36600319011261011c57602060405160128152f35b3461011c575f36600319011261011c5760206101fb6107f5565b3461011c57602036600319011261011c576004359063ffffffff60e01b821680920361011c576020916343b8017160e01b811490811561071c575b811561070b575b5015158152f35b6301ffc9a760e01b14905083610704565b6333cd77e760e11b811491506106fd565b90601f8019910116810190811067ffffffffffffffff82111761043757604052565b60206040818301928281528451809452019201905f5b8181106107725750505090565b82516001600160a01b0316845260209384019390920191600101610765565b6003548110156107a95760035f5260205f2001905f90565b634e487b7160e01b5f52603260045260245ffd5b519069ffffffffffffffffffff8216820361011c57565b919082018092116107e157565b634e487b7160e01b5f52601160045260245ffd5b600354801561094a575f5f915f905b8082106108255750508115610817570490565b5050670de0b6b3a764000090565b90929161083184610791565b9054604051633fabe5a360e21b81529160031b1c6001600160a01b031660a082600481845afa9182156108ec575f926108f7575b506020600491604051928380926371bfc53f60e11b82525afa9081156108ec575f916108bb575b50808202918083048214901517156107e1576108ad6108b3926001946107d4565b946107d4565b930190610804565b90506020813d82116108e4575b816108d56020938361072d565b8101031261011c57515f61088c565b3d91506108c8565b6040513d5f823e3d90fd5b90915060a0813d8211610942575b8161091260a0938361072d565b8101031261011c576020816109286004936107bd565b5061093960808383015192016107bd565b50929150610865565b3d9150610905565b5061095361098f565b90565b60407f677cc59e319e1cda693801b1649158b6814286f1d2fd5e0b1a1032bd157615c691600254908060025582519182526020820152a1565b6109bb60946040514260208201524460408201524360608201523060601b60808201526074815261072d565b66b1a2bc2ec5000090565b5f546001600160a01b031633036103a65756fea2646970667358221220c81eaf51bfc9306eb5e24b50224de5481b2c71bf1695d115c138b917635cc21664736f6c63430008220033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "supportsInterface(bytes4)": {
+        "details": "See {IERC165-supportsInterface}."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 54,
+        "contract": "contracts/dev/oracles/dev/BaseSwapRate.sol:BaseSwapRate",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 202,
+        "contract": "contracts/dev/oracles/dev/BaseSwapRate.sol:BaseSwapRate",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 21307,
+        "contract": "contracts/dev/oracles/dev/BaseSwapRate.sol:BaseSwapRate",
+        "label": "_baseSwapRate",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 21310,
+        "contract": "contracts/dev/oracles/dev/BaseSwapRate.sol:BaseSwapRate",
+        "label": "_contractAddresses",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_array(t_address)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

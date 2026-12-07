@@ -1,0 +1,298 @@
+name: Security
+
+# Static analysis + deep fuzzing. See packages/viper/docs/CI_VS_VIPER.md for the
+# CI-vs-Viper split. Slither FINDINGS are advisory (they never fail the build),
+# but a Slither that cannot RUN fails this job on purpose — a security check that
+# silently green-passes on a crash is worse than no check. Deep fuzzing runs on a
+# schedule, not on the PR path.
+
+# The path filter below gates only the `pull_request` / `push` events, which is
+# what the `slither` job runs on. `schedule` and `workflow_dispatch` take no
+# `paths:`, so the nightly deep-fuzz campaign is unaffected by it.
+#
+# As in foundry-tests.yaml, the list is not just *.sol: Slither COMPILES the
+# tree through foundry (@openzeppelin / solady remapped out of node_modules, the
+# forge-std submodule checked out), so a dependency or pin bump can break the
+# run with no .sol edit — and a Slither that cannot run fails this job by
+# design. contracts/** is listed whole rather than the analysed subset:
+# contracts/mocks is filtered out of FINDINGS but still compiled, so breaking it
+# still turns this job red. To run it on every PR again, replace the anchored
+# list's entries with a single `- "**"` (do NOT comment the blocks out — `push`
+# aliases the same anchor, and an undefined alias is a YAML error that disables
+# the workflow silently).
+on:
+  pull_request:
+    branches: [main, dev]
+    paths: &slither-paths
+      - "packages/hardhat/contracts/**"
+      - "packages/hardhat/slither/**"
+      - "packages/hardhat/foundry.toml"
+      - "packages/hardhat/foundry.lock"
+      - "packages/hardhat/package.json"
+      - "pnpm-lock.yaml"
+      # The forge-std pin — see the same entry in foundry-tests.yaml for why
+      # the gitlink path, and not .gitmodules, is what a bump touches.
+      - "packages/hardhat/lib/forge-std"
+      - "packages/hardhat/lib/**"
+      - ".gitmodules"
+      - ".github/workflows/security.yaml"
+  push:
+    branches: [main, dev]
+    paths: *slither-paths
+  schedule:
+    # Nightly deep-fuzz at 06:00 UTC (discovery, non-blocking).
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  # --- Static analysis: advisory Slither on every PR ------------------------
+  slither:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          # Pinned to an exact release (not the nightly that crytic/slither-action
+          # force-installs, and not the moving `stable`) to match the
+          # foundry-tests job. Keep this in lockstep with that workflow.
+          version: v1.8.3
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Slither
+        run: pip install slither-analyzer==0.11.4
+
+      - name: Run Slither (produces SARIF + JSON; a crash fails the job)
+        working-directory: packages/hardhat
+        # FOUNDRY_PROFILE=slither skips contracts/dev (experimental oracles whose
+        # @chainlink Functions imports break Slither's monorepo path resolution).
+        env:
+          FOUNDRY_PROFILE: slither
+        run: |
+          set +e
+          # NOTE: filter-paths is a substring match. Exclude the forge-std
+          # submodule via `lib/forge-std`, NOT a bare `lib` — a bare `lib` also
+          # matches `contracts/lib/*` (Utils.sol, SwapFormulas.sol, …) where core
+          # protocol logic lives, silently dropping those from analysis.
+          slither . --sarif results.sarif --json slither.json --fail-none \
+            --filter-paths "node_modules|test-foundry|lib/forge-std|contracts/dev|contracts/mocks"
+          rc=$?
+          if [ "$rc" -ne 0 ] || [ ! -s results.sarif ] || [ ! -s slither.json ]; then
+            echo "::error title=Slither::Slither failed to run (rc=$rc) and produced no report. Static analysis was NOT performed — failing rather than reporting a false pass. See packages/viper/docs/CI_VS_VIPER.md (pnpm out-of-tree remapping)."
+            exit 1
+          fi
+          python -c "import json,collections;d=json.load(open('slither.json'));c=collections.Counter(x['impact'] for x in (d.get('results') or {}).get('detectors') or []);print('### Slither ran —',sum(c.values()),'finding(s):',', '.join(f'{k} {v}' for k,v in c.most_common()))" >> "$GITHUB_STEP_SUMMARY"
+
+      # Keep the raw JSON so the baseline can be regenerated: `gate.py --dump`.
+      - name: Upload Slither JSON artifact
+        if: ${{ hashFiles('packages/hardhat/slither.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: slither-json
+          path: packages/hardhat/slither.json
+
+      # Upload BEFORE the gate so findings reach the Security tab even when the
+      # gate fails the job.
+      - name: Upload SARIF to the Security tab
+        if: ${{ hashFiles('packages/hardhat/results.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: packages/hardhat/results.sarif
+
+      # Report NEW High/Medium findings vs the committed baseline. ADVISORY for
+      # now: warns but does not fail the job, so the workflow is verifiably green
+      # before it ever blocks a PR. Drop `--advisory` to enforce blocking.
+      - name: Gate on new High/Medium findings (advisory)
+        working-directory: packages/hardhat
+        run: python3 slither/gate.py --advisory slither.json slither/baseline.json
+
+  # --- Nightly gate: did anything the fuzz campaign measures actually change? -
+  # The contract filter for deep-fuzz CANNOT be a trigger-level `paths:`: that
+  # key is only honoured for `pull_request` / `push`, and a `schedule` event has
+  # no changed-file set for GitHub to match against — adding it there is
+  # silently ignored, not an error. So the equivalent is computed here and the
+  # campaign below consumes it.
+  #
+  # This job is deliberately cheap (checkout + one `git log`, ~1 min) so a quiet
+  # night costs that instead of up to 60 minutes of amplified invariant runs.
+  #
+  # Its path list is NOT the slither anchor above: test-foundry/** is what the
+  # `*invariants*` campaign actually executes, so it belongs here and not there
+  # (Slither filters test-foundry out of its analysis).
+  fuzz-gate:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      run-fuzz: ${{ steps.probe.outputs.run-fuzz }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # Full history: the probe reads a day of commits, and a shallow
+          # clone would report "no changes" simply by not having them.
+          fetch-depth: 0
+
+      - name: Probe for contract changes in the nightly window
+        id: probe
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          # A manual run is never gated — `workflow_dispatch` means someone
+          # wants the campaign NOW, regardless of what changed.
+          if [ "$EVENT" != "schedule" ]; then
+            echo "run-fuzz=true" >> "$GITHUB_OUTPUT"
+            echo "Manual dispatch — running the campaign ungated." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # 25h, not 24h, against the 06:00 UTC cadence: a one-hour overlap
+          # means a commit landing near the boundary, or a scheduled run that
+          # GitHub delays under load, cannot fall into a gap and skip its only
+          # fuzz. The cost of the overlap is re-fuzzing one night; the cost of a
+          # gap is a contract change that never gets fuzzed at all.
+          # --first-parent --diff-merges=first-parent, NOT a plain `git log`.
+          # A plain path-limited log MISSES contract code that LANDED in the
+          # window on commits AUTHORED outside it — the ordinary "merge pull
+          # request" shape. Two behaviours combine: `--since` drops the older
+          # feature commits, and path-limited history simplification drops the
+          # merge itself (it is TREESAME to the feature parent along these
+          # paths), so the probe returns empty and the campaign is skipped for
+          # newly landed contracts. Reproduced on a --no-ff merge of 3-day-old
+          # contract commits before this form was adopted.
+          # Walking first-parent instead puts the merge commit itself in the
+          # window, and --diff-merges=first-parent makes it report the paths the
+          # merge brought onto this branch (log shows no diff for merges by
+          # default; --first-parent implies this format on modern git, but it is
+          # spelled out so the gate does not depend on that).
+          #
+          # Residual, accepted: a FAST-FORWARD push of commits dated outside the
+          # window is invisible here, because "it landed today" then exists only
+          # in the ref update, not in any commit's metadata — no date-based walk
+          # can see it. GitHub's three merge buttons are all covered (a merge
+          # commit is dated now; squash and rebase both write new commits), so
+          # this needs a direct push of backdated commits to bite. Closing it
+          # means run-to-run state (the previous scheduled run's head SHA from
+          # the Actions API, or a cache), which costs this workflow an
+          # `actions: read` permission and a network call.
+          changed=$(git log --first-parent --diff-merges=first-parent \
+            --since="25 hours ago" --name-only --pretty=format: -- \
+            "packages/hardhat/contracts" \
+            "packages/hardhat/test-foundry" \
+            "packages/hardhat/foundry.toml" \
+            "packages/hardhat/foundry.lock" \
+            "packages/hardhat/lib" \
+            "packages/hardhat/medusa.json" \
+            "packages/hardhat/package.json" \
+            "pnpm-lock.yaml" \
+            ".gitmodules" \
+            ".github/workflows/security.yaml" | sed '/^$/d' | sort -u)
+
+          if [ -n "$changed" ]; then
+            echo "run-fuzz=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Deep-fuzz: RUNNING — contract-affecting changes in the last 25h"
+              echo '```'
+              echo "$changed"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run-fuzz=false" >> "$GITHUB_OUTPUT"
+            echo "### Deep-fuzz: SKIPPED — no contract-affecting changes in the last 25h" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # --- Deep property fuzzing: nightly discovery, non-blocking ----------------
+  deep-fuzz:
+    # `needs` + the gate's own output, rather than repeating the event check:
+    # fuzz-gate is skipped on pull_request / push, which skips this job too —
+    # the same "skipped" this job already reported on PRs before the gate
+    # existed.
+    needs: fuzz-gate
+    if: needs.fuzz-gate.outputs.run-fuzz == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          # Exact release, in lockstep with the other Foundry installs.
+          version: v1.8.3
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Setup node env
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Amplified Foundry invariant campaign
+        working-directory: packages/hardhat
+        env:
+          FOUNDRY_INVARIANT_RUNS: "20000"
+          FOUNDRY_INVARIANT_DEPTH: "200"
+        run: forge test --match-path '*invariants*' -vv
+
+      # Go toolchain so Medusa is built from a version-pinned SOURCE module
+      # rather than downloading an unverified release binary (supply-chain).
+      - name: Setup Go
+        if: hashFiles('packages/hardhat/medusa.json') != ''
+        uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+
+      - name: Medusa deep campaign (only if the harness is activated)
+        working-directory: packages/hardhat
+        continue-on-error: true
+        run: |
+          if [ ! -f medusa.json ]; then
+            echo "No medusa.json — harness not activated. See packages/viper/fuzz/README.md.";
+            exit 0;
+          fi
+          echo "medusa.json found — building Medusa from pinned source and running";
+          # `go install` fetches the pinned module version and its checksums are
+          # verified against the Go checksum database (GONOSUMCHECK off) — no
+          # unverified binary is fetched or executed.
+          go install github.com/crytic/medusa@v1.4.0
+          pip install crytic-compile slither-analyzer
+          "$(go env GOPATH)/bin/medusa" fuzz --config medusa.json

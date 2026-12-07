@@ -1,0 +1,384 @@
+<!doctype html>
+<!--
+  Animated source for public/og/thumbnail.mp4 (og:video variant of public/thumbnail.png).
+  Rendered frame-by-frame by render.mjs: it calls window.renderFrame(t) for t in [0, LOOP) and
+  screenshots each frame. Every motion is periodic in LOOP seconds so the video loops seamlessly.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&family=Space+Mono&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --base: #08090e;
+        --primary: #00ffc8;
+        --accent: #00d4ff;
+        --blue: #00a3e0;
+        --muted: rgba(255, 255, 255, 0.55);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--base);
+        color: #f2f2f5;
+        font-family: "DM Sans", sans-serif;
+      }
+      .stage {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        will-change: transform;
+      }
+      #orb1 {
+        width: 620px;
+        height: 520px;
+        left: -180px;
+        top: -200px;
+        background: radial-gradient(circle, rgba(0, 255, 200, 0.32), rgba(0, 255, 200, 0) 70%);
+      }
+      #orb2 {
+        width: 700px;
+        height: 520px;
+        right: -260px;
+        bottom: -300px;
+        background: radial-gradient(circle, rgba(0, 163, 224, 0.34), rgba(0, 163, 224, 0) 70%);
+      }
+      #orb3 {
+        width: 520px;
+        height: 240px;
+        left: 260px;
+        top: 400px;
+        background: radial-gradient(ellipse, rgba(0, 255, 200, 0.16), rgba(0, 255, 200, 0) 70%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse at 40% 50%, black 30%, transparent 80%);
+      }
+      .noise {
+        position: absolute;
+        inset: 0;
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+      }
+      .brand {
+        position: absolute;
+        left: 74px;
+        top: 62px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .brand span {
+        font-family: "Instrument Serif", serif;
+        font-size: 40px;
+        letter-spacing: -0.5px;
+      }
+      .pill {
+        position: absolute;
+        right: 72px;
+        top: 64px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(0, 255, 200, 0.06);
+        border: 1px solid rgba(0, 255, 200, 0.22);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .dot {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+      #pulse {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+      }
+      h1 {
+        position: absolute;
+        left: 72px;
+        top: 196px;
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        font-size: 88px;
+        line-height: 1.02;
+        letter-spacing: -2px;
+      }
+      h1 em {
+        display: inline-block;
+        font-style: italic;
+        background-image: linear-gradient(100deg, #00ffc8 0%, #00a3e0 35%, #7ff6ff 50%, #00ffc8 65%, #00a3e0 100%);
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 8px;
+      }
+      .sub {
+        position: absolute;
+        left: 73px;
+        top: 398px;
+        font-size: 21px;
+        color: var(--muted);
+      }
+      .url {
+        position: absolute;
+        left: 74px;
+        bottom: 74px;
+        font-family: "Space Mono", monospace;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .backed {
+        position: absolute;
+        right: 80px;
+        bottom: 70px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .backed svg {
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .card {
+        position: absolute;
+        left: 720px;
+        top: 154px;
+        width: 420px;
+        height: 322px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        font-family: "Space Mono", monospace;
+      }
+      .card .row {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .label {
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .chip {
+        font-size: 13px;
+        letter-spacing: 1px;
+        color: var(--primary);
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgba(0, 255, 200, 0.12);
+        border: 1px solid rgba(0, 255, 200, 0.25);
+      }
+      .vals {
+        position: absolute;
+        left: 28px;
+        top: 74px;
+        display: flex;
+        gap: 30px;
+      }
+      .big {
+        margin-top: 10px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      #fixed {
+        color: var(--primary);
+      }
+      #variable {
+        color: rgba(255, 255, 255, 0.6);
+        font-variant-numeric: tabular-nums;
+      }
+      #chart {
+        position: absolute;
+        left: 0;
+        top: 160px;
+      }
+      .legend {
+        position: absolute;
+        left: 28px;
+        bottom: 22px;
+        display: flex;
+        gap: 22px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 2px;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="orb" id="orb1"></div>
+      <div class="orb" id="orb2"></div>
+      <div class="orb" id="orb3"></div>
+      <div class="grid"></div>
+      <svg class="noise" width="1200" height="630">
+        <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /></filter>
+        <rect width="100%" height="100%" filter="url(#n)" />
+      </svg>
+
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00ffc8" />
+              <stop offset="100%" stop-color="#00d4ff" />
+            </linearGradient>
+          </defs>
+          <path d="M 30 15 L 70 15 L 50 50 L 70 85 L 30 85 L 50 50 Z" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linejoin="round" />
+          <path id="sandTop" d="M 35 20 L 65 20 L 50 35 Z" fill="url(#lg)" opacity="0.7" />
+          <line id="sandStream" x1="50" y1="35" x2="50" y2="65" stroke="url(#lg)" stroke-width="4" />
+          <path id="sandBottom" d="M 50 65 L 40 80 L 60 80 Z" fill="url(#lg)" opacity="0.9" />
+        </svg>
+        <span>Kairos</span>
+      </div>
+
+      <div class="pill"><span class="dot"><span id="pulse"></span></span>Live on Ethereum Mainnet</div>
+
+      <h1>Convert variable rates<br /><em id="accent">to fixed.</em></h1>
+      <p class="sub">On-chain interest rate swaps. Hedge, trade, lock in yield.</p>
+
+      <div class="card">
+        <div class="row" style="top: 26px">
+          <span class="label">USDC · AAVE</span><span class="chip" id="chip">FIXED LOCKED</span>
+        </div>
+        <div class="vals">
+          <div><div class="label">FIXED</div><div class="big" id="fixed">5.20%</div></div>
+          <div><div class="label">VARIABLE</div><div class="big" id="variable">5.20%</div></div>
+        </div>
+        <svg id="chart" width="420" height="110">
+          <defs>
+            <linearGradient id="fixedStroke" gradientUnits="userSpaceOnUse" x1="34" y1="0" x2="386" y2="0">
+              <stop offset="0" stop-color="#00ffc8" />
+              <stop offset="1" stop-color="#00a3e0" />
+            </linearGradient>
+            <linearGradient id="fixedFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(0,255,200,0.16)" />
+              <stop offset="1" stop-color="rgba(0,255,200,0)" />
+            </linearGradient>
+            <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="110">
+              <feGaussianBlur stdDeviation="3" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <clipPath id="plot"><rect x="34" y="0" width="352" height="110" /></clipPath>
+          </defs>
+          <line x1="34" x2="386" y1="10" y2="10" stroke="rgba(255,255,255,0.06)" />
+          <rect x="34" y="47" width="352" height="63" fill="url(#fixedFill)" />
+          <g clip-path="url(#plot)">
+            <path id="varPath" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="5 5" />
+          </g>
+          <line x1="34" x2="386" y1="47" y2="47" stroke="url(#fixedStroke)" stroke-width="3" filter="url(#glow)" />
+          <circle id="headRing" cx="386" cy="47" r="10" fill="none" stroke="#00d4ff" stroke-width="2" />
+          <circle cx="386" cy="47" r="6" fill="#00a3e0" stroke="rgba(0,212,255,0.5)" stroke-width="2" />
+          <circle id="varHead" cx="386" cy="47" r="3.5" fill="rgba(255,255,255,0.7)" />
+        </svg>
+        <div class="legend">
+          <span><i style="background: #00ffc8"></i><span style="color: #00ffc8">Fixed</span></span>
+          <span><i style="background: rgba(255, 255, 255, 0.45)"></i>Variable</span>
+        </div>
+      </div>
+
+      <div class="url">kairosswap.com</div>
+      <div class="backed">
+        Backed by
+        <svg width="132" height="22" viewBox="10 26 218 27" fill="currentColor">
+          <path
+            d="M224.308 30.75v2.251h-15.003v5.544h14.157V40.8h-14.157v6.233H225v2.254h-18.234V30.75h17.542Zm-31.917-.414c5.052 0 8.942 2.468 10.319 6.248l-2.161 1.127c-1.162-3.138-4.132-5.068-8.13-5.068-5.053 0-8.969 2.845-8.969 7.375 0 4.53 3.916 7.376 8.969 7.376 3.998 0 6.968-1.93 8.13-5.069l2.161 1.127c-1.377 3.781-5.267 6.249-10.319 6.249-6.458 0-11.563-3.918-11.563-9.683 0-5.764 5.105-9.682 11.563-9.682Zm-15.739 18.95h-2.297l-15.634-15.398v15.398h-2.487V30.75h2.757l15.177 14.862V30.75h2.485l-.001 18.536ZM138.635 30.75h3.134l10.834 18.536h-3.026l-3.108-4.994h-12.671l-3.08 4.994h-2.89l10.807-18.536Zm6.565 11.289-3.162-5.55c-.647-1.127-1.269-2.521-1.918-3.646-.648 1.127-1.298 2.521-1.919 3.646l-3.134 5.55H145.2Zm-20.934 7.247h-2.594V30.75h2.594v18.536Zm-24.11-18.536h2.595v16.282h14.723v2.254h-17.318V30.75Zm-21.531 0h2.594v16.282h14.724v2.254H78.625V30.75Zm-17.678 0h3.134l10.834 18.536H71.89l-3.108-4.994H56.11l-3.08 4.994h-2.89L60.947 30.75Zm6.566 11.289-3.162-5.55c-.648-1.127-1.27-2.521-1.919-3.646-.648 1.127-1.297 2.521-1.919 3.646l-3.133 5.55h10.133ZM28.575 28.223h-.788c-1.614 9.16-6.662 17.143-13.787 22.6l.395.682a36.932 36.932 0 0 1 13.787-2.658c4.878 0 9.527.949 13.787 2.658l.395-.683c-7.124-5.456-12.175-13.44-13.79-22.6Z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const LOOP = 6; // seconds; every motion below completes a whole number of cycles per LOOP
+      const TAU = Math.PI * 2;
+      const $ = id => document.getElementById(id);
+
+      // Variable rate: two summed sines whose wavelengths divide the scroll distance, so the
+      // wave scrolls exactly one SCROLL width per loop and the last frame meets the first.
+      const X0 = 34, X1 = 386, MID = 47, AMP = 22, SCROLL = 352;
+      const wave = x => 0.72 * Math.sin((TAU * x) / (SCROLL / 3)) + 0.28 * Math.sin((TAU * x) / (SCROLL / 2) + 1.3);
+      const FIXED = 5.2, SPREAD = 2.1; // rate % at wave = ±1 (the card's 4.1–7.8% band, roughly)
+
+      window.renderFrame = t => {
+        const p = (t % LOOP) / LOOP; // loop phase in [0, 1)
+
+        // Orbs drift on closed ellipses.
+        $("orb1").style.transform = `translate(${40 * Math.sin(TAU * p)}px, ${28 * Math.cos(TAU * p)}px) scale(${1 + 0.06 * Math.sin(TAU * p * 2)})`;
+        $("orb2").style.transform = `translate(${-46 * Math.cos(TAU * p)}px, ${-30 * Math.sin(TAU * p)}px)`;
+        $("orb3").style.transform = `translateX(${70 * Math.sin(TAU * p + 1)}px)`;
+        $("orb3").style.opacity = 0.7 + 0.3 * Math.sin(TAU * p * 2);
+
+        // Live dot pulse, twice per loop.
+        const q = (p * 2) % 1;
+        $("pulse").style.transform = `scale(${1 + q * 2.4})`;
+        $("pulse").style.opacity = 1 - q;
+
+        // Sheen sweeps across the gradient phrase once per loop (background-size 300%).
+        $("accent").style.backgroundPosition = `${100 - p * 100}% 0`;
+
+        // Hourglass: sand drains top → bottom and the stream flickers.
+        const sand = 0.5 + 0.5 * Math.cos(TAU * p);
+        $("sandTop").setAttribute("opacity", 0.35 + 0.45 * sand);
+        $("sandBottom").setAttribute("opacity", 0.95 - 0.45 * sand);
+        $("sandStream").setAttribute("opacity", 0.55 + 0.45 * Math.abs(Math.sin(TAU * p * 6)));
+
+        // Variable rate scrolls under the locked fixed line.
+        const shift = p * SCROLL;
+        let d = "";
+        for (let x = X0; x <= X1; x += 2) d += `${x === X0 ? "M" : "L"}${x},${(MID - AMP * wave(x + shift)).toFixed(2)}`;
+        $("varPath").setAttribute("d", d);
+        const head = wave(X1 + shift);
+        $("varHead").setAttribute("cy", (MID - AMP * head).toFixed(2));
+        $("variable").textContent = `${(FIXED + SPREAD * head).toFixed(2)}%`;
+
+        // Fixed endpoint ring breathes; chip glows gently.
+        $("headRing").setAttribute("r", 8 + 4 * (0.5 + 0.5 * Math.sin(TAU * p * 2)));
+        $("headRing").setAttribute("opacity", 0.25 + 0.35 * (0.5 - 0.5 * Math.sin(TAU * p * 2)));
+        $("chip").style.boxShadow = `0 0 ${10 + 10 * (0.5 + 0.5 * Math.sin(TAU * p))}px rgba(0,255,200,${0.12 + 0.12 * (0.5 + 0.5 * Math.sin(TAU * p))})`;
+      };
+      window.LOOP = LOOP;
+      renderFrame(0);
+    </script>
+  </body>
+</html>

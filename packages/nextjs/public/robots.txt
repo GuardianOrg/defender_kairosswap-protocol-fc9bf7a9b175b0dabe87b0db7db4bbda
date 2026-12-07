@@ -1,0 +1,35 @@
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+Disallow: /tools
+Disallow: /blockexplorer
+Disallow: /settings
+
+# AI crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /tools
+Disallow: /blockexplorer
+Disallow: /settings
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools
+Disallow: /blockexplorer
+Disallow: /settings
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tools
+Disallow: /blockexplorer
+Disallow: /settings
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /tools
+Disallow: /blockexplorer
+Disallow: /settings
+
+# Sitemap
+Sitemap: https://kairosswap.com/sitemap.xml

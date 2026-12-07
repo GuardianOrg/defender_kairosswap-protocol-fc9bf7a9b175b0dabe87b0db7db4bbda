@@ -1,0 +1,38 @@
+# Market registry for research/datakit — one entry per (protocol, chain, market).
+
+[networks.mainnet]
+chain_id = 1
+rpc_key = "ETH_NODE_URL_MAINNET"
+blocks_per_day = 7200            # 12s blocks
+
+[networks.base]
+chain_id = 8453
+rpc_key = "ETH_NODE_URL_BASE"
+blocks_per_day = 43200           # 2s blocks
+
+[markets.aave_mainnet_usdc]
+rate_name = "aave_usdc"
+protocol = "aave_v3"
+network = "mainnet"
+path = "aave/mainnet/usdc"
+listing_block = 16496802         # ReserveInitialized(USDC) on the PoolConfigurator (2023-01-27)
+grid_interval_blocks = 300       # hourly
+
+[markets.aave_mainnet_usdc.protocol_addresses]
+addresses_provider = "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e"
+pool = "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+reserve = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+atoken = "0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c"
+vdebt = "0x72E95b8931767C79bA4EeE721354d6E99a61D004"
+
+[markets.morpho_mainnet_cbbtc_usdc]
+rate_name = "morpho_usdc_cbbtc"
+protocol = "morpho_blue"
+network = "mainnet"
+path = "morpho/mainnet/cbbtc-usdc"
+listing_block = 20679600         # first grid block after market creation (2024-09-04)
+grid_interval_blocks = 300       # hourly
+
+[markets.morpho_mainnet_cbbtc_usdc.protocol_addresses]
+morpho = "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+market_id = "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
